@@ -1,0 +1,485 @@
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -133,6 +133,7 @@
+     );
+     let project = Project::load(args)?;
+     let config = project.config()?;
++    let heck_runner = heck_runner(&project.name, &project.version, &config.tool, &command)?;
+     if config.tool.is_aeneas() {
+         crate::aeneas::validate_command(&command)?;
+         ensure!(
+@@ -143,7 +144,7 @@
+             "Run lake build from [tool].lean_dir"
+         );
+         command = crate::aeneas::build_command(&config.tool);
+-    } else {
++    } else if !heck_runner {
+         ensure!(
+             command.len() >= 2
+                 && command[0] == "cargo"
+@@ -167,6 +168,10 @@
+         .unwrap_or(workspace.clone())
+         .canonicalize()?;
+     let cwd = std::env::current_dir()?.canonicalize()?;
++    ensure!(
++        !heck_runner || cwd == workspace,
++        "Run the heck audit from its workspace"
++    );
+     let relative_cwd = cwd
+         .strip_prefix(&root)
+         .context("Run from within the source root")?;
+@@ -227,7 +232,7 @@
+     );
+     let mut selected = args.clone();
+     selected.manifest_path = Some(source.join(&relative_manifest));
+-    if !config.tool.is_aeneas() {
++    if !config.tool.is_aeneas() && !heck_runner {
+         apply_cargo_flags(&mut selected, &command)?;
+     }
+     let prefix = format!("{}/", project.name);
+@@ -375,51 +380,33 @@
+         config.tool.is_aeneas() || !discovered.is_empty(),
+         "No publishable contracts found"
+     );
+-    let contracts: Vec<Contract> =
+-        discovered
+-            .iter()
+-            .map(|c| {
+-                let file = c
+-                    .file
+-                    .strip_prefix(&source)?
+-                    .to_string_lossy()
+-                    .replace('\\', "/");
+-                let formal = c.spec.as_ref().map(|spec| json!({
+-                "kind": "creusot", "version": spec.version,
+-                "signature": spec.signature, "requires": spec.requires, "ensures": spec.ensures,
+-                "source": {"file": file, "first_line": c.first_line, "last_line": c.last_line}
+-            }));
+-                Ok(Contract {
+-                    formal,
+-                    api_paths: c
+-                        .api_paths
+-                        .iter()
+-                        .map(|p| qualify_api_path(&captured.lib_name, p))
+-                        .collect(),
+-                    precondition: c.precondition.clone(),
+-                    file,
+-                    first_line: c.first_line,
+-                    last_line: c.last_line,
+-                    harness: if config.tool.is_aeneas() {
+-                        c.harness.clone()
+-                    } else {
+-                        format!("{}::{}", captured.lib_name, c.harness)
+-                    },
+-                })
+-            })
+-            .collect::<Result<_>>()?;
++    let contracts = mapped_contracts(
++        &discovered,
++        &source,
++        &captured.lib_name,
++        config.tool.is_aeneas(),
++    )?;
+     // Existing proof sessions may be useful inputs; only newly written proof files count as results.
+     let before = proof_files(&source)?;
++    let audit_dir = source.join(relative_cwd).join(".work/runs");
++    let previous_audits = if heck_runner {
++        heck_audits(&audit_dir)?
++    } else {
++        Default::default()
++    };
+     let started = chrono::Utc::now();
+     println!("Recording run {rid} at {}", source_ref["commit"]);
+     let env: BTreeMap<String, String> = ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTDOCFLAGS"]
+         .iter()
+         .filter_map(|k| std::env::var(k).ok().map(|v| (k.to_string(), v)))
+         .collect();
+-    let mut child = Command::new(&command[0])
++    let mut verifier = Command::new(&command[0]);
++    if !heck_runner {
++        verifier.env("CARGO_TARGET_DIR", stage.path().join("target"));
++    }
++    let mut child = verifier
+         .args(&command[1..])
+         .current_dir(source.join(relative_cwd))
+-        .env("CARGO_TARGET_DIR", stage.path().join("target"))
+         .env("CARGO_TERM_COLOR", "never")
+         .env("NO_COLOR", "1")
+         .stdout(Stdio::piped())
+@@ -462,6 +449,20 @@
+                 "Lake build failed; no Aeneas theorem was certified"
+             ))
+         }
++    } else if heck_runner {
++        (|| {
++            ensure!(status.success(), "The heck proof audit failed");
++            let after = heck_audits(&audit_dir)?;
++            let fresh: Vec<_> = after.difference(&previous_audits).collect();
++            ensure!(fresh.len() == 1, "Expected one fresh heck audit");
++            let result = heck_results(&source, &source.join(relative_cwd), fresh[0], &contracts)?;
++            for name in ["compile.log", "proof.log"] {
++                let log = fs::read_to_string(fresh[0].join(name))?;
++                stdout.push_str(&format!("\n--- {name} ---\n"));
++                stdout.push_str(&log.replace(&source.to_string_lossy().to_string(), "."));
++            }
++            Ok(result)
++        })()
+     } else if config.tool.is_creusot() {
+         creusot_results(&source, &before, &contracts)
+     } else {
+@@ -539,6 +540,47 @@
+     }
+     Ok(())
+ }
++fn mapped_contracts(
++    discovered: &[scan::Contract],
++    source: &Path,
++    lib_name: &str,
++    aeneas: bool,
++) -> Result<Vec<Contract>> {
++    discovered
++        .iter()
++        .map(|c| {
++            let file = c
++                .file
++                .strip_prefix(source)?
++                .to_string_lossy()
++                .replace('\\', "/");
++            let formal = c.spec.as_ref().map(|spec| {
++                json!({
++                    "kind": "creusot", "version": spec.version,
++                    "signature": spec.signature, "requires": spec.requires, "ensures": spec.ensures,
++                    "source": {"file": file, "first_line": c.first_line, "last_line": c.last_line}
++                })
++            });
++            Ok(Contract {
++                formal,
++                api_paths: c
++                    .api_paths
++                    .iter()
++                    .map(|p| qualify_api_path(lib_name, p))
++                    .collect(),
++                precondition: c.precondition.clone(),
++                file,
++                first_line: c.first_line,
++                last_line: c.last_line,
++                harness: if aeneas {
++                    c.harness.clone()
++                } else {
++                    format!("{}::{}", lib_name, c.harness)
++                },
++            })
++        })
++        .collect()
++}
+ fn scope_metadata(metadata: &Value, tree: &str) -> Result<Value> {
+     let packages = metadata["packages"]
+         .as_array()
+@@ -987,6 +1029,198 @@
+     ensure!(!results.is_empty(),"No fresh Creusot proof.json results could be mapped to source APIs. Run the prover (not compilation only); unsupported proof layouts are rejected");
+     Ok((results, verified))
+ }
++const HECK_APIS: &[(&str, &str, &str)] = &[
++    ("kebab", "ToKebabCase", "to_kebab_case"),
++    ("lower_camel", "ToLowerCamelCase", "to_lower_camel_case"),
++    ("shouty_kebab", "ToShoutyKebabCase", "to_shouty_kebab_case"),
++    ("shouty_snake", "ToShoutySnakeCase", "to_shouty_snake_case"),
++    ("snake", "ToSnakeCase", "to_snake_case"),
++    ("title", "ToTitleCase", "to_title_case"),
++    ("train", "ToTrainCase", "to_train_case"),
++    ("upper_camel", "ToUpperCamelCase", "to_upper_camel_case"),
++];
++
++fn heck_runner(
++    name: &str,
++    version: &str,
++    tool: &crate::config::Tool,
++    command: &[String],
++) -> Result<bool> {
++    if command.first().map(String::as_str) != Some("python3.11") {
++        return Ok(false);
++    }
++    ensure!(
++        name == "heck"
++            && version == "0.5.0"
++            && tool.is_creusot()
++            && tool.version == "0.14.0"
++            && tool.target == Some(crate::config::CreusotTarget::Annotated)
++            && command == ["python3.11", "scripts/verify.py"],
++        "Unsupported Creusot audit command"
++    );
++    Ok(true)
++}
++
++fn heck_audits(directory: &Path) -> Result<std::collections::BTreeSet<PathBuf>> {
++    if !directory.try_exists()? {
++        return Ok(Default::default());
++    }
++    let mut audits = std::collections::BTreeSet::new();
++    for entry in fs::read_dir(directory)? {
++        let entry = entry?;
++        if entry.file_type()?.is_dir() && entry.file_name().to_string_lossy().starts_with("run-") {
++            audits.insert(entry.path());
++        }
++    }
++    Ok(audits)
++}
++
++fn heck_results(
++    root: &Path,
++    project: &Path,
++    audit: &Path,
++    contracts: &[Contract],
++) -> Result<(Vec<Value>, Vec<Contract>)> {
++    use sha2::{Digest, Sha256};
++    let manifest: Value = serde_json::from_slice(&fs::read(audit.join("manifest.json"))?)?;
++    let selected: Value = serde_json::from_slice(&fs::read(project.join("targets.json"))?)?;
++    let policy = selected
++        .as_object()
++        .context("Missing checked target inventory")?;
++    let targets = manifest["targets"]
++        .as_object()
++        .context("Missing audited target inventory")?;
++    ensure!(
++        manifest["target"] == "aarch64-apple-darwin"
++            && manifest["rust_toolchain"] == "nightly-2026-08-03"
++            && manifest["prover_cache"] == false
++            && manifest["success"] == true
++            && manifest["inputs_unchanged"] == true
++            && manifest["tools_unchanged"] == true
++            && [
++                "compile_exit",
++                "prover_exit",
++                "native_exit",
++                "differential_exit"
++            ]
++            .iter()
++            .all(|key| manifest[key] == 0)
++            && !policy.is_empty()
++            && policy.keys().eq(targets.keys()),
++        "The fresh heck audit did not pass"
++    );
++    for (target, required) in policy {
++        let entry = &targets[target];
++        let roots = entry["roots"].as_array().context("Missing audited roots")?;
++        ensure!(
++            !roots.is_empty()
++                && roots.contains(&required["body_root"])
++                && entry["body_root"] == required["body_root"]
++                && entry["scope"] == required["scope"]
++                && entry["closed"] == true
++                && entry["roots"] == entry["valid_roots"],
++            "An audited heck target did not close: {target}"
++        );
++    }
++    let workspace = PathBuf::from(
++        manifest["workspace"]
++            .as_str()
++            .context("Missing neutral workspace")?,
++    );
++    let audited = audit.join("recorded");
++    fs::create_dir(&audited)?;
++    ensure!(
++        contracts.len() == HECK_APIS.len(),
++        "Unexpected annotated heck API inventory"
++    );
++    let mut results = Vec::new();
++    let mut verified = Vec::new();
++    for &(module, tr, method) in HECK_APIS {
++        let harness = format!("heck::<str as heck::{module}::{tr}>::{method}");
++        let public_path = format!("<str as heck::{tr}>::{method}");
++        let target = format!("{module}/impl_{tr}_for_str/{method}");
++        let file = format!("src/{module}.rs");
++        let mut matches = contracts.iter().filter(|c| c.harness == harness);
++        let contract = matches
++            .next()
++            .with_context(|| format!("Missing annotated contract {harness}"))?;
++        ensure!(
++            matches.next().is_none()
++                && contract.api_paths == [public_path]
++                && contract.precondition == "true"
++                && root.join(&contract.file) == project.join(&file)
++                && contract
++                    .formal
++                    .as_ref()
++                    .and_then(|spec| spec["ensures"].as_array())
++                    .is_some_and(|ensures| ensures.len() == 1),
++            "Unexpected heck API mapping for {harness}"
++        );
++        let source = workspace.join(&file);
++        let stage_source = fs::read(&source)?;
++        ensure!(
++            stage_source == fs::read(root.join(&contract.file))?,
++            "Recorded heck source differs from the detached checkout"
++        );
++        let coma = fs::read_to_string(workspace.join(format!("verif/heck_rlib/{target}.coma")))?;
++        ensure!(
++            creusot_header_matches(&workspace, &coma, &source, contract),
++            "Generated declaration span does not match {harness}"
++        );
++        let session = workspace.join(format!("verif/heck_rlib/{target}"));
++        let proof_bytes = fs::read(session.join("proof.json"))?;
++        let xml_bytes = fs::read(session.join("why3session.xml"))?;
++        let entry = &targets[&target];
++        let body_root = format!("vc_{method}_str");
++        ensure!(
++            entry["scope"] == "owned adapted conversion and termination"
++                && entry["body_root"] == body_root
++                && entry["coma_sha256"] == format!("{:x}", Sha256::digest(coma.as_bytes()))
++                && entry["proof_json_sha256"] == format!("{:x}", Sha256::digest(&proof_bytes))
++                && entry["proof_session_sha256"] == format!("{:x}", Sha256::digest(&xml_bytes)),
++            "The audited proof files do not match {harness}"
++        );
++        let proof: Value = serde_json::from_slice(&proof_bytes)?;
++        let modules = proof["proofs"]
++            .as_object()
++            .context("Missing proof modules")?;
++        ensure!(modules.len() == 1, "Unexpected proof modules for {harness}");
++        let goals = modules
++            .get("Coma")
++            .and_then(Value::as_object)
++            .context("Missing Coma proof roots")?;
++        let roots = json!(goals.keys().collect::<Vec<_>>());
++        ensure!(
++            goals.contains_key(&body_root)
++                && roots == entry["roots"]
++                && roots == entry["valid_roots"]
++                && goals.values().all(proved),
++            "Missing or open proof roots for {harness}"
++        );
++        let proof_path = audited.join(format!("{method}.proof.json"));
++        fs::write(&proof_path, proof_bytes)?;
++        let proof_file = proof_path
++            .strip_prefix(root)?
++            .to_string_lossy()
++            .replace('\\', "/");
++        for (goal, tree) in goals {
++            results.push(json!({
++                "ruleId": format!("Coma/{goal}"),
++                "kind": "pass",
++                "level": "none",
++                "message": {"text": goal},
++                "properties": {"harness": contract.harness, "proof": tree, "proofFile": proof_file},
++                "locations": [{"physicalLocation": {
++                    "artifactLocation": {"uri": contract.file},
++                    "region": {"startLine": contract.first_line, "endLine": contract.last_line}
++                }}]
++            }));
++        }
++        verified.push(contract.clone());
++    }
++    Ok((results, verified))
++}
++
+ // Creusot 0.13+ emits methods under impl_Type / impl_Trait_for_Type rather
+ // than their source paths. Use the generated declaration span, not the lossy
+ // directory name, to distinguish same-named methods and external trait aliases.
+@@ -1003,6 +1237,15 @@
+     let Ok(coma) = fs::read_to_string(directory.with_extension("coma")) else {
+         return false;
+     };
++    creusot_header_matches(root, &coma, &root.join(&contract.file), contract)
++}
++
++fn creusot_header_matches(
++    root: &Path,
++    coma: &str,
++    expected_file: &Path,
++    contract: &Contract,
++) -> bool {
+     let Some(header) = coma
+         .lines()
+         .next()
+@@ -1029,10 +1272,7 @@
+     } else {
+         root.join(source)
+     };
+-    let (Ok(source), Ok(expected)) = (
+-        source.canonicalize(),
+-        root.join(&contract.file).canonicalize(),
+-    ) else {
++    let (Ok(source), Ok(expected)) = (source.canonicalize(), expected_file.canonicalize()) else {
+         return false;
+     };
+     source == expected
+@@ -1491,3 +1731,80 @@
+             .is_empty());
+     }
+ }
++
++#[cfg(test)]
++mod heck_recorder_tests {
++    use super::*;
++
++    fn tool() -> crate::config::Tool {
++        toml::from_str("name='creusot'\nversion='0.14.0'\ntarget='annotated'").unwrap()
++    }
++
++    #[test]
++    fn heck_audit_accepts_only_exact_command() {
++        let tool = tool();
++        let mut command = vec!["python3.11".into(), "scripts/verify.py".into()];
++        assert!(heck_runner("heck", "0.5.0", &tool, &command).unwrap());
++        assert!(heck_runner("heck", "0.5.1", &tool, &command).is_err());
++        assert!(heck_runner("cesu8", "1.1.0", &tool, &command).is_err());
++        command.push("--help".into());
++        assert!(heck_runner("heck", "0.5.0", &tool, &command).is_err());
++    }
++
++    #[test]
++    fn heck_audit_detects_one_new_run_directory() {
++        let work = tempfile::tempdir().unwrap();
++        let before = heck_audits(work.path()).unwrap();
++        fs::create_dir(work.path().join("run-new")).unwrap();
++        fs::create_dir(work.path().join("unrelated")).unwrap();
++        let after = heck_audits(work.path()).unwrap();
++        assert_eq!(after.difference(&before).count(), 1);
++    }
++
++    #[test]
++    #[ignore = "requires the local heck managed snapshot and accepted run"]
++    fn heck_audit_maps_the_eight_actual_owned_apis() {
++        let root = PathBuf::from(std::env::var_os("HECK_AUDIT_TEST_ROOT").unwrap());
++        let manifest = PathBuf::from(std::env::var_os("HECK_AUDIT_TEST_MANIFEST").unwrap());
++        let project = root.join("heck/0.5.0/creusot");
++        let mut captured = Project::load(&ProjectArgs {
++            manifest_path: Some(project.join("Cargo.toml")),
++            ..ProjectArgs::default()
++        })
++        .unwrap();
++        captured.cfg.insert("creusot".into());
++        let discovered = scan::discover_for_tool(&captured, &tool()).unwrap();
++        let contracts = mapped_contracts(&discovered, &root, &captured.lib_name, false).unwrap();
++        assert_eq!(contracts.len(), HECK_APIS.len(), "{contracts:?}");
++
++        let temp = tempfile::Builder::new()
++            .prefix("heck-audit-test-")
++            .tempdir_in(&root)
++            .unwrap();
++        let audit = temp.path().join("run-test");
++        fs::create_dir(&audit).unwrap();
++        let manifest: Value = serde_json::from_slice(&fs::read(manifest).unwrap()).unwrap();
++        let (results, verified) = {
++            fs::write(
++                audit.join("manifest.json"),
++                serde_json::to_vec(&manifest).unwrap(),
++            )
++            .unwrap();
++            heck_results(&root, &project, &audit, &contracts).unwrap()
++        };
++        assert_eq!(verified.len(), 8);
++        assert!(results.len() >= 8);
++        assert!(results.iter().all(|r| r["kind"] == "pass"));
++
++        let mut altered = manifest;
++        let target = "snake/impl_ToSnakeCase_for_str/to_snake_case";
++        altered["targets"][target]["proof_json_sha256"] = json!("wrong");
++        fs::remove_dir_all(audit.join("recorded")).unwrap();
++        fs::write(
++            audit.join("manifest.json"),
++            serde_json::to_vec(&altered).unwrap(),
++        )
++        .unwrap();
++        assert!(heck_results(&root, &project, &audit, &contracts).is_err());
++    }
++}

@@ -1,0 +1,112 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "<T as heck::ToSnekCase>::to_snek_case"
+module = "AliasProofs"
+theorem = "HeckVerification.to_snek_case_delegates"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<T as heck::ToShoutySnekCase>::TO_SHOUTY_SNEK_CASE"
+module = "AliasProofs"
+theorem = "HeckVerification.to_shouty_snek_case_delegates"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<T as heck::ToPascalCase>::to_pascal_case"
+module = "AliasProofs"
+theorem = "HeckVerification.to_pascal_case_delegates"
+precondition = "true"
+
+
+[report]
+title = "Case-conversion aliases and classified word boundaries in heck 0.5.0"
+explanation = """
+Heck converts text between naming conventions by splitting it into words and applying case mappings. Three public blanket implementations from the unchanged release forward to the corresponding method on the supplied trait implementation. For any modeled receiver and owned result type, `to_snek_case` has exactly the outcome of `to_snake_case` on the same receiver. The same holds for `TO_SHOUTY_SNEK_CASE` and `to_shouty_snake_case`, and for `to_pascal_case` and `to_upper_camel_case`. Equality covers successful values, modeled failure and divergence. It requires no assumption that the supplied method succeeds or returns correctly cased text.
+
+The adapted implementation's private word-boundary scanner operates on a slice of byte classifications for a single alphanumeric run. Codes 1 and 2 represent lowercase and uppercase; other values are treated as uncased.
+
+For every modeled input slice, the scanner returns successfully with a complete ordered partition into nonempty, adjacent spans. Each span is in bounds, every required interior cut appears, and no other interior cut appears. A cut precedes an uppercase classification when the nearest earlier cased classification is lowercase, or when it is uppercase and the immediate successor is lowercase. The first-boundary kernel also returns successfully for any start within or at the end of the slice; at a valid word start strictly before the end it advances to the next cut or the run end. These are classification indices, not UTF-8 byte offsets.
+"""
+trusted_assumptions = """
+The statements rely on the Aeneas translation and Lean model of the selected Rust bodies and their operations, including the modeled vector push. The proof does not establish that Unicode predicates produce the intended classifications, or connect the modeled spans to UTF-8 slicing and formatting. Those connections are separate obligations.
+"""
+limitations = """
+The scanner is part of a derived source adaptation, not the unchanged release body. The release walks a peekable character-index iterator; the adaptation collects offsets and classifications and scans them into spans. At acronym boundaries it revisits the next word's first uppercase character with reset history. The positional specification accounts for that reset at a valid cut, but no formal equivalence to the release implementation has been established. The adaptation also allocates vectors and can classify more input before a formatting error, so allocation failures, timing and all formatter behaviors are not shown equivalent.
+
+The eight primary owned methods and eight Display implementations have open string-output contracts. The three alias theorems establish delegation alone. Unicode classification and case mapping, separation into runs, UTF-8 offsets, callbacks, formatting, allocation behavior and the public output contracts remain outside the proved scanner boundary. Native tests and differential checks provide finite evidence for correspondence, not a proof of release equivalence.
+"""
+environment = """
+The managed default profile passed on 2026-11-30 on aarch64-apple-darwin with the release feature set, using unmodified pinned Aeneas and Charon and an explicit source adaptation. Native Rust 1.94.1 tests passed for both release and adapted sources; differential checks covered 19,608 ASCII inputs, every Unicode scalar as a single-scalar input, and selected longer inputs and formatter failures. These finite checks do not establish equivalence.
+"""
+
+[[report.findings]]
+title = "Clarify word boundaries around digits and terminal uppercase letters"
+body = '''
+## Description
+
+The word-boundary documentation for heck 0.5.0 can be read as requiring a split before an uppercase character followed by lowercase letters. The conversion methods and Display wrappers instead preserve `1Ab` as one word; they also split `aB` before its terminal uppercase character. Can the intended boundary rule be clarified?
+
+## Steps to reproduce
+
+With `heck = "0.5.0"`:
+
+```rust
+use heck::ToSnakeCase;
+
+assert_eq!("1Ab".to_snake_case(), "1ab");
+assert_eq!("aB".to_snake_case(), "a_b");
+```
+
+Both assertions pass and show the observed outputs.
+
+## Expected behavior
+
+A literal reading of the documented rule suggests `1_ab` for the first input, and does not specify the second split. Clarifying the documentation could preserve the existing behavior.
+
+## Actual behavior
+
+The output is `1ab` and `a_b`, respectively. The preceding cased character affects the boundary; digits preserve an existing case state but do not establish one.
+
+## Additional context
+
+[Issue #18](https://github.com/withoutboats/heck/issues/18) and [issue #58](https://github.com/withoutboats/heck/issues/58) discuss other number-boundary examples.
+'''
+
+[[report.findings]]
+title = "Document positional handling of lowercase Greek sigma"
+body = '''
+## Description
+
+In heck 0.5.0, lowercase conversion uses final sigma when uppercase sigma is the last scalar in a word. This differs from Rust string lowercasing's contextual rule and affects lowercase-based conversion methods and wrappers. Could the intended behavior be documented for callers who expect contextual lowercasing?
+
+## Steps to reproduce
+
+With `heck = "0.5.0"`:
+
+```rust
+use heck::ToSnakeCase;
+
+assert_eq!("Σ".to_snake_case(), "ς");
+assert_eq!("Σ".to_lowercase(), "σ");
+assert_eq!("AΣ1".to_snake_case(), "aσ1");
+assert_eq!("AΣ1".to_lowercase(), "aς1");
+```
+
+All assertions pass and show the observed outputs.
+
+## Expected behavior
+
+Heck documents Unicode awareness but does not specify Unicode default contextual lowercasing as a contract. The question is whether to document its distinct positional rule.
+
+## Actual behavior
+
+A sigma at the end of a word becomes `ς`, including a one-scalar word. A sigma followed by a digit in the same word becomes `σ`, even when Rust string lowercasing chooses `ς`.
+
+## Additional context
+
+[Issue #1](https://github.com/withoutboats/heck/issues/1) led to positional final-sigma handling before word boundaries.
+'''

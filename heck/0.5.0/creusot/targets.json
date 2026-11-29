@@ -1,0 +1,242 @@
+{
+  "case_spec/conversion_output": {
+    "body_root": "vc_conversion_output",
+    "scope": "checked logic or runtime helper"
+  },
+  "case_spec/converted_from_aligned": {
+    "body_root": "vc_converted_from_aligned",
+    "scope": "checked logic or runtime helper"
+  },
+  "case_spec/text_output_empty": {
+    "body_root": "vc_text_output_empty",
+    "scope": "checked logic or runtime helper"
+  },
+  "case_spec/text_output_step": {
+    "body_root": "vc_text_output_step",
+    "scope": "checked logic or runtime helper"
+  },
+  "case_spec/unicode_inputs_unique": {
+    "body_root": "vc_unicode_inputs_unique",
+    "scope": "checked logic or runtime helper"
+  },
+  "case_spec/word_output": {
+    "body_root": "vc_word_output",
+    "scope": "checked logic or runtime helper"
+  },
+  "kebab/impl_ToKebabCase_for_str/to_kebab_case": {
+    "body_root": "vc_to_kebab_case_str",
+    "scope": "owned adapted conversion and termination"
+  },
+  "kebab/impl_ToKebabCase_for_str/to_kebab_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "lower_camel/impl_ToLowerCamelCase_for_str/to_lower_camel_case": {
+    "body_root": "vc_to_lower_camel_case_str",
+    "scope": "owned adapted conversion and termination"
+  },
+  "lower_camel/impl_ToLowerCamelCase_for_str/to_lower_camel_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "scalar_pipeline/append_chunk": {
+    "body_root": "vc_append_chunk",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/append_scalar": {
+    "body_root": "vc_append_scalar",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/collect_string": {
+    "body_root": "vc_collect_string",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/convert": {
+    "body_root": "vc_convert",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/cut_before": {
+    "body_root": "vc_cut_before",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/ends_word": {
+    "body_root": "vc_ends_word",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/preceding_class": {
+    "body_root": "vc_preceding_class",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/render": {
+    "body_root": "vc_render",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/separator": {
+    "body_root": "vc_separator",
+    "scope": "checked logic or runtime helper"
+  },
+  "scalar_pipeline/starts_word": {
+    "body_root": "vc_starts_word",
+    "scope": "checked logic or runtime helper"
+  },
+  "shouty_kebab/impl_ToShoutyKebabCase_for_str/to_shouty_kebab_case": {
+    "body_root": "vc_to_shouty_kebab_case_str",
+    "scope": "owned adapted conversion and termination"
+  },
+  "shouty_kebab/impl_ToShoutyKebabCase_for_str/to_shouty_kebab_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "shouty_snake/impl_ToShoutySnakeCase_for_str/to_shouty_snake_case": {
+    "body_root": "vc_to_shouty_snake_case_str",
+    "scope": "owned adapted conversion and termination"
+  },
+  "shouty_snake/impl_ToShoutySnakeCase_for_str/to_shouty_snake_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "shouty_snake/impl_ToShoutySnekCase_for_T/TO_SHOUTY_SNEK_CASE": {
+    "body_root": "vc_f_TO_SHOUTY_SNEK_CASE_T",
+    "scope": "release alias basic body obligations"
+  },
+  "shouty_snake/impl_ToShoutySnekCase_for_T/TO_SHOUTY_SNEK_CASE__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "snake/impl_ToSnakeCase_for_str/to_snake_case": {
+    "body_root": "vc_to_snake_case_str",
+    "scope": "owned adapted conversion and termination"
+  },
+  "snake/impl_ToSnakeCase_for_str/to_snake_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "snake/impl_ToSnekCase_for_T/to_snek_case": {
+    "body_root": "vc_to_snek_case_T",
+    "scope": "release alias basic body obligations"
+  },
+  "snake/impl_ToSnekCase_for_T/to_snek_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/classify": {
+    "body_root": "vc_classify",
+    "scope": "checked logic or runtime helper"
+  },
+  "std_model/impl_IteratorSpec_for_Lower/produces_refl": {
+    "body_root": "vc_produces_refl_Lower",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_IteratorSpec_for_Lower/produces_refl__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/impl_IteratorSpec_for_Lower/produces_trans": {
+    "body_root": "vc_produces_trans_Lower",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_IteratorSpec_for_Lower/produces_trans__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/impl_IteratorSpec_for_Scalars/produces_refl": {
+    "body_root": "vc_produces_refl_Scalars",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_IteratorSpec_for_Scalars/produces_refl__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/impl_IteratorSpec_for_Scalars/produces_trans": {
+    "body_root": "vc_produces_trans_Scalars",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_IteratorSpec_for_Scalars/produces_trans__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/impl_IteratorSpec_for_Upper/produces_refl": {
+    "body_root": "vc_produces_refl_Upper",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_IteratorSpec_for_Upper/produces_refl__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/impl_IteratorSpec_for_Upper/produces_trans": {
+    "body_root": "vc_produces_trans_Upper",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_IteratorSpec_for_Upper/produces_trans__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/impl_Iterator_for_Lower/next": {
+    "body_root": "vc_next_Lower",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_Iterator_for_Lower/next__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/impl_Iterator_for_Scalars/next": {
+    "body_root": "vc_next_Scalars",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_Iterator_for_Scalars/next__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/impl_Iterator_for_Upper/next": {
+    "body_root": "vc_next_Upper",
+    "scope": "external iterator adapter and laws"
+  },
+  "std_model/impl_Iterator_for_Upper/next__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "std_model/lower_vec": {
+    "body_root": "vc_lower_vec",
+    "scope": "checked logic or runtime helper"
+  },
+  "std_model/prepare": {
+    "body_root": "vc_prepare",
+    "scope": "checked logic or runtime helper"
+  },
+  "std_model/upper_vec": {
+    "body_root": "vc_upper_vec",
+    "scope": "checked logic or runtime helper"
+  },
+  "title/impl_ToTitleCase_for_str/to_title_case": {
+    "body_root": "vc_to_title_case_str",
+    "scope": "owned adapted conversion and termination"
+  },
+  "title/impl_ToTitleCase_for_str/to_title_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "train/impl_ToTrainCase_for_str/to_train_case": {
+    "body_root": "vc_to_train_case_str",
+    "scope": "owned adapted conversion and termination"
+  },
+  "train/impl_ToTrainCase_for_str/to_train_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "upper_camel/impl_ToPascalCase_for_T/to_pascal_case": {
+    "body_root": "vc_to_pascal_case_T",
+    "scope": "release alias basic body obligations"
+  },
+  "upper_camel/impl_ToPascalCase_for_T/to_pascal_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  },
+  "upper_camel/impl_ToUpperCamelCase_for_str/to_upper_camel_case": {
+    "body_root": "vc_to_upper_camel_case_str",
+    "scope": "owned adapted conversion and termination"
+  },
+  "upper_camel/impl_ToUpperCamelCase_for_str/to_upper_camel_case__refines": {
+    "body_root": "refines",
+    "scope": "trait refinement"
+  }
+}

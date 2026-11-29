@@ -1,0 +1,91 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Exact owned case conversion in an adapted heck 0.5.0 implementation"
+explanation = """
+Heck splits text into words and converts them to naming conventions. The selected contracts cover the eight owned conversion methods on `str` in an adapted implementation: snake, kebab, shouty snake, shouty kebab, title, train, upper camel and lower camel case. Subject to the standard-library and allocation assumptions below, each method terminates and returns the specified complete sequence of Unicode scalars for every valid input string.
+
+Words are maximal alphanumeric runs split at case transitions: an uppercase scalar begins a new word when the nearest earlier cased scalar in the run is lowercase, or when that scalar is uppercase and the immediate successor is lowercase. Uncased scalars preserve the preceding case within a run. The output maps words to lower, upper or capitalized form and inserts the separator for the requested convention. Mappings include all scalars in a character's case expansion. Lowercasing uses final sigma for uppercase sigma at the end of a word. Empty or separator-only input produces an empty string.
+"""
+trusted_assumptions = """
+The contracts assume that string iteration yields exactly the input's scalar sequence in order and that scalar case iterators yield the complete ordered mappings and terminate, with the stated bounds on mapping lengths. The Unicode predicates and scalar mappings are modeled as opaque functions assumed to match the corresponding Rust standard-library operations. Collection of a finite `Vec<char>` iterator into a `String` is assumed to terminate; its output content is checked against the standard models. Vector and string operations rely on those models and on successful, representable allocation; resource exhaustion is outside the termination and output guarantee. The proof also relies on Creusot's translation, verification conditions and the underlying proof tools.
+"""
+limitations = """
+The verified bodies are a runtime adaptation of the release. The release's owned methods format their Display wrappers; the adaptation prepares scalar classifications and case expansions, then builds the result directly. This makes the segmentation and mapping pipeline accessible to the verifier. The original Display implementations and their formatting, write errors and partial output are not verified by these contracts. The adaptation changes allocation and execution behavior. Formal equivalence to the unchanged release, including resource failures, remains open.
+
+Finite native comparisons between release and adapted implementations provide evidence of correspondence; they do not establish equivalence for all inputs. The standard-library Unicode models are assumptions rather than a proof of the underlying Unicode tables. Alias delegation and the behavior of third-party implementations are outside this report's selected owned-method contracts.
+"""
+environment = """
+The independent Creusot workspace uses the unmodified Creusot 0.14.0 release and an explicit source adaptation of heck 0.5.0. A scoped cargo-proofs 0.5 recorder adapter reads fresh native Why3find results and audits source spans and matched proof roots for the eight methods. It does not modify the Creusot compiler, models or verification conditions. The verification submission records the selected source, run configuration and evidence.
+"""
+
+[[report.findings]]
+title = "Clarify word boundaries around digits and terminal uppercase letters"
+body = '''
+## Description
+
+The word-boundary documentation for heck 0.5.0 can be read as requiring a split before an uppercase character followed by lowercase letters. The conversion methods and Display wrappers instead preserve `1Ab` as one word; they also split `aB` before its terminal uppercase character. Can the intended boundary rule be clarified?
+
+## Steps to reproduce
+
+With `heck = "0.5.0"`:
+
+```rust
+use heck::ToSnakeCase;
+
+assert_eq!("1Ab".to_snake_case(), "1ab");
+assert_eq!("aB".to_snake_case(), "a_b");
+```
+
+Both assertions pass and show the observed outputs.
+
+## Expected behavior
+
+A literal reading of the documented rule suggests `1_ab` for the first input, and does not specify the second split. Clarifying the documentation could preserve the existing behavior.
+
+## Actual behavior
+
+The output is `1ab` and `a_b`, respectively. The preceding cased character affects the boundary; digits preserve an existing case state but do not establish one.
+
+## Additional context
+
+[Issue #18](https://github.com/withoutboats/heck/issues/18) and [issue #58](https://github.com/withoutboats/heck/issues/58) discuss other number-boundary examples.
+'''
+
+[[report.findings]]
+title = "Document positional handling of lowercase Greek sigma"
+body = '''
+## Description
+
+In heck 0.5.0, lowercase conversion uses final sigma when uppercase sigma is the last scalar in a word. This differs from Rust string lowercasing's contextual rule and affects lowercase-based conversion methods and wrappers. Could the intended behavior be documented for callers who expect contextual lowercasing?
+
+## Steps to reproduce
+
+With `heck = "0.5.0"`:
+
+```rust
+use heck::ToSnakeCase;
+
+assert_eq!("Σ".to_snake_case(), "ς");
+assert_eq!("Σ".to_lowercase(), "σ");
+assert_eq!("AΣ1".to_snake_case(), "aσ1");
+assert_eq!("AΣ1".to_lowercase(), "aς1");
+```
+
+All assertions pass and show the observed outputs.
+
+## Expected behavior
+
+Heck documents Unicode awareness but does not specify Unicode default contextual lowercasing as a contract. The question is whether to document its distinct positional rule.
+
+## Actual behavior
+
+A sigma at the end of a word becomes `ς`, including a one-scalar word. A sigma followed by a digit in the same word becomes `σ`, even when Rust string lowercasing chooses `ς`.
+
+## Additional context
+
+[Issue #1](https://github.com/withoutboats/heck/issues/1) led to positional final-sigma handling before word boundaries.
+'''

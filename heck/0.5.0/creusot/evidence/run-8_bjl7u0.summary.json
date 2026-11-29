@@ -1,0 +1,28 @@
+{
+  "run": "run-8_bjl7u0",
+  "scope": "Creusot 0.14.0 adapted owned conversions and supporting targets",
+  "success": true,
+  "target": "aarch64-apple-darwin",
+  "versions": {
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.3.2 - 64 bit - build hashcode b411c90217766c924e6ea3d0b51f452a89fd8fc2",
+    "alt-ergo": "v2.6.4"
+  },
+  "archive_sha256": "06a63db673324863f6b431cd67a1517b0f35cb09a12d4972676385b1e6b69757",
+  "manifest_sha256": "d138eb893ae5079dcd4aa37010ec13533416f40319e66f14b3ef0ed28f7c9598",
+  "input_fingerprint_sha256": "0ca87e40ace363cd8a806f783a9cf71f372bb7d49877a291901ffdc5f5befaea",
+  "generated_target_counts": {
+    "checked logic or runtime helper": 20,
+    "owned adapted conversion and termination": 8,
+    "trait refinement": 20,
+    "release alias basic body obligations": 3,
+    "external iterator adapter and laws": 9
+  },
+  "closed_root_count": 128,
+  "before_after_equal": true,
+  "native_status": 0,
+  "native_differential_status": 0
+}
