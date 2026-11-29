@@ -24,6 +24,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "creusot-std"
 version = "0.15.0-dev"
+source = "git+https://github.com/creusot-rs/creusot?rev=1457ef3b0a378c30b8a878a7afb87fe637448957#1457ef3b0a378c30b8a878a7afb87fe637448957"
 dependencies = [
  "creusot-std-proc",
 ]
@@ -31,6 +32,7 @@ dependencies = [
 [[package]]
 name = "creusot-std-proc"
 version = "0.15.0-dev"
+source = "git+https://github.com/creusot-rs/creusot?rev=1457ef3b0a378c30b8a878a7afb87fe637448957#1457ef3b0a378c30b8a878a7afb87fe637448957"
 dependencies = [
  "pearlite-syn",
  "proc-macro2",
@@ -94,6 +96,7 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 [[package]]
 name = "pearlite-syn"
 version = "0.15.0-dev"
+source = "git+https://github.com/creusot-rs/creusot?rev=1457ef3b0a378c30b8a878a7afb87fe637448957#1457ef3b0a378c30b8a878a7afb87fe637448957"
 dependencies = [
  "proc-macro2",
  "quote",

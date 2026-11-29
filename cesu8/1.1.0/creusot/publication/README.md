@@ -1,8 +1,10 @@
 # Record the cesu8 Creusot report
 
 The source snapshot contains the cesu8 1.1.0 verification copy and its existing
-audit runner. The Rust source, contracts, lockfile, and runner are unchanged
-from the local audited workspace. The release correspondence and proof boundaries
+audit runner. The Rust source and contracts are identical to the local audited
+workspace. The manifest, lockfile, and runner pin and validate the same Creusot
+model sources through Cargo's Git dependency resolution. The release
+correspondence and proof boundaries
 are documented in the [results](../README.md).
 
 Use cargo-proofs 0.5.0 from proofs-rs commit
@@ -17,11 +19,12 @@ option unsupported by the installed Why3find. The patch directly reads native
 Why3find 1.3 JSON in the fresh audited workspace. The runner validates JSON and
 XML against reconstructed root obligations, including supporting proofs.
 
-Activate the recorded tool environment and provide the matching local
-`creusot-std` path patch through an isolated Cargo configuration. If the checkout
-has no ancestor Cargo config with that patch, use a separate `CARGO_HOME` with
-the selected patch and available dependency cache. Keep the same configuration
-for the detached run. From this snapshot's `cesu8/1.1.0/creusot` package
+Activate the recorded tool environment. The publication manifest resolves
+`creusot-std`, `creusot-std-proc`, and `pearlite-syn` from the pinned official
+Creusot Git commit `1457ef3b0a378c30b8a878a7afb87fe637448957`. Use a Cargo
+environment without an inherited local path patch. The proof runner requires
+the pinned source for all three packages and checks the tracking state of
+their shared checkout. From this snapshot's `cesu8/1.1.0/creusot` package
 directory, run the patched CLI as follows:
 
 ```sh

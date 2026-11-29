@@ -41,12 +41,10 @@ The linked manifests are historical local-run inventories. The generated session
 
 ## Reproduce locally
 
-From this directory, with the pinned registry release restored under `../.work/source` and the documented tool and Cargo configuration active:
+From this directory, with the pinned tool installation active and the Git dependency available in Cargo’s cache:
 
 ```sh
 bash scripts/verify.sh
-bash tests/run-native.sh
-python3.11 scripts/check-correspondence.py --expect-diff evidence/release-to-expanded-creusot.diff
 ```
 
-The formal run uses installed Creusot 0.15.0-dev, Rust `nightly-2026-08-03`, Why3 1.8.2+git, Why3find 1.3.0+dev and the configured Z3/Alt-Ergo portfolio on aarch64-apple-darwin. The selected Creusot source is `1457ef3b0a378c30b8a878a7afb87fe637448957`; exact binaries and loaded models are hashed in the manifest. Native checks use Rust 1.91.0. This is an installed-environment procedure using the recorded ancestor Cargo patch and pinned release cache, not a portable bootstrap. Why3 needs its local server socket; the direct runner handles the installed launcher's option mismatch without modifying the verifier.
+The formal run uses installed Creusot 0.15.0-dev, Rust `nightly-2026-08-03`, Why3 1.8.2+git, Why3find 1.3.0+dev and the configured Z3/Alt-Ergo portfolio on aarch64-apple-darwin. The selected Creusot source is `1457ef3b0a378c30b8a878a7afb87fe637448957`; exact binaries and loaded models are hashed in the manifest. Native checks use Rust 1.91.0. The snapshot selects the same model packages from the pinned official Creusot Git commit. The historical native checks and release-source comparison used the local audited workspace with the release cache restored. Why3 needs its local server socket; the direct runner handles the installed launcher's option mismatch without modifying the verifier.

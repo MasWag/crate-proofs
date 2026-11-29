@@ -19,6 +19,10 @@ WHY3 = DATA / "bin/why3"
 CONFIG = DATA / "creusot_why3.conf"
 MODELS = DATA / "share/why3find/packages/creusot"
 TOOLCHAIN = "nightly-2026-08-03"
+CREUSOT_REV = "1457ef3b0a378c30b8a878a7afb87fe637448957"
+CREUSOT_GIT = "https://github.com/creusot-rs/creusot"
+CREUSOT_SOURCE = f"git+{CREUSOT_GIT}?rev={CREUSOT_REV}#{CREUSOT_REV}"
+CREUSOT_PACKAGES = {"creusot-std", "creusot-std-proc", "pearlite-syn"}
 TARGETS = {
     "append_encoded_scalar": ("selected", "vc_append_encoded_scalar"),
     "dec_surrogate": ("selected", "vc_dec_surrogate"),
@@ -265,9 +269,28 @@ def main():
     metadata = json.loads(invoke(["cargo", "metadata", "--locked", "--offline", "--format-version", "1"],
                                  workspace))
     (run / "cargo-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
-    model = next(package for package in metadata["packages"] if package["name"] == "creusot-std")
-    if model["version"] != "0.15.0-dev" or model["source"] is not None:
-        raise RuntimeError("unexpected Creusot standard-library model")
+    models = {
+        package["name"]: package for package in metadata["packages"]
+        if package["source"] == CREUSOT_SOURCE
+    }
+    if models.keys() != CREUSOT_PACKAGES or any(
+        package["version"] != "0.15.0-dev" for package in models.values()
+    ):
+        raise RuntimeError("unexpected Creusot model packages")
+    model = models["creusot-std"]
+    rust_model_checkout = Path(model["manifest_path"]).parent.parent
+    if any(
+        Path(package["manifest_path"]).resolve()
+        != (rust_model_checkout / name / "Cargo.toml").resolve()
+        for name, package in models.items()
+    ):
+        raise RuntimeError("Creusot model packages are not in the same checkout")
+    model_commit = invoke(["git", "rev-parse", "HEAD"], rust_model_checkout)
+    model_status = invoke(
+        ["git", "status", "--porcelain", "--untracked-files=no"], rust_model_checkout
+    )
+    if model_commit != CREUSOT_REV or model_status:
+        raise RuntimeError("Creusot model checkout does not match the pinned Git source")
     tool_inputs = tool_paths(workspace, metadata)
     tool_before = hashes(tool_inputs)
     tool_versions = {
@@ -278,11 +301,8 @@ def main():
         "z3": invoke([DATA / "bin/z3", "--version"], workspace),
         "alt-ergo": invoke([DATA / "bin/alt-ergo", "--version"], workspace),
     }
-    rust_model_checkout = Path(model["manifest_path"]).parent.parent
-    tool_versions["creusot_source_commit"] = invoke(["git", "rev-parse", "HEAD"], rust_model_checkout)
-    tool_versions["creusot_source_status"] = invoke(
-        ["git", "status", "--porcelain", "--untracked-files=no"], rust_model_checkout
-    )
+    tool_versions["creusot_source_commit"] = model_commit
+    tool_versions["creusot_source_status"] = model_status
     manifest = {
         "schema_version": 1,
         "inputs": input_before,
