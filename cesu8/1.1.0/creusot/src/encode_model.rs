@@ -75,12 +75,10 @@ fn concat_compatibility(left: Seq<u8>, right: Seq<u8>, java: bool) {
 #[ensures(super::compatible_bytes(chars.to_bytes(), java) == compatible_scalars(chars, java))]
 pub(crate) fn lift_compatibility(chars: Seq<char>, java: bool) {
     pearlite! {
-        let _ = Seq::<char>::cons_flat_map::<u8>;
         if chars.len() > 0 {
             let c = chars[0];
             let tail = chars.tail();
-            proof_assert! { chars == tail.cons(c) };
-            tail.cons_flat_map(c, |part: char| part.to_utf8());
+            proof_assert! { chars == tail.push_front(c) };
             scalar_compatibility(c, java);
             lift_compatibility(tail, java);
             concat_compatibility(c.to_utf8(), tail.to_bytes(), java);
@@ -129,9 +127,7 @@ pub(crate) fn split_encoding(chars: Seq<char>, java: bool) {
     pearlite! {
         let c = chars[0];
         let tail = chars.tail();
-        proof_assert!(chars == tail.cons(c));
-        tail.cons_flat_map(c, |x: char| x.to_utf8());
-        tail.cons_flat_map(c, |x: char| encode_token(x, java));
+        proof_assert!(chars == tail.push_front(c));
         standard_utf8_layout(c);
     }
 }

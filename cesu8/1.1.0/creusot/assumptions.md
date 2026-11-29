@@ -7,7 +7,7 @@ functional behavior and the current run records its proof obligations.
 
 | Boundary | Assumed observation | Scope |
 | --- | --- | --- |
-| Installed `str::as_bytes` | The byte slice equals the concatenated UTF-8 encodings of the string's scalar view. | The proof compares contents and Cow variants. It leaves pointer addresses and provenance outside the model. |
+| Local `str::as_bytes` specification in `decoder_specs.rs` | The byte slice equals the concatenated UTF-8 encodings of the string's scalar view. | The proof compares contents and Cow variants. It leaves pointer addresses and provenance outside the model. |
 | Local `core::str::from_utf8` specification in `decoder_specs.rs` | Success preserves all input bytes in the returned string. Error excludes every scalar sequence whose ordinary UTF-8 encoding equals the input. | The contract decides validity of the whole input and leaves the validator implementation and error position outside the model. |
 | Installed `String::from_utf8_unchecked` | Given a scalar sequence whose ordinary UTF-8 encoding equals the input vector, the resulting string has those bytes. | The owned fallback proves the existence premise before invoking this operation. |
 | Local `standard_utf8_layout` in `encode_model.rs` | An opaque modeled Rust `char` encoding has the conventional shortest UTF-8 byte values and length for that scalar. | The assumption is per scalar and covers ordinary UTF-8 only. Each CESU-8 token equation and sequence relation is checked separately. |

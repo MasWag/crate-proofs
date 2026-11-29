@@ -298,39 +298,41 @@ fn decode_from_iter(
                 return true;
             }
         };
-        proof_assert! { (*before).tail().cons(first) == *before };
+        proof_assert! { (*before).tail().push_front(first) == *before };
         if !decode_one(decoded, iter, &variant, first) {
             proof_assert! { decoder_specs::step(*before, *java) == None };
             return false;
         }
         let next_prefix = snapshot! {
             match decoder_specs::step(*before, *java) {
-                Some((width, n)) => (*prefix).snoc(decoder_specs::scalar_char(n)),
+                Some((width, n)) => (*prefix).push_back(decoder_specs::scalar_char(n)),
                 None => *prefix,
             }
         };
         proof_assert! {
             match decoder_specs::step(*before, *java) {
                 Some((width, n)) => {
-                decoder_lemmas::fallback_step(*before, *java, width, n);
-                decoder_specs::append_scalar(*prefix, decoder_specs::scalar_char(n));
-                decoder_specs::prepend_cons(*prefix, decoder_specs::scalar_char(n),
-                    decoder_lemmas::fallback(iter@@, *java));
+                    let scalar = decoder_specs::scalar_char(n);
+                    decoder_lemmas::fallback_step(*before, *java, width, n);
+                    decoder_specs::append_scalar(*prefix, scalar);
+                    (*base).concat_assoc((*prefix).to_bytes(), scalar.to_utf8());
+                    decoder_specs::prepend_cons(*prefix, scalar,
+                        decoder_lemmas::fallback(iter@@, *java));
                 }
                 None => (),
             };
-            true
+            decoded@ == (*base).concat((*next_prefix).to_bytes())
         };
         prefix = next_prefix;
     }
 }
 
 #[ensures(decoder_specs::token_observation(
-    iter@@.cons(first), (^iter)@@, decoded@, (^decoded)@,
+    iter@@.push_front(first), (^iter)@@, decoded@, (^decoded)@,
     decoder_specs::java_variant(*variant), result,
 ))]
 fn decode_one(decoded: &mut Vec<u8>, iter: &mut slice::Iter<u8>, variant: &Variant, first: u8) -> bool {
-    let input = snapshot! { iter@@.cons(first) };
+    let input = snapshot! { iter@@.push_front(first) };
     let mut read = snapshot! { 1 };
     let java = snapshot! { decoder_specs::java_variant(*variant) };
     proof_assert! {

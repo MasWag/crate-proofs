@@ -1,19 +1,19 @@
 [tool]
 name = "creusot"
-version = "0.15.0-dev"
+version = "0.14.0"
 target = "annotated"
 
 [report]
 title = "cesu8 1.1.0: conversion behavior in an adapted verification copy"
 explanation = '''
-cesu8 converts between Rust strings and CESU-8 or Java modified UTF-8. Formal checks of an adapted verification copy establish the following functional behavior for the six public conversion and compatibility functions, under the modeled operations described below. These are postconditions for terminating executions; allocation success and unconditional termination are not established.
+cesu8 converts between Rust strings and CESU-8 or Java modified UTF-8. Formal checks of an adapted verification copy establish the following functional behavior for the six public conversion and compatibility functions, under the modeled operations described below. These contracts state postconditions for terminating executions; allocation success and unconditional termination are not established.
 
 For every Rust string, `is_valid_cesu8` returns true exactly when every scalar is at most U+FFFF; `is_valid_java_cesu8` additionally requires the absence of U+0000. The corresponding `to_cesu8` and `to_java_cesu8` functions produce the canonical encoding in order, returning borrowed bytes exactly for compatible strings and owned bytes otherwise.
 
 For any byte input, each decoder first accepts a complete ordinary UTF-8 input as a borrowed string with the same contents. Otherwise it accepts exactly the canonical encoding for its variant as an owned string, and rejects inputs with no such encoding. Thus these decoders do not enforce strict canonical encoding on the ordinary UTF-8 fast path. Checked consumers compose each encoder with its matching decoder and recover the original scalar sequence and expected borrowed or owned variant.
 '''
 trusted_assumptions = '''
-The checks depend on Creusot's Rust and standard-library models and on the translation and provers. In particular, the whole-input UTF-8 validator is assumed to preserve the bytes on success and, on error, exclude every scalar sequence whose ordinary UTF-8 encoding equals the input; the conventional UTF-8 encoding of each scalar and injectivity of string encoding are also model assumptions. Slice, iterator, vector and `Cow` operations use their standard-library contracts. The fallback proves that its resulting bytes represent valid UTF-8 before the modeled unchecked string construction. The CESU-8 encoder and parser and their relation are checked, rather than assumed.
+The checks depend on Creusot's Rust and standard-library models and on the translation and provers. A local external contract assumes that `str::as_bytes` returns the concatenation of the ordinary UTF-8 encodings of the string's scalars. In particular, the whole-input UTF-8 validator is assumed to preserve the bytes on success and, on error, exclude every scalar sequence whose ordinary UTF-8 encoding equals the input; the conventional UTF-8 encoding of each scalar and injectivity of string encoding are also model assumptions. Slice, iterator, vector and `Cow` operations use their standard-library contracts. The fallback proves that its resulting bytes represent valid UTF-8 before the modeled unchecked string construction. The CESU-8 encoder and parser and their relation are checked, rather than assumed.
 '''
 limitations = '''
 The checked source is a verification copy adapted from the 1.1.0 release. Its encoder reconstructs a supplementary scalar from four UTF-8 bytes instead of calling `.chars().next()` on an unchecked four-byte string slice; compatibility scans are indexed, the width table is constant, and decoder token operations are factored into helpers. These changes address verification model limitations while retaining the decoder's whole-input dispatch and surrogate bit operations. A checked arithmetic lemma relates the capacity expressions on the modeled length domain. Separate finite native tests compare the copy with the release, including all byte strings of length at most two; an independent encoding oracle checks individual Unicode scalar encodings. They do not prove equivalence for all inputs: formal equivalence of the adapted copy to the published release remains unproved.
@@ -21,7 +21,7 @@ The checked source is a verification copy adapted from the 1.1.0 release. Its en
 The functional contracts observe byte and scalar contents and `Cow` variants, not pointer identity, allocation behavior or allocator failure. They do not establish unconditional termination or whole-crate memory safety. Error formatting and diagnostic traits are outside the six selected public contracts.
 '''
 environment = '''
-The recorded checks used Creusot 0.15.0-dev, Rust nightly-2026-08-03, Why3 1.8.2+git and Why3find 1.3.0+dev with Z3 and Alt-Ergo on aarch64-apple-darwin. The recorded verification copy is based on the cesu8 1.1.0 release; the relationship to that release is qualified above. The separate native tests used Rust 1.91.0. The service recording uses cargo-proofs 0.5.0 with a snapshot-specific adapter that invokes the fresh verification runner and reads the installed Why3find native JSON layout.
+The checks used unmodified Creusot 0.14.0 (official tag commit `65349025c67e69fcd7479f1f420fa5904f69bc27`), Rust nightly-2026-08-03, Why3 1.8.2+git and Why3find 1.3.0+dev with Z3 5.3.2 and Alt-Ergo 2.6.4 on aarch64-apple-darwin. The 0.14 registry model package comes from source parent `076d26764` and has byte-identical model sources to the official tag. The verification copy is based on the cesu8 1.1.0 release; the relationship to that release is qualified above. The separate native tests used Rust 1.91.0. The cargo-proofs 0.5.0 recording adapter invokes the audit runner and reads Why3find proof files for the six public bodies.
 '''
 
 [[report.findings]]

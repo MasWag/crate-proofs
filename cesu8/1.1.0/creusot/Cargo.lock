@@ -23,16 +23,18 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "creusot-std"
-version = "0.15.0-dev"
-source = "git+https://github.com/creusot-rs/creusot?rev=1457ef3b0a378c30b8a878a7afb87fe637448957#1457ef3b0a378c30b8a878a7afb87fe637448957"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b019630da7e585ab18eff475d7ea820474c3fc0cd05a57706facf37f67ab2705"
 dependencies = [
  "creusot-std-proc",
 ]
 
 [[package]]
 name = "creusot-std-proc"
-version = "0.15.0-dev"
-source = "git+https://github.com/creusot-rs/creusot?rev=1457ef3b0a378c30b8a878a7afb87fe637448957#1457ef3b0a378c30b8a878a7afb87fe637448957"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a21564d3da8f97ce00e03125d0c3f7c9faedfa68e5d182d88beb25c82c12d25"
 dependencies = [
  "pearlite-syn",
  "proc-macro2",
@@ -95,8 +97,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "pearlite-syn"
-version = "0.15.0-dev"
-source = "git+https://github.com/creusot-rs/creusot?rev=1457ef3b0a378c30b8a878a7afb87fe637448957#1457ef3b0a378c30b8a878a7afb87fe637448957"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e0cada22bee420c97f91bd98f0e1effdd6ef5ab219df0561f35144dcb504ebfd"
 dependencies = [
  "proc-macro2",
  "quote",

@@ -19,6 +19,12 @@ pub fn borrowed_bytes(conversion: Result<std::borrow::Cow<str>, super::Cesu8Deco
 }
 
 extern_spec! {
+    impl str {
+        #[check(ghost)]
+        #[ensures(result@ == self@.to_bytes())]
+        fn as_bytes(&self) -> &[u8];
+    }
+
     mod core {
         mod str {
             #[ensures(match result {
@@ -53,7 +59,7 @@ pub(crate) fn next_byte(iter: &mut Iter<'_, u8>) -> Option<u8> {
             proof_assert! {
                 let left = before@.to_ref_seq();
                 let right = iter@.to_ref_seq();
-                left == right.cons(byte)
+                left == right.push_front(byte)
             };
             proof_assert! {
                 let left = before@@;
@@ -156,15 +162,15 @@ pub(crate) fn prepend(prefix: Seq<char>, suffix: Option<Seq<char>>) -> Option<Se
 }
 
 #[logic]
-#[ensures(prepend(prefix.snoc(c), suffix) ==
-    prepend(prefix, match suffix { Some(chars) => Some(chars.cons(c)), None => None }))]
+#[ensures(prepend(prefix.push_back(c), suffix) ==
+    prepend(prefix, match suffix { Some(chars) => Some(chars.push_front(c)), None => None }))]
 pub(crate) fn prepend_cons(prefix: Seq<char>, c: char, suffix: Option<Seq<char>>) {
     pearlite! {
         match suffix {
             Some(chars) => {
             let single = Seq::singleton(c);
-            proof_assert!(prefix.snoc(c) == prefix.concat(single));
-            proof_assert!(chars.cons(c) == single.concat(chars));
+            proof_assert!(prefix.push_back(c) == prefix.concat(single));
+            proof_assert!(chars.push_front(c) == single.concat(chars));
             prefix.concat_assoc(single, chars);
             }
             None => (),
@@ -173,9 +179,9 @@ pub(crate) fn prepend_cons(prefix: Seq<char>, c: char, suffix: Option<Seq<char>>
 }
 
 #[logic]
-#[ensures(prefix.snoc(c).to_bytes() == prefix.to_bytes().concat(c.to_utf8()))]
+#[ensures(prefix.push_back(c).to_bytes() == prefix.to_bytes().concat(c.to_utf8()))]
 pub(crate) fn append_scalar(prefix: Seq<char>, c: char) {
-    pearlite! { prefix.snoc_flat_map(c, |part: char| part.to_utf8()) }
+    pearlite! { prefix.flat_map_push_back(c, |part: char| part.to_utf8()) }
 }
 
 #[logic(open(crate))]
@@ -218,9 +224,9 @@ pub(crate) fn advance_suffix(input: Seq<u8>, offset: Int, pending: Seq<u8>) {
 }
 
 #[logic]
-#[ensures(rest == rest.cons(first).subsequence(1, rest.len() + 1))]
+#[ensures(rest == rest.push_front(first).subsequence(1, rest.len() + 1))]
 pub(crate) fn first_suffix(rest: Seq<u8>, first: u8) {
-    pearlite! { proof_assert!(rest.ext_eq(rest.cons(first).subsequence(1, rest.len() + 1))) }
+    pearlite! { proof_assert!(rest.ext_eq(rest.push_front(first).subsequence(1, rest.len() + 1))) }
 }
 
 #[logic]
@@ -301,11 +307,11 @@ pub(crate) fn continuation_byte(byte: u8) -> bool {
 
 #[logic]
 #[requires(byte@ < 128)]
-#[ensures(prefix.snoc(byte) == prefix.concat(scalar_char(byte@).to_utf8()))]
+#[ensures(prefix.push_back(byte) == prefix.concat(scalar_char(byte@).to_utf8()))]
 pub(crate) fn append_ascii(prefix: Seq<u8>, byte: u8) {
     pearlite! {
         ascii_output(byte);
-        proof_assert!(prefix.snoc(byte).ext_eq(prefix.concat(Seq::singleton(byte))));
+        proof_assert!(prefix.push_back(byte).ext_eq(prefix.concat(Seq::singleton(byte))));
     }
 }
 

@@ -7,7 +7,7 @@ edition = "2015"
 publish = false
 
 [dependencies]
-creusot-std = { version = "=0.15.0-dev", git = "https://github.com/creusot-rs/creusot", rev = "1457ef3b0a378c30b8a878a7afb87fe637448957" }
+creusot-std = "=0.14.0"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

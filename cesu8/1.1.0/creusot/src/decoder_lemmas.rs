@@ -89,7 +89,7 @@ pub(crate) fn fallback(bytes: Seq<u8>, java: bool) -> Option<Seq<char>> {
                 Some((width, value)) => if 0 < width && width <= bytes.len() {
                     let rest = bytes.subsequence(width, bytes.len());
                     match fallback(rest, java) {
-                        Some(chars) => Some(chars.cons(scalar_char(value))),
+                        Some(chars) => Some(chars.push_front(scalar_char(value))),
                         None => None,
                     }
                 } else {
@@ -105,7 +105,7 @@ pub(crate) fn fallback(bytes: Seq<u8>, java: bool) -> Option<Seq<char>> {
 #[requires(step(bytes, java) == Some((width, value)))]
 #[ensures(fallback(bytes, java) ==
     match fallback(bytes.subsequence(width, bytes.len()), java) {
-        Some(chars) => Some(chars.cons(scalar_char(value))),
+        Some(chars) => Some(chars.push_front(scalar_char(value))),
         None => None,
     })]
 pub(crate) fn fallback_step(bytes: Seq<u8>, java: bool, width: Int, value: Int) {
@@ -114,11 +114,11 @@ pub(crate) fn fallback_step(bytes: Seq<u8>, java: bool, width: Int, value: Int) 
 
 #[logic]
 #[requires(chars.len() > 0)]
-#[ensures(chars == chars.tail().cons(chars[0]))]
+#[ensures(chars == chars.tail().push_front(chars[0]))]
 fn char_head_tail(chars: Seq<char>) {}
 
 #[logic]
-#[ensures(tail.cons(head)[0] == head && tail.cons(head).tail() == tail)]
+#[ensures(tail.push_front(head)[0] == head && tail.push_front(head).tail() == tail)]
 fn char_cons(head: char, tail: Seq<char>) {}
 
 #[logic]
@@ -160,7 +160,7 @@ pub(crate) fn fallback_canonical(chars: Seq<char>, java: bool) {
             });
             fallback_canonical(tail, java);
             fallback_step(bytes, java, token.len(), c@);
-            proof_assert!(chars == tail.cons(c));
+            proof_assert!(chars == tail.push_front(c));
         } else {
             proof_assert!(chars.ext_eq(Seq::empty()));
             let mapped = chars.map(|c: char| encode_token(c, java));
@@ -190,7 +190,7 @@ pub(crate) fn fallback_sound(bytes: Seq<u8>, java: bool) {
                     Some(tail) => {
                         step_sound(bytes, java, width, value);
                         let c = scalar_char(value);
-                        let chars = tail.cons(c);
+                        let chars = tail.push_front(c);
                         char_cons(c, tail);
                         proof_assert!(chars[0] == c && chars.tail() == tail);
                         split_encoding(chars, java);
@@ -335,7 +335,7 @@ fn encoding_excludes_markers(chars: Seq<char>, java: bool) {
             excludes_markers_split(encode_token(c, java), encode_chars(rest, java));
             token_excludes_markers(c, java);
             encoding_excludes_markers(rest, java);
-            proof_assert!(chars == rest.cons(c));
+            proof_assert!(chars == rest.push_front(c));
         }
     }
 }

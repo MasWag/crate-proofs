@@ -19,9 +19,9 @@ WHY3 = DATA / "bin/why3"
 CONFIG = DATA / "creusot_why3.conf"
 MODELS = DATA / "share/why3find/packages/creusot"
 TOOLCHAIN = "nightly-2026-08-03"
-CREUSOT_REV = "1457ef3b0a378c30b8a878a7afb87fe637448957"
-CREUSOT_GIT = "https://github.com/creusot-rs/creusot"
-CREUSOT_SOURCE = f"git+{CREUSOT_GIT}?rev={CREUSOT_REV}#{CREUSOT_REV}"
+CREUSOT_REV = "65349025c67e69fcd7479f1f420fa5904f69bc27"
+MODEL_REV = "076d267640135628ea98b90494b0a2b328f90de7"
+CREUSOT_SOURCE = "registry+https://github.com/rust-lang/crates.io-index"
 CREUSOT_PACKAGES = {"creusot-std", "creusot-std-proc", "pearlite-syn"}
 TARGETS = {
     "append_encoded_scalar": ("selected", "vc_append_encoded_scalar"),
@@ -99,6 +99,7 @@ TARGETS = {
 ENV = {
     **os.environ,
     "RUSTUP_TOOLCHAIN": TOOLCHAIN,
+    "CREUSOT_DATA_HOME": str(DATA),
     "PATH": str(DATA / "bin") + os.pathsep + os.environ["PATH"],
 }
 
@@ -211,8 +212,7 @@ def collect(workspace, coma, status, body_root):
         "application_root": body_root,
         "closed": False,
     }
-    json_name = ".".join(coma.relative_to(workspace).with_suffix("").parts) + ".json"
-    json_path = workspace / "why3find.proofs" / json_name
+    json_path = coma.with_suffix("") / "proof.json"
     xml_path = coma.with_suffix("") / "why3session.xml"
     if json_path.exists() and xml_path.exists():
         json_roots = json.loads(json_path.read_text())["proofs"].get("Coma", {})
@@ -271,27 +271,21 @@ def main():
     (run / "cargo-metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     models = {
         package["name"]: package for package in metadata["packages"]
-        if package["source"] == CREUSOT_SOURCE
+        if package["source"] == CREUSOT_SOURCE and package["name"] in CREUSOT_PACKAGES
     }
     if models.keys() != CREUSOT_PACKAGES or any(
-        package["version"] != "0.15.0-dev" for package in models.values()
+        package["version"] != "0.14.0" for package in models.values()
     ):
         raise RuntimeError("unexpected Creusot model packages")
     model = models["creusot-std"]
-    rust_model_checkout = Path(model["manifest_path"]).parent.parent
-    if any(
-        Path(package["manifest_path"]).resolve()
-        != (rust_model_checkout / name / "Cargo.toml").resolve()
-        for name, package in models.items()
-    ):
-        raise RuntimeError("Creusot model packages are not in the same checkout")
-    model_commit = invoke(["git", "rev-parse", "HEAD"], rust_model_checkout)
-    model_status = invoke(
-        ["git", "status", "--porcelain", "--untracked-files=no"], rust_model_checkout
-    )
-    if model_commit != CREUSOT_REV or model_status:
-        raise RuntimeError("Creusot model checkout does not match the pinned Git source")
-    tool_inputs = tool_paths(workspace, metadata)
+    model_inputs = []
+    for name, package in models.items():
+        vcs = Path(package["manifest_path"]).parent / ".cargo_vcs_info.json"
+        info = json.loads(vcs.read_text())
+        if info["git"]["sha1"] != MODEL_REV or info["path_in_vcs"] != name:
+            raise RuntimeError(f"unexpected release model provenance for {name}")
+        model_inputs.append(vcs)
+    tool_inputs = [*tool_paths(workspace, metadata), *model_inputs]
     tool_before = hashes(tool_inputs)
     tool_versions = {
         "rustc": invoke(["rustc", "-vV"], workspace),
@@ -301,8 +295,10 @@ def main():
         "z3": invoke([DATA / "bin/z3", "--version"], workspace),
         "alt-ergo": invoke([DATA / "bin/alt-ergo", "--version"], workspace),
     }
-    tool_versions["creusot_source_commit"] = model_commit
-    tool_versions["creusot_source_status"] = model_status
+    tool_versions["creusot_tag_commit"] = CREUSOT_REV
+    tool_versions["creusot_model_packaging_commit"] = MODEL_REV
+    tool_versions["why3_source_commit"] = "05bf4ddf55cb3042f34c3bc0ed3aff56a226978a"
+    tool_versions["why3find_source_commit"] = "0f054b93c86ac7ba20bca7df5d1563a9a4434a30"
     manifest = {
         "schema_version": 1,
         "inputs": input_before,
