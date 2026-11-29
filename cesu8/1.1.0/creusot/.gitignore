@@ -1,0 +1,7 @@
+/target/
+/verif/
+/.why3find/
+/why3find.proofs/
+/_creusot_erasure/
+# Keep the audited source copies, generated Coma, and proof sessions.
+!/evidence/run-*/workspace/verif/

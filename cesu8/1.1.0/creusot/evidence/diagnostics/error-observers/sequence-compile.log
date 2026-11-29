@@ -1,0 +1,227 @@
+    Checking cesu8 v1.1.0 (/Users/mwaga/crate-proofs/cesu8/1.1.0/.work/error-observers-koHpT8)
+warning: unused imports: `View` and `pearlite`
+  --> src/lib.rs:90:77
+   |
+90 | ...res, invariant, ghost, logic, pearlite, proof_assert, requires, snapshot, Int, Seq, Snapshot, View};
+   |                                  ^^^^^^^^                                                        ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `View`
+  --> src/unicode.rs:13:37
+   |
+13 | use creusot_std::prelude::{ensures, View};
+   |                                     ^^^^
+
+warning: unused import: `creusot_std::std::iter::IteratorSpec`
+  --> src/decoder_specs.rs:40:5
+   |
+40 | use creusot_std::std::iter::IteratorSpec;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `pearlite` and `proof_assert`
+ --> src/encode_model.rs:1:54
+  |
+1 | use creusot_std::prelude::{ensures, requires, logic, pearlite, proof_assert, trusted, variant, Int, Seq};
+  |                                                      ^^^^^^^^  ^^^^^^^^^^^^
+
+warning: trait objects without an explicit `dyn` are deprecated
+   --> src/lib.rs:124:32
+    |
+124 |     fn cause(&self) -> Option<&Error> { None }
+    |                                ^^^^^
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+    = note: `#[warn(bare_trait_objects)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: if this is a dyn-compatible trait, use `dyn`
+    |
+124 |     fn cause(&self) -> Option<&dyn Error> { None }
+    |                                +++
+
+warning: unused variable: `width`
+   --> src/lib.rs:310:23
+    |
+310 |                 Some((width, n)) => (*prefix).snoc(decoder_specs::scalar_char(n)),
+    |                       ^^^^^ help: if this is intentional, prefix it with an underscore: `_width`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `read` is never read
+   --> src/lib.rs:370:25
+    |
+370 |                         read = snapshot! { *read + 1 };
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+437 |                         let sixth = next_cont!();
+    |                                     ------------ in this macro invocation
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: value assigned to `read` is never read
+   --> src/lib.rs:370:25
+    |
+370 |                         read = snapshot! { *read + 1 };
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+400 |         match next!() {
+    |               ------- in this macro invocation
+    |
+    = help: maybe it is overwritten before being read?
+    = note: this warning originates in the macro `next` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: function `excludes_cesu8_markers` is never used
+   --> src/decoder_lemmas.rs:190:4
+    |
+190 | fn excludes_cesu8_markers(bytes: Seq<u8>) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `scalar_excludes_markers` is never used
+   --> src/decoder_lemmas.rs:201:4
+    |
+201 | fn scalar_excludes_markers(c: char) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `excludes_markers_concat` is never used
+   --> src/decoder_lemmas.rs:229:4
+    |
+229 | fn excludes_markers_concat(prefix: Seq<u8>, suffix: Seq<u8>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `utf8_excludes_markers` is never used
+   --> src/decoder_lemmas.rs:245:4
+    |
+245 | fn utf8_excludes_markers(chars: Seq<char>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `excludes_markers_split` is never used
+   --> src/decoder_lemmas.rs:261:4
+    |
+261 | fn excludes_markers_split(prefix: Seq<u8>, suffix: Seq<u8>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `token_excludes_markers` is never used
+   --> src/decoder_lemmas.rs:276:4
+    |
+276 | fn token_excludes_markers(c: char, java: bool) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `encoding_excludes_markers` is never used
+   --> src/decoder_lemmas.rs:293:4
+    |
+293 | fn encoding_excludes_markers(chars: Seq<char>, java: bool) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `canonical_ownership` is never used
+   --> src/decoder_lemmas.rs:310:15
+    |
+310 | pub(crate) fn canonical_ownership(chars: Seq<char>, java: bool) {
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `capacity_identity` is never used
+   --> src/encode_model.rs:183:15
+    |
+183 | pub(crate) fn capacity_identity(n: Int) {}
+    |               ^^^^^^^^^^^^^^^^^
+
+warning: function `observes_round_trip` is never used
+  --> src/round_trip.rs:10:4
+   |
+10 | fn observes_round_trip(
+   |    ^^^^^^^^^^^^^^^^^^^
+
+warning: function `round_trip_model` is never used
+  --> src/round_trip.rs:27:4
+   |
+27 | fn round_trip_model(
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `cesu8_round_trip` is never used
+  --> src/round_trip.rs:56:15
+   |
+56 | pub(crate) fn cesu8_round_trip(text: &str) {
+   |               ^^^^^^^^^^^^^^^^
+
+warning: function `java_cesu8_round_trip` is never used
+  --> src/round_trip.rs:70:15
+   |
+70 | pub(crate) fn java_cesu8_round_trip(text: &str) {
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:163:26
+    |
+163 | pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+    |                          ^^^^^            ^^^^^^^^ the same lifetime is hidden here
+    |                          |
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+163 | pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<'_, str>, Cesu8DecodingError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:192:31
+    |
+192 | pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+    |                               ^^^^^            ^^^^^^^^ the same lifetime is hidden here
+    |                               |
+    |                               the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+192 | pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<'_, str>, Cesu8DecodingError> {
+    |                                                    +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:198:31
+    |
+198 | fn from_cesu8_internal(bytes: &[u8], variant: Variant) ->
+    |                               ^^^^^ the lifetime is elided here
+199 |     Result<Cow<str>, Cesu8DecodingError>
+    |            ^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+199 |     Result<Cow<'_, str>, Cesu8DecodingError>
+    |                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:578:23
+    |
+578 | pub fn to_cesu8(text: &str) -> Cow<[u8]> {
+    |                       ^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                       |
+    |                       the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+578 | pub fn to_cesu8(text: &str) -> Cow<'_, [u8]> {
+    |                                    +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:608:28
+    |
+608 | pub fn to_java_cesu8(text: &str) -> Cow<[u8]> {
+    |                            ^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                            |
+    |                            the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+608 | pub fn to_java_cesu8(text: &str) -> Cow<'_, [u8]> {
+    |                                         +++
+
+warning: `cesu8` (lib) generated 26 warnings (run `cargo fix --lib -p cesu8` to apply 11 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s

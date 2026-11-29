@@ -1,0 +1,24 @@
+(* #"/Users/mwaga/crate-proofs/cesu8/1.1.0/.work/error-observers-koHpT8/src/lib.rs" 122 4 122 33 *)
+
+(* <Cesu8DecodingError as std::error::Error> *)
+
+let%span slib = "/Users/mwaga/crate-proofs/cesu8/1.1.0/.work/error-observers-koHpT8/src/lib.rs" 122 36 122 52
+let%span slib'0 = "/Users/mwaga/crate-proofs/cesu8/1.1.0/.work/error-observers-koHpT8/src/lib.rs" 121 14 121 99
+
+use creusot.prelude.Any
+use creusot.prelude.Char
+use seq.Seq
+
+function view_str (self: string) : Seq.seq Char.t
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let description_Cesu8DecodingError [#"/Users/mwaga/crate-proofs/cesu8/1.1.0/.work/error-observers-koHpT8/src/lib.rs" 122 4 122 33]
+  (self: ()) (return (x: string)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_3 <- [%#slib] "decoding error" ] s1 | s1 = [ &_ret <- _3 ] s2 | s2 = return {_ret} ] ]
+  [ & _ret: string = Any.any_l () | & _3: string = Any.any_l () ])
+  [ return (result: string) -> {[@stop_split] [@expl:description ensures] [%#slib'0] view_str result
+    = Seq.create 14 [|Char.of_int 100;Char.of_int 101;Char.of_int 99;Char.of_int 111;Char.of_int 100;Char.of_int 105;Char.of_int 110;Char.of_int 103;Char.of_int 32;Char.of_int 101;Char.of_int 114;Char.of_int 114;Char.of_int 111;Char.of_int 114|]}
+    (! return {result}) ]
