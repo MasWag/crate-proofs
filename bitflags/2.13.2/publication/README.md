@@ -11,7 +11,7 @@ environment because their generated namespaces overlap.
 Use cargo-proofs 0.5.0 from proofs-rs commit
 `9272bb9c36c57f9f0dea6ccb95c435092a84bbcb` with the
 [bitflags recorder patch](cargo-proofs-0.5.0-bitflags.patch).
-The patch SHA-256 is `cb415b2b1c340d0cee6eb2ab93ff05787bba9627382ce5eeae6969639be01b40`.
+The patch SHA-256 is `7b799f4217e75d5b08c3ac4a277e463710cc31c32a7de1a8db6e4e56bcfce679`.
 The patch recognizes callable methods in the active compiler expansion,
 including trait-default declarations and operators written through the actual
 macro's `core` re-export. It retains the explicit module, theorem, and

@@ -6,7 +6,10 @@ sources, and native comparison inputs of the audited `bitflags-creusot`
 package. The [API map](crate/api-map.json) ties release paths to corresponding
 adapted bodies at the recorded source lines. Iterator steps also link their
 checked trait refinements. The links in the report point to the adapted source
-and its formal contracts. The mapping identifies counterparts in the release
+and its formal contracts. The service's structured Creusot evidence derives
+preconditions from explicit `requires` attributes. Items with adapted
+interface premises carry their full scope as claim text and link directly to
+the annotated source. The mapping identifies counterparts in the release
 catalogue. All-input equivalence to the release remains open.
 
 The archive [descriptor](../evidence/archive.json) identifies the local-only

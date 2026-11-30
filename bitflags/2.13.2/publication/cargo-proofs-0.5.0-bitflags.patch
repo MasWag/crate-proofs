@@ -252,7 +252,7 @@
 +}
 --- /dev/null
 +++ b/cli/src/bitflags_import.rs
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,143 @@
 +//! Bind the pinned audited bitflags adaptation to its reviewed release API map.
 +use crate::record::{proved, Contract};
 +use anyhow::{ensure, Context, Result};
@@ -348,14 +348,19 @@
 +                }));
 +            }
 +        }
-+        contracts.push(Contract {
-+            api_paths: mapping.apis,
-+            precondition: mapping.precondition,
-+            formal: Some(json!({
++        // The service derives a structured Creusot claim's precondition
++        // only from explicit requires annotations. Lawful trait dispatch is
++        // an interface premise, so mapped conditional claims use the source
++        // link and the full premise instead of a misleading "true".
++        let formal = (mapping.precondition == "true" && mapping.requires.is_empty()).then(|| json!({
 +                "kind": "creusot", "version": 1,
 +                "signature": mapping.signature, "requires": mapping.requires, "ensures": mapping.ensures,
 +                "source": {"file": file, "first_line": mapping.first_line, "last_line": mapping.last_line}
-+            })),
++            }));
++        contracts.push(Contract {
++            api_paths: mapping.apis,
++            precondition: mapping.precondition,
++            formal,
 +            file,
 +            first_line: mapping.first_line,
 +            last_line: mapping.last_line,
@@ -388,6 +393,7 @@
 +        assert!(logs.contains("Archived Creusot run run-l5c80sff"));
 +        assert!(contracts.iter().all(|x| !x.api_paths.iter().any(|api| api.contains("LawfulBits") || api.contains("next_core") || api.contains("rebuild"))));
 +        assert_eq!(contracts.iter().filter(|x| x.precondition == "true").count(), 5);
++        assert!(contracts.iter().all(|x| x.formal.is_some() == (x.precondition == "true")));
 +    }
 +}
 --- a/cli/src/config.rs
