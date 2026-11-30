@@ -1,0 +1,6 @@
+{
+  "entries": ["crate::is_xid_start_codepoint", "crate::is_xid_continue_codepoint"],
+  "llbc": "UnicodeIdent.llbc",
+  "cargo_args": ["--lib", "--locked", "--offline"],
+  "models": {"UnicodeIdent.lean": ["is_xid_start_codepoint", "is_xid_continue_codepoint"]}
+}

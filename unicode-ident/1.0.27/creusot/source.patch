@@ -1,0 +1,143 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -255,38 +255,94 @@
+     clippy::must_use_candidate,
+     clippy::unreadable_literal
+ )]
++
++use creusot_std::prelude::*;
+ 
++mod bits;
++mod read;
++#[cfg(creusot)]
++mod certificate;
++#[cfg(creusot)]
++mod lookup;
++#[cfg(creusot)]
++mod std_model;
++#[cfg(creusot)]
++mod ucd;
++
+ #[rustfmt::skip]
+ mod tables;
+ 
+ pub use crate::tables::UNICODE_VERSION;
+ use crate::tables::{
+-    ASCII_CONTINUE, ASCII_START, CHUNK, LEAF, LEAF_CONTINUE, LEAF_START, TRIE_CONTINUE, TRIE_START,
+-    ZERO_CONTINUE, ZERO_START,
++    CHUNK, LEAF_CONTINUE, LEAF_START, ZERO_CONTINUE, ZERO_START,
+ };
+ 
+ /// Whether the character has the Unicode property XID\_Start.
++#[check(terminates)]
++#[ensures(result == lookup::start_lookup(ch@))]
++#[ensures(result == ucd::ucd_xid_start(ch@))]
+ pub fn is_xid_start(ch: char) -> bool {
+-    if ch.is_ascii() {
+-        return ASCII_START & (1 << ch as u128) != 0;
++    proof_assert! {
++        certificate::certify_start(ch@);
++        lookup::start_lookup(ch@) == ucd::ucd_xid_start(ch@)
++    };
++    let codepoint = u32::from(ch);
++    proof_assert!(codepoint@ == ch@);
++    if ch.is_ascii() {
++        let found = bits::start(codepoint);
++        proof_assert!(found == lookup::start_lookup(ch@));
++        return found;
+     }
+-    let chunk = *TRIE_START
+-        .0
+-        .get(ch as usize / 8 / CHUNK)
+-        .unwrap_or(&TRIE_START.0[ZERO_START]);
+-    let offset = LEAF_START + chunk as usize * CHUNK / 2 + ch as usize / 8 % CHUNK;
+-    unsafe { LEAF.0.get_unchecked(offset) }.wrapping_shr(ch as u32 % 8) & 1 != 0
++    let index = codepoint as usize / 8 / CHUNK;
++    let selected = if index < 511 { index } else { ZERO_START };
++    let chunk = read::start(selected);
++    proof_assert!(index@ == ch@ / 512);
++    proof_assert! {
++        lookup::start_trie_bound(selected@);
++        chunk@ == lookup::start_trie(selected@) && chunk@ <= 161
++    };
++    let offset = LEAF_START + chunk as usize * CHUNK / 2 + codepoint as usize / 8 % CHUNK;
++    proof_assert!(offset@ == lookup::start_offset(ch@) && offset@ < 8064);
++    let byte = read::leaf(offset);
++    let shift = codepoint % 8;
++    proof_assert!(shift@ == ch@ % 8);
++    let found = bits::odd(byte.wrapping_shr(shift));
++    proof_assert!(found == lookup::bit(byte@, shift@));
++    proof_assert!(found == lookup::start_lookup(ch@));
++    found
+ }
+ 
+ /// Whether the character has the Unicode property XID\_Continue.
++#[check(terminates)]
++#[ensures(result == lookup::continue_lookup(ch@))]
++#[ensures(result == ucd::ucd_xid_continue(ch@))]
+ pub fn is_xid_continue(ch: char) -> bool {
++    proof_assert! {
++        certificate::certify_continue(ch@);
++        lookup::continue_lookup(ch@) == ucd::ucd_xid_continue(ch@)
++    };
++    let codepoint = u32::from(ch);
++    proof_assert!(codepoint@ == ch@);
+     if ch.is_ascii() {
+-        return ASCII_CONTINUE & (1 << ch as u128) != 0;
++        let found = bits::continuation(codepoint);
++        proof_assert!(found == lookup::continue_lookup(ch@));
++        return found;
+     }
+-    let chunk = *TRIE_CONTINUE
+-        .0
+-        .get(ch as usize / 8 / CHUNK)
+-        .unwrap_or(&TRIE_CONTINUE.0[ZERO_CONTINUE]);
+-    let offset = LEAF_CONTINUE + chunk as usize * CHUNK / 2 + ch as usize / 8 % CHUNK;
+-    unsafe { LEAF.0.get_unchecked(offset) }.wrapping_shr(ch as u32 % 8) & 1 != 0
++    let index = codepoint as usize / 8 / CHUNK;
++    let selected = if index < 1793 { index } else { ZERO_CONTINUE };
++    let chunk = read::continuation(selected);
++    proof_assert!(index@ == ch@ / 512);
++    proof_assert! {
++        lookup::continue_trie_bound(selected@);
++        chunk@ == lookup::continue_trie(selected@) && chunk@ <= 154
++    };
++    let offset = LEAF_CONTINUE + chunk as usize * CHUNK / 2 + codepoint as usize / 8 % CHUNK;
++    proof_assert!(offset@ == lookup::continue_offset(ch@) && offset@ < 8064);
++    let byte = read::leaf(offset);
++    let shift = codepoint % 8;
++    proof_assert!(shift@ == ch@ % 8);
++    let found = bits::odd(byte.wrapping_shr(shift));
++    proof_assert!(found == lookup::bit(byte@, shift@));
++    proof_assert!(found == lookup::continue_lookup(ch@));
++    found
+ }
+--- a/src/tables.rs
++++ b/src/tables.rs
+@@ -25,7 +25,7 @@
+ pub(crate) const LEAF_START: usize = 0;
+ pub(crate) const LEAF_CONTINUE: usize = 3072;
+ 
+-pub(crate) static TRIE_START: Align8<[u8; 511]> = Align8([
++pub(crate) const TRIE_START: Align8<[u8; 511]> = Align8([
+     0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x0F, 0x11, 0x13, 0x15, 0x69, 0x17, 0x19, 0x1B, 0x1D, 0x99,
+     0x1F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x21, 0x00, 0x23, 0x00, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95,
+     0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x92, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95,
+@@ -60,7 +60,7 @@
+     0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0x95, 0xA1,
+ ]);
+ 
+-pub(crate) static TRIE_CONTINUE: Align8<[u8; 1793]> = Align8([
++pub(crate) const TRIE_CONTINUE: Align8<[u8; 1793]> = Align8([
+     0x03, 0x43, 0x45, 0x47, 0x49, 0x4B, 0x4D, 0x4F, 0x06, 0x51, 0x09, 0x53, 0x55, 0x57, 0x0C, 0x39,
+     0x59, 0x00, 0x00, 0x00, 0x00, 0x00, 0x5B, 0x00, 0x5D, 0x00, 0x35, 0x35, 0x35, 0x35, 0x35, 0x35,
+     0x35, 0x35, 0x35, 0x35, 0x35, 0x35, 0x32, 0x35, 0x35, 0x35, 0x35, 0x35, 0x35, 0x35, 0x35, 0x35,
+@@ -176,7 +176,7 @@
+     0x01,
+ ]);
+ 
+-pub(crate) static LEAF: Align64<[u8; 8064]> = Align64([
++pub(crate) const LEAF: Align64<[u8; 8064]> = Align64([
+     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

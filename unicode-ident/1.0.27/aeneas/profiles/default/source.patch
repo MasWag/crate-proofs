@@ -1,0 +1,53 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -267,26 +267,38 @@
+ 
+ /// Whether the character has the Unicode property XID\_Start.
+ pub fn is_xid_start(ch: char) -> bool {
+-    if ch.is_ascii() {
++    is_xid_start_codepoint(ch as u32)
++}
++
++fn is_xid_start_codepoint(ch: u32) -> bool {
++    if ch < 128 {
+         return ASCII_START & (1 << ch as u128) != 0;
+     }
+-    let chunk = *TRIE_START
+-        .0
+-        .get(ch as usize / 8 / CHUNK)
+-        .unwrap_or(&TRIE_START.0[ZERO_START]);
++    let index = ch as usize / 8 / CHUNK;
++    let chunk = if index < 511 {
++        TRIE_START.0[index / 64][index % 64]
++    } else {
++        TRIE_START.0[ZERO_START / 64][ZERO_START % 64]
++    };
+     let offset = LEAF_START + chunk as usize * CHUNK / 2 + ch as usize / 8 % CHUNK;
+-    unsafe { LEAF.0.get_unchecked(offset) }.wrapping_shr(ch as u32 % 8) & 1 != 0
++    (LEAF.0[offset / 64][offset % 64] >> (ch % 8)) & 1 != 0
+ }
+ 
+ /// Whether the character has the Unicode property XID\_Continue.
+ pub fn is_xid_continue(ch: char) -> bool {
+-    if ch.is_ascii() {
++    is_xid_continue_codepoint(ch as u32)
++}
++
++fn is_xid_continue_codepoint(ch: u32) -> bool {
++    if ch < 128 {
+         return ASCII_CONTINUE & (1 << ch as u128) != 0;
+     }
+-    let chunk = *TRIE_CONTINUE
+-        .0
+-        .get(ch as usize / 8 / CHUNK)
+-        .unwrap_or(&TRIE_CONTINUE.0[ZERO_CONTINUE]);
++    let index = ch as usize / 8 / CHUNK;
++    let chunk = if index < 1793 {
++        TRIE_CONTINUE.0[index / 64][index % 64]
++    } else {
++        TRIE_CONTINUE.0[ZERO_CONTINUE / 64][ZERO_CONTINUE % 64]
++    };
+     let offset = LEAF_CONTINUE + chunk as usize * CHUNK / 2 + ch as usize / 8 % CHUNK;
+-    unsafe { LEAF.0.get_unchecked(offset) }.wrapping_shr(ch as u32 % 8) & 1 != 0
++    (LEAF.0[offset / 64][offset % 64] >> (ch % 8)) & 1 != 0
+ }

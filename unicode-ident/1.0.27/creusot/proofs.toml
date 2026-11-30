@@ -1,0 +1,57 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Unicode identifier classification in adapted unicode-ident 1.0.27"
+explanation = '''
+The `unicode-ident` classifiers test whether a Rust `char` has the Unicode `XID_Start` or `XID_Continue` property. On the selected 64-bit target, the verified source adaptation of each public classifier terminates and returns the exact corresponding Unicode 18.0.0 property for every Rust `char`, without a caller precondition. The proof covers the compressed table lookup, arithmetic, shifts and checked table bounds. It checks the actual table bytes against independently generated Unicode property predicates.
+
+Separately, native tests on the 64-bit host found no mismatches against the Unicode data for either classifier across all 1,112,064 Rust scalar values, for both the unchanged release and the adaptation. These tests are not formal proofs of the release bodies.
+'''
+trusted_assumptions = '''
+The result relies on Creusot's translation and models, the Why3 and solver tools, Rust scalar validity and the faithful generation of the property predicates from the pinned Unicode data. It also assumes three standard-library contracts: `char::is_ascii` tests whether the scalar is below 128, `u32::from(char)` preserves its scalar value, and `u8::wrapping_shr` shifts as specified when the count is below eight; each terminates. The proof establishes that the shift count is below eight. The pinned standard-library source supports these models: conversion preserves the scalar, ASCII detection tests that range, and the shift masks the count, which has no effect under the proved bound. The standard library itself and the provenance and parsing of the Unicode data are not formally verified here.
+'''
+limitations = '''
+The verified classifiers are adapted from the published release. The adaptation changes the table declarations from statics to constants, converts `char` via `u32::from`, explicitly selects the trie fallback, and replaces the unchecked leaf read with checked indexing. The table bytes and masks are preserved. Source review relates the changed operations to the release, including the valid, side-effect-free fallback read, and the separate native comparisons agree on all scalar values on the host. Complete semantic equivalence to the unchanged release has not been formally established; in particular, the proof does not execute the release's unchecked leaf read. The pinned verifier cannot verify the original bodies because of unsupported static declarations and character casts, as well as missing termination models.
+
+A separate partial-correctness probe checked both original trie `get` and fallback expressions for every `usize` index and the original unchecked leaf expression when its offset is below 8,064, using constant storage with identical release bytes. It does not establish termination or equivalence of the complete release classifiers.
+
+The formal result is for `aarch64-apple-darwin` with 64-bit `usize`; it does not establish correctness on other pointer widths. The finding below describes a 16-bit target discrepancy.
+'''
+environment = '''
+The fresh Creusot 0.14.0 verification run used the adapted source on `aarch64-apple-darwin` with 64-bit `usize`. A scoped recorder adapter imports the archived results after reauditing the complete run and checking that the materialized source matches. It addresses archive integration and Rust `#[path]` module resolution; it does not change the verifier, models or proofs. The import is not a second SMT proof run. The profile results, specification, assumptions, source correspondence and evidence summary document the source and tool identities and the locally retained proof sessions. The independent reference is Unicode 18.0.0 Derived Core Properties.
+'''
+
+[[report.findings]]
+title = "Supplementary XID membership is wrong on 16-bit targets"
+body = '''
+## Description
+
+On `msp430-none-elf`, unicode-ident 1.0.27 produces `false` from both XID classifiers for U+10000 in the inspected optimized target code. The non-ASCII lookup converts the code point to 16-bit `usize` before computing the trie index, dropping the high bits.
+
+## Steps to reproduce
+
+With unicode-ident 1.0.27, call the classifiers on a 16-bit target.
+
+```rust
+use unicode_ident::{is_xid_continue, is_xid_start};
+
+let ch = '\u{10000}';
+let membership = (is_xid_start(ch), is_xid_continue(ch));
+assert_eq!(membership, (true, true));
+```
+
+## Expected behavior
+
+Unicode 18.0.0 lists U+10000 in both XID properties. See the [Unicode 18.0.0 data](https://www.unicode.org/Public/18.0.0/ucd/DerivedCoreProperties.txt).
+
+## Actual behavior
+
+Optimized MSP430 code generated for these API calls returns `(false, false)`. The result was checked in target code generation without running it on a device or emulator. A BMP control, U+00AA, produced `true` for both classifiers.
+
+## Environment
+
+unicode-ident 1.0.27 with Rust `nightly-2026-09-17` targeting `msp430-none-elf`.
+'''

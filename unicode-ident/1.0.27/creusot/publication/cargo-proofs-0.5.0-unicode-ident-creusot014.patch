@@ -1,0 +1,917 @@
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -1,7 +1,7 @@
+-use crate::{config::Project, scan, state, ProjectArgs};
+-use anyhow::{bail, ensure, Context, Result};
++use crate::{ProjectArgs, config::Project, scan, state};
++use anyhow::{Context, Result, bail, ensure};
+ use serde::{Deserialize, Serialize};
+-use serde_json::{json, Value};
++use serde_json::{Value, json};
+ use std::{
+     collections::BTreeMap,
+     fs,
+@@ -133,6 +133,8 @@
+     );
+     let project = Project::load(args)?;
+     let config = project.config()?;
++    let unicode_receipt_runner =
++        unicode_receipt_runner(&project.name, &project.version, &config.tool, &command)?;
+     if config.tool.is_aeneas() {
+         crate::aeneas::validate_command(&command)?;
+         ensure!(
+@@ -143,7 +145,7 @@
+             "Run lake build from [tool].lean_dir"
+         );
+         command = crate::aeneas::build_command(&config.tool);
+-    } else {
++    } else if !unicode_receipt_runner {
+         ensure!(
+             command.len() >= 2
+                 && command[0] == "cargo"
+@@ -167,6 +169,10 @@
+         .unwrap_or(workspace.clone())
+         .canonicalize()?;
+     let cwd = std::env::current_dir()?.canonicalize()?;
++    ensure!(
++        !unicode_receipt_runner || cwd == workspace,
++        "Run the Unicode proof import from its workspace"
++    );
+     let relative_cwd = cwd
+         .strip_prefix(&root)
+         .context("Run from within the source root")?;
+@@ -227,7 +233,7 @@
+     );
+     let mut selected = args.clone();
+     selected.manifest_path = Some(source.join(&relative_manifest));
+-    if !config.tool.is_aeneas() {
++    if !config.tool.is_aeneas() && !unicode_receipt_runner {
+         apply_cargo_flags(&mut selected, &command)?;
+     }
+     let prefix = format!("{}/", project.name);
+@@ -375,51 +381,32 @@
+         config.tool.is_aeneas() || !discovered.is_empty(),
+         "No publishable contracts found"
+     );
+-    let contracts: Vec<Contract> =
+-        discovered
+-            .iter()
+-            .map(|c| {
+-                let file = c
+-                    .file
+-                    .strip_prefix(&source)?
+-                    .to_string_lossy()
+-                    .replace('\\', "/");
+-                let formal = c.spec.as_ref().map(|spec| json!({
+-                "kind": "creusot", "version": spec.version,
+-                "signature": spec.signature, "requires": spec.requires, "ensures": spec.ensures,
+-                "source": {"file": file, "first_line": c.first_line, "last_line": c.last_line}
+-            }));
+-                Ok(Contract {
+-                    formal,
+-                    api_paths: c
+-                        .api_paths
+-                        .iter()
+-                        .map(|p| qualify_api_path(&captured.lib_name, p))
+-                        .collect(),
+-                    precondition: c.precondition.clone(),
+-                    file,
+-                    first_line: c.first_line,
+-                    last_line: c.last_line,
+-                    harness: if config.tool.is_aeneas() {
+-                        c.harness.clone()
+-                    } else {
+-                        format!("{}::{}", captured.lib_name, c.harness)
+-                    },
+-                })
+-            })
+-            .collect::<Result<_>>()?;
++    let contracts = mapped_contracts(
++        &discovered,
++        &source,
++        &captured.lib_name,
++        config.tool.is_aeneas(),
++    )?;
+     // Existing proof sessions may be useful inputs; only newly written proof files count as results.
+     let before = proof_files(&source)?;
++    let imported = source.join(relative_cwd).join(".work/imported-creusot");
++    ensure!(
++        !unicode_receipt_runner || !imported.try_exists()?,
++        "Expected a clean archive-import path"
++    );
+     let started = chrono::Utc::now();
+     println!("Recording run {rid} at {}", source_ref["commit"]);
+     let env: BTreeMap<String, String> = ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTDOCFLAGS"]
+         .iter()
+         .filter_map(|k| std::env::var(k).ok().map(|v| (k.to_string(), v)))
+         .collect();
+-    let mut child = Command::new(&command[0])
++    let mut verifier = Command::new(&command[0]);
++    if !unicode_receipt_runner {
++        verifier.env("CARGO_TARGET_DIR", stage.path().join("target"));
++    }
++    let mut child = verifier
+         .args(&command[1..])
+         .current_dir(source.join(relative_cwd))
+-        .env("CARGO_TARGET_DIR", stage.path().join("target"))
+         .env("CARGO_TERM_COLOR", "never")
+         .env("NO_COLOR", "1")
+         .stdout(Stdio::piped())
+@@ -462,6 +449,57 @@
+                 "Lake build failed; no Aeneas theorem was certified"
+             ))
+         }
++    } else if unicode_receipt_runner {
++        (|| {
++            ensure!(status.success(), "Unicode Creusot archive audit failed");
++            let result = unicode_receipt_results(
++                &source,
++                &source.join(relative_cwd),
++                &imported,
++                &contracts,
++            )?;
++            let proof_log = "proof-11.log";
++            let manifest: Value =
++                serde_json::from_slice(&fs::read(imported.join("manifest.json"))?)?;
++            let original = manifest["workspace"]
++                .as_str()
++                .context("Missing original proof workspace")?;
++            let batch = manifest["prover_batches"]
++                .as_array()
++                .and_then(|batches| {
++                    batches.iter().find(|batch| {
++                        batch["files"].as_array().is_some_and(|files| {
++                            UNICODE_APIS.iter().all(|api| {
++                                files.contains(&json!(format!(
++                                    "verif/unicode_ident_rlib/{api}.coma"
++                                )))
++                            })
++                        })
++                    })
++                })
++                .and_then(|batch| batch["log"].as_str());
++            ensure!(
++                batch == Some(proof_log),
++                "Unexpected original public proof batch"
++            );
++            stdout.clear();
++            for name in ["compile.log", proof_log] {
++                let log = fs::read_to_string(imported.join(name))?;
++                let (_, output) = log
++                    .split_once('\n')
++                    .context("Missing original command log header")?;
++                stdout.push_str(&format!(
++                    "\n--- Archived Creusot run run-mlfvyk5s, {name} ---\n"
++                ));
++                let output = output.replace(original, ".");
++                let data = PathBuf::from(
++                    std::env::var_os("CREUSOT_DATA_HOME").context("Missing Creusot tool root")?,
++                )
++                .canonicalize()?;
++                stdout.push_str(&output.replace(&*data.to_string_lossy(), "<pinned-creusot>"));
++            }
++            Ok(result)
++        })()
+     } else if config.tool.is_creusot() {
+         creusot_results(&source, &before, &contracts)
+     } else {
+@@ -500,6 +538,12 @@
+     invocation["stderr"] = json!({"index":artifacts.len()});
+     artifacts.push(json!({"contents":{"text":stderr}}));
+     let mut sarif = json!({"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":config.tool.name,"version":config.tool.version}},"invocations":[invocation],"results":results,"artifacts":artifacts,"versionControlProvenance":[{"repositoryUri":source_ref["repository"],"revisionId":source_ref["commit"]}],"automationDetails":{"guid":rid},"properties":{"proofs":{"schemaVersion":2,"dependencies":dependencies,"crate":project.name,"version":project.version,"contracts":verified,"target":config.tool.target,"platform":format!("{} {}",std::env::consts::OS,std::env::consts::ARCH),"rustc":output(Command::new("rustc").arg("-vV").current_dir(source.join(relative_cwd))).unwrap_or_default(),"recorderVersion":env!("CARGO_PKG_VERSION")}}}]});
++    if unicode_receipt_runner {
++        sarif["runs"][0]["properties"]["proofs"]["archivedProof"] = json!({
++            "mode": "audit-import", "sourceRun": "run-mlfvyk5s",
++            "manifestSha256": UNICODE_MANIFEST_SHA, "provedTargets": 856, "provedRoots": 1280
++        });
++    }
+     sarif["runs"][0]["properties"]["proofs"]["rustTarget"] = json!(platform);
+     sarif["runs"][0]["properties"]["proofs"]["features"] = json!(captured.features);
+     sarif["runs"][0]["properties"]["proofs"]["cfg"] = json!(captured.cfg);
+@@ -539,6 +583,47 @@
+     }
+     Ok(())
+ }
++fn mapped_contracts(
++    discovered: &[scan::Contract],
++    source: &Path,
++    lib_name: &str,
++    aeneas: bool,
++) -> Result<Vec<Contract>> {
++    discovered
++        .iter()
++        .map(|c| {
++            let file = c
++                .file
++                .strip_prefix(source)?
++                .to_string_lossy()
++                .replace('\\', "/");
++            let formal = c.spec.as_ref().map(|spec| {
++                json!({
++                    "kind": "creusot", "version": spec.version,
++                    "signature": spec.signature, "requires": spec.requires, "ensures": spec.ensures,
++                    "source": {"file": file, "first_line": c.first_line, "last_line": c.last_line}
++                })
++            });
++            Ok(Contract {
++                formal,
++                api_paths: c
++                    .api_paths
++                    .iter()
++                    .map(|p| qualify_api_path(lib_name, p))
++                    .collect(),
++                precondition: c.precondition.clone(),
++                file,
++                first_line: c.first_line,
++                last_line: c.last_line,
++                harness: if aeneas {
++                    c.harness.clone()
++                } else {
++                    format!("{}::{}", lib_name, c.harness)
++                },
++            })
++        })
++        .collect()
++}
+ fn scope_metadata(metadata: &Value, tree: &str) -> Result<Value> {
+     let packages = metadata["packages"]
+         .as_array()
+@@ -684,11 +769,7 @@
+ }
+ fn path_string(path: &Path) -> String {
+     let s = path.to_string_lossy().replace('\\', "/");
+-    if s.is_empty() {
+-        ".".into()
+-    } else {
+-        s
+-    }
++    if s.is_empty() { ".".into() } else { s }
+ }
+ fn tee(mut input: impl Read, stderr: bool) -> Result<Vec<u8>> {
+     let mut result = Vec::new();
+@@ -777,7 +858,13 @@
+             a.split_once('=')
+                 .map_or((a.as_str(), None), |(k, v)| (k, Some(v)))
+         };
+-        ensure!(!matches!(flag, "--manifest-path" | "--workspace" | "--all" | "--exclude"), "Unsupported package selection option {flag}; select one package with cargo proofs -p NAME");
++        ensure!(
++            !matches!(
++                flag,
++                "--manifest-path" | "--workspace" | "--all" | "--exclude"
++            ),
++            "Unsupported package selection option {flag}; select one package with cargo proofs -p NAME"
++        );
+         if matches!(flag, "--features" | "-F" | "--target" | "--package" | "-p") {
+             let value = if let Some(value) = inline {
+                 value.to_owned()
+@@ -984,9 +1071,167 @@
+         }
+         results.extend(local);
+     }
+-    ensure!(!results.is_empty(),"No fresh Creusot proof.json results could be mapped to source APIs. Run the prover (not compilation only); unsupported proof layouts are rejected");
++    ensure!(
++        !results.is_empty(),
++        "No fresh Creusot proof.json results could be mapped to source APIs. Run the prover (not compilation only); unsupported proof layouts are rejected"
++    );
+     Ok((results, verified))
++}
++const UNICODE_APIS: &[&str] = &["is_xid_start", "is_xid_continue"];
++const UNICODE_MANIFEST_SHA: &str =
++    "1a0d540b9a077faf61d4d71a4a2ccded651adae57344cc787ad4068ef247b730";
++
++fn unicode_receipt_runner(
++    name: &str,
++    version: &str,
++    tool: &crate::config::Tool,
++    command: &[String],
++) -> Result<bool> {
++    if command.first().map(String::as_str) != Some("python3.11") {
++        return Ok(false);
++    }
++    ensure!(
++        name == "unicode-ident"
++            && version == "1.0.27"
++            && tool.is_creusot()
++            && tool.version == "0.14.0"
++            && tool.target == Some(crate::config::CreusotTarget::Annotated)
++            && command == ["python3.11", "scripts/import-proof-run.py"],
++        "Unsupported Creusot archive import command"
++    );
++    Ok(true)
+ }
++
++fn unicode_receipt_results(
++    root: &Path,
++    project: &Path,
++    imported: &Path,
++    contracts: &[Contract],
++) -> Result<(Vec<Value>, Vec<Contract>)> {
++    use sha2::{Digest, Sha256};
++    let digest = |bytes: &[u8]| format!("{:x}", Sha256::digest(bytes));
++    let manifest_bytes = fs::read(imported.join("manifest.json"))?;
++    ensure!(
++        digest(&manifest_bytes) == UNICODE_MANIFEST_SHA,
++        "Unexpected archive manifest digest"
++    );
++    let manifest: Value = serde_json::from_slice(&manifest_bytes)?;
++    let targets = manifest["targets"]
++        .as_object()
++        .context("Missing audited targets")?;
++    ensure!(
++        manifest["success"] == true
++            && manifest["prover_cache"] == false
++            && manifest["inputs_unchanged"] == true
++            && manifest["tools_unchanged"] == true
++            && manifest["target"] == "aarch64-apple-darwin"
++            && targets.len() == 856
++            && manifest["closed_root_count"] == 1280,
++        "The original audit is incomplete"
++    );
++    let original = manifest["workspace"]
++        .as_str()
++        .context("Missing original proof workspace")?;
++    let generated = imported.join("verif/unicode_ident_rlib");
++    let source = project.join("src/lib.rs");
++    ensure!(
++        fs::read(&source)? == fs::read(imported.join("staged-input/src/lib.rs"))?,
++        "Audited source changed"
++    );
++    ensure!(
++        contracts.len() == UNICODE_APIS.len(),
++        "Unexpected annotated Unicode API inventory"
++    );
++    let mut results = Vec::new();
++    let mut verified = Vec::new();
++    for &api in UNICODE_APIS {
++        let qualified = format!("unicode_ident::{api}");
++        let mut matches = contracts.iter().filter(|c| c.harness == qualified);
++        let contract = matches
++            .next()
++            .with_context(|| format!("Missing Unicode annotated API {api}"))?;
++        ensure!(
++            matches.next().is_none()
++                && contract.api_paths == [qualified.as_str()]
++                && contract.precondition == "true"
++                && root.join(&contract.file) == source
++                && contract
++                    .formal
++                    .as_ref()
++                    .and_then(|spec| spec["ensures"].as_array())
++                    .is_some_and(|ensures| ensures.len() == 2
++                        && ensures.iter().any(|e| e.as_str().is_some_and(|s| s
++                            .split_whitespace()
++                            .collect::<String>()
++                            == format!(
++                                "result==ucd::ucd_{}(ch@)",
++                                api.strip_prefix("is_").unwrap()
++                            )))),
++            "Unexpected annotated contract for {api}"
++        );
++        let coma = fs::read_to_string(generated.join(format!("{api}.coma")))?;
++        ensure!(
++            unicode_archived_span_matches(&coma, original, contract),
++            "Archived declaration span does not match {api}"
++        );
++        let session = generated.join(api);
++        let proof_file = session.join("proof.json");
++        let proof = fs::read(&proof_file)?;
++        let xml = fs::read(session.join("why3session.xml"))?;
++        let target = &targets[api];
++        let body = format!("vc_{api}");
++        ensure!(
++            target["closed"] == true
++                && target["actual_body_root"] == body
++                && target["coma_sha256"] == digest(coma.as_bytes())
++                && target["proof_json_sha256"] == digest(&proof)
++                && target["proof_session_sha256"] == digest(&xml),
++            "Archived body proof bytes changed: {api}"
++        );
++        let proof: Value = serde_json::from_slice(&proof)?;
++        let goals = proof["proofs"]["Coma"]
++            .as_object()
++            .context("Missing Coma proof roots")?;
++        let roots = json!(goals.keys().collect::<Vec<_>>());
++        ensure!(
++            goals.contains_key(&body)
++                && roots == target["roots"]
++                && roots == target["valid_roots"]
++                && goals.values().all(proved),
++            "Open or missing body proof roots: {api}"
++        );
++        let result_file = proof_file
++            .strip_prefix(root)?
++            .to_string_lossy()
++            .replace('\\', "/");
++        for (name, tree) in goals {
++            results.push(json!({
++                "ruleId": format!("Coma/{name}"), "kind": "pass", "level": "none",
++                "message": {"text": name},
++                "properties": {"harness": contract.harness, "proof": tree, "proofFile": result_file},
++                "locations": [{"physicalLocation": {"artifactLocation": {"uri": contract.file},
++                  "region": {"startLine": contract.first_line, "endLine": contract.last_line}}}]
++            }));
++        }
++        verified.push(contract.clone());
++    }
++    Ok((results, verified))
++}
++
++fn unicode_archived_span_matches(coma: &str, original: &str, contract: &Contract) -> bool {
++    let prefix = format!("(* #\"{original}/src/lib.rs\" ");
++    let Some(line) = coma
++        .lines()
++        .next()
++        .and_then(|l| l.strip_prefix(&prefix))
++        .and_then(|l| l.split_whitespace().next())
++        .and_then(|l| l.parse::<usize>().ok())
++    else {
++        return false;
++    };
++    contract.first_line <= line && line <= contract.last_line
++}
++
+ // Creusot 0.13+ emits methods under impl_Type / impl_Trait_for_Type rather
+ // than their source paths. Use the generated declaration span, not the lossy
+ // directory name, to distinguish same-named methods and external trait aliases.
+@@ -1003,6 +1248,15 @@
+     let Ok(coma) = fs::read_to_string(directory.with_extension("coma")) else {
+         return false;
+     };
++    creusot_header_matches(root, &coma, &root.join(&contract.file), contract)
++}
++
++fn creusot_header_matches(
++    root: &Path,
++    coma: &str,
++    expected_file: &Path,
++    contract: &Contract,
++) -> bool {
+     let Some(header) = coma
+         .lines()
+         .next()
+@@ -1029,10 +1283,7 @@
+     } else {
+         root.join(source)
+     };
+-    let (Ok(source), Ok(expected)) = (
+-        source.canonicalize(),
+-        root.join(&contract.file).canonicalize(),
+-    ) else {
++    let (Ok(source), Ok(expected)) = (source.canonicalize(), expected_file.canonicalize()) else {
+         return false;
+     };
+     source == expected
+@@ -1086,7 +1337,9 @@
+         }
+     }
+     fn output(status: &str, outcome: &str) -> String {
+-        format!("Checking harness demo::check_f...\nRESULTS:\nCheck 1: f.pointer.1\n - Status: {status}\n - Description: \"pointer check\"\n - Location: src/lib.rs:1:2 in function f\nVERIFICATION:- {outcome}\n")
++        format!(
++            "Checking harness demo::check_f...\nRESULTS:\nCheck 1: f.pointer.1\n - Status: {status}\n - Description: \"pointer check\"\n - Location: src/lib.rs:1:2 in function f\nVERIFICATION:- {outcome}\n"
++        )
+     }
+     fn empty_project_args() -> ProjectArgs {
+         ProjectArgs {
+@@ -1141,13 +1394,24 @@
+         )
+         .unwrap();
+         for (name, extra) in [
+-            ("demo", "[dependencies]\nrenamed={package='optional',path='../optional',optional=true}\n[features]\nextra=['dep:renamed']\n[target.'cfg(windows)'.dependencies]\nplatform={path='../platform'}\n"),
+-            ("sibling", "[dependencies]\ndemo={path='../demo',features=['extra']}\n"),
+-            ("optional", ""), ("platform", "")
++            (
++                "demo",
++                "[dependencies]\nrenamed={package='optional',path='../optional',optional=true}\n[features]\nextra=['dep:renamed']\n[target.'cfg(windows)'.dependencies]\nplatform={path='../platform'}\n",
++            ),
++            (
++                "sibling",
++                "[dependencies]\ndemo={path='../demo',features=['extra']}\n",
++            ),
++            ("optional", ""),
++            ("platform", ""),
+         ] {
+             fs::create_dir_all(root.join(name).join("src")).unwrap();
+             fs::write(root.join(name).join("src/lib.rs"), "pub fn f() {}\n").unwrap();
+-            fs::write(root.join(name).join("Cargo.toml"), format!("[package]\nname='{name}'\nversion='1.0.0'\nedition='2021'\n{extra}")).unwrap();
++            fs::write(
++                root.join(name).join("Cargo.toml"),
++                format!("[package]\nname='{name}'\nversion='1.0.0'\nedition='2021'\n{extra}"),
++            )
++            .unwrap();
+         }
+         let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
+         let metadata: Value = serde_json::from_str(
+@@ -1222,15 +1486,17 @@
+                 expected
+             );
+         }
+-        assert!(metadata["resolve"]["nodes"]
+-            .as_array()
+-            .unwrap()
+-            .iter()
+-            .any(|n| n["features"]
++        assert!(
++            metadata["resolve"]["nodes"]
+                 .as_array()
+                 .unwrap()
+                 .iter()
+-                .any(|f| f == "extra")));
++                .any(|n| n["features"]
++                    .as_array()
++                    .unwrap()
++                    .iter()
++                    .any(|f| f == "extra"))
++        );
+     }
+     #[cfg(unix)]
+     #[test]
+@@ -1331,10 +1597,12 @@
+         );
+         let mut other = c;
+         other.harness = "demo::unexecuted".into();
+-        assert!(kani_results(&output("SUCCESS", "SUCCESSFUL"), &[other])
+-            .unwrap()
+-            .1
+-            .is_empty());
++        assert!(
++            kani_results(&output("SUCCESS", "SUCCESSFUL"), &[other])
++                .unwrap()
++                .1
++                .is_empty()
++        );
+     }
+     #[test]
+     fn accepts_crate_relative_harness_without_suffix_guessing() {
+@@ -1349,20 +1617,24 @@
+             "Checking harness other::check_f...",
+         );
+         assert!(kani_results(&nested, &[contract()]).unwrap().1.is_empty());
+-        assert!(kani_results(&output, &[contract(), contract()])
+-            .unwrap()
+-            .1
+-            .is_empty());
++        assert!(
++            kani_results(&output, &[contract(), contract()])
++                .unwrap()
++                .1
++                .is_empty()
++        );
+     }
+     #[test]
+     fn rejects_missing_unknown_and_failed_results() {
+         assert!(kani_results("VERIFICATION:- SUCCESSFUL", &[contract()]).is_err());
+         assert!(kani_results(&output("NEW_STATUS", "SUCCESSFUL"), &[contract()]).is_err());
+         for status in ["FAILURE", "UNDETERMINED"] {
+-            assert!(kani_results(&output(status, "SUCCESSFUL"), &[contract()])
+-                .unwrap()
+-                .1
+-                .is_empty());
++            assert!(
++                kani_results(&output(status, "SUCCESSFUL"), &[contract()])
++                    .unwrap()
++                    .1
++                    .is_empty()
++            );
+         }
+     }
+     #[test]
+@@ -1485,9 +1757,88 @@
+             1
+         );
+         fs::write(&session, r#"{"proofs":{"M":{"vc_finish":{}}}}"#).unwrap();
+-        assert!(creusot_results(d.path(), &BTreeMap::new(), &[c])
+-            .unwrap()
+-            .1
+-            .is_empty());
++        assert!(
++            creusot_results(d.path(), &BTreeMap::new(), &[c])
++                .unwrap()
++                .1
++                .is_empty()
++        );
++    }
++}
++
++#[cfg(test)]
++mod unicode_receipt_tests {
++    use super::*;
++
++    fn tool() -> crate::config::Tool {
++        toml::from_str("name='creusot'\nversion='0.14.0'\ntarget='annotated'").unwrap()
++    }
++
++    #[test]
++    fn only_pinned_unicode_import_command_is_accepted() {
++        let command = ["python3.11".into(), "scripts/import-proof-run.py".into()];
++        assert!(unicode_receipt_runner("unicode-ident", "1.0.27", &tool(), &command).unwrap());
++        assert!(unicode_receipt_runner("unicode-ident", "1.0.26", &tool(), &command).is_err());
++        let extra = [command[0].clone(), command[1].clone(), "--force".into()];
++        assert!(unicode_receipt_runner("unicode-ident", "1.0.27", &tool(), &extra).is_err());
+     }
++
++    #[test]
++    #[ignore = "requires a materialized publication crate and independently reaudited archive"]
++    fn actual_archive_mapping_and_corruption_rejection() {
++        let root = PathBuf::from(std::env::var_os("UNICODE_TEST_ROOT").unwrap());
++        let project = root.join("unicode-ident/1.0.27/creusot/publication/crate");
++        let imported = project.join(".work/imported-creusot");
++        let mut captured = Project::load(&ProjectArgs {
++            manifest_path: Some(project.join("Cargo.toml")),
++            ..ProjectArgs::default()
++        })
++        .unwrap();
++        captured.cfg.insert("creusot".into());
++        let discovered = scan::discover_for_tool(&captured, &tool()).unwrap();
++        let contracts = mapped_contracts(&discovered, &root, &captured.lib_name, false).unwrap();
++        let (results, verified) =
++            unicode_receipt_results(&root, &project, &imported, &contracts).unwrap();
++        assert_eq!(verified.len(), 2);
++        assert_eq!(results.len(), 16);
++        assert!(results.iter().all(|r| r["kind"] == "pass"));
++        for (api, verified) in UNICODE_APIS.iter().zip(verified) {
++            assert_eq!(verified.api_paths, [format!("unicode_ident::{api}")]);
++            assert!(
++                results
++                    .iter()
++                    .any(|r| r["ruleId"] == format!("Coma/vc_{api}"))
++            );
++        }
++
++        let mut bad = contracts.clone();
++        bad[0].harness = "unicode_ident::another_api".into();
++        assert!(unicode_receipt_results(&root, &project, &imported, &bad).is_err());
++        let mut bad = contracts.clone();
++        bad[0].first_line = 0;
++        bad[0].last_line = 1;
++        assert!(unicode_receipt_results(&root, &project, &imported, &bad).is_err());
++
++        // Corrupt copies in a temporary directory and leave the audited source untouched.
++        let fixture = tempfile::tempdir_in(&root).unwrap();
++        let fixture = fixture.path();
++        for file in [
++            "manifest.json",
++            "staged-input/src/lib.rs",
++            "verif/unicode_ident_rlib/is_xid_start.coma",
++            "verif/unicode_ident_rlib/is_xid_start/proof.json",
++            "verif/unicode_ident_rlib/is_xid_start/why3session.xml",
++        ] {
++            let out = fixture.join(file);
++            fs::create_dir_all(out.parent().unwrap()).unwrap();
++            fs::copy(imported.join(file), out).unwrap();
++        }
++        let leaf = fixture.join("verif/unicode_ident_rlib/is_xid_start/proof.json");
++        fs::remove_file(&leaf).unwrap();
++        assert!(unicode_receipt_results(&root, &project, fixture, &contracts).is_err());
++        fs::write(&leaf, r#"{"proofs":{"Coma":{}}}"#).unwrap();
++        assert!(unicode_receipt_results(&root, &project, fixture, &contracts).is_err());
++        fs::write(fixture.join("staged-input/src/lib.rs"), "altered").unwrap();
++        assert!(unicode_receipt_results(&root, &project, fixture, &contracts).is_err());
++    }
+ }
+--- a/cli/src/scan.rs
++++ b/cli/src/scan.rs
+@@ -1,6 +1,6 @@
+ //! Source-only discovery. Never treats the presence of a harness as a successful run.
+ use crate::config::{CreusotTarget, Project, Tool};
+-use anyhow::{bail, ensure, Context, Result};
++use anyhow::{Context, Result, bail, ensure};
+ use quote::ToTokens;
+ use std::{
+     collections::{BTreeMap, BTreeSet},
+@@ -8,7 +8,7 @@
+     path::{Path, PathBuf},
+ };
+ use syn::{
+-    parse::Parser, punctuated::Punctuated, spanned::Spanned, Attribute, Item, Meta, Token, UseTree,
++    Attribute, Item, Meta, Token, UseTree, parse::Parser, punctuated::Punctuated, spanned::Spanned,
+ };
+ 
+ #[derive(Clone, Debug)]
+@@ -900,13 +900,21 @@
+             parsed.items.retain(|i| !matches!(i, Item::Use(u) if u.attrs.iter().any(|a| a.path().is_ident("prelude_import"))));
+             syn::visit_mut::VisitMut::visit_file_mut(&mut Normalize, &mut parsed);
+         }
+-        self.items(&parsed.items, &file, &module_dir, module, public)
++        self.items(
++            &parsed.items,
++            &file,
++            &module_dir,
++            file.parent().unwrap(),
++            module,
++            public,
++        )
+     }
+     fn items(
+         &mut self,
+         items: &[Item],
+         file: &Path,
+         module_dir: &Path,
++        explicit_path_dir: &Path,
+         module: &[String],
+         public: bool,
+     ) -> Result<()> {
+@@ -937,13 +945,8 @@
+                     child.push(m.ident.to_string());
+                     let pub_child = public && matches!(m.vis, syn::Visibility::Public(_));
+                     if let Some((_, items)) = &m.content {
+-                        self.items(
+-                            items,
+-                            file,
+-                            &module_dir.join(m.ident.to_string()),
+-                            &child,
+-                            pub_child,
+-                        )?;
++                        let directory = module_dir.join(m.ident.to_string());
++                        self.items(items, file, &directory, &directory, &child, pub_child)?;
+                     } else {
+                         let explicit = ms.iter().find_map(|m| match m {
+                             Meta::NameValue(v) if v.path.is_ident("path") => match &v.value {
+@@ -956,16 +959,12 @@
+                             _ => None,
+                         });
+                         let path = if let Some(path) = explicit {
+-                            module_dir.join(path)
++                            explicit_path_dir.join(path)
+                         } else {
+                             let a = module_dir.join(format!("{}.rs", m.ident));
+                             let b = module_dir.join(m.ident.to_string()).join("mod.rs");
+                             ensure!(!(a.exists() && b.exists()), "Ambiguous module {}", m.ident);
+-                            if a.exists() {
+-                                a
+-                            } else {
+-                                b
+-                            }
++                            if a.exists() { a } else { b }
+                         };
+                         self.file(&path, &child, pub_child)?;
+                     }
+@@ -1476,7 +1475,9 @@
+             let ty = case["source"].as_str().unwrap();
+             let generic = case["generics"].as_str().unwrap_or("");
+             let imports = case["imports"].as_str().unwrap_or("");
+-            let source = format!("{imports} pub trait T {{ fn m(); }} impl{generic} T for {ty} {{ #[requires(true)] fn m() {{}} }}");
++            let source = format!(
++                "{imports} pub trait T {{ fn m(); }} impl{generic} T for {ty} {{ #[requires(true)] fn m() {{}} }}"
++            );
+             let contracts = creusot_contracts(&source, CreusotTarget::Annotated);
+             assert_eq!(
+                 contracts[0].api_paths,
+@@ -1508,22 +1509,27 @@
+             "trait Private { fn m(); } impl Private for u8 { #[requires(true)] fn m() {} }",
+         );
+         p.cfg = BTreeSet::from(["creusot".into()]);
+-        assert!(discover_for_tool(
+-            &p,
+-            &Tool {
+-                name: "creusot".into(),
+-                version: "test".into(),
+-                target: Some(CreusotTarget::Annotated),
+-                ..Tool::default()
+-            }
+-        )
+-        .unwrap_err()
+-        .to_string()
+-        .contains("No eligible"));
++        assert!(
++            discover_for_tool(
++                &p,
++                &Tool {
++                    name: "creusot".into(),
++                    version: "test".into(),
++                    target: Some(CreusotTarget::Annotated),
++                    ..Tool::default()
++                }
++            )
++            .unwrap_err()
++            .to_string()
++            .contains("No eligible")
++        );
+     }
+     #[test]
+     fn nested_local_types_use_public_reexports() {
+-        let c = creusot_contracts("mod hidden { pub struct S; pub trait T { fn m(); } impl T for Vec<S> { #[requires(true)] fn m() {} } } pub use hidden::{S as Alias, T};", CreusotTarget::Annotated);
++        let c = creusot_contracts(
++            "mod hidden { pub struct S; pub trait T { fn m(); } impl T for Vec<S> { #[requires(true)] fn m() {} } } pub use hidden::{S as Alias, T};",
++            CreusotTarget::Annotated,
++        );
+         assert_eq!(
+             c[0].api_paths,
+             ["<alloc::vec::Vec<demo::Alias> as demo::T>::m"]
+@@ -1531,7 +1537,9 @@
+     }
+     #[test]
+     fn self_qualified_targets_keep_impl_identity() {
+-        let (_d, p) = project("mod inner { pub struct S; pub trait T { fn m(); } impl T for S { fn m() {} #[kani::proof_for_contract(Self::m)] fn check() {} } } pub use inner::{S, T};");
++        let (_d, p) = project(
++            "mod inner { pub struct S; pub trait T { fn m(); } impl T for S { fn m() {} #[kani::proof_for_contract(Self::m)] fn check() {} } } pub use inner::{S, T};",
++        );
+         assert_eq!(
+             discover(&p).unwrap()[0].api_paths,
+             ["<demo::S as demo::T>::m"]
+@@ -1547,7 +1555,9 @@
+     }
+     #[test]
+     fn extracts_cfg_attrs_conditions_aliases_and_lines() {
+-        let (_d, p) = project("\n#[cfg_attr(kani, kani::requires(x > 0))]\n#[kani::requires(x < 10)]\npub fn f(x: u8) {}\n#[cfg(kani)]\nmod verification {\nuse super::f as target;\n#[kani::proof_for_contract(target)]\nfn check() {}\n}\n");
++        let (_d, p) = project(
++            "\n#[cfg_attr(kani, kani::requires(x > 0))]\n#[kani::requires(x < 10)]\npub fn f(x: u8) {}\n#[cfg(kani)]\nmod verification {\nuse super::f as target;\n#[kani::proof_for_contract(target)]\nfn check() {}\n}\n",
++        );
+         let c = discover(&p).unwrap();
+         assert_eq!(c.len(), 1);
+         assert_eq!(c[0].api_paths, ["f"]);
+@@ -1557,7 +1567,9 @@
+     }
+     #[test]
+     fn documentation_cfg_is_inactive_unless_selected() {
+-        let (_d, mut p) = project("#![cfg_attr(docsrs, feature(doc_cfg))]\n#[cfg_attr(docsrs, doc(cfg(feature = \"std\")))]\npub fn normal() {}\n#[cfg(docsrs)] pub fn docs_only() {}\n#[cfg(doc)] pub fn rustdoc_only() {}\n");
++        let (_d, mut p) = project(
++            "#![cfg_attr(docsrs, feature(doc_cfg))]\n#[cfg_attr(docsrs, doc(cfg(feature = \"std\")))]\npub fn normal() {}\n#[cfg(docsrs)] pub fn docs_only() {}\n#[cfg(doc)] pub fn rustdoc_only() {}\n",
++        );
+         let paths = |p: &Project| {
+             public_contracts(p, false, CreusotTarget::All)
+                 .unwrap()
+@@ -1575,38 +1587,51 @@
+     }
+     #[test]
+     fn rejects_multiple_harnesses() {
+-        let (_d, p) = project("pub fn f() {} #[kani::proof_for_contract(f)] fn a() {} #[kani::proof_for_contract(f)] fn b() {}");
++        let (_d, p) = project(
++            "pub fn f() {} #[kani::proof_for_contract(f)] fn a() {} #[kani::proof_for_contract(f)] fn b() {}",
++        );
+         assert!(discover(&p).unwrap_err().to_string().contains("Multiple"));
+     }
+     #[test]
+     fn method_reexport_and_true() {
+-        let (_d, p) = project("mod inner { pub struct S; impl S { pub fn f() {} } #[kani::proof_for_contract(S::f)] fn check() {} } pub use inner::S;");
++        let (_d, p) = project(
++            "mod inner { pub struct S; impl S { pub fn f() {} } #[kani::proof_for_contract(S::f)] fn check() {} } pub use inner::S;",
++        );
+         let c = discover(&p).unwrap();
+         assert!(c[0].api_paths.contains(&"S::f".into()));
+         assert_eq!(c[0].precondition, "true");
+     }
+     #[test]
+     fn trait_impl_qualified_target_and_public_reexports() {
+-        let (_d, p) = project("mod hidden { pub struct S; pub trait T { fn m(&self); } impl T for S { #[kani::requires(true)] fn m(&self) {} } #[kani::proof_for_contract(<S as T>::m)] fn check() {} } pub use hidden::{S as Alias, T as PublicTrait};");
++        let (_d, p) = project(
++            "mod hidden { pub struct S; pub trait T { fn m(&self); } impl T for S { #[kani::requires(true)] fn m(&self) {} } #[kani::proof_for_contract(<S as T>::m)] fn check() {} } pub use hidden::{S as Alias, T as PublicTrait};",
++        );
+         let c = discover(&p).unwrap();
+-        assert!(c[0]
+-            .api_paths
+-            .contains(&"<demo::Alias as demo::PublicTrait>::m".into()));
++        assert!(
++            c[0].api_paths
++                .contains(&"<demo::Alias as demo::PublicTrait>::m".into())
++        );
+         assert_eq!(c[0].api_paths, ["<demo::Alias as demo::PublicTrait>::m"]);
+     }
+     #[test]
+     fn same_named_trait_methods_are_distinct() {
+-        let (_d, p) = project("pub struct S; pub trait A { fn m(&self); } pub trait B { fn m(&self); } impl A for S { fn m(&self) {} } impl B for S { fn m(&self) {} } #[kani::proof_for_contract(<S as A>::m)] fn a() {} #[kani::proof_for_contract(<S as B>::m)] fn b() {}");
++        let (_d, p) = project(
++            "pub struct S; pub trait A { fn m(&self); } pub trait B { fn m(&self); } impl A for S { fn m(&self) {} } impl B for S { fn m(&self) {} } #[kani::proof_for_contract(<S as A>::m)] fn a() {} #[kani::proof_for_contract(<S as B>::m)] fn b() {}",
++        );
+         let c = discover(&p).unwrap();
+         assert_eq!(c.len(), 2);
+         assert_eq!(c[0].api_paths, ["<demo::S as demo::A>::m"]);
+         assert_eq!(c[1].api_paths, ["<demo::S as demo::B>::m"]);
+-        let (_d, p) = project("pub struct S; pub trait A { fn m(&self); } pub trait B { fn m(&self); } impl A for S { fn m(&self) {} } impl B for S { fn m(&self) {} } #[kani::proof_for_contract(S::m)] fn check() {}");
++        let (_d, p) = project(
++            "pub struct S; pub trait A { fn m(&self); } pub trait B { fn m(&self); } impl A for S { fn m(&self) {} } impl B for S { fn m(&self) {} } #[kani::proof_for_contract(S::m)] fn check() {}",
++        );
+         assert!(discover(&p).unwrap_err().to_string().contains("Ambiguous"));
+     }
+     #[test]
+     fn ignores_disabled_module_and_ordinary_proof() {
+-        let (_d, p) = project("#[cfg(feature=\"other\")] mod missing; pub fn f() {} #[kani::proof] fn ordinary() {} #[kani::proof_for_contract(f)] fn check() {}");
++        let (_d, p) = project(
++            "#[cfg(feature=\"other\")] mod missing; pub fn f() {} #[kani::proof] fn ordinary() {} #[kani::proof_for_contract(f)] fn check() {}",
++        );
+         assert_eq!(discover(&p).unwrap().len(), 1);
+     }
+     #[test]
+@@ -1760,7 +1785,10 @@
+     }
+     #[test]
+     fn creusot_trait_impl_method() {
+-        let c = creusot_contracts("pub struct S; pub trait T { fn m(&self); } impl T for S { #[requires(true)] fn m(&self) {} }", CreusotTarget::Annotated);
++        let c = creusot_contracts(
++            "pub struct S; pub trait T { fn m(&self); } impl T for S { #[requires(true)] fn m(&self) {} }",
++            CreusotTarget::Annotated,
++        );
+         assert_eq!(c[0].api_paths, ["<demo::S as demo::T>::m"]);
+     }
+ 
+@@ -1854,7 +1882,10 @@
+ 
+     #[test]
+     fn standard_trait_catalog_aliases_are_explicit_and_limited() {
+-        let c = creusot_contracts("use core::default::Default; pub struct S; impl Default for S { #[ensures(true)] fn default() -> Self { S } }", CreusotTarget::Annotated);
++        let c = creusot_contracts(
++            "use core::default::Default; pub struct S; impl Default for S { #[ensures(true)] fn default() -> Self { S } }",
++            CreusotTarget::Annotated,
++        );
+         assert_eq!(
+             c[0].api_paths,
+             [

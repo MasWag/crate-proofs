@@ -1,0 +1,115 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "d4acecd9a308eed33aab881239aa8ac422e404fdce8bcb6a1881c95c8fa4916d",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Classification",
+        "name": "UnicodeIdentVerification.is_xid_start_codepoint_spec",
+        "precondition": "ch.val < 1114112",
+        "scope": "adapted numeric core; result equals Unicode 18.0.0 XID_Start"
+      },
+      {
+        "module": "Proofs.Classification",
+        "name": "UnicodeIdentVerification.is_xid_continue_codepoint_spec",
+        "precondition": "ch.val < 1114112",
+        "scope": "adapted numeric core; result equals Unicode 18.0.0 XID_Continue"
+      },
+      {
+        "module": "Proofs.Version",
+        "name": "UnicodeIdentVerification.unicode_version",
+        "precondition": "true",
+        "scope": "unchanged release public constant"
+      },
+      {
+        "module": "Proofs.Lookup",
+        "name": "UnicodeIdentModel.start_lookup",
+        "precondition": "ch.val < 1114112",
+        "scope": "generated adapted XID_Start control flow, arithmetic, and bounds"
+      },
+      {
+        "module": "Proofs.Lookup",
+        "name": "UnicodeIdentModel.continue_lookup",
+        "precondition": "ch.val < 1114112",
+        "scope": "generated adapted XID_Continue control flow, arithmetic, and bounds"
+      },
+      {
+        "module": "Proofs.TableCertificate",
+        "name": "UnicodeIdentCertificate.xidStart_eq_spec",
+        "precondition": "n < 1114112",
+        "scope": "compressed bitmap agreement with independent XID_Start ranges"
+      },
+      {
+        "module": "Proofs.TableCertificate",
+        "name": "UnicodeIdentCertificate.xidContinue_eq_spec",
+        "precondition": "n < 1114112",
+        "scope": "compressed bitmap agreement with independent XID_Continue ranges"
+      },
+      {
+        "module": "Proofs.UnicodeIdentSpec",
+        "name": "UnicodeIdentSpec.xidStart_iff_member",
+        "precondition": "true",
+        "scope": "range evaluator semantics for XID_Start"
+      },
+      {
+        "module": "Proofs.UnicodeIdentSpec",
+        "name": "UnicodeIdentSpec.xidContinue_iff_member",
+        "precondition": "true",
+        "scope": "range evaluator semantics for XID_Continue"
+      },
+      {
+        "module": "Proofs.ArrayBridge",
+        "name": "UnicodeIdentModel.start_chunk_bound",
+        "precondition": "i < 511",
+        "scope": "chunk byte bound for XID_Start"
+      },
+      {
+        "module": "Proofs.ArrayBridge",
+        "name": "UnicodeIdentModel.continue_chunk_bound",
+        "precondition": "i < 1793",
+        "scope": "chunk byte bound for XID_Continue"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "145689ceb9e81408b1d7c15e511e4fdc087ae4fa01c2e1b64c4ce5b057c04fe9"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "145689ceb9e81408b1d7c15e511e4fdc087ae4fa01c2e1b64c4ce5b057c04fe9"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "41d6d2772a83ae3e16fa53dc741e1ed69995d8b78c4ec1104b72978c6e96542f"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "665111ddc40bffb9e2de9c521fa5d95cd6b1b13a91d32e91ebe06f28edda2931"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}
