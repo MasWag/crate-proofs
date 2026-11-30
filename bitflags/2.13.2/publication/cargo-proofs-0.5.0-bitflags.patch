@@ -1,0 +1,684 @@
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -44,6 +44,43 @@
+         value["translation_manifest"] = json!(path);
+     }
+     Ok(value)
++}
++
++// Seed only pinned dependencies in the detached worktree. Local theorem
++// artifacts are always built there by Lake.
++pub fn bitflags_dependency_cache(project: &Project, tool: &Tool) -> Result<()> {
++    let Some(cache) = std::env::var_os("BITFLAGS_LEAN_PACKAGE_CACHE") else {
++        return Ok(());
++    };
++    ensure!(
++        project.name == "bitflags" && project.version == "2.13.2"
++            && tool.is_aeneas() && tool.expand_api
++            && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a",
++        "The optional package cache is only for the bitflags publication profile"
++    );
++    let dir = directory(project, tool)?;
++    let manifest: Value = serde_json::from_slice(&fs::read(dir.join("lake-manifest.json"))?)?;
++    let packages = manifest["packages"].as_array().context("Missing Lake packages")?;
++    let destination = dir.join(".lake/packages");
++    fs::create_dir_all(&destination)?;
++    for package in packages {
++        let name = package["name"].as_str().filter(|s| lean_name(s)).context("Invalid package name")?;
++        let rev = package["rev"].as_str().context("Missing package revision")?;
++        let url = package["url"].as_str().context("Missing package Git URL")?;
++        let source = PathBuf::from(&cache).join(name).canonicalize()?;
++        ensure!(
++            package["type"] == "git"
++                && crate::git::run(&source, &["rev-parse", "HEAD"])? == rev
++                && crate::git::run(&source, &["remote", "get-url", "origin"])? == url
++                && crate::git::run(&source, &["status", "--porcelain", "--untracked-files=no"])?.is_empty(),
++            "Cached Lake dependency {name} differs from its pinned source"
++        );
++        #[cfg(unix)]
++        std::os::unix::fs::symlink(&source, destination.join(name))?;
++        #[cfg(not(unix))]
++        anyhow::bail!("The optional bitflags package cache needs symlink support");
++    }
++    Ok(())
+ }
+ 
+ pub fn require_clean_build(dir: &Path) -> Result<()> {
+@@ -538,6 +575,13 @@
+         .collect())
+ }
+ 
++fn mapped_api(project: &Project, api: &str) -> String {
++    match api.strip_prefix("<example_generated::") {
++        Some(rest) if project.lib_name == "bitflags" && project.version == "2.13.2" => format!("<bitflags::example_generated::{rest}"),
++        _ => api.to_owned(),
++    }
++}
++
+ pub fn discover(project: &Project, tool: &Tool) -> Result<Vec<scan::Contract>> {
+     validate(tool)?;
+     ensure!(
+@@ -553,7 +597,7 @@
+         .map(|proof| {
+             let found: Vec<_> = public
+                 .iter()
+-                .filter(|c| c.api_paths.contains(&proof.api))
++                .filter(|c| c.api_paths.contains(&mapped_api(project, &proof.api)))
+                 .collect();
+             ensure!(
+                 found.len() == 1,
+@@ -607,7 +651,60 @@
+         .collect()
+ }
+ 
++fn proof_batches(tool: &Tool) -> Vec<Tool> {
++    // Manifest discovery starts from the declared module closure. Explicit
++    // mappings, in contrast, can be checked in independent environments.
++    if !tool.proof_modules.is_empty() || tool.proofs.is_empty() {
++        return vec![batch(tool, tool.proofs.clone())];
++    }
++    let mut groups = std::collections::BTreeMap::<&str, Vec<Proof>>::new();
++    for proof in &tool.proofs {
++        groups.entry(&proof.module).or_default().push(proof.clone());
++    }
++    groups
++        .into_values()
++        .map(|proofs| batch(tool, proofs))
++        .collect()
++}
++
++fn isolated_sources(mut programs: Vec<String>) -> String {
++    if programs.len() == 1 {
++        return programs.pop().unwrap();
++    }
++    let programs = programs
++        .iter()
++        .map(|program| serde_json::to_string(program).expect("serialize Lean source"))
++        .collect::<Vec<_>>()
++        .join(",\n    ");
++    // The recorder and the public replay both use lake env lean --stdin.
++    // Each child Lean process inherits that same pinned Lake environment.
++    format!(
++        r#"import Lean
++open Lean Elab Command
++run_cmd do
++  for program in #[
++    {programs}] do
++    let output ← liftIO <| IO.Process.output {{cmd := "lean", args := #["--stdin"]}} (some program)
++    liftIO <| IO.print output.stdout
++    liftIO <| IO.eprint output.stderr
++    unless output.exitCode == 0 do
++      throwError "Isolated Lean check failed"
++"#
++    )
++}
++fn batch(tool: &Tool, proofs: Vec<Proof>) -> Tool {
++    Tool {
++        proofs,
++        proof_modules: tool.proof_modules.clone(),
++        ..Tool::default()
++    }
++}
++
+ pub fn audit_source(tool: &Tool) -> String {
++    isolated_sources(proof_batches(tool).iter().map(single_audit_source).collect())
++}
++
++fn single_audit_source(tool: &Tool) -> String {
+     let mut source = String::from("import Lean\n");
+     for module in tool
+         .proofs
+@@ -877,7 +974,12 @@
+     } else {
+         None
+     };
+-    let mut source = probe_source(tool, &modules);
++    let batches = proof_batches(tool);
++    let mut programs: Vec<_> = batches
++        .iter()
++        .map(|batch| probe_source(batch, &modules))
++        .collect();
++    let source = isolated_sources(programs.clone());
+     let mut child = Command::new("lake")
+         .args(["env", "lean", "--stdin"])
+         .current_dir(&dir)
+@@ -977,7 +1079,7 @@
+         };
+         let found: Vec<_> = public
+             .iter()
+-            .filter(|c| c.api_paths.contains(&api))
++            .filter(|c| c.api_paths.contains(&mapped_api(project, &api)))
+             .collect();
+         if found.len() != 1 {
+             ensure!(
+@@ -1097,12 +1199,30 @@
+             .collect(),
+         ..Tool::default()
+     };
+-    source.push_str(
+-        audit_source(&replay)
+-            .split_once("open Lean Elab Command\n")
+-            .unwrap()
+-            .1,
+-    );
++    for (batch, program) in batches.iter().zip(&mut programs) {
++        let checked = Tool {
++            proofs: replay
++                .proofs
++                .iter()
++                .filter(|proof| {
++                    !batch.proof_modules.is_empty()
++                        || batch
++                            .proofs
++                            .iter()
++                            .any(|original| original.theorem == proof.theorem)
++                })
++                .cloned()
++                .collect(),
++            ..Tool::default()
++        };
++        program.push_str(
++            single_audit_source(&checked)
++                .split_once("open Lean Elab Command\n")
++                .unwrap()
++                .1,
++        );
++    }
++    let source = isolated_sources(programs);
+     Ok((selected, stdout, stderr, source))
+ }
+ 
+@@ -2182,7 +2302,8 @@
+         let manifest = std::env::var("PROOFS_TEST_MANIFEST").unwrap();
+         let project = Project::load(&crate::ProjectArgs {
+             manifest_path: Some(manifest.into()),
+-            proofs_config: Some("aeneas/profiles/default/proofs.toml".into()),
++            proofs_config: None,
++            features: vec!["example_generated".into()],
+             ..Default::default()
+         })
+         .unwrap();
+@@ -2325,31 +2446,28 @@
+ }
+ 
+ #[cfg(test)]
+-mod unpatched_project_integration {
++mod bitflags_publication_integration {
+     use super::*;
++
+     #[test]
+-    #[ignore = "requires an explicit unpatched Aeneas project"]
+-    fn discovers_unpatched_project_mappings() {
++    #[ignore = "requires the bitflags publication package and a completed standard Lake build"]
++    fn records_bitflags_macro_and_default_body_contracts() {
++        let package = PathBuf::from(std::env::var_os("BITFLAGS_TEST_PACKAGE").unwrap());
+         let project = Project::load(&crate::ProjectArgs {
+-            manifest_path: Some(std::env::var("PROOFS_TEST_MANIFEST").unwrap().into()),
+-            proofs_config: Some("aeneas/profiles/default/proofs.toml".into()),
++            manifest_path: Some(package.join("Cargo.toml")),
++            features: vec!["example_generated".into()],
+             ..Default::default()
+-        })
+-        .unwrap();
++        }).unwrap();
+         let config = project.config().unwrap();
+-        assert!(!config.tool.has_patches());
+-        let public = public_apis(&project, &config.tool).unwrap();
+-        if let Ok(path) = std::env::var("PROOFS_TEST_API_OUTPUT") {
+-            fs::write(
+-                path,
+-                serde_json::to_vec_pretty(&public.iter().map(|c| &c.api_paths).collect::<Vec<_>>())
+-                    .unwrap(),
+-            )
+-            .unwrap();
+-        }
+-        assert_eq!(
+-            discover(&project, &config.tool).unwrap().len(),
+-            config.tool.proofs.len()
+-        );
+-    }
+-}
++        let discovered = discover(&project, &config.tool).unwrap();
++        assert_eq!(discovered.len(), 60);
++        let (contracts, _, _, _) = extract(&project, &config.tool, &package.canonicalize().unwrap()).unwrap();
++        assert_eq!(contracts.len(), 60);
++        assert_eq!(contracts.iter().filter(|entry| entry.precondition != "true").count(), 21);
++        assert!(contracts.iter().any(|entry| entry.api_paths.contains(&"bitflags::Flags::union".into())));
++        assert!(contracts.iter().any(|entry| entry.api_paths.contains(&"<bitflags::example_generated::Flags as BitAnd>::bitand".into())));
++        let mut bad = config.tool;
++        bad.proofs[0].api = "example_generated::Flags::not_a_bitflags_method".into();
++        assert!(discover(&project, &bad).is_err());
++    }
++}
+--- /dev/null
++++ b/cli/src/bitflags_import.rs
+@@ -0,0 +1,137 @@
++//! Bind the pinned audited bitflags adaptation to its reviewed release API map.
++use crate::record::{proved, Contract};
++use anyhow::{ensure, Context, Result};
++use serde::Deserialize;
++use serde_json::{json, Value};
++use sha2::{Digest, Sha256};
++use std::{collections::BTreeSet, fs, path::Path};
++
++pub const MANIFEST_SHA: &str = "8da66e5d70dccf9fa8e963fc1a59b2ca5def890182ad708390dfde3c706ab03c";
++const API_MAP_SHA: &str = "dcb568ef03c137d0894a384cfe713353f5d03526677ca0583a690499b2f05549";
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Mapping {
++    apis: Vec<String>,
++    target: String,
++    root: String,
++    refinement: Option<String>,
++    precondition: String,
++    file: String,
++    first_line: usize,
++    last_line: usize,
++    signature: String,
++    ensures: Vec<String>,
++    requires: Vec<String>,
++}
++
++fn digest(bytes: &[u8]) -> String {
++    format!("{:x}", Sha256::digest(bytes))
++}
++
++pub fn results(root: &Path, package: &Path, run: &Path) -> Result<(Vec<Value>, Vec<Contract>, String)> {
++    let manifest_bytes = fs::read(run.join("manifest.json"))?;
++    ensure!(digest(&manifest_bytes) == MANIFEST_SHA, "Unexpected bitflags archive manifest");
++    let manifest: Value = serde_json::from_slice(&manifest_bytes)?;
++    let original = manifest["workspace"].as_str().context("Missing original proof workspace")?;
++    let archive_targets = manifest["targets"].as_object().context("Missing original targets")?;
++    let map = fs::read(package.join("api-map.json"))?;
++    ensure!(digest(&map) == API_MAP_SHA, "Unexpected bitflags release API map");
++    let map: Vec<Mapping> = serde_json::from_slice(&map)?;
++    ensure!(map.len() == 33 && archive_targets.len() == 100, "Bitflags API or target count changed");
++    let mut seen = BTreeSet::new();
++    let mut results = Vec::new();
++    let mut contracts = Vec::new();
++    for mapping in map {
++        ensure!(
++            !mapping.apis.is_empty() && mapping.apis.iter().all(|api| seen.insert(api.clone())),
++            "Missing or duplicate release API mapping"
++        );
++        let src = package.join(&mapping.file);
++        let source = fs::read(&src)?;
++        ensure!(
++            source == fs::read(run.join("staged-input").join(&mapping.file))?,
++            "Adapted source differs from the compiled source"
++        );
++        let source_text = std::str::from_utf8(&source)?;
++        let anchored = source_text.lines().nth(mapping.first_line - 1).context("Invalid source line")?;
++        ensure!(anchored.trim_start().starts_with(&mapping.signature), "Adapted declaration changed");
++        let file = src.strip_prefix(root)?.to_string_lossy().replace('\\', "/");
++        let harness = format!("bitflags_creusot::{}", mapping.target);
++        let targets = [(mapping.target.as_str(), mapping.root.as_str())]
++            .into_iter().chain(mapping.refinement.as_deref().map(|refinement| (refinement, "refines")));
++        for (name, primary) in targets {
++            let target = archive_targets.get(name).context("Missing archived proof target")?;
++            let base = run.join("verif/bitflags_creusot_rlib").join(name);
++            let coma = fs::read_to_string(base.with_extension("coma"))?;
++            let prefix = format!("(* #\"{original}/{}\" {} ", mapping.file, mapping.first_line);
++            ensure!(coma.starts_with(&prefix), "Original proof span differs for {name}");
++            let proof_file = base.join("proof.json");
++            let proof = fs::read(&proof_file)?;
++            ensure!(
++                target["closed"] == true
++                    && target["coma_sha256"] == digest(coma.as_bytes())
++                    && target["proof_json_sha256"] == digest(&proof),
++                "Bitflags target bytes differ: {name}"
++            );
++            let proof: Value = serde_json::from_slice(&proof)?;
++            let trees = proof["proofs"]["Coma"].as_object().context("Missing original proof trees")?;
++            ensure!(
++                trees.contains_key(primary)
++                    && json!(trees.keys().collect::<Vec<_>>()) == target["valid_roots"]
++                    && trees.values().all(proved),
++                "Primary or supporting roots are unproved: {name}"
++            );
++            let proof_file = proof_file.strip_prefix(root)?.to_string_lossy().replace('\\', "/");
++            for (goal, tree) in trees {
++                results.push(json!({
++                    "ruleId": format!("Coma/{goal}"), "kind": "pass", "level": "none",
++                    "message": {"text": goal},
++                    "properties": {"harness": harness, "proof": tree, "proofFile": proof_file},
++                    "locations": [{"physicalLocation": {"artifactLocation": {"uri": file},
++                        "region": {"startLine": mapping.first_line, "endLine": mapping.last_line}}}]
++                }));
++            }
++        }
++        contracts.push(Contract {
++            api_paths: mapping.apis,
++            precondition: mapping.precondition,
++            formal: Some(json!({
++                "kind": "creusot", "version": 1,
++                "signature": mapping.signature, "requires": mapping.requires, "ensures": mapping.ensures,
++                "source": {"file": file, "first_line": mapping.first_line, "last_line": mapping.last_line}
++            })),
++            file,
++            first_line: mapping.first_line,
++            last_line: mapping.last_line,
++            harness,
++        });
++    }
++    let mut logs = String::new();
++    let install = std::env::var("CREUSOT_DATA_HOME").context("Missing original Creusot installation")?;
++    for name in ["compile.log", "proof-00.log", "proof-01.log", "proof-02.log"] {
++        let log = fs::read_to_string(run.join(name))?
++            .replace(original, ".")
++            .replace(&install, "<pinned-creusot>");
++        logs.push_str(&format!("\n--- Archived Creusot run run-l5c80sff, {name} ---\n{log}"));
++    }
++    Ok((results, contracts, logs))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    #[ignore = "requires a bitflags archive reaudited by the pinned importer"]
++    fn archived_adaptation_maps_only_reviewed_release_apis() {
++        let package = std::path::PathBuf::from(std::env::var_os("BITFLAGS_TEST_CREUSOT_PACKAGE").unwrap());
++        let run = package.join(".work/imported-creusot/run-l5c80sff");
++        let (proofs, contracts, logs) = results(&package, &package, &run).unwrap();
++        assert_eq!(contracts.len(), 33);
++        assert!(proofs.len() > contracts.len());
++        assert!(logs.contains("Archived Creusot run run-l5c80sff"));
++        assert!(contracts.iter().all(|x| !x.api_paths.iter().any(|api| api.contains("LawfulBits") || api.contains("next_core") || api.contains("rebuild"))));
++        assert_eq!(contracts.iter().filter(|x| x.precondition == "true").count(), 5);
++    }
++}
+--- a/cli/src/config.rs
++++ b/cli/src/config.rs
+@@ -78,6 +78,8 @@
+     /// Check explicitly mapped concrete root-type APIs with the Rust compiler.
+     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+     pub concrete_api: bool,
++    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
++    pub archived_bitflags: bool,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+     pub charon_patch: Option<PathBuf>,
+     /// Expand Rust macros for public API discovery using the selected native compiler.
+@@ -105,6 +107,21 @@
+     All,
+ }
+ impl Tool {
++    pub fn catalogue_name<'a>(&self, name: &'a str, version: &str) -> Result<&'a str> {
++        if !self.archived_bitflags {
++            return Ok(name);
++        }
++        ensure!(
++            name == "bitflags-creusot"
++                && version == "2.13.2"
++                && self.is_creusot()
++                && self.version == "0.14.0"
++                && self.target == Some(CreusotTarget::Annotated),
++            "The archived bitflags report is scoped to the adapted bitflags-creusot 2.13.2 workspace"
++        );
++        Ok("bitflags")
++    }
++
+     pub fn has_patches(&self) -> bool {
+         self.patch.is_some() || self.charon_patch.is_some()
+     }
+--- a/cli/src/main.rs
++++ b/cli/src/main.rs
+@@ -1,4 +1,5 @@
+ mod aeneas;
++mod bitflags_import;
+ mod api;
+ mod config;
+ mod draft;
+--- a/cli/src/publish.rs
++++ b/cli/src/publish.rs
+@@ -242,6 +242,7 @@
+     }
+     ensure!(saved.pending.is_none(), "An interrupted publication is saved. Run publish --resume before starting another publication");
+     let config = project.config()?;
++    let report_name = config.tool.catalogue_name(&project.name, &project.version)?;
+     let (run_dir, recorded) = record::load(&project, options.run.as_deref())?;
+     let contracts = &recorded.contracts;
+     let entry = &recorded.sarif["runs"][0];
+@@ -333,7 +334,7 @@
+             "Only the report author can publish revisions"
+         );
+         ensure!(
+-            report["crate"] == project.name && report["version"] == project.version,
++            report["crate"] == report_name && report["version"] == project.version,
+             "Report targets a different crate/version; publish a new report instead"
+         );
+         ensure!(
+@@ -355,7 +356,7 @@
+             bail!("Web revision conflict. Inspect publish --dry-run; use --force to publish local changes over the latest revision");
+         }
+     }
+-    let generated = json!({"crate":project.name,"version":project.version,"tool_version_id":tool,"evidence_url":format!("{}/tree/{}", source["repositoryUri"].as_str().unwrap(), source["revisionId"].as_str().unwrap()),"run_ids":[run_id],"claims":claims});
++    let generated = json!({"crate":report_name,"version":project.version,"tool_version_id":tool,"evidence_url":format!("{}/tree/{}", source["repositoryUri"].as_str().unwrap(), source["revisionId"].as_str().unwrap()),"run_ids":[run_id],"claims":claims});
+     // Unspecified editorial fields are preserved. Force changes only fields owned by this CLI/config.
+     let mut body = crate::draft::compose(&config, generated, &remote, &saved, selected)?;
+     crate::draft::resolve_finding_apis(&config, &mut body, |path| {
+@@ -368,7 +369,7 @@
+                 .map(str::to_owned)
+                 .context("Missing finding API binding");
+         }
+-        api.resolve(&project.name, &project.version, &[path.to_owned()])
++        api.resolve(report_name, &project.version, &[path.to_owned()])
+             .map(|(id, _)| id)
+     })?;
+     validate_dependencies(&api, &body, &entry["properties"]["proofs"])?;
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -74,7 +74,8 @@
+         "Tool configuration changed; run verification again"
+     );
+     ensure!(
+-        proof["crate"] == project.name && proof["version"] == project.version,
++        proof["crate"] == tool.catalogue_name(&project.name, &project.version)?
++            && proof["version"] == project.version,
+         "Recorded run targets a different crate/version"
+     );
+     if tool.is_aeneas() {
+@@ -124,15 +125,18 @@
+     )?)?)
+ }
+ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
++    let project = Project::load(args)?;
++    let config = project.config()?;
+     ensure!(
+-        args.features.is_empty()
+-            && !args.all_features
+-            && !args.no_default_features
++        (config.tool.is_aeneas() && config.tool.expand_api
++            || args.features.is_empty() && !args.all_features && !args.no_default_features)
+             && args.target.is_none(),
+         "Pass compilation flags after -- as part of the verifier command"
+     );
+-    let project = Project::load(args)?;
+-    let config = project.config()?;
++    let report_name = config.tool.catalogue_name(&project.name, &project.version)?;
++    let bitflags_receipt = config.tool.archived_bitflags;
++    ensure!(!bitflags_receipt || command == ["python3.11", "scripts/import-proof-run.py"],
++            "Use the checked bitflags archive importer");
+     if config.tool.is_aeneas() {
+         crate::aeneas::validate_command(&command)?;
+         ensure!(
+@@ -143,7 +147,7 @@
+             "Run lake build from [tool].lean_dir"
+         );
+         command = crate::aeneas::build_command(&config.tool);
+-    } else {
++    } else if !bitflags_receipt {
+         ensure!(
+             command.len() >= 2
+                 && command[0] == "cargo"
+@@ -167,6 +171,10 @@
+         .unwrap_or(workspace.clone())
+         .canonicalize()?;
+     let cwd = std::env::current_dir()?.canonicalize()?;
++    ensure!(
++        !bitflags_receipt || cwd == workspace,
++        "Run the proof import from its workspace"
++    );
+     let relative_cwd = cwd
+         .strip_prefix(&root)
+         .context("Run from within the source root")?;
+@@ -227,7 +235,7 @@
+     );
+     let mut selected = args.clone();
+     selected.manifest_path = Some(source.join(&relative_manifest));
+-    if !config.tool.is_aeneas() {
++    if !config.tool.is_aeneas() && !bitflags_receipt {
+         apply_cargo_flags(&mut selected, &command)?;
+     }
+     let prefix = format!("{}/", project.name);
+@@ -363,16 +371,17 @@
+     } else {
+         None
+     };
+-    let discovered = if config.tool.is_aeneas() {
++    let discovered = if config.tool.is_aeneas() || bitflags_receipt {
+         vec![]
+     } else {
+         scan::discover_for_tool(&captured, &config.tool)?
+     };
+     if config.tool.is_aeneas() {
+         crate::aeneas::require_clean_build(&source.join(relative_cwd))?;
++        crate::aeneas::bitflags_dependency_cache(&captured, &config.tool)?;
+     }
+     ensure!(
+-        config.tool.is_aeneas() || !discovered.is_empty(),
++        config.tool.is_aeneas() || bitflags_receipt || !discovered.is_empty(),
+         "No publishable contracts found"
+     );
+     let contracts: Vec<Contract> =
+@@ -410,6 +419,11 @@
+             .collect::<Result<_>>()?;
+     // Existing proof sessions may be useful inputs; only newly written proof files count as results.
+     let before = proof_files(&source)?;
++    let imported = source.join(relative_cwd).join(".work/imported-creusot");
++    ensure!(
++        !bitflags_receipt || !imported.try_exists()?,
++        "Expected a clean archive-import path"
++    );
+     let started = chrono::Utc::now();
+     println!("Recording run {rid} at {}", source_ref["commit"]);
+     let env: BTreeMap<String, String> = ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTDOCFLAGS"]
+@@ -462,6 +476,15 @@
+                 "Lake build failed; no Aeneas theorem was certified"
+             ))
+         }
++    } else if bitflags_receipt {
++        (|| {
++            ensure!(status.success(), "bitflags Creusot archive audit failed");
++            let (results, mapped, original_logs) = crate::bitflags_import::results(
++                &source, &source.join(relative_cwd), &imported.join("run-l5c80sff"),
++            )?;
++            stdout.push_str(&original_logs);
++            Ok((results, mapped))
++        })()
+     } else if config.tool.is_creusot() {
+         creusot_results(&source, &before, &contracts)
+     } else {
+@@ -499,7 +522,15 @@
+     artifacts.push(json!({"contents":{"text":stdout}}));
+     invocation["stderr"] = json!({"index":artifacts.len()});
+     artifacts.push(json!({"contents":{"text":stderr}}));
+-    let mut sarif = json!({"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":config.tool.name,"version":config.tool.version}},"invocations":[invocation],"results":results,"artifacts":artifacts,"versionControlProvenance":[{"repositoryUri":source_ref["repository"],"revisionId":source_ref["commit"]}],"automationDetails":{"guid":rid},"properties":{"proofs":{"schemaVersion":2,"dependencies":dependencies,"crate":project.name,"version":project.version,"contracts":verified,"target":config.tool.target,"platform":format!("{} {}",std::env::consts::OS,std::env::consts::ARCH),"rustc":output(Command::new("rustc").arg("-vV").current_dir(source.join(relative_cwd))).unwrap_or_default(),"recorderVersion":env!("CARGO_PKG_VERSION")}}}]});
++    let mut sarif = json!({"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":config.tool.name,"version":config.tool.version}},"invocations":[invocation],"results":results,"artifacts":artifacts,"versionControlProvenance":[{"repositoryUri":source_ref["repository"],"revisionId":source_ref["commit"]}],"automationDetails":{"guid":rid},"properties":{"proofs":{"schemaVersion":2,"dependencies":dependencies,"crate":report_name,"version":project.version,"contracts":verified,"target":config.tool.target,"platform":format!("{} {}",std::env::consts::OS,std::env::consts::ARCH),"rustc":output(Command::new("rustc").arg("-vV").current_dir(source.join(relative_cwd))).unwrap_or_default(),"recorderVersion":env!("CARGO_PKG_VERSION")}}}]});
++    if bitflags_receipt {
++        sarif["runs"][0]["properties"]["proofs"]["archivedProof"] = json!({
++            "mode": "audit-import", "sourceRun": "run-l5c80sff",
++            "manifestSha256": crate::bitflags_import::MANIFEST_SHA,
++            "provedTargets": 100, "provedRoots": 232,
++            "compiledPackage": project.name,
++        });
++    }
+     sarif["runs"][0]["properties"]["proofs"]["rustTarget"] = json!(platform);
+     sarif["runs"][0]["properties"]["proofs"]["features"] = json!(captured.features);
+     sarif["runs"][0]["properties"]["proofs"]["cfg"] = json!(captured.cfg);
+@@ -1040,7 +1071,7 @@
+         && last >= first
+         && last <= contract.last_line
+ }
+-fn proved(v: &Value) -> bool {
++pub(crate) fn proved(v: &Value) -> bool {
+     if v.get("prover").and_then(Value::as_str).is_some() {
+         return true;
+     }
+--- a/cli/src/scan.rs
++++ b/cli/src/scan.rs
+@@ -789,7 +789,29 @@
+                 } else {
+                     // Use the same resolved external path as the harness. resolve()
+                     // can retain a private module prefix for imported extern paths.
+-                    external_trait_paths(&self.render_path(&bare_trait, module, generics)?)
++                    let rendered = self.render_path(&bare_trait, module, generics)?;
++                    if self.expanded && self.project.lib_name == "bitflags" && self.project.version == "2.13.2" {
++                        if let Some(core) = rendered.strip_prefix("__private::core::") {
++                            let mut paths = external_trait_paths(&format!("core::{core}"));
++                            if let Some(operator) = core.strip_prefix("ops::") {
++                                let group = match operator {
++                                    "Sub" | "SubAssign" => Some("arith"),
++                                    "BitAnd" | "BitOr" | "BitXor" | "Not" | "BitAndAssign"
++                                        | "BitOrAssign" | "BitXorAssign" => Some("bit"),
++                                    _ => None,
++                                };
++                                if let Some(group) = group {
++                                    paths.push(format!("core::ops::{group}::{operator}"));
++                                    paths.push(operator.to_owned());
++                                }
++                            }
++                            paths
++                        } else {
++                            external_trait_paths(&rendered)
++                        }
++                    } else {
++                        external_trait_paths(&rendered)
++                    }
+                 };
+                 let mut paths = BTreeSet::new();
+                 for ty in &types {
+@@ -1028,6 +1050,20 @@
+ 
+                         if matches!(i.vis, syn::Visibility::Public(_)) {
+                             self.public_items.insert(path);
++                            if self.expanded && self.project.lib_name == "bitflags" && self.project.version == "2.13.2" {
++                                let mut owner = module.to_vec();
++                                owner.push(i.ident.to_string());
++                                for item in &i.items {
++                                    if let syn::TraitItem::Fn(f) = item {
++                                        if f.default.is_some() {
++                                            self.function(
++                                                &f.attrs, &f.sig, &i.vis, f.span(), file, &owner,
++                                                CallableContext::Free,
++                                            )?;
++                                        }
++                                    }
++                                }
++                            }
+                         }
+                     }
+                 }
+@@ -1057,7 +1093,9 @@
+                         let syn::Type::Path(owner) = &*i.self_ty else {
+                             continue;
+                         };
+-                        if owner.qself.is_some() || segments(&owner.path).is_err() {
++                        if owner.qself.is_some() || owner.path.leading_colon.is_some() ||
++                            (!(self.expanded && self.project.lib_name == "bitflags" && self.project.version == "2.13.2") &&
++                                segments(&owner.path).is_err()) {
+                             continue;
+                         }
+                         CallableContext::Inherent {
+@@ -1289,6 +1327,9 @@
+             }
+         }
+         if let Some(first) = rest.first() {
++            if first == "core" && self.project.lib_name == "bitflags" && self.expanded {
++                return Ok(rest.join("::"));
++            }
+             let aliases: Vec<_> = self
+                 .imports
+                 .iter()

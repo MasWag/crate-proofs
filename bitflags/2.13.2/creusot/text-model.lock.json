@@ -1,0 +1,9 @@
+{
+  "char/methods.rs": "72fd2f3410301437e51eee5395f8dfd625296de6a63529af78c6960d3c96d4dd",
+  "num/mod.rs": "8cac84ac990b23623b3f737455ce638960b3c649d815edc832cb4f6c4a3c1cca",
+  "str/iter.rs": "cdef6b6f95e5af6051387612c754d4a1d3f18661b16865751355dcdee7792149",
+  "str/mod.rs": "d666d132ec12f943d3aa4d5e2572238780f8d9335ea89d2f9ccc211b3ea410da",
+  "str/pattern.rs": "878333fb2b4371194f0853b93ff4fc53efe02be878f603b546ab5ae00fa3eefd",
+  "str/traits.rs": "c62e78cdf36bca4eddef7653d564b693044e1bab1a81301acddbd6354c10ca16",
+  "unicode/unicode_data.rs": "d3d218b7574f08efe423e9d4b6b539e700046aca4f2a2793d38164ec5a1b00b2"
+}

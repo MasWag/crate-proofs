@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "availability": "local-only",
+  "archive_sha256": "0eee72ab2a90ae6c1dc46e1955eededb10f93f072e128bda5f92a042efe2911d",
+  "file": "0eee72ab2a90ae6c1dc46e1955eededb10f93f072e128bda5f92a042efe2911d.tar.gz",
+  "local_store": ".work/evidence-archives",
+  "run": "run-l5c80sff",
+  "public_url": null,
+  "description": "Original immutable Creusot run, compiled inputs, Coma and proof sessions. Packaging does not rerun verification."
+}

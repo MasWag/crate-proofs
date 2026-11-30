@@ -1,0 +1,537 @@
+[report]
+title = "Selected bitflags 2.13.2 bit operations"
+explanation = '''
+The selected contracts describe the release's `example_generated::Flags`, a `u32` flag type whose known bits are 1, 2 and 4. For every `u32` input, including retained unknown bits, they specify successful execution and the expected bit-set results for construction, inspection, set operations, mutation and the selected operators. For example, truncation retains only bits in 7, while difference removes the requested bits across the whole word. The checked `Flag::new`, `name` and `value` contracts preserve the supplied name and value. The example’s internal `Field0` also has checked raw-value access, replacement through `bits_mut`, conversion from `u32`, zero default construction, cloning and unsigned comparison.
+
+The selected default bodies of the generic `Flags` trait have conditional contracts for construction, tests, set operations and updates. These depend on the stated laws for the supplied representation and primitive bit operations, and, where applicable, on the specified results of called trait methods. Mask-dependent results use a supplied mask; the contracts do not establish that this mask is the union of declarations.
+'''
+trusted_assumptions = '''
+The results depend on Rust macro expansion and target layout, Charon and Aeneas translation and their selected library models, and Lean's kernel. The generic contracts assume that the trait dictionary faithfully reads and retains words and implements the stated primitive bit laws. Contracts that dispatch to other trait methods additionally assume those calls succeed with the specified results; the individual mappings identify those premises. These are conditions on an implementation, not proofs that every implementation satisfies them.
+'''
+limitations = '''
+The concrete results cover the release example and selected functions, not arbitrary macro invocations or every backing type. The generic default bodies were extracted from a source adaptation that renames the `iter` module internally and re-exports it under its original name, avoiding an Aeneas name collision. The patch changes module naming and retains the public alias; equivalence to the release is supported by source comparison, not a formal equivalence proof. Generic results do not establish the behavior of arbitrary overrides, nor that a supplied mask equals the union of declarations.
+
+Iteration, text parsing and formatting, name lookup, macro evaluation, other feature integrations and other targets are outside these selected contracts. The findings record separately reproduced text and lookup discrepancies and a macro evaluation question. Native reproductions are execution evidence, not formal proofs of those APIs.
+'''
+environment = '''
+The selected target is `aarch64-apple-darwin`, with default features and `example_generated`. Source, verifier pins, specifications, theorem inventory and acceptance evidence are recorded in the crate-local Aeneas profile and source lock. The accepted proof used unpatched Aeneas and Charon revisions. The profile toolchain lock also records historical proofs-rs CLI patches used in preparation and checking; the publication recorder and its configuration are identified separately in publication evidence.
+'''
+
+[[report.findings]]
+title = 'Signed hexadecimal output cannot be parsed back'
+body = '''
+## Description
+
+With signed backing storage, `parser::to_writer` can format retained high bits as hexadecimal that `parser::from_str` rejects. The formatting documentation describes conversion to and from strings, and the parser documentation says unknown bits are retained.
+
+## Steps to Reproduce
+
+With `bitflags = "=2.13.2"`, run:
+
+```rust
+use bitflags::{bitflags, parser};
+
+bitflags! {
+    struct Flags: i8 { const LOW = 1; }
+}
+
+fn main() {
+    let flags = Flags::from_bits_retain(i8::MIN);
+    let mut text = String::new();
+    parser::to_writer(&flags, &mut text).unwrap();
+    assert_eq!(text, "0x80");
+    assert_eq!(parser::from_str::<Flags>(&text).unwrap().bits(), flags.bits());
+}
+```
+
+## Expected Behavior
+
+The formatted value parses back to the original bits, including the retained high bit.
+
+## Actual Behavior
+
+The final assertion panics because parsing returns `invalid hex flag`.
+
+## Environment
+
+bitflags 2.13.2.
+
+## Screenshots/Logs
+
+The error is `invalid hex flag`.
+
+## Additional Context
+
+The signed hexadecimal formatter writes two's-complement digits, while signed radix parsing rejects `80` as an `i8` magnitude. The same signed implementations are generated for other signed widths. Human-readable Serde uses these text routines.
+'''
+
+[[report.findings]]
+title = 'Empty renamed flag contradicts inherent from_name documentation'
+body = '''
+## Description
+
+A flag can be renamed to an empty string, after which the generated inherent `from_name("")` returns that flag even though its documentation says an empty input returns `None`. The `Flags` trait's `from_name` returns `None` for the same input.
+
+## Steps to Reproduce
+
+With `bitflags = "=2.13.2"`, run:
+
+```rust
+use bitflags::bitflags;
+
+bitflags! {
+    struct Flags: u8 {
+        #[bitflags(flag_name = "")]
+        const EMPTY_NAME = 1;
+    }
+}
+
+fn main() {
+    assert!(<Flags as bitflags::Flags>::from_name("").is_none());
+    assert!(Flags::from_name("").is_none());
+}
+```
+
+## Expected Behavior
+
+The inherent lookup returns `None` for empty input, as documented.
+
+## Actual Behavior
+
+The second assertion fails: the inherent method returns the flag with bits `1`.
+
+## Environment
+
+bitflags 2.13.2.
+
+## Screenshots/Logs
+
+The second assertion fails.
+
+## Additional Context
+
+The discrepancy concerns direct name lookup; the text parser handles empty input separately.
+'''
+
+[[report.findings]]
+title = 'Clarify evaluation of bitflags_match input expressions'
+body = '''
+## Summary
+
+Please clarify whether `bitflags_match!` intends to evaluate its input once like Rust `match`, or once per reached non-wildcard arm and zero times for a wildcard-only match.
+
+## Motivation
+
+The documentation presents the macro as an alternative to `match` and describes ordered equality checks and an `if` expansion. Side effects in the input can change the chosen arm, or be skipped entirely.
+
+With `bitflags = "=2.13.2"`, this program succeeds and demonstrates the current behavior:
+
+```rust
+use bitflags::{bitflags, bitflags_match};
+
+bitflags! {
+    #[derive(PartialEq)]
+    struct Flags: u8 { const A = 1; const B = 2; }
+}
+
+fn main() {
+    let mut evaluations = 0;
+    let arm = bitflags_match!({
+        evaluations += 1;
+        if evaluations == 1 { Flags::empty() } else { Flags::B }
+    }, {
+        Flags::A => "A",
+        Flags::B => "B",
+        _ => "default",
+    });
+    assert_eq!((arm, evaluations), ("B", 2));
+
+    evaluations = 0;
+    bitflags_match!({ evaluations += 1; Flags::A }, { _ => () });
+    assert_eq!(evaluations, 0);
+}
+```
+
+## Proposed Solution
+
+Document the intended evaluation rule, or evaluate the expression once if match-like evaluation is intended.
+
+## Acceptance Criteria
+
+- [ ] The intended evaluation count is clear for multiple arms and a wildcard-only match.
+- [ ] The documented behavior is covered by tests.
+
+## Alternatives Considered
+
+Callers can bind the input to a local variable before invoking the macro when they need one evaluation.
+
+## Additional Context
+
+The `if` expansion described in the documentation may be intended to imply repeated evaluation; the current wording does not state the count explicitly.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "example_generated::Flags::all"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.all_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::empty"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.empty_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::bits"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.bits_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::from_bits_retain"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.from_bits_retain_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::from_bits_truncate"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.from_bits_truncate_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::from_bits"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.from_bits_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::is_all"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.is_all_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::is_empty"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.is_empty_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::contains"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.contains_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::intersects"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.intersects_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::union"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.union_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::intersection"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.intersection_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::difference"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.difference_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::symmetric_difference"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.symmetric_difference_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::complement"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.complement_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::insert"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.insert_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::remove"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.remove_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::toggle"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.toggle_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "example_generated::Flags::set"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.set_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::bit::BitAnd>::bitand"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.bitand_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::bit::BitOr>::bitor"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.bitor_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::bit::BitXor>::bitxor"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.bitxor_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::bit::Not>::not"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.not_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::bit::BitAndAssign>::bitand_assign"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.bitand_assign_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::bit::BitOrAssign>::bitor_assign"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.bitor_assign_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::bit::BitXorAssign>::bitxor_assign"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.bitxor_assign_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::arith::Sub>::sub"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.sub_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Flags as core::ops::arith::SubAssign>::sub_assign"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.sub_assign_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Flag::new"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.flag_new_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Flag::name"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.flag_name_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Flag::value"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.flag_value_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Flags::empty"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.empty_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws."
+
+[[tool.proofs]]
+api = "Flags::is_empty"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.is_empty_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws."
+
+[[tool.proofs]]
+api = "Flags::intersects"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.intersects_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws."
+
+[[tool.proofs]]
+api = "Flags::contains"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.contains_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws."
+
+[[tool.proofs]]
+api = "Flags::intersection"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.intersection_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws."
+
+[[tool.proofs]]
+api = "Flags::union"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.union_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws."
+
+[[tool.proofs]]
+api = "Flags::difference"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.difference_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws."
+
+[[tool.proofs]]
+api = "Flags::symmetric_difference"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.symmetric_difference_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws."
+
+[[tool.proofs]]
+api = "Flags::insert"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.insert_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::union succeeds with specified union."
+
+[[tool.proofs]]
+api = "Flags::remove"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.remove_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::difference succeeds with specified difference."
+
+[[tool.proofs]]
+api = "Flags::toggle"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.toggle_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::symmetric_difference succeeds with specified symmetric difference."
+
+[[tool.proofs]]
+api = "Flags::set"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.set_spec"
+precondition = "The called Flags::insert and Flags::remove succeed with their specified updates."
+
+[[tool.proofs]]
+api = "Flags::clear"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.clear_spec"
+precondition = "The called Flags::empty succeeds with the specified empty value."
+
+[[tool.proofs]]
+api = "Flags::known_bits"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.known_bits_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::all succeeds with the specified mask."
+
+[[tool.proofs]]
+api = "Flags::unknown_bits"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.unknown_bits_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::all succeeds with the specified mask."
+
+[[tool.proofs]]
+api = "Flags::contains_unknown_bits"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.contains_unknown_bits_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::unknown_bits succeeds with the specified unknown bits."
+
+[[tool.proofs]]
+api = "Flags::is_all"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.is_all_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::all succeeds with the specified mask."
+
+[[tool.proofs]]
+api = "Flags::from_bits_truncate"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.from_bits_truncate_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::all succeeds with the specified mask."
+
+[[tool.proofs]]
+api = "Flags::from_bits"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.from_bits_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::from_bits_truncate succeeds with the specified truncation."
+
+[[tool.proofs]]
+api = "Flags::truncate"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.truncate_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::from_bits_truncate succeeds with the specified truncation."
+
+[[tool.proofs]]
+api = "Flags::complement"
+module = "Proofs.Generic"
+theorem = "BitflagsGenericProofs.complement_spec"
+precondition = "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::from_bits_truncate succeeds with the specified truncation."
+
+[[tool.proofs]]
+api = "example_generated::Field0::bits_mut"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.field0_bits_mut_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Field0 as core::convert::AsRef<u32>>::as_ref"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.field0_as_ref_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Field0 as core::convert::From<u32>>::from"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.field0_from_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Field0 as core::default::Default>::default"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.field0_default_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Field0 as core::clone::Clone>::clone"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.field0_clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Field0 as core::cmp::PartialEq>::eq"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.field0_eq_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Field0 as core::cmp::Ord>::cmp"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.field0_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<example_generated::Field0 as core::cmp::PartialOrd>::partial_cmp"
+module = "Proofs.Core"
+theorem = "BitflagsProofs.field0_partial_cmp_spec"
+precondition = "true"

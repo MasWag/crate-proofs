@@ -1,0 +1,631 @@
+{
+  "checked": [
+    {
+      "name": "BitflagsProofs.all_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.empty_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.bits_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.from_bits_retain_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.from_bits_truncate_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.from_bits_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.is_all_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.is_empty_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.contains_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.intersects_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.union_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.intersection_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.difference_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.symmetric_difference_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.complement_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.insert_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.remove_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.toggle_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.set_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operation",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.bitand_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.bitor_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.bitxor_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.not_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.bitand_assign_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.bitor_assign_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.bitxor_assign_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.sub_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.sub_assign_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-operator",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.flag_new_spec",
+      "module": "Proofs.Core",
+      "scope": "release-generic-accessor",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.flag_name_spec",
+      "module": "Proofs.Core",
+      "scope": "release-generic-accessor",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.flag_value_spec",
+      "module": "Proofs.Core",
+      "scope": "release-generic-accessor",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.a_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-constant",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.b_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-constant",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.c_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-constant",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.abc_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-constant",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsGenericProofs.empty_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws."
+    },
+    {
+      "name": "BitflagsGenericProofs.is_empty_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws."
+    },
+    {
+      "name": "BitflagsGenericProofs.intersects_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws."
+    },
+    {
+      "name": "BitflagsGenericProofs.contains_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws."
+    },
+    {
+      "name": "BitflagsGenericProofs.intersection_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws."
+    },
+    {
+      "name": "BitflagsGenericProofs.union_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws."
+    },
+    {
+      "name": "BitflagsGenericProofs.difference_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws."
+    },
+    {
+      "name": "BitflagsGenericProofs.symmetric_difference_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws."
+    },
+    {
+      "name": "BitflagsGenericProofs.insert_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::union succeeds with specified union."
+    },
+    {
+      "name": "BitflagsGenericProofs.remove_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::difference succeeds with specified difference."
+    },
+    {
+      "name": "BitflagsGenericProofs.toggle_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::symmetric_difference succeeds with specified symmetric difference."
+    },
+    {
+      "name": "BitflagsGenericProofs.set_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The called Flags::insert and Flags::remove succeed with their specified updates."
+    },
+    {
+      "name": "BitflagsGenericProofs.clear_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The called Flags::empty succeeds with the specified empty value."
+    },
+    {
+      "name": "BitflagsGenericProofs.known_bits_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::all succeeds with the specified mask."
+    },
+    {
+      "name": "BitflagsGenericProofs.unknown_bits_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::all succeeds with the specified mask."
+    },
+    {
+      "name": "BitflagsGenericProofs.contains_unknown_bits_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::unknown_bits succeeds with the specified unknown bits."
+    },
+    {
+      "name": "BitflagsGenericProofs.is_all_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::all succeeds with the specified mask."
+    },
+    {
+      "name": "BitflagsGenericProofs.from_bits_truncate_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::all succeeds with the specified mask."
+    },
+    {
+      "name": "BitflagsGenericProofs.from_bits_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::from_bits_truncate succeeds with the specified truncation."
+    },
+    {
+      "name": "BitflagsGenericProofs.truncate_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::from_bits_truncate succeeds with the specified truncation."
+    },
+    {
+      "name": "BitflagsGenericProofs.complement_spec",
+      "module": "Proofs.Generic",
+      "scope": "adapted-trait-default",
+      "precondition": "The trait dictionary satisfies the stated representation and primitive bit laws and the called Flags::from_bits_truncate succeeds with the specified truncation."
+    },
+    {
+      "name": "BitflagsProofs.field0_bits_mut_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-backing-type",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.field0_as_ref_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-backing-type",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.field0_from_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-backing-type",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.field0_default_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-backing-type",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.field0_clone_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-backing-type",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.field0_eq_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-backing-type",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.field0_cmp_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-backing-type",
+      "precondition": "true"
+    },
+    {
+      "name": "BitflagsProofs.field0_partial_cmp_spec",
+      "module": "Proofs.Core",
+      "scope": "release-concrete-backing-type",
+      "precondition": "true"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "example_generated::Flags::all",
+      "theorem": "BitflagsProofs.all_spec"
+    },
+    {
+      "api": "example_generated::Flags::empty",
+      "theorem": "BitflagsProofs.empty_spec"
+    },
+    {
+      "api": "example_generated::Flags::bits",
+      "theorem": "BitflagsProofs.bits_spec"
+    },
+    {
+      "api": "example_generated::Flags::from_bits_retain",
+      "theorem": "BitflagsProofs.from_bits_retain_spec"
+    },
+    {
+      "api": "example_generated::Flags::from_bits_truncate",
+      "theorem": "BitflagsProofs.from_bits_truncate_spec"
+    },
+    {
+      "api": "example_generated::Flags::from_bits",
+      "theorem": "BitflagsProofs.from_bits_spec"
+    },
+    {
+      "api": "example_generated::Flags::is_all",
+      "theorem": "BitflagsProofs.is_all_spec"
+    },
+    {
+      "api": "example_generated::Flags::is_empty",
+      "theorem": "BitflagsProofs.is_empty_spec"
+    },
+    {
+      "api": "example_generated::Flags::contains",
+      "theorem": "BitflagsProofs.contains_spec"
+    },
+    {
+      "api": "example_generated::Flags::intersects",
+      "theorem": "BitflagsProofs.intersects_spec"
+    },
+    {
+      "api": "example_generated::Flags::union",
+      "theorem": "BitflagsProofs.union_spec"
+    },
+    {
+      "api": "example_generated::Flags::intersection",
+      "theorem": "BitflagsProofs.intersection_spec"
+    },
+    {
+      "api": "example_generated::Flags::difference",
+      "theorem": "BitflagsProofs.difference_spec"
+    },
+    {
+      "api": "example_generated::Flags::symmetric_difference",
+      "theorem": "BitflagsProofs.symmetric_difference_spec"
+    },
+    {
+      "api": "example_generated::Flags::complement",
+      "theorem": "BitflagsProofs.complement_spec"
+    },
+    {
+      "api": "example_generated::Flags::insert",
+      "theorem": "BitflagsProofs.insert_spec"
+    },
+    {
+      "api": "example_generated::Flags::remove",
+      "theorem": "BitflagsProofs.remove_spec"
+    },
+    {
+      "api": "example_generated::Flags::toggle",
+      "theorem": "BitflagsProofs.toggle_spec"
+    },
+    {
+      "api": "example_generated::Flags::set",
+      "theorem": "BitflagsProofs.set_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::bit::BitAnd>::bitand",
+      "theorem": "BitflagsProofs.bitand_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::bit::BitOr>::bitor",
+      "theorem": "BitflagsProofs.bitor_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::bit::BitXor>::bitxor",
+      "theorem": "BitflagsProofs.bitxor_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::bit::Not>::not",
+      "theorem": "BitflagsProofs.not_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::bit::BitAndAssign>::bitand_assign",
+      "theorem": "BitflagsProofs.bitand_assign_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::bit::BitOrAssign>::bitor_assign",
+      "theorem": "BitflagsProofs.bitor_assign_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::bit::BitXorAssign>::bitxor_assign",
+      "theorem": "BitflagsProofs.bitxor_assign_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::arith::Sub>::sub",
+      "theorem": "BitflagsProofs.sub_spec"
+    },
+    {
+      "api": "<example_generated::Flags as core::ops::arith::SubAssign>::sub_assign",
+      "theorem": "BitflagsProofs.sub_assign_spec"
+    },
+    {
+      "api": "Flag::new",
+      "theorem": "BitflagsProofs.flag_new_spec"
+    },
+    {
+      "api": "Flag::name",
+      "theorem": "BitflagsProofs.flag_name_spec"
+    },
+    {
+      "api": "Flag::value",
+      "theorem": "BitflagsProofs.flag_value_spec"
+    },
+    {
+      "api": "Flags::empty",
+      "theorem": "BitflagsGenericProofs.empty_spec"
+    },
+    {
+      "api": "Flags::is_empty",
+      "theorem": "BitflagsGenericProofs.is_empty_spec"
+    },
+    {
+      "api": "Flags::intersects",
+      "theorem": "BitflagsGenericProofs.intersects_spec"
+    },
+    {
+      "api": "Flags::contains",
+      "theorem": "BitflagsGenericProofs.contains_spec"
+    },
+    {
+      "api": "Flags::intersection",
+      "theorem": "BitflagsGenericProofs.intersection_spec"
+    },
+    {
+      "api": "Flags::union",
+      "theorem": "BitflagsGenericProofs.union_spec"
+    },
+    {
+      "api": "Flags::difference",
+      "theorem": "BitflagsGenericProofs.difference_spec"
+    },
+    {
+      "api": "Flags::symmetric_difference",
+      "theorem": "BitflagsGenericProofs.symmetric_difference_spec"
+    },
+    {
+      "api": "Flags::insert",
+      "theorem": "BitflagsGenericProofs.insert_spec"
+    },
+    {
+      "api": "Flags::remove",
+      "theorem": "BitflagsGenericProofs.remove_spec"
+    },
+    {
+      "api": "Flags::toggle",
+      "theorem": "BitflagsGenericProofs.toggle_spec"
+    },
+    {
+      "api": "Flags::set",
+      "theorem": "BitflagsGenericProofs.set_spec"
+    },
+    {
+      "api": "Flags::clear",
+      "theorem": "BitflagsGenericProofs.clear_spec"
+    },
+    {
+      "api": "Flags::known_bits",
+      "theorem": "BitflagsGenericProofs.known_bits_spec"
+    },
+    {
+      "api": "Flags::unknown_bits",
+      "theorem": "BitflagsGenericProofs.unknown_bits_spec"
+    },
+    {
+      "api": "Flags::contains_unknown_bits",
+      "theorem": "BitflagsGenericProofs.contains_unknown_bits_spec"
+    },
+    {
+      "api": "Flags::is_all",
+      "theorem": "BitflagsGenericProofs.is_all_spec"
+    },
+    {
+      "api": "Flags::from_bits_truncate",
+      "theorem": "BitflagsGenericProofs.from_bits_truncate_spec"
+    },
+    {
+      "api": "Flags::from_bits",
+      "theorem": "BitflagsGenericProofs.from_bits_spec"
+    },
+    {
+      "api": "Flags::truncate",
+      "theorem": "BitflagsGenericProofs.truncate_spec"
+    },
+    {
+      "api": "Flags::complement",
+      "theorem": "BitflagsGenericProofs.complement_spec"
+    },
+    {
+      "api": "example_generated::Field0::bits_mut",
+      "theorem": "BitflagsProofs.field0_bits_mut_spec"
+    },
+    {
+      "api": "<example_generated::Field0 as core::convert::AsRef<u32>>::as_ref",
+      "theorem": "BitflagsProofs.field0_as_ref_spec"
+    },
+    {
+      "api": "<example_generated::Field0 as core::convert::From<u32>>::from",
+      "theorem": "BitflagsProofs.field0_from_spec"
+    },
+    {
+      "api": "<example_generated::Field0 as core::default::Default>::default",
+      "theorem": "BitflagsProofs.field0_default_spec"
+    },
+    {
+      "api": "<example_generated::Field0 as core::clone::Clone>::clone",
+      "theorem": "BitflagsProofs.field0_clone_spec"
+    },
+    {
+      "api": "<example_generated::Field0 as core::cmp::PartialEq>::eq",
+      "theorem": "BitflagsProofs.field0_eq_spec"
+    },
+    {
+      "api": "<example_generated::Field0 as core::cmp::Ord>::cmp",
+      "theorem": "BitflagsProofs.field0_cmp_spec"
+    },
+    {
+      "api": "<example_generated::Field0 as core::cmp::PartialOrd>::partial_cmp",
+      "theorem": "BitflagsProofs.field0_partial_cmp_spec"
+    }
+  ],
+  "extracted_but_unproved": []
+}

@@ -1,0 +1,67 @@
+{
+  "entries": [
+    "crate::traits::Flags::empty",
+    "crate::traits::Flags::union",
+    "crate::traits::Flags::intersection",
+    "crate::traits::Flags::difference",
+    "crate::traits::Flags::symmetric_difference",
+    "crate::traits::Flags::is_empty",
+    "crate::traits::Flags::contains",
+    "crate::traits::Flags::intersects",
+    "crate::traits::Flags::insert",
+    "crate::traits::Flags::remove",
+    "crate::traits::Flags::toggle",
+    "crate::traits::Flags::set",
+    "crate::traits::Flags::clear",
+    "crate::traits::Flags::known_bits",
+    "crate::traits::Flags::unknown_bits",
+    "crate::traits::Flags::contains_unknown_bits",
+    "crate::traits::Flags::from_bits",
+    "crate::traits::Flags::from_bits_truncate",
+    "crate::traits::Flags::is_all",
+    "crate::traits::Flags::truncate",
+    "crate::traits::Flags::complement"
+  ],
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline",
+    "--features",
+    "example_generated"
+  ],
+  "llbc": "bitflags_generic.llbc",
+  "models": {
+    "BitflagsGeneric.lean": [
+      "traits.Flags.empty.default",
+      "traits.Flags.known_bits.default",
+      "traits.Flags.unknown_bits.default",
+      "traits.Flags.contains_unknown_bits.default",
+      "traits.Flags.from_bits.default",
+      "traits.Flags.from_bits_truncate.default",
+      "traits.Flags.is_empty.default",
+      "traits.Flags.is_all.default",
+      "traits.Flags.intersects.default",
+      "traits.Flags.contains.default",
+      "traits.Flags.truncate.default",
+      "traits.Flags.insert.default",
+      "traits.Flags.remove.default",
+      "traits.Flags.toggle.default",
+      "traits.Flags.set.default",
+      "traits.Flags.clear.default",
+      "traits.Flags.intersection.default",
+      "traits.Flags.union.default",
+      "traits.Flags.difference.default",
+      "traits.Flags.symmetric_difference.default",
+      "traits.Flags.complement.default"
+    ]
+  },
+  "charon_exclude": [
+    "crate::traits::Flags::all",
+    "crate::traits::Flags::all_named",
+    "crate::traits::Flags::from_name",
+    "crate::traits::Flags::iter",
+    "crate::traits::Flags::iter_names",
+    "crate::traits::Flags::iter_defined_names",
+    "crate::traits::Flags::iter_equal_names"
+  ]
+}

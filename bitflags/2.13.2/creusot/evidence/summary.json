@@ -1,0 +1,23 @@
+{
+  "run": "run-l5c80sff",
+  "archive": "0eee72ab2a90ae6c1dc46e1955eededb10f93f072e128bda5f92a042efe2911d.tar.gz",
+  "archive_sha256": "0eee72ab2a90ae6c1dc46e1955eededb10f93f072e128bda5f92a042efe2911d",
+  "release": {
+    "name": "bitflags",
+    "version": "2.13.2",
+    "sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+  },
+  "target": "aarch64-apple-darwin",
+  "creusot": "cargo-creusot 0.14.0",
+  "rust_toolchain": "nightly-2026-08-03",
+  "generated_targets": 100,
+  "closed_roots": 232,
+  "inputs_unchanged": true,
+  "tools_unchanged": true,
+  "prover_cache": false,
+  "native_differential_exit": 0,
+  "independent_bundle_audit_exit": 0,
+  "archive_descriptor": "archive.json",
+  "availability": "local-only",
+  "local_store": ".work/evidence-archives"
+}
