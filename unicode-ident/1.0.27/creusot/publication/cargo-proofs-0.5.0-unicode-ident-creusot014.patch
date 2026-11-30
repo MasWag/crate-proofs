@@ -49,7 +49,28 @@
          apply_cargo_flags(&mut selected, &command)?;
      }
      let prefix = format!("{}/", project.name);
-@@ -375,51 +381,32 @@
+@@ -302,6 +308,11 @@
+     }
+     // Metadata unifies features across every workspace member. Cargo tree selects
+     // the actual verification package, avoiding sibling-only optional dependencies.
++    let tree_package = if unicode_receipt_runner {
++        local_package_id(&resolved, &project.name, &source.join(&relative_manifest))?
++    } else {
++        &project.name
++    };
+     let mut tree_command = Command::new("cargo");
+     tree_command
+         .args([
+@@ -316,7 +327,7 @@
+             "--manifest-path",
+         ])
+         .arg(source.join(&relative_manifest))
+-        .args(["--package", &project.name, "--target", &platform])
++        .args(["--package", tree_package, "--target", &platform])
+         .current_dir(&source)
+         .env("CARGO_TERM_COLOR", "never");
+     if !selected.features.is_empty() {
+@@ -375,51 +386,32 @@
          config.tool.is_aeneas() || !discovered.is_empty(),
          "No publishable contracts found"
      );
@@ -117,7 +138,7 @@
          .env("CARGO_TERM_COLOR", "never")
          .env("NO_COLOR", "1")
          .stdout(Stdio::piped())
-@@ -462,6 +449,57 @@
+@@ -462,6 +454,57 @@
                  "Lake build failed; no Aeneas theorem was certified"
              ))
          }
@@ -175,7 +196,7 @@
      } else if config.tool.is_creusot() {
          creusot_results(&source, &before, &contracts)
      } else {
-@@ -500,6 +538,12 @@
+@@ -500,6 +543,12 @@
      invocation["stderr"] = json!({"index":artifacts.len()});
      artifacts.push(json!({"contents":{"text":stderr}}));
      let mut sarif = json!({"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":config.tool.name,"version":config.tool.version}},"invocations":[invocation],"results":results,"artifacts":artifacts,"versionControlProvenance":[{"repositoryUri":source_ref["repository"],"revisionId":source_ref["commit"]}],"automationDetails":{"guid":rid},"properties":{"proofs":{"schemaVersion":2,"dependencies":dependencies,"crate":project.name,"version":project.version,"contracts":verified,"target":config.tool.target,"platform":format!("{} {}",std::env::consts::OS,std::env::consts::ARCH),"rustc":output(Command::new("rustc").arg("-vV").current_dir(source.join(relative_cwd))).unwrap_or_default(),"recorderVersion":env!("CARGO_PKG_VERSION")}}}]});
@@ -188,7 +209,7 @@
      sarif["runs"][0]["properties"]["proofs"]["rustTarget"] = json!(platform);
      sarif["runs"][0]["properties"]["proofs"]["features"] = json!(captured.features);
      sarif["runs"][0]["properties"]["proofs"]["cfg"] = json!(captured.cfg);
-@@ -539,6 +583,47 @@
+@@ -539,6 +588,63 @@
      }
      Ok(())
  }
@@ -233,10 +254,26 @@
 +        })
 +        .collect()
 +}
++fn local_package_id<'a>(metadata: &'a Value, name: &str, manifest: &Path) -> Result<&'a str> {
++    metadata["packages"]
++        .as_array()
++        .context("Missing packages")?
++        .iter()
++        .find(|package| {
++            package["source"].is_null()
++                && package["name"] == name
++                && package["manifest_path"]
++                    .as_str()
++                    .is_some_and(|path| crate::config::same_path(Path::new(path), manifest))
++        })
++        .and_then(|package| package["id"].as_str())
++        .context("Missing local unicode-ident package ID")
++}
++
  fn scope_metadata(metadata: &Value, tree: &str) -> Result<Value> {
      let packages = metadata["packages"]
          .as_array()
-@@ -684,11 +769,7 @@
+@@ -684,11 +790,7 @@
  }
  fn path_string(path: &Path) -> String {
      let s = path.to_string_lossy().replace('\\', "/");
@@ -249,7 +286,7 @@
  }
  fn tee(mut input: impl Read, stderr: bool) -> Result<Vec<u8>> {
      let mut result = Vec::new();
-@@ -777,7 +858,13 @@
+@@ -777,7 +879,13 @@
              a.split_once('=')
                  .map_or((a.as_str(), None), |(k, v)| (k, Some(v)))
          };
@@ -264,7 +301,7 @@
          if matches!(flag, "--features" | "-F" | "--target" | "--package" | "-p") {
              let value = if let Some(value) = inline {
                  value.to_owned()
-@@ -984,9 +1071,167 @@
+@@ -984,9 +1092,167 @@
          }
          results.extend(local);
      }
@@ -274,7 +311,7 @@
 +        "No fresh Creusot proof.json results could be mapped to source APIs. Run the prover (not compilation only); unsupported proof layouts are rejected"
 +    );
      Ok((results, verified))
-+}
+ }
 +const UNICODE_APIS: &[&str] = &["is_xid_start", "is_xid_continue"];
 +const UNICODE_MANIFEST_SHA: &str =
 +    "1a0d540b9a077faf61d4d71a4a2ccded651adae57344cc787ad4068ef247b730";
@@ -298,7 +335,7 @@
 +        "Unsupported Creusot archive import command"
 +    );
 +    Ok(true)
- }
++}
 +
 +fn unicode_receipt_results(
 +    root: &Path,
@@ -433,7 +470,7 @@
  // Creusot 0.13+ emits methods under impl_Type / impl_Trait_for_Type rather
  // than their source paths. Use the generated declaration span, not the lossy
  // directory name, to distinguish same-named methods and external trait aliases.
-@@ -1003,6 +1248,15 @@
+@@ -1003,6 +1269,15 @@
      let Ok(coma) = fs::read_to_string(directory.with_extension("coma")) else {
          return false;
      };
@@ -449,7 +486,7 @@
      let Some(header) = coma
          .lines()
          .next()
-@@ -1029,10 +1283,7 @@
+@@ -1029,10 +1304,7 @@
      } else {
          root.join(source)
      };
@@ -461,7 +498,7 @@
          return false;
      };
      source == expected
-@@ -1086,7 +1337,9 @@
+@@ -1086,7 +1358,9 @@
          }
      }
      fn output(status: &str, outcome: &str) -> String {
@@ -472,7 +509,7 @@
      }
      fn empty_project_args() -> ProjectArgs {
          ProjectArgs {
-@@ -1141,13 +1394,24 @@
+@@ -1141,13 +1415,24 @@
          )
          .unwrap();
          for (name, extra) in [
@@ -501,7 +538,7 @@
          }
          let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
          let metadata: Value = serde_json::from_str(
-@@ -1222,15 +1486,17 @@
+@@ -1222,15 +1507,17 @@
                  expected
              );
          }
@@ -525,7 +562,7 @@
      }
      #[cfg(unix)]
      #[test]
-@@ -1331,10 +1597,12 @@
+@@ -1331,10 +1618,12 @@
          );
          let mut other = c;
          other.harness = "demo::unexecuted".into();
@@ -542,7 +579,7 @@
      }
      #[test]
      fn accepts_crate_relative_harness_without_suffix_guessing() {
-@@ -1349,20 +1617,24 @@
+@@ -1349,20 +1638,24 @@
              "Checking harness other::check_f...",
          );
          assert!(kani_results(&nested, &[contract()]).unwrap().1.is_empty());
@@ -575,7 +612,7 @@
          }
      }
      #[test]
-@@ -1485,9 +1757,88 @@
+@@ -1485,9 +1778,127 @@
              1
          );
          fs::write(&session, r#"{"proofs":{"M":{"vc_finish":{}}}}"#).unwrap();
@@ -583,6 +620,8 @@
 -            .unwrap()
 -            .1
 -            .is_empty());
+-    }
+-}
 +        assert!(
 +            creusot_results(d.path(), &BTreeMap::new(), &[c])
 +                .unwrap()
@@ -596,6 +635,45 @@
 +mod unicode_receipt_tests {
 +    use super::*;
 +
++    #[test]
++    fn selects_local_unicode_package_when_registry_dependency_has_same_version() {
++        let directory = tempfile::tempdir().unwrap();
++        let manifest = directory.path().join("Cargo.toml");
++        fs::write(&manifest, "").unwrap();
++        let local_id = format!(
++            "path+file://{}#unicode-ident@1.0.27",
++            directory.path().display()
++        );
++        let metadata = json!({"packages": [
++            {
++                "name": "unicode-ident",
++                "version": "1.0.27",
++                "source": "registry+https://github.com/rust-lang/crates.io-index",
++                "manifest_path": "/registry/unicode-ident/Cargo.toml",
++                "id": "registry+https://github.com/rust-lang/crates.io-index#unicode-ident@1.0.27"
++            },
++            {
++                "name": "unicode-ident",
++                "version": "1.0.27",
++                "source": null,
++                "manifest_path": manifest,
++                "id": local_id
++            }
++        ]});
++        assert_eq!(
++            local_package_id(&metadata, "unicode-ident", &manifest).unwrap(),
++            local_id
++        );
++        assert!(
++            local_package_id(
++                &metadata,
++                "unicode-ident",
++                &manifest.with_extension("other")
++            )
++            .is_err()
++        );
++    }
++
 +    fn tool() -> crate::config::Tool {
 +        toml::from_str("name='creusot'\nversion='0.14.0'\ntarget='annotated'").unwrap()
 +    }
@@ -607,7 +685,7 @@
 +        assert!(unicode_receipt_runner("unicode-ident", "1.0.26", &tool(), &command).is_err());
 +        let extra = [command[0].clone(), command[1].clone(), "--force".into()];
 +        assert!(unicode_receipt_runner("unicode-ident", "1.0.27", &tool(), &extra).is_err());
-     }
++    }
 +
 +    #[test]
 +    #[ignore = "requires a materialized publication crate and independently reaudited archive"]
@@ -667,7 +745,7 @@
 +        fs::write(fixture.join("staged-input/src/lib.rs"), "altered").unwrap();
 +        assert!(unicode_receipt_results(&root, &project, fixture, &contracts).is_err());
 +    }
- }
++}
 --- a/cli/src/scan.rs
 +++ b/cli/src/scan.rs
 @@ -1,6 +1,6 @@

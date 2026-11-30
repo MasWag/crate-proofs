@@ -21,7 +21,7 @@ A separate partial-correctness probe checked both original trie `get` and fallba
 The formal result is for `aarch64-apple-darwin` with 64-bit `usize`; it does not establish correctness on other pointer widths. The finding below describes a 16-bit target discrepancy.
 '''
 environment = '''
-The fresh Creusot 0.14.0 verification run used the adapted source on `aarch64-apple-darwin` with 64-bit `usize`. A scoped recorder adapter imports the archived results after reauditing the complete run and checking that the materialized source matches. It addresses archive integration and Rust `#[path]` module resolution; it does not change the verifier, models or proofs. The import is not a second SMT proof run. The profile results, specification, assumptions, source correspondence and evidence summary document the source and tool identities and the locally retained proof sessions. The independent reference is Unicode 18.0.0 Derived Core Properties.
+The fresh Creusot 0.14.0 verification run used the adapted source on `aarch64-apple-darwin` with 64-bit `usize`. A scoped recorder adapter imports the archived results after reauditing the complete run and checking that the materialized source matches. It addresses archive integration and source and package discovery, including Rust `#[path]` module resolution; it does not change the verifier, models or proofs. The import is not a second SMT proof run. The profile results, specification, assumptions, source correspondence and evidence summary document the source and tool identities and the locally retained proof sessions. The independent reference is Unicode 18.0.0 Derived Core Properties.
 '''
 
 [[report.findings]]

@@ -3,9 +3,10 @@
 Use cargo-proofs 0.5.0 from proofs-rs commit
 `9272bb9c36c57f9f0dea6ccb95c435092a84bbcb` with the
 [recorder patch](cargo-proofs-0.5.0-unicode-ident-creusot014.patch).
-The patch SHA-256 is `dada5b1f569174c3cc29b85d7443e7030e6c9e72f5aee96e454500949be314cf`. The patch enables the exact
+The patch SHA-256 is `92f865fb41efd003c65fda4fe10fb650fa1b457fe88c9ab041722de8f8eb7bb1`. The patch enables the exact
 archival import command for this crate, resolves Rust's file-relative
-`#[path]` on external modules, and maps the two reviewed public bodies.
+`#[path]` on external modules, selects the exact local package when Cargo dependencies also contain
+registry unicode-ident, and maps the two reviewed public bodies.
 
 The published source must be a clean Git commit containing the
 publication crate. Its Cargo files and Rust sources are materialized
