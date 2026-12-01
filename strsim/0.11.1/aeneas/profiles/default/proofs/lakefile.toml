@@ -1,0 +1,21 @@
+name = "strsim_proofs"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "Strsim"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "StrsimLev"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "StrsimOsa"
+srcDir = "Generated/@TARGET@"

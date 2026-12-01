@@ -1,0 +1,26 @@
+    Checking strsim-creusot v0.11.1 (/private/tmp/strsim-damerau.NgJQZv)
+error[E0277]: the trait bound `RowId: creusot_std::model::DeepModel` is not satisfied
+  --> src/lib.rs:71:23
+   |
+71 | #[derive(Clone, Copy, PartialEq, Eq)]
+   |                       ^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `creusot_std::model::DeepModel` is not implemented for `RowId`
+  --> src/lib.rs:72:1
+   |
+72 | struct RowId {
+   | ^^^^^^^^^^^^
+   = help: the following other types implement trait `creusot_std::model::DeepModel`:
+             &T
+             &mut T
+             ()
+             (T,)
+             (U, T)
+             (V, U, T)
+             (W, V, U, T)
+             (X, W, V, U, T)
+           and 46 others
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `strsim-creusot` (lib) due to 1 previous error
+Error: Compilation failed

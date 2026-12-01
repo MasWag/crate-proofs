@@ -1,0 +1,18 @@
+(* #"/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/from_bits.rs" 3 0 3 34 *)
+
+let%span sfrom_bits = "/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/from_bits.rs" 4 4 4 24
+let%span sfrom_bits'0 = "/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/from_bits.rs" 2 10 2 26
+
+use creusot.float.Float64
+use creusot.prelude.Any
+use creusot.int.UInt64
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let from_bits [#"/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/from_bits.rs" 3 0 3 34] (bits: UInt64.t)
+  (return (x: Float64.t)) = (! bb0
+  [ bb0 = {[%#sfrom_bits] false} any ] [ & _ret: Float64.t = Any.any_l () | & bits: UInt64.t = bits ])
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:from_bits ensures] [%#sfrom_bits'0] result = result}
+    (! return {result}) ]

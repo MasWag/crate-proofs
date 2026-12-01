@@ -1,0 +1,16 @@
+{
+  "archive": "99ed41d4201c6b3adfb32398a88a3993cea7d1981e89304383de0bb878fd8dac.tar.gz",
+  "availability": "local-only",
+  "compressed_bytes": 271551,
+  "files": 120,
+  "kind": "local-evidence-archive",
+  "local_store": ".work/evidence-archives",
+  "manifest_sha256": "e6f7f88b2e892faf64c0c5b65d22d52e6f100c48a449e52b9ba095d1a28c4aa6",
+  "member_root": "payload/",
+  "public_url": null,
+  "run": "run-64yugy4z",
+  "schema_version": 1,
+  "scope": "Original execution records; not a new verification or SARIF result.",
+  "sha256": "99ed41d4201c6b3adfb32398a88a3993cea7d1981e89304383de0bb878fd8dac",
+  "uncompressed_bytes": 1266383
+}

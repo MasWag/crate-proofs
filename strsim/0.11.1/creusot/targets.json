@@ -1,0 +1,238 @@
+{
+  "damerau/damerau": {
+    "expected_roots": [
+      "vc_damerau"
+    ],
+    "primary_root": "vc_damerau",
+    "role": "unrestricted-Damerau recurrence model"
+  },
+  "damerau/damerau_levenshtein": {
+    "expected_roots": [
+      "vc_damerau_levenshtein",
+      "vc_damerau_linear_scalars",
+      "vc_deref_Vec_char_Global",
+      "vc_scalars"
+    ],
+    "primary_root": "vc_damerau_levenshtein",
+    "role": "adapted string entry point"
+  },
+  "damerau/damerau_linear_scalars": {
+    "expected_roots": [
+      "vc_damerau_linear_scalars",
+      "vc_index_Vec_usize_Global",
+      "vc_index_mut_Vec_usize_Global",
+      "vc_last_position",
+      "vc_len_char",
+      "vc_min_distance",
+      "vc_new_usize",
+      "vc_push_usize",
+      "vc_swap_Vec_usize_Global"
+    ],
+    "primary_root": "vc_damerau_linear_scalars",
+    "role": "rolling-row scalar adaptation"
+  },
+  "damerau/damerau_matrix_scalars": {
+    "expected_roots": [
+      "vc_damerau_matrix_scalars",
+      "vc_index_Vec_Vec_usize_Global_Global",
+      "vc_index_Vec_usize_Global",
+      "vc_last_position",
+      "vc_len_char",
+      "vc_min_distance",
+      "vc_new_Vec_usize_Global",
+      "vc_new_usize",
+      "vc_push_Vec_usize_Global",
+      "vc_push_usize"
+    ],
+    "primary_root": "vc_damerau_matrix_scalars",
+    "role": "scalar-slice matrix adaptation"
+  },
+  "damerau/last_position": {
+    "expected_roots": [
+      "vc_last_position"
+    ],
+    "primary_root": "vc_last_position",
+    "role": "most recent scalar index"
+  },
+  "damerau/latest": {
+    "expected_roots": [
+      "vc_latest"
+    ],
+    "primary_root": "vc_latest",
+    "role": "last-occurrence model"
+  },
+  "damerau/ordinary_path_bound": {
+    "expected_roots": [
+      "vc_ordinary_path_bound"
+    ],
+    "primary_root": "vc_ordinary_path_bound",
+    "role": "matrix recurrence unit-edit upper bounds"
+  },
+  "damerau/reduced": {
+    "expected_roots": [
+      "vc_reduced"
+    ],
+    "primary_root": "vc_reduced",
+    "role": "reduced rolling-row recurrence model"
+  },
+  "damerau/reduction_equivalence": {
+    "expected_roots": [
+      "vc_reduction_equivalence"
+    ],
+    "primary_root": "vc_reduction_equivalence",
+    "role": "reduced and full recurrence equivalence"
+  },
+  "distance_model/lev": {
+    "expected_roots": [
+      "vc_lev"
+    ],
+    "primary_root": "vc_lev",
+    "role": "Levenshtein recurrence model"
+  },
+  "distance_model/mismatch": {
+    "expected_roots": [
+      "vc_mismatch"
+    ],
+    "primary_root": "vc_mismatch",
+    "role": "Hamming count model"
+  },
+  "distance_model/osa": {
+    "expected_roots": [
+      "vc_osa"
+    ],
+    "primary_root": "vc_osa",
+    "role": "OSA recurrence model"
+  },
+  "hamming": {
+    "expected_roots": [
+      "vc_as_bytes",
+      "vc_elim_Some",
+      "vc_hamming",
+      "vc_split_scalar"
+    ],
+    "primary_root": "vc_hamming",
+    "role": "adapted string entry point"
+  },
+  "impl_Debug_for_StrSimError/fmt": {
+    "expected_roots": [
+      "vc_fmt_StrSimError",
+      "vc_write_str"
+    ],
+    "primary_root": "vc_fmt_StrSimError",
+    "role": "generated formatter obligations"
+  },
+  "impl_PartialEq_for_StrSimError/eq": {
+    "expected_roots": [
+      "vc_eq_StrSimError"
+    ],
+    "primary_root": "vc_eq_StrSimError",
+    "role": "adapted error equality"
+  },
+  "impl_PartialEq_for_StrSimError/eq__refines": {
+    "expected_roots": [
+      "refines"
+    ],
+    "primary_root": "refines",
+    "role": "error equality refinement"
+  },
+  "jaro/jaro_pairs": {
+    "expected_roots": [
+      "vc_index_Vec_bool_Global",
+      "vc_index_mut_Vec_bool_Global",
+      "vc_jaro_pairs",
+      "vc_len_bool",
+      "vc_len_char",
+      "vc_new_bool",
+      "vc_new_usize",
+      "vc_push_bool",
+      "vc_push_usize"
+    ],
+    "primary_root": "vc_jaro_pairs",
+    "role": "scalar-slice greedy pairing"
+  },
+  "levenshtein": {
+    "expected_roots": [
+      "vc_deref_Vec_char_Global",
+      "vc_levenshtein",
+      "vc_levenshtein_scalars",
+      "vc_scalars"
+    ],
+    "primary_root": "vc_levenshtein",
+    "role": "adapted string entry point"
+  },
+  "levenshtein_scalars": {
+    "expected_roots": [
+      "vc_index_Vec_usize_Global",
+      "vc_index_mut_Vec_usize_Global",
+      "vc_len_char",
+      "vc_levenshtein_scalars",
+      "vc_new_usize",
+      "vc_push_usize"
+    ],
+    "primary_root": "vc_levenshtein_scalars",
+    "role": "single-cache distance helper"
+  },
+  "min_distance": {
+    "expected_roots": [
+      "vc_min_distance"
+    ],
+    "primary_root": "vc_min_distance",
+    "role": "minimum helper"
+  },
+  "osa_distance": {
+    "expected_roots": [
+      "vc_deref_Vec_char_Global",
+      "vc_osa_distance",
+      "vc_osa_distance_scalars",
+      "vc_scalars"
+    ],
+    "primary_root": "vc_osa_distance",
+    "role": "adapted string entry point"
+  },
+  "osa_distance_scalars": {
+    "expected_roots": [
+      "vc_index_Vec_usize_Global",
+      "vc_index_mut_Vec_usize_Global",
+      "vc_len_char",
+      "vc_min_distance",
+      "vc_new_usize",
+      "vc_osa_distance_scalars",
+      "vc_push_usize",
+      "vc_swap_Vec_usize_Global"
+    ],
+    "primary_root": "vc_osa_distance_scalars",
+    "role": "three-row distance helper"
+  },
+  "scalars/advance": {
+    "expected_roots": [
+      "vc_advance"
+    ],
+    "primary_root": "vc_advance",
+    "role": "sequence suffix lemma"
+  },
+  "scalars/scalars": {
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_new_char",
+      "vc_push_char",
+      "vc_scalars",
+      "vc_split_scalar"
+    ],
+    "primary_root": "vc_scalars",
+    "role": "ordered UTF-8 scalar collection"
+  },
+  "scalars/split_scalar": {
+    "expected_roots": [
+      "vc_as_bytes",
+      "vc_from_u32",
+      "vc_from_u32'0",
+      "vc_len_u8",
+      "vc_split_at_checked",
+      "vc_split_scalar",
+      "vc_unwrap_char",
+      "vc_unwrap_tup2_ref_str_ref_str"
+    ],
+    "primary_root": "vc_split_scalar",
+    "role": "first UTF-8 scalar and remaining string"
+  }
+}
