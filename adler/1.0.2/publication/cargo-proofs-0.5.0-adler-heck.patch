@@ -1,9 +1,34 @@
 --- a/cli/src/aeneas.rs
 +++ b/cli/src/aeneas.rs
-@@ -46,6 +46,43 @@
+@@ -46,6 +46,66 @@
      Ok(value)
  }
  
++pub fn publication_profile(project: &Project, tool: &Tool) -> bool {
++    matches!((project.name.as_str(), project.version.as_str()),
++        ("adler", "1.0.2") | ("heck", "0.5.0"))
++        && tool.is_aeneas() && tool.expand_api
++        && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a"
++}
++
++pub fn publication_inventory(project: &Project, tool: &Tool, log: &str) -> Result<()> {
++    let inventory: Value = serde_json::from_slice(&fs::read(directory(project, tool)?.join("theorems.json"))?)?;
++    let entries = inventory["checked"].as_array().context("Missing checked theorem inventory")?;
++    let expected: BTreeSet<_> = entries.iter().map(|e| {
++        e["name"].as_str().filter(|name| lean_name(name)).context("Invalid checked theorem name")
++    }).collect::<Result<_>>()?;
++    let observed: Vec<_> = log.lines().filter_map(|line| {
++        line.split_once("proofs.rs:supplementary-audit:").map(|(_, name)| name.trim())
++    }).collect();
++    ensure!(
++        expected.len() == if project.name == "adler" { 54 } else { 7 }
++            && expected.len() == entries.len() && expected.len() == observed.len()
++            && expected == observed.into_iter().collect::<BTreeSet<_>>(),
++        "Lake did not audit the complete accepted public and supplementary theorem inventory"
++    );
++    Ok(())
++}
++
 +// Seed only pinned dependencies in the detached worktree. Local theorem
 +// artifacts are always built there by Lake.
 +pub fn publication_dependency_cache(project: &Project, tool: &Tool) -> Result<()> {
@@ -11,9 +36,7 @@
 +        return Ok(());
 +    };
 +    ensure!(
-+        matches!((project.name.as_str(), project.version.as_str()), ("adler", "1.0.2") | ("heck", "0.5.0"))
-+            && tool.is_aeneas() && tool.expand_api
-+            && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a",
++        publication_profile(project, tool),
 +        "The optional package cache is only for the Adler and Heck publication profiles"
 +    );
 +    let dir = directory(project, tool)?;
@@ -44,7 +67,7 @@
  pub fn require_clean_build(dir: &Path) -> Result<()> {
      let tracked = crate::git::run(dir, &["ls-files", "-z"])?;
      ensure!(!tracked.split('\0').any(|p| p.split('/').any(|part| part == ".lake")
-@@ -201,7 +238,44 @@
+@@ -201,7 +261,44 @@
      );
      let source = temp.path().join("expanded.rs");
      fs::write(&source, out.stdout)?;
@@ -90,7 +113,7 @@
  }
  
  // The source scanner intentionally identifies declarations, not concrete type/lane
-@@ -2353,3 +2427,37 @@
+@@ -2353,3 +2450,40 @@
          );
      }
  }
@@ -115,6 +138,9 @@
 +                ..Default::default()
 +            }).unwrap();
 +            let config = project.config().unwrap();
++            let audit = fs::read_to_string(package.join("lake-build.log")).unwrap();
++            publication_inventory(&project, &config.tool, &audit).unwrap();
++            assert!(publication_inventory(&project, &config.tool, "").is_err());
 +            let public = public_apis(&project, &config.tool).unwrap();
 +            for item in &config.tool.proofs {
 +                let alternatives: Vec<_> = public.iter()
@@ -150,7 +176,18 @@
      if config.tool.is_aeneas() {
          crate::aeneas::validate_command(&command)?;
          ensure!(
-@@ -370,6 +369,7 @@
+@@ -142,7 +141,9 @@
+             ),
+             "Run lake build from [tool].lean_dir"
+         );
+-        command = crate::aeneas::build_command(&config.tool);
++        if !crate::aeneas::publication_profile(&project, &config.tool) {
++            command = crate::aeneas::build_command(&config.tool);
++        }
+     } else {
+         ensure!(
+             command.len() >= 2
+@@ -370,6 +371,7 @@
      };
      if config.tool.is_aeneas() {
          crate::aeneas::require_clean_build(&source.join(relative_cwd))?;
@@ -158,3 +195,15 @@
      }
      ensure!(
          config.tool.is_aeneas() || !discovered.is_empty(),
+@@ -446,6 +448,11 @@
+     let parsed = if config.tool.is_aeneas() {
+         if status.success() {
+             (|| {
++                if crate::aeneas::publication_profile(&captured, &config.tool) {
++                    crate::aeneas::publication_inventory(
++                        &captured, &config.tool, &format!("{stdout}\n{stderr}"),
++                    )?;
++                }
+                 if let Some(prepared) = &prepared {
+                     toolchain = Some(crate::aeneas::observed_toolchain(&captured, &captured_config.tool, prepared)?);
+                 }

@@ -11,7 +11,7 @@ and [no_std](../aeneas/profiles/no_std/results.md) results.
 Use cargo-proofs 0.5.0 from proofs-rs commit
 `9272bb9c36c57f9f0dea6ccb95c435092a84bbcb` with the
 [recorder patch](cargo-proofs-0.5.0-adler-heck.patch).
-The patch SHA-256 is `736de9907bf10ad21b5944ce13bdace888fc2d277a22c0d10a8474c57f9f88b5`.
+The patch SHA-256 is `e788f2ab48cad8fe8a2ccc076c165c9d887d9a9d8c4bd44483633254e716ce73`.
 The recorder examines the compiler's active expansion and checks two
 inherited calls against the real public Rust type in the selected Cargo
 configuration. The Lean theorem evidence for those calls comes from the
