@@ -1,0 +1,22 @@
+{
+  "entries": [
+    "crate::adler32"
+  ],
+  "llbc": "adler.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "Adler.lean": [
+      "adler32"
+    ]
+  },
+  "charon_include": [
+    "core::io::error::Error",
+    "core::io::error::repr::Repr",
+    "core::ptr::non_null::NonNull",
+    "core::io::error::CustomOwner"
+  ]
+}

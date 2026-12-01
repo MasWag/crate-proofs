@@ -1,0 +1,28 @@
+{
+  "entries": [],
+  "foreign_impl_entries": [
+    "{impl core::hash::Hasher for crate::Adler32}::write_u8",
+    "{impl core::hash::Hasher for crate::Adler32}::write_u16",
+    "{impl core::hash::Hasher for crate::Adler32}::write_u32",
+    "{impl core::hash::Hasher for crate::Adler32}::write_u64",
+    "{impl core::hash::Hasher for crate::Adler32}::write_u128",
+    "{impl core::hash::Hasher for crate::Adler32}::write_usize",
+    "{impl core::hash::Hasher for crate::Adler32}::write_i8",
+    "{impl core::hash::Hasher for crate::Adler32}::write_i16",
+    "{impl core::hash::Hasher for crate::Adler32}::write_i32",
+    "{impl core::hash::Hasher for crate::Adler32}::write_i64",
+    "{impl core::hash::Hasher for crate::Adler32}::write_i128",
+    "{impl core::hash::Hasher for crate::Adler32}::write_isize"
+  ],
+  "llbc": "adler.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "Adler.lean": [
+      "Adler32"
+    ]
+  }
+}

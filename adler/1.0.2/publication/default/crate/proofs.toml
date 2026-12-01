@@ -1,0 +1,90 @@
+[report]
+title = "adler 1.0.2: checksum and slice update correctness"
+explanation = '''
+For every representable byte slice and every state obtainable from a 32-bit checksum, the verified slice update succeeds in the extracted model and computes the Adler-32 recurrence modulo 65521. This includes the optimized four-lane core, its chunk boundaries and tail. `adler32_slice` computes the same recurrence from the initial state (1, 0). `new` and `Default::default` produce that state; `checksum` and `from_checksum` pack and unpack all 32-bit values exactly. `Hasher::write` has the same update behavior and `Hasher::finish` returns the packed checksum as a 64-bit value. `Clone::clone` and `clone_from` reproduce the source state. The inherited `Hasher::write_u8` applies the update to the single supplied byte.
+
+Updates over two slices agree with an update over their concatenation when the concatenation is representable as a slice. Saving the intermediate checksum and restoring it before the second update gives the same result. Empty slices are included: an update normalizes both state halves modulo 65521, even if the state was constructed from a non-normalized checksum.
+'''
+trusted_assumptions = '''
+The guarantees depend on the soundness of the Rust-to-Lean translation, the selected Rust library models, and Lean's kernel. The checked theorem audit permits Lean's `propext`, `Classical.choice`, and `Quot.sound`. `clone_from` uses a generated wrapper connected to the pinned standard-library Clone default model. The proofs establish properties of the generated model; they do not independently prove the translator or library models faithful to Rust.
+'''
+limitations = '''
+The verified source adapts three four-element arithmetic helper loops to explicit indexed operations because the original mutable-iterator zip could not be extracted. The compute body and public library source are byte-identical to the pinned release. The adaptation is checked against the release bytes, reviewed as four ordered independent lane operations, and compared with the release and scalar reference by native differential tests. These checks are separate from, and do not constitute, a formal proof that the adapted Rust is equivalent to the published release.
+
+Generic `BufRead` processing and its errors, `Debug` formatting, other `Hasher` methods and laws, `no_std`, other features and other targets are outside this profile’s formal scope. Native tests are separate evidence from the checked theorems.
+'''
+environment = '''
+The selected profile uses the checksum-pinned crates.io adler 1.0.2 release, default features and the aarch64-apple-darwin target. Aeneas and Charon are unmodified. The publication recorder rebuilds the Lean package, checks all 54 inventory roots and uses compiler discovery for the 11 API mappings. The inherited `write_u8` proof uses the regenerated generic standard-library default specialized to a dictionary containing the generated `Adler32` Hasher `write` and `finish` methods. See the profile results for managed runs and supporting evidence.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "Adler32::new"
+module = "Proofs.Smoke"
+theorem = "adler.new_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Adler32::checksum"
+module = "Proofs.Codec"
+theorem = "adler.checksum_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Adler32::from_checksum"
+module = "Proofs.Codec"
+theorem = "adler.from_checksum_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Adler32::write_slice"
+module = "Proofs.PublicUpdate"
+theorem = "adler.write_slice_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adler32_slice"
+module = "Proofs.PublicUpdate"
+theorem = "adler.adler32_slice_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler::Adler32 as Default>::default"
+module = "Proofs.Traits"
+theorem = "adler.default_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler::Adler32 as Hasher>::write"
+module = "Proofs.Traits"
+theorem = "adler.hasher_write_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler::Adler32 as Hasher>::finish"
+module = "Proofs.Traits"
+theorem = "adler.hasher_finish_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler::Adler32 as Clone>::clone"
+module = "Proofs.Clone"
+theorem = "adler.clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler::Adler32 as Clone>::clone_from"
+module = "Proofs.Clone"
+theorem = "adler.clone_from_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler::Adler32 as Hasher>::write_u8"
+module = "Proofs.ByteDefault"
+theorem = "adler.hasher_write_u8_spec"
+precondition = "true"

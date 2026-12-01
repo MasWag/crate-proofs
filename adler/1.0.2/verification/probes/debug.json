@@ -1,0 +1,17 @@
+{
+  "entries": [],
+  "foreign_impl_entries": [
+    "{impl core::fmt::Debug for crate::Adler32}::fmt"
+  ],
+  "llbc": "adler.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "Adler.lean": [
+      "Adler32"
+    ]
+  }
+}

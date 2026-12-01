@@ -1,0 +1,189 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -89,8 +89,7 @@
+ use std::error::Error;
+ use std::fmt;
+ use std::result::Result;
+-use std::slice;
+-use std::str::{from_utf8, from_utf8_unchecked};
++use std::str::from_utf8;
+ use unicode::utf8_char_width;
+ 
+ mod unicode;
+@@ -184,7 +183,7 @@
+         Ok(str) => Ok(Cow::Borrowed(str)),
+         _ => {
+             let mut decoded = Vec::with_capacity(bytes.len());
+-            if decode_from_iter(&mut decoded, &mut bytes.iter(), variant) {
++            if decode_from_iter(&mut decoded, bytes, variant) {
+                 // Keep this assertion in debug mode only.  It's important
+                 // that this assertion is true, because Rust assumes that
+                 // all UTF-8 strings are valid.
+@@ -224,18 +223,22 @@
+ 
+ // Our internal decoder, based on Rust's is_utf8 implementation.
+ fn decode_from_iter(
+-    decoded: &mut Vec<u8>, iter: &mut slice::Iter<u8>, variant: Variant)
++    decoded: &mut Vec<u8>, bytes: &[u8], variant: Variant)
+     -> bool
+ {
++    let mut index = 0;
+     macro_rules! err {
+         () => { return false }
+     }
+     macro_rules! next {
+         () => {
+-            match iter.next() {
+-                Some(a) => *a,
+-                // We needed data, but there was none: error!
+-                None => err!()
++            {
++                if index == bytes.len() {
++                    err!();
++                }
++                let byte = bytes[index];
++                index += 1;
++                byte
+             }
+         }
+     }
+@@ -249,12 +252,10 @@
+     }
+ 
+     loop {
+-        let first = match iter.next() {
+-            Some(&b) => b,
+-            // We're at the end of the iterator and a codepoint boundary at
+-            // the same time, so this string is valid.
+-            None => return true
+-        };
++        if index == bytes.len() {
++            return true;
++        }
++        let first = next!();
+ 
+         if variant == Variant::Java && first == 0 {
+             // Java's modified UTF-8 should never contain \0 directly.
+@@ -272,7 +273,10 @@
+             let second = next_cont!();
+             match w {
+                 // Two-byte sequences can be used directly.
+-                2 => { decoded.extend([first, second].iter().cloned()); }
++                2 => {
++                    decoded.push(first);
++                    decoded.push(second);
++                }
+                 3 => {
+                     let third = next_cont!();
+                     match (first, second) {
+@@ -281,8 +285,9 @@
+                         (0xE1 ... 0xEC, 0x80 ... 0xBF) |
+                         (0xED         , 0x80 ... 0x9F) |
+                         (0xEE ... 0xEF, 0x80 ... 0xBF) => {
+-                            decoded.extend([first, second, third].iter()
+-                                               .cloned())
++                            decoded.push(first);
++                            decoded.push(second);
++                            decoded.push(third);
+                         }
+                         // First half a surrogate pair, so decode.
+                         (0xED         , 0xA0 ... 0xAF) => {
+@@ -291,7 +296,10 @@
+                             if fifth < 0xB0 || 0xBF < fifth { err!() }
+                             let sixth = next_cont!();
+                             let s = dec_surrogates(second, third, fifth, sixth);
+-                            decoded.extend(s.iter().cloned());
++                            decoded.push(s[0]);
++                            decoded.push(s[1]);
++                            decoded.push(s[2]);
++                            decoded.push(s[3]);
+                         }
+                         _ => err!()
+                     }
+@@ -379,7 +387,10 @@
+ }
+ 
+ fn to_cesu8_internal(text: &str, variant: Variant) -> Vec<u8> {
+-    let bytes = text.as_bytes();
++    encode_bytes(text.as_bytes(), variant)
++}
++
++fn encode_bytes(bytes: &[u8], variant: Variant) -> Vec<u8> {
+     let mut encoded = Vec::with_capacity(bytes.len() + bytes.len() >> 2);
+     let mut i = 0;
+     while i < bytes.len() {
+@@ -399,16 +410,29 @@
+             assert!(i + w <= bytes.len());
+             if w != 4 {
+                 // Pass through short UTF-8 sequences unmodified.
+-                encoded.extend(bytes[i..i+w].iter().cloned());
++                let mut j = i;
++                while j < i + w {
++                    encoded.push(bytes[j]);
++                    j += 1;
++                }
+             } else {
+                 // Encode 4-byte sequences as 6 bytes.
+-                let s = unsafe { from_utf8_unchecked(&bytes[i..i+w]) };
+-                let c = s.chars().next().unwrap() as u32 - 0x10000;
++                let scalar = ((b & 7) as u32) << 18
++                    | ((bytes[i + 1] & CONT_MASK) as u32) << 12
++                    | ((bytes[i + 2] & CONT_MASK) as u32) << 6
++                    | (bytes[i + 3] & CONT_MASK) as u32;
++                let c = scalar - 0x10000;
+                 let mut s: [u16; 2] = [0; 2];
+                 s[0] = ((c >> 10) as u16)   | 0xD800;
+                 s[1] = ((c & 0x3FF) as u16) | 0xDC00;
+-                encoded.extend(enc_surrogate(s[0]).iter().cloned());
+-                encoded.extend(enc_surrogate(s[1]).iter().cloned());
++                let high = enc_surrogate(s[0]);
++                let low = enc_surrogate(s[1]);
++                encoded.push(high[0]);
++                encoded.push(high[1]);
++                encoded.push(high[2]);
++                encoded.push(low[0]);
++                encoded.push(low[1]);
++                encoded.push(low[2]);
+             }
+             i += w;
+         }
+@@ -420,16 +444,35 @@
+ pub fn is_valid_cesu8(text: &str) -> bool {
+     // We rely on the fact that Rust strings are guaranteed to be valid
+     // UTF-8.
+-    for b in text.bytes() {
+-        if (b & !CONT_MASK) == TAG_CONT_U8 { continue; }
+-        if utf8_char_width(b) > 3 { return false; }
++    valid_cesu8_bytes(text.as_bytes())
++}
++
++fn valid_cesu8_bytes(bytes: &[u8]) -> bool {
++    let mut index = 0;
++    while index < bytes.len() {
++        let byte = bytes[index];
++        index += 1;
++        if (byte & !CONT_MASK) != TAG_CONT_U8 && utf8_char_width(byte) > 3 {
++            return false;
++        }
+     }
+     true
+ }
+ 
+ /// Check whether a Rust string contains valid Java's modified UTF-8 data.
+ pub fn is_valid_java_cesu8(text: &str) -> bool {
+-    !text.contains('\0') && is_valid_cesu8(text)
++    valid_java_cesu8_bytes(text.as_bytes())
++}
++
++fn valid_java_cesu8_bytes(bytes: &[u8]) -> bool {
++    let mut index = 0;
++    while index < bytes.len() {
++        if bytes[index] == 0 {
++            return false;
++        }
++        index += 1;
++    }
++    valid_cesu8_bytes(bytes)
+ }
+ 
+ #[test]

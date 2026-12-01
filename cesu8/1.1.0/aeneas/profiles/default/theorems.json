@@ -1,0 +1,28 @@
+{
+  "checked": [
+    {
+      "name": "Cesu8.Proof.dec_surrogate_spec",
+      "module": "Proofs",
+      "scope": "private-release-helper"
+    },
+    {
+      "name": "Cesu8.Proof.enc_surrogate_spec",
+      "module": "Proofs",
+      "scope": "private-release-helper",
+      "precondition": "0xD800 ≤ surrogate.val ≤ 0xDFFF"
+    },
+    {
+      "name": "Cesu8.Proof.dec_surrogates_spec",
+      "module": "Proofs",
+      "scope": "private-release-helper",
+      "precondition": "second in 0xA0–0xAF; third in 0x80–0xBF; fifth in 0xB0–0xBF; sixth in 0x80–0xBF"
+    },
+    {
+      "name": "Cesu8.Proof.width_spec",
+      "module": "Proofs",
+      "scope": "private-release-helper"
+    }
+  ],
+  "recorder_mappings": [],
+  "extracted_but_unproved": []
+}

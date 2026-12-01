@@ -1,0 +1,160 @@
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -46,6 +46,43 @@
+     Ok(value)
+ }
+ 
++// Seed only pinned dependencies in the detached worktree. Local theorem
++// artifacts are always built there by Lake.
++pub fn publication_dependency_cache(project: &Project, tool: &Tool) -> Result<()> {
++    let Some(cache) = std::env::var_os("AENEAS_PUBLICATION_PACKAGE_CACHE") else {
++        return Ok(());
++    };
++    ensure!(
++        matches!((project.name.as_str(), project.version.as_str()), ("adler", "1.0.2") | ("heck", "0.5.0"))
++            && tool.is_aeneas() && tool.expand_api
++            && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a",
++        "The optional package cache is only for the Adler and Heck publication profiles"
++    );
++    let dir = directory(project, tool)?;
++    let manifest: Value = serde_json::from_slice(&fs::read(dir.join("lake-manifest.json"))?)?;
++    let packages = manifest["packages"].as_array().context("Missing Lake packages")?;
++    let destination = dir.join(".lake/packages");
++    fs::create_dir_all(&destination)?;
++    for package in packages {
++        let name = package["name"].as_str().filter(|s| lean_name(s)).context("Invalid package name")?;
++        let rev = package["rev"].as_str().context("Missing package revision")?;
++        let url = package["url"].as_str().context("Missing package Git URL")?;
++        let source = PathBuf::from(&cache).join(name).canonicalize()?;
++        ensure!(
++            package["type"] == "git"
++                && crate::git::run(&source, &["rev-parse", "HEAD"])? == rev
++                && crate::git::run(&source, &["remote", "get-url", "origin"])? == url
++                && crate::git::run(&source, &["status", "--porcelain", "--untracked-files=no"])?.is_empty(),
++            "Cached Lake dependency {name} differs from its pinned source"
++        );
++        #[cfg(unix)]
++        std::os::unix::fs::symlink(&source, destination.join(name))?;
++        #[cfg(not(unix))]
++        anyhow::bail!("The optional publication package cache needs symlink support");
++    }
++    Ok(())
++}
++
+ pub fn require_clean_build(dir: &Path) -> Result<()> {
+     let tracked = crate::git::run(dir, &["ls-files", "-z"])?;
+     ensure!(!tracked.split('\0').any(|p| p.split('/').any(|part| part == ".lake")
+@@ -201,7 +238,44 @@
+     );
+     let source = temp.path().join("expanded.rs");
+     fs::write(&source, out.stdout)?;
+-    scan::expanded_public_contracts(project, &source)
++    let mut callables = scan::expanded_public_contracts(project, &source)?;
++    if project.name == "adler" && project.version == "1.0.2" {
++        check_adler_defaults(project, &mut callables)?;
++    }
++    Ok(callables)
++}
++
++fn check_adler_defaults(project: &Project, callables: &mut Vec<scan::Contract>) -> Result<()> {
++    const DEFAULTS: &[(&str, &str)] = &[
++        ("<adler::Adler32 as Clone>::clone", "<adler::Adler32 as Clone>::clone_from"),
++        ("<adler::Adler32 as Hasher>::write", "<adler::Adler32 as Hasher>::write_u8"),
++    ];
++    let dir = tempfile::tempdir()?;
++    let package = project.manifest.parent().context("Missing Adler package")?;
++    let package = toml::Value::String(package.to_str().context("Non-UTF-8 Adler package path")?.to_owned());
++    let features = toml::Value::Array(project.features.iter().cloned().map(toml::Value::String).collect());
++    fs::create_dir(dir.path().join("src"))?;
++    fs::write(dir.path().join("Cargo.toml"), format!(
++        "[package]\nname = 'adler_api_probe'\nversion = '0.0.0'\nedition = '2021'\n[workspace]\n[dependencies.adler]\npath = {package}\ndefault-features = false\nfeatures = {features}\n"
++    ))?;
++    fs::write(dir.path().join("src/lib.rs"), r#"
++use adler::Adler32;
++const CLONE_FROM: fn(&mut Adler32, &Adler32) = <Adler32 as Clone>::clone_from;
++const WRITE_U8: fn(&mut Adler32, u8) = <Adler32 as core::hash::Hasher>::write_u8;
++"#)?;
++    let output = Command::new("cargo").args(["check", "--offline", "--quiet"])
++        .env("CARGO_TARGET_DIR", dir.path().join("target"))
++        .current_dir(dir.path()).output()?;
++    ensure!(output.status.success(), "Adler inherited callable check failed: {}", String::from_utf8_lossy(&output.stderr));
++    for &(observed, inherited) in DEFAULTS {
++        let matching: Vec<_> = callables.iter().filter(|c| c.api_paths.iter().any(|p| p == observed)).collect();
++        ensure!(matching.len() == 1, "Expected exactly one declared trait implementation for {inherited}");
++        let mut inherited_callable = matching[0].clone();
++        inherited_callable.api_paths = vec![inherited.to_owned()];
++        inherited_callable.harness = inherited.to_owned();
++        callables.push(inherited_callable);
++    }
++    Ok(())
+ }
+ 
+ // The source scanner intentionally identifies declarations, not concrete type/lane
+@@ -2353,3 +2427,37 @@
+         );
+     }
+ }
++
++#[cfg(test)]
++mod publication_tests {
++    use super::*;
++
++    #[test]
++    #[ignore = "requires publication packages with completed standard Lake builds"]
++    fn extract_adler_and_heck_publication_claims() {
++        let root = PathBuf::from(std::env::var_os("ADLER_HECK_TEST_ROOT").unwrap());
++        for (profile, no_std, count) in [
++            ("adler/1.0.2/default", false, 11),
++            ("adler/1.0.2/no_std", true, 11),
++            ("heck/0.5.0/default", false, 3),
++        ] {
++            let package = root.join(profile).join("crate");
++            let project = Project::load(&crate::ProjectArgs {
++                manifest_path: Some(package.join("Cargo.toml")),
++                no_default_features: no_std,
++                ..Default::default()
++            }).unwrap();
++            let config = project.config().unwrap();
++            let public = public_apis(&project, &config.tool).unwrap();
++            for item in &config.tool.proofs {
++                let alternatives: Vec<_> = public.iter()
++                    .filter(|c| c.api_paths.iter().any(|p| p.rsplit("::").next() == item.api.rsplit("::").next()))
++                    .flat_map(|c| &c.api_paths).collect();
++                eprintln!("{profile}: {} -> {:?}", item.api, alternatives);
++            }
++            assert_eq!(discover(&project, &config.tool).unwrap().len(), count);
++            let (actual, _, _, _) = extract(&project, &config.tool, &package).unwrap();
++            assert_eq!(actual.len(), count);
++        }
++    }
++}
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -124,15 +124,14 @@
+     )?)?)
+ }
+ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
++    let project = Project::load(args)?;
++    let config = project.config()?;
+     ensure!(
+-        args.features.is_empty()
+-            && !args.all_features
+-            && !args.no_default_features
++        (config.tool.is_aeneas() && config.tool.expand_api
++            || args.features.is_empty() && !args.all_features && !args.no_default_features)
+             && args.target.is_none(),
+         "Pass compilation flags after -- as part of the verifier command"
+     );
+-    let project = Project::load(args)?;
+-    let config = project.config()?;
+     if config.tool.is_aeneas() {
+         crate::aeneas::validate_command(&command)?;
+         ensure!(
+@@ -370,6 +369,7 @@
+     };
+     if config.tool.is_aeneas() {
+         crate::aeneas::require_clean_build(&source.join(relative_cwd))?;
++        crate::aeneas::publication_dependency_cache(&captured, &config.tool)?;
+     }
+     ensure!(
+         config.tool.is_aeneas() || !discovered.is_empty(),

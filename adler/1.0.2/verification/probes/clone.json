@@ -1,0 +1,18 @@
+{
+  "entries": [],
+  "foreign_impl_entries": [
+    "{impl core::clone::Clone for crate::Adler32}::clone",
+    "{impl core::clone::Clone for crate::Adler32}::clone_from"
+  ],
+  "llbc": "adler.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "Adler.lean": [
+      "Adler32"
+    ]
+  }
+}

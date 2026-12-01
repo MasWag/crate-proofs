@@ -1,0 +1,22 @@
+{
+  "entries": [
+    "crate::verify_clone_from"
+  ],
+  "charon_include": [
+    "core::clone::Clone::clone_from"
+  ],
+  "foreign_impl_entries": [
+    "{impl core::clone::Clone for crate::Adler32}::clone"
+  ],
+  "llbc": "adler.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "Adler.lean": [
+      "verify_clone_from"
+    ]
+  }
+}

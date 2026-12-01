@@ -1,0 +1,30 @@
+[report]
+title = "cesu8 1.1.0 adapted canonical conversion cores"
+explanation = '''
+For every sequence of Unicode scalar values, the adapted encoder accepts its UTF-8 bytes and returns the canonical CESU-8 or Java modified UTF-8 encoding for the selected variant. The contract requires twice the input length to be at most `Usize.max`. For arbitrary input bytes, the adapted fallback decoder terminates with acceptance exactly when the bytes are a canonical encoding for its selected variant. On acceptance it appends the corresponding UTF-8 bytes to any initial output vector; on rejection its partial output is unspecified. The decoder contract requires the initial vector length plus input length to be at most `Usize.max`. These total-success guarantees use modeled allocation behavior.
+
+The adapted encoder and fallback decoder compose: encoding UTF-8 text and feeding the resulting vector to the matching decoder appends the original UTF-8 bytes to an arbitrary initial vector, under the encoder length bound and the corresponding decoder bound using the encoded length.
+
+Two adapted byte-slice scans have total-success contracts for arbitrary byte slices. The standard scan returns true exactly when no byte is in F0–F4. The Java scan returns true exactly when no byte is in F0–F4 and no byte is 00. For example, FF passes both scans: these predicates do not establish that the input is valid UTF-8 or CESU-8.
+
+When the scanned bytes are UTF-8 for scalar text, the standard scan returns true exactly when every scalar is below U+10000; the Java scan additionally requires no U+0000. For each variant, this same condition holds exactly when its canonical encoding equals the original UTF-8 bytes.
+
+These are contracts for adapted private helpers, not public API claims. Their relationship to the unchanged release functions has not been formally established.
+'''
+trusted_assumptions = '''
+The contracts depend on the pinned Rust-to-Lean translation, Aeneas scalar, slice and vector models and the Lean kernel. The vector model supplies allocation behavior; the length bounds do not guarantee real allocation success. Their conclusions concern the generated bodies and modeled semantics; they do not establish all Rust memory-safety obligations.
+'''
+limitations = '''
+The verification source refactors iterator traversal to indexed byte slices and introduces private byte-slice helpers. The Java scan checks NUL separately and then calls the standard scan. The encoder and decoder are also adapted for extraction, including bytewise pushes and arithmetic decoding of four-byte UTF-8. The source patch records these changes, but no checked equivalence to the published release is established. Both source versions passed the same native oracle tests independently; those tests do not establish equivalence for all inputs.
+
+The public encoders, decoders and compatibility functions, their string and Cow wrappers, physical aliasing, ownership, error handling and round trips are not proved by these private contracts. Extraction of the unchanged public paths remains blocked at particular standard-library operations, including string-to-byte-slice transmutation, iterator and pattern operations, and UTF-8 validation. Cow constructors themselves are modeled. The encoder contract does not cover malformed UTF-8 slices; neither scan validates arbitrary encoded input. Native tests are separate from formal proof.
+'''
+environment = '''
+The subject is an adaptation of cesu8 1.1.0, extracted using unmodified pinned Aeneas and Charon and checked with Lean 4.35.0 on aarch64-apple-darwin. The proofs-rs runner uses local patches for preparation and discovery. Consult the profile results for run identity and scope.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+proofs = []

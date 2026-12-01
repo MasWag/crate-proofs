@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--no-default-features"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": "verification/extensions",
+      "models": {
+        "Adler.lean": "proofs/Generated/@TARGET@/Adler.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "additional_checks": [
+    [
+      "python3.11",
+      "scripts/check-adaptation.py"
+    ],
+    [
+      "python3.11",
+      "scripts/check-context.py"
+    ],
+    [
+      "python3.11",
+      "scripts/check-extensions.py"
+    ],
+    [
+      "python3.11",
+      "scripts/check-byte-default.py",
+      "--profile",
+      "no_std",
+      "--no-default-features"
+    ]
+  ],
+  "post_checks": [
+    [
+      "python3.11",
+      "scripts/check-adaptation.py"
+    ],
+    [
+      "python3.11",
+      "scripts/check-context.py"
+    ],
+    [
+      "python3.11",
+      "scripts/check-extensions.py"
+    ],
+    [
+      "python3.11",
+      "scripts/check-byte-default.py",
+      "--profile",
+      "no_std",
+      "--no-default-features"
+    ]
+  ]
+}

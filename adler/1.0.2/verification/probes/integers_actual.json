@@ -1,0 +1,42 @@
+{
+  "entries": [
+    "crate::verify_write_u8",
+    "crate::verify_write_u16",
+    "crate::verify_write_u32",
+    "crate::verify_write_u64",
+    "crate::verify_write_u128",
+    "crate::verify_write_usize",
+    "crate::verify_write_i8",
+    "crate::verify_write_i16",
+    "crate::verify_write_i32",
+    "crate::verify_write_i64",
+    "crate::verify_write_i128",
+    "crate::verify_write_isize"
+  ],
+  "charon_include": [
+    "core::hash::Hasher::write_u8",
+    "core::hash::Hasher::write_u16",
+    "core::hash::Hasher::write_u32",
+    "core::hash::Hasher::write_u64",
+    "core::hash::Hasher::write_u128",
+    "core::hash::Hasher::write_usize",
+    "core::hash::Hasher::write_i8",
+    "core::hash::Hasher::write_i16",
+    "core::hash::Hasher::write_i32",
+    "core::hash::Hasher::write_i64",
+    "core::hash::Hasher::write_i128",
+    "core::hash::Hasher::write_isize"
+  ],
+  "foreign_impl_entries": [],
+  "llbc": "adler.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "Adler.lean": [
+      "verify_write_u8"
+    ]
+  }
+}

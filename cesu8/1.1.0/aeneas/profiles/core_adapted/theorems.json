@@ -1,0 +1,161 @@
+{
+  "checked": [
+    {
+      "name": "Cesu8.Indexed.valid_standard_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-byte-scan"
+    },
+    {
+      "name": "Cesu8.Indexed.valid_java_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-byte-scan"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_ascii_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-ASCII",
+      "precondition": "every input byte < 128 and initial output length + input length ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.encode_ascii_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-ASCII",
+      "precondition": "every input byte < 128 and twice input length ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.encode_short_step_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-2-or-3-byte-encoder-step",
+      "precondition": "cursor in input, current octet C2–EF, complete width-sized input window, initial vector length plus width ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_two_byte_step",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-2-byte-decoder-step",
+      "precondition": "two bytes available, first C2–DF, second 80–BF, initial vector length plus two ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_java_nul_step",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-Java-NUL-decoder-step",
+      "precondition": "two bytes available, C0 80, initial vector length plus one ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_bmp_three_byte_step",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-3-byte-decoder-step",
+      "precondition": "three bytes available forming a shortest-form three-byte scalar outside the surrogate range, initial vector length plus three ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_surrogate_pair_step",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-surrogate-pair-decoder-step",
+      "precondition": "six available bytes encoding one canonical high/low surrogate pair and initial vector length plus four ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.encode_supplementary_step_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-4-byte-encoder-step",
+      "precondition": "four available bytes of canonical UTF-8 for scalar U+10000–U+10FFFF and initial vector length plus six ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_ascii_byte_step",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-ASCII-decoder-step",
+      "precondition": "one ASCII byte available, byte nonzero in Java mode, initial vector length plus one ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_canonical_input_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-canonical-grammar-decoder",
+      "precondition": "input and expected UTF-8 satisfy CanonicalDecode and initial vector length plus input length ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.canonical_text_grammar",
+      "module": "IndexedProofs",
+      "scope": "mathematical-scalar-to-byte-grammar"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_canonical_text_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-canonical-text-decoder",
+      "precondition": "input bytes equal independent canonical text encoding and initial vector length plus input length ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.encode_utf8_text_spec",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-valid-UTF8-text-encoder",
+      "precondition": "input bytes equal independent UTF-8 encoding of a list of Unicode scalars and twice the input length ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_bad_lead_step",
+      "module": "IndexedProofs",
+      "scope": "private-adapted-core-invalid-lead-decoder-step",
+      "precondition": "current non-ASCII byte has width zero or four, with Java C0 excluded"
+    },
+    {
+      "name": "Cesu8.Indexed.byteCompatible_utf8_iff",
+      "module": "ScannerProofs",
+      "scope": "mathematical-byte-to-scalar-compatibility"
+    },
+    {
+      "name": "Cesu8.Indexed.valid_standard_text_spec",
+      "module": "ScannerProofs",
+      "scope": "private-adapted-scalar-compatibility-scan",
+      "precondition": "input bytes equal independent UTF-8 encoding of a list of Unicode scalars"
+    },
+    {
+      "name": "Cesu8.Indexed.valid_java_text_spec",
+      "module": "ScannerProofs",
+      "scope": "private-adapted-scalar-compatibility-scan",
+      "precondition": "input bytes equal independent UTF-8 encoding of a list of Unicode scalars"
+    },
+    {
+      "name": "Cesu8.Indexed.encoding_eq_utf8_of_compatible",
+      "module": "ScannerProofs",
+      "scope": "mathematical-encoding-agreement"
+    },
+    {
+      "name": "Cesu8.Indexed.encoding_eq_utf8_iff_compatible",
+      "module": "ScannerProofs",
+      "scope": "mathematical-encoding-agreement"
+    },
+    {
+      "name": "Cesu8.Indexed.encode_decode_text_roundtrip",
+      "module": "ScannerProofs",
+      "scope": "private-adapted-core-text-round-trip",
+      "precondition": "input bytes equal independent UTF-8 encoding of a list of Unicode scalars, twice input length ≤ Usize.max, and initial output length plus canonical encoding length ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.canonicalDecode_text",
+      "module": "GrammarProofs",
+      "scope": "mathematical-byte-grammar-to-scalar"
+    },
+    {
+      "name": "Cesu8.Indexed.canonicalDecode_iff_text",
+      "module": "GrammarProofs",
+      "scope": "mathematical-byte-grammar-to-scalar-equivalence"
+    },
+    {
+      "name": "Cesu8.Indexed.fallbackResult_iff_text",
+      "module": "GrammarProofs",
+      "scope": "mathematical-fallback-observation-equivalence"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_arbitrary_spec",
+      "module": "DecoderTotal",
+      "scope": "private-adapted-core-complete-grammar-decoder",
+      "precondition": "initial output length plus input length ≤ Usize.max"
+    },
+    {
+      "name": "Cesu8.Indexed.decode_arbitrary_text_spec",
+      "module": "DecoderTotal",
+      "scope": "private-adapted-core-complete-scalar-decoder",
+      "precondition": "initial output length plus input length ≤ Usize.max"
+    }
+  ],
+  "recorder_mappings": [],
+  "extracted_but_unproved": [
+    "encode_bytes for malformed UTF-8 slices, outside the core valid-input encoder contract"
+  ]
+}

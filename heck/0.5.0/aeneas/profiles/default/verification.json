@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "python3.11",
+      "scripts/check-cargo-context.py"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline"
+    ],
+    [
+      "python3.11",
+      "scripts/check-adapted.py"
+    ],
+    {
+      "cwd": ".work/adapted-input",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline"
+      ]
+    },
+    [
+      "bash",
+      "scripts/compare-native.sh"
+    ]
+  ],
+  "additional_checks": [
+    [
+      "python3.11",
+      "scripts/check-adapted.py",
+      "--check"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".work/adapted-input",
+      "models": {
+        "HeckScanner.lean": "proofs/Generated/@TARGET@/HeckScanner.lean"
+      }
+    },
+    {
+      "config": "extraction-aliases.json",
+      "models": {
+        "HeckAliases.lean": "proofs/Generated/@TARGET@/HeckAliases.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "post_checks": [
+    [
+      "python3.11",
+      "scripts/check-adapted.py",
+      "--check"
+    ],
+    [
+      "python3.11",
+      "scripts/check-cargo-context.py",
+      "--check"
+    ]
+  ]
+}

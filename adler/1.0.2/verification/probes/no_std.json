@@ -1,0 +1,34 @@
+{
+  "entries": [
+    "crate::Adler32::new",
+    "crate::Adler32::from_checksum",
+    "crate::Adler32::checksum",
+    "crate::Adler32::write_slice",
+    "crate::adler32_slice"
+  ],
+  "llbc": "adler.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline",
+    "--no-default-features"
+  ],
+  "models": {
+    "Adler.lean": [
+      "Adler32.new",
+      "Adler32.from_checksum",
+      "Adler32.checksum",
+      "algo.Adler32.compute",
+      "Adler32.write_slice",
+      "adler32_slice",
+      "Adler32.Insts.CoreDefaultDefault.default",
+      "Adler32.Insts.CoreHashHasher.finish",
+      "Adler32.Insts.CoreHashHasher.write"
+    ]
+  },
+  "foreign_impl_entries": [
+    "{impl core::default::Default for crate::Adler32}::default",
+    "{impl core::hash::Hasher for crate::Adler32}::write",
+    "{impl core::hash::Hasher for crate::Adler32}::finish"
+  ]
+}

@@ -1,0 +1,34 @@
+name = "heck-proofs"
+defaultTargets = ["ScannerProof", "AliasProofs", "PublicationAliasesAudit", "PublicationScannerAudit"]
+
+[[require]]
+name = "aeneas"
+git = "https://github.com/AeneasVerif/aeneas"
+subDir = "backends/lean"
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+
+[[lean_lib]]
+name = "HeckScanner"
+srcDir = "Generated/aarch64-apple-darwin"
+
+[[lean_lib]]
+name = "Specs"
+
+[[lean_lib]]
+name = "NextBoundaryProof"
+
+[[lean_lib]]
+name = "ScannerProof"
+
+[[lean_lib]]
+name = "HeckAliases"
+srcDir = "Generated/aarch64-apple-darwin"
+
+[[lean_lib]]
+name = "AliasProofs"
+
+[[lean_lib]]
+name = "PublicationAliasesAudit"
+
+[[lean_lib]]
+name = "PublicationScannerAudit"
