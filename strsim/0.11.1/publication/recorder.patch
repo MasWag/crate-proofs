@@ -1,5 +1,5 @@
 diff --git a/cli/src/aeneas.rs b/cli/src/aeneas.rs
-index 63abe43..2cdedd2 100644
+index 63abe43..3d7c9b5 100644
 --- a/cli/src/aeneas.rs
 +++ b/cli/src/aeneas.rs
 @@ -46,6 +46,65 @@ pub fn configuration(tool: &Tool) -> Result<Value> {
@@ -53,7 +53,7 @@ index 63abe43..2cdedd2 100644
 +        ensure!(
 +            package["type"] == "git"
 +                && crate::git::run(&source, &["rev-parse", "HEAD"])? == rev
-+                && crate::git::run(&source, &["remote", "get-url", "origin"])? .eq_ignore_ascii_case(url)
++                && crate::git::run(&source, &["remote", "get-url", "origin"])?.eq_ignore_ascii_case(url)
 +                && crate::git::run(&source, &["status", "--porcelain", "--untracked-files=no"])?.is_empty(),
 +            "Cached Lake dependency {name} differs from its pinned source"
 +        );
@@ -284,7 +284,7 @@ index 69059cc..907f458 100644
      }
 diff --git a/cli/src/strsim_import.rs b/cli/src/strsim_import.rs
 new file mode 100644
-index 0000000..6464284
+index 0000000..2001ff6
 --- /dev/null
 +++ b/cli/src/strsim_import.rs
 @@ -0,0 +1,82 @@
@@ -297,7 +297,7 @@ index 0000000..6464284
 +
 +const RESULT_SHA: &str = "e56ce83323e5c861c75f0a499c3cf4012e09431256c78456b22ac02c4f0b8da4";
 +const MAPPINGS: &[(&str, &str, &str, usize, usize, usize, &str)] = &[
-+    ("hamming", "hamming", "src/lib.rs", 19, 24, 55, "true"),
++    ("hamming", "hamming", "src/lib.rs", 19, 24, 55, "All valid Rust strings."),
 +    ("levenshtein", "levenshtein", "src/lib.rs", 57, 60, 62,
 +     "The sum of the input Unicode scalar counts fits in usize."),
 +    ("osa_distance", "osa_distance", "src/lib.rs", 126, 129, 131,
@@ -359,7 +359,7 @@ index 0000000..6464284
 +                "region": {"startLine": first_line, "endLine": last_line}}}]
 +        })));
 +        claims.push(Contract {
-+            api_paths: vec![format!("strsim::{api}")], precondition: precondition.into(),
++            api_paths: vec![format!("strsim::{api}")], precondition: format!("For the verified adaptation under the report’s UTF-8 and vector models: {precondition}"),
 +            file, first_line, last_line, harness, formal: None,
 +        });
 +    }

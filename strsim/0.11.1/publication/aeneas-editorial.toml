@@ -1,0 +1,112 @@
+# Editorial draft; tool configuration and claim mappings are supplied separately.
+[report]
+title = "strsim 0.11.1: generic Hamming and selected distance kernels"
+explanation = '''
+The unchanged release `generic_hamming` returns the number of unequal pairs when the two traversals have equal lengths, and `DifferentLengthArgs` when their lengths differ. This holds when iterator construction succeeds, both traversals have finite traces, `PartialEq::ne` succeeds according to a fixed supplied relation for every pair of values of the two element types, and the number of mismatches in their paired prefix fits in `usize`. The supplied relation need not be a mathematical equivalence relation.
+
+Two additional checked bodies operate on adapted character slices. The Levenshtein kernel returns the usual three-candidate prefix recurrence when the sum of input lengths fits in `usize`. The optimal string alignment (OSA) kernel returns the restricted adjacent-transposition recurrence when that sum and the right length plus one fit in `usize`. These are supporting kernels, not proofs of the release string entry points.
+'''
+trusted_assumptions = '''
+The result depends on the Rust-to-Lean translation and pinned standard-library models, including the vector allocation model for the adapted kernels. Iterator and comparison behavior is assumed as stated above; arbitrary implementations may panic, diverge or change state. The audited theorems use Lean's `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+The adapted kernels use indexed scalar slices in place of release traversal and do not establish that the release implementations return the same results for every input. They also do not establish the string-to-scalar traversal or real allocation behavior. Finite native comparisons support, but do not prove, correspondence. Other release algorithms, floating-point scores, and formatting and error traits are outside this profile.
+'''
+environment = '''
+The accepted local run `default-vy4n8g_y` used the pinned, unmodified Aeneas and Charon revisions and Lean 4.36.0 on `aarch64-apple-darwin`. It regenerated the models and audited three theorems: one for the unchanged public API and two for adapted kernels. The profile's results, source lock and local evidence archive identify the inputs and reproduction procedure. Native release tests and finite adaptation comparisons are separate from the formal results.
+'''
+
+[[report.findings]]
+title = "Sørensen–Dice undercounts similarity for UTF-8 text"
+api_paths = ["strsim::sorensen_dice"]
+body = '''
+## Description
+
+In strsim 0.11.1, `sorensen_dice` counts shared character bigrams but uses UTF-8 byte lengths in its denominator. When the inputs are unequal after whitespace removal, this can lower the score when they contain multibyte characters.
+
+## Steps to Reproduce
+
+```rust
+assert_eq!(strsim::sorensen_dice("éa", "éab"), 2.0 / 3.0);
+```
+
+## Expected Behavior
+
+The strings share one bigram and have one and two bigrams respectively, so the bigram coefficient is two-thirds.
+
+## Actual Behavior
+
+The function returns `0.4`. This is also discussed in [upstream issue #79](https://github.com/rapidfuzz/strsim-rs/issues/79).
+
+## Environment
+
+strsim 0.11.1.
+'''
+
+[[report.findings]]
+title = "The README's Jaro–Winkler example fails"
+api_paths = ["strsim::jaro_winkler"]
+body = '''
+## Description
+
+The strsim 0.11.1 README gives an expected Jaro–Winkler score that differs from the function's result.
+
+## Steps to Reproduce
+
+```rust
+let score = strsim::jaro_winkler("cheeseburger", "cheese fries");
+assert!((score - 0.911).abs() < 0.001);
+```
+
+## Expected Behavior
+
+The README expects the assertion to pass.
+
+## Actual Behavior
+
+The score is `0.8666666666666666`, matching the API documentation example. The release caps the common prefix used for the boost at four characters. [Issue #24](https://github.com/rapidfuzz/strsim-rs/issues/24) discusses an earlier tolerance for this example.
+
+## Environment
+
+strsim 0.11.1.
+'''
+
+[[report.findings]]
+title = "Generic Levenshtein assumes repeatable borrowed traversal"
+api_paths = ["strsim::generic_levenshtein"]
+body = '''
+## Description
+
+`generic_levenshtein` traverses its borrowed right operand more than once. Its `IntoIterator` bound permits these traversals to yield different sequences; an empty first traversal followed by a nonempty traversal can cause an index panic. Should the API document that repeated traversals must yield the same sequence?
+
+## Steps to Reproduce
+
+```rust
+use std::{cell::Cell, vec::IntoIter};
+
+#[derive(Default)]
+struct Once(Cell<bool>);
+impl IntoIterator for &Once {
+    type Item = &'static u8;
+    type IntoIter = IntoIter<Self::Item>;
+    fn into_iter(self) -> Self::IntoIter {
+        if self.0.replace(true) { vec![&b'a'].into_iter() }
+        else { Vec::new().into_iter() }
+    }
+}
+let right = Once::default();
+let _ = strsim::generic_levenshtein(&vec![b'a'], &right);
+```
+
+## Expected Behavior
+
+A fixed sequence is needed to interpret the result as a distance; the trait bound alone does not state that requirement.
+
+## Actual Behavior
+
+The call panics on an out-of-bounds cache index.
+
+## Environment
+
+strsim 0.11.1.
+'''
