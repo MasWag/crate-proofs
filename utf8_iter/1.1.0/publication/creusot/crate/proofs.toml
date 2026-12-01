@@ -15,6 +15,8 @@ Original typed generic callbacks, callback effects and panic recovery, standard 
 '''
 environment = '''
 The Creusot 0.14.0 run `run-7hrri51v` on macOS arm64 closed 229 root goals across 103 generated files with proof caching disabled. Separate native comparisons against the pinned release exercised Unicode scalars, byte inputs and valid-string corpora; they are tests of finite inputs, not the formal proof or a proof of release equivalence.
+
+The publication recorder audits and imports the saved proof trees and Why3 sessions. Its 36 API claims cover the adapted byte-wrapper and slice extension methods. The 18 valid-string specialization methods are supplementary. See the [Creusot profile results](https://github.com/MasWag/crate-proofs/blob/5d87af09812a42fe744cf7810fff3c31e6b30608/utf8_iter/1.1.0/creusot/results.md) and [original execution archive](https://github.com/MasWag/crate-proofs/blob/5d87af09812a42fe744cf7810fff3c31e6b30608/utf8_iter/1.1.0/publication/evidence/b63482a7bacdea4a9ac03496020a27cd273c52ca73a0c218c3512111541f41c7.tar.gz).
 '''
 
 [tool]

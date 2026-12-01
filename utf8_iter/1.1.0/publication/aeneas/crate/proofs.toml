@@ -15,6 +15,8 @@ Concrete character-producing wrappers, valid-string iterators, `count`, and othe
 '''
 environment = '''
 The accepted managed default profile run `default-hxgh6o5m` passed on macOS arm64 using unmodified Aeneas and Charon and Lean 4.35.0. It checked 18 adapted API contracts and audited 64 named theorems; helper theorems are not additional API coverage. The release and derived source also passed finite native comparisons, which are separate from the proof.
+
+The publication recorder rebuilds the committed Lean sources and audits the 18 mapped API contracts and all 64 named theorems. The original extraction and verification are documented in the [managed profile results](https://github.com/MasWag/crate-proofs/blob/5d87af09812a42fe744cf7810fff3c31e6b30608/utf8_iter/1.1.0/aeneas/profiles/default/results.md) and [original execution archive](https://github.com/MasWag/crate-proofs/blob/5d87af09812a42fe744cf7810fff3c31e6b30608/utf8_iter/1.1.0/publication/evidence/498ce6533c812ee3a8628ac6c2187dcc44a92226301b74227553a9b11f0bb9be.tar.gz).
 '''
 
 [[report.findings]]
