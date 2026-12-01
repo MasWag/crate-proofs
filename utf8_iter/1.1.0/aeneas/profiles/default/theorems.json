@@ -1,0 +1,417 @@
+{
+  "checked": [
+    {
+      "name": "Utf8Iter.next_spec",
+      "module": "Proofs.StepSpec",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token."
+    },
+    {
+      "name": "Utf8Iter.next_back_spec",
+      "module": "Proofs.StepSpec",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token."
+    },
+    {
+      "name": "Utf8Iter.indices_next_spec",
+      "module": "Proofs.Indices",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize."
+    },
+    {
+      "name": "Utf8Iter.indices_next_back_spec",
+      "module": "Proofs.Indices",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize."
+    },
+    {
+      "name": "Utf8Iter.chars_last_spec",
+      "module": "Proofs.Indices",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token."
+    },
+    {
+      "name": "Utf8Iter.indices_last_spec",
+      "module": "Proofs.Indices",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize."
+    },
+    {
+      "name": "Utf8Iter.chars_clone_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: cloning the current handler succeeds with the supplied cloned handler state."
+    },
+    {
+      "name": "Utf8Iter.indices_clone_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: cloning the current handler succeeds with the supplied cloned handler state."
+    },
+    {
+      "name": "Utf8Iter.default_error_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: for the default implementation, the three-byte callback on EF BF BD equals the supplied successful result."
+    },
+    {
+      "name": "Utf8Iter.chars_new_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "Utf8Iter.chars_as_slice_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "Utf8Iter.chars_handler_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "Utf8Iter.indices_new_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "Utf8Iter.indices_as_slice_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "Utf8Iter.indices_handler_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "Utf8Iter.indices_offset_spec",
+      "module": "Proofs.State",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "Utf8Iter.chars_size_hint_spec",
+      "module": "Proofs.SizeHint",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "Utf8Iter.indices_size_hint_spec",
+      "module": "Proofs.SizeHint",
+      "scope": "selected-public-contract",
+      "precondition": "For the verified adaptation: no additional precondition."
+    },
+    {
+      "name": "utf8_iter.split_first_spec",
+      "module": "Proofs.Slices",
+      "scope": "extracted-slice-helper"
+    },
+    {
+      "name": "utf8_iter.split_last_spec",
+      "module": "Proofs.Slices",
+      "scope": "extracted-slice-helper"
+    },
+    {
+      "name": "Utf8Iter.ascii_is",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.ascii_new",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.cont_is",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.cont_new",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.lead2_is",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.lead2_new",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.lead3_is",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.lead3_new",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.lead4_is",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.lead4_new",
+      "module": "Proofs.ByteEnums",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.lookup_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.prepared_two_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.prepared_three_with_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.prepared_three_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.prefix_two_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.prefix_four_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.ascii_try_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.two_try_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.three_try_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.four_try_spec",
+      "module": "Proofs.Validators",
+      "scope": "extracted-byte-validation"
+    },
+    {
+      "name": "Utf8Iter.front_plan_correct",
+      "module": "Proofs.Grammar",
+      "scope": "proof-model-link"
+    },
+    {
+      "name": "Utf8Iter.back_plan_correct",
+      "module": "Proofs.Grammar",
+      "scope": "proof-model-link"
+    },
+    {
+      "name": "utf8_iter.forward_fallback",
+      "module": "Proofs.StepComposition",
+      "scope": "extracted-step-composition"
+    },
+    {
+      "name": "utf8_iter.forward_fast",
+      "module": "Proofs.StepComposition",
+      "scope": "extracted-step-composition"
+    },
+    {
+      "name": "utf8_iter.backward_fallback",
+      "module": "Proofs.StepComposition",
+      "scope": "extracted-step-composition"
+    },
+    {
+      "name": "utf8_iter.backward_fast",
+      "module": "Proofs.StepComposition",
+      "scope": "extracted-step-composition"
+    },
+    {
+      "name": "Utf8Iter.forward_plan_partition",
+      "module": "Proofs.StepSpec",
+      "scope": "proof-model-link"
+    },
+    {
+      "name": "Utf8Iter.backward_plan_partition",
+      "module": "Proofs.StepSpec",
+      "scope": "proof-model-link"
+    },
+    {
+      "name": "Utf8Iter.partition_after_front",
+      "module": "Proofs.StepSpec",
+      "scope": "proof-model-link"
+    },
+    {
+      "name": "Utf8Iter.partition_after_back",
+      "module": "Proofs.StepSpec",
+      "scope": "proof-model-link"
+    },
+    {
+      "name": "Utf8Iter.next_empty",
+      "module": "Proofs.StepSpec",
+      "scope": "proof-model-link"
+    },
+    {
+      "name": "Utf8Iter.next_back_empty",
+      "module": "Proofs.StepSpec",
+      "scope": "proof-model-link"
+    },
+    {
+      "name": "Utf8Iter.indices_initial_bound",
+      "module": "Proofs.Indices",
+      "scope": "cursor-invariant"
+    },
+    {
+      "name": "Utf8Iter.replacement_bytes",
+      "module": "Proofs.State",
+      "scope": "extracted-byte-representation"
+    },
+    {
+      "name": "Utf8Iter.Spec.width_bounds",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.continuations_prefix",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.first_bounds",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.partitionFrom_cons",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.lastShape_partition",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.first_take",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.partitionFrom_bytes",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.partitionFrom_prefix",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.partitionFrom_back",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Utf8Iter.Spec.partitionFrom_size_hint",
+      "module": "Specs.Partition",
+      "scope": "mathematical-specification"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "<utf8_iter::Utf8CharsWithHandler as Iterator>::next",
+      "theorem": "Utf8Iter.next_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharsWithHandler as DoubleEndedIterator>::next_back",
+      "theorem": "Utf8Iter.next_back_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharIndicesWithHandler as Iterator>::next",
+      "theorem": "Utf8Iter.indices_next_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharIndicesWithHandler as DoubleEndedIterator>::next_back",
+      "theorem": "Utf8Iter.indices_next_back_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharsWithHandler as Iterator>::last",
+      "theorem": "Utf8Iter.chars_last_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharIndicesWithHandler as Iterator>::last",
+      "theorem": "Utf8Iter.indices_last_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharsWithHandler as Clone>::clone",
+      "theorem": "Utf8Iter.chars_clone_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharIndicesWithHandler as Clone>::clone",
+      "theorem": "Utf8Iter.indices_clone_spec"
+    },
+    {
+      "api": "utf8_iter::Utf8Handler::error",
+      "theorem": "Utf8Iter.default_error_spec"
+    },
+    {
+      "api": "utf8_iter::Utf8CharsWithHandler::new",
+      "theorem": "Utf8Iter.chars_new_spec"
+    },
+    {
+      "api": "utf8_iter::Utf8CharsWithHandler::as_slice",
+      "theorem": "Utf8Iter.chars_as_slice_spec"
+    },
+    {
+      "api": "utf8_iter::Utf8CharsWithHandler::handler",
+      "theorem": "Utf8Iter.chars_handler_spec"
+    },
+    {
+      "api": "utf8_iter::Utf8CharIndicesWithHandler::new",
+      "theorem": "Utf8Iter.indices_new_spec"
+    },
+    {
+      "api": "utf8_iter::Utf8CharIndicesWithHandler::as_slice",
+      "theorem": "Utf8Iter.indices_as_slice_spec"
+    },
+    {
+      "api": "utf8_iter::Utf8CharIndicesWithHandler::handler",
+      "theorem": "Utf8Iter.indices_handler_spec"
+    },
+    {
+      "api": "utf8_iter::Utf8CharIndicesWithHandler::offset",
+      "theorem": "Utf8Iter.indices_offset_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharsWithHandler as Iterator>::size_hint",
+      "theorem": "Utf8Iter.chars_size_hint_spec"
+    },
+    {
+      "api": "<utf8_iter::Utf8CharIndicesWithHandler as Iterator>::size_hint",
+      "theorem": "Utf8Iter.indices_size_hint_spec"
+    }
+  ],
+  "extracted_but_unproved": []
+}

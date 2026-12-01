@@ -1,0 +1,38 @@
+[
+  {
+    "index_url": "https://index.crates.io/ut/f8/utf8_iter",
+    "entry": {
+      "name": "utf8_iter",
+      "vers": "1.1.0",
+      "deps": [
+        {
+          "name": "utf_types",
+          "req": "^1",
+          "features": [],
+          "optional": false,
+          "default_features": true,
+          "target": null,
+          "kind": "normal"
+        }
+      ],
+      "cksum": "af3bd9d3e571c26fcce9d033b87ea5ab061b8d2ffe9b7a5675d810d68f03edf0",
+      "features": {},
+      "yanked": false,
+      "rust_version": "1.83",
+      "pubtime": "2026-10-29T18:47:53Z"
+    }
+  },
+  {
+    "index_url": "https://index.crates.io/ut/f_/utf_types",
+    "entry": {
+      "name": "utf_types",
+      "vers": "1.0.0",
+      "deps": [],
+      "cksum": "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6",
+      "features": {},
+      "yanked": false,
+      "rust_version": "1.83",
+      "pubtime": "2026-10-29T18:41:43Z"
+    }
+  }
+]

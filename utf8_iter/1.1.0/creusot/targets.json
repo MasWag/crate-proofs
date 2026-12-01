@@ -1,0 +1,849 @@
+{
+  "edge/accept": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_accept",
+    "expected_roots": [
+      "vc_accept",
+      "vc_ascii",
+      "vc_four",
+      "vc_is_empty_u8",
+      "vc_len_u8",
+      "vc_three",
+      "vc_two"
+    ]
+  },
+  "edge/after": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_after",
+    "expected_roots": [
+      "vc_after",
+      "vc_index_slice_u8"
+    ]
+  },
+  "edge/back": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_back",
+    "expected_roots": [
+      "vc_accept",
+      "vc_after",
+      "vc_back",
+      "vc_before",
+      "vc_elim_Some",
+      "vc_len_u8",
+      "vc_prefix"
+    ]
+  },
+  "edge/before": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_before",
+    "expected_roots": [
+      "vc_before",
+      "vc_index_slice_u8"
+    ]
+  },
+  "edge/count": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_count",
+    "expected_roots": [
+      "vc_count",
+      "vc_elim_Some",
+      "vc_front",
+      "vc_len_u8"
+    ]
+  },
+  "edge/front": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_front",
+    "expected_roots": [
+      "vc_accept",
+      "vc_after",
+      "vc_before",
+      "vc_elim_Some",
+      "vc_front",
+      "vc_len_u8",
+      "vc_prefix"
+    ]
+  },
+  "edge/prefix": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_prefix",
+    "expected_roots": [
+      "vc_is_empty_u8",
+      "vc_len_u8",
+      "vc_prefix"
+    ]
+  },
+  "iter/impl_Clone_for_ErrorReportingUtf8CharIndices/clone": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_clone_ErrorReportingUtf8CharIndices",
+    "expected_roots": [
+      "vc_clone_ErrorReportingUtf8CharIndices",
+      "vc_clone_ErrorReportingUtf8Chars"
+    ]
+  },
+  "iter/impl_Clone_for_ErrorReportingUtf8CharIndices/clone__refines": {
+    "kind": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "iter/impl_Clone_for_ErrorReportingUtf8Chars/clone": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_clone_ErrorReportingUtf8Chars",
+    "expected_roots": [
+      "vc_clone_ErrorReportingUtf8Chars"
+    ]
+  },
+  "iter/impl_Clone_for_Utf8CharIndices/clone": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_clone_Utf8CharIndices",
+    "expected_roots": [
+      "vc_clone_Utf8CharIndices",
+      "vc_clone_Utf8Chars"
+    ]
+  },
+  "iter/impl_Clone_for_Utf8CharIndices/clone__refines": {
+    "kind": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "iter/impl_Clone_for_Utf8Chars/clone": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_clone_Utf8Chars",
+    "expected_roots": [
+      "vc_clone_Utf8Chars"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8CharIndices/as_slice": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_as_slice'0",
+    "expected_roots": [
+      "vc_as_slice",
+      "vc_as_slice'0"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8CharIndices/count": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_count'0",
+    "expected_roots": [
+      "vc_count",
+      "vc_count'0"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8CharIndices/last": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_last",
+    "expected_roots": [
+      "vc_last",
+      "vc_next_back"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8CharIndices/new": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_new'0",
+    "expected_roots": [
+      "vc_len_u8",
+      "vc_new",
+      "vc_new'0"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8CharIndices/next": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next'0",
+    "expected_roots": [
+      "vc_as_slice",
+      "vc_as_slice'0",
+      "vc_elim_Some",
+      "vc_len_u8",
+      "vc_next",
+      "vc_next'0"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8CharIndices/next_back": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next_back'0",
+    "expected_roots": [
+      "vc_as_slice",
+      "vc_elim_Some",
+      "vc_len_u8",
+      "vc_next_back",
+      "vc_next_back'0"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8CharIndices/offset": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_offset",
+    "expected_roots": [
+      "vc_offset"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8CharIndices/size_hint": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_size_hint'0",
+    "expected_roots": [
+      "vc_size_hint",
+      "vc_size_hint'0"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8Chars/as_slice": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_as_slice",
+    "expected_roots": [
+      "vc_as_slice"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8Chars/count": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_count'0",
+    "expected_roots": [
+      "vc_count",
+      "vc_count'0"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8Chars/last": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_last",
+    "expected_roots": [
+      "vc_last",
+      "vc_next_back"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8Chars/new": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_new",
+    "expected_roots": [
+      "vc_new"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8Chars/next": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_front",
+      "vc_next",
+      "vc_reporting"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8Chars/next_back": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next_back",
+    "expected_roots": [
+      "vc_back",
+      "vc_elim_Some",
+      "vc_next_back",
+      "vc_reporting"
+    ]
+  },
+  "iter/impl_ErrorReportingUtf8Chars/size_hint": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_size_hint",
+    "expected_roots": [
+      "vc_len_u8",
+      "vc_size_hint"
+    ]
+  },
+  "iter/impl_Utf8CharIndices/as_slice": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_as_slice'0",
+    "expected_roots": [
+      "vc_as_slice",
+      "vc_as_slice'0"
+    ]
+  },
+  "iter/impl_Utf8CharIndices/count": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_count'0",
+    "expected_roots": [
+      "vc_count",
+      "vc_count'0"
+    ]
+  },
+  "iter/impl_Utf8CharIndices/last": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_last",
+    "expected_roots": [
+      "vc_last",
+      "vc_next_back"
+    ]
+  },
+  "iter/impl_Utf8CharIndices/new": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_new'0",
+    "expected_roots": [
+      "vc_len_u8",
+      "vc_new",
+      "vc_new'0"
+    ]
+  },
+  "iter/impl_Utf8CharIndices/next": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next'0",
+    "expected_roots": [
+      "vc_as_slice",
+      "vc_as_slice'0",
+      "vc_elim_Some",
+      "vc_len_u8",
+      "vc_next",
+      "vc_next'0"
+    ]
+  },
+  "iter/impl_Utf8CharIndices/next_back": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next_back'0",
+    "expected_roots": [
+      "vc_as_slice",
+      "vc_elim_Some",
+      "vc_len_u8",
+      "vc_next_back",
+      "vc_next_back'0"
+    ]
+  },
+  "iter/impl_Utf8CharIndices/offset": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_offset",
+    "expected_roots": [
+      "vc_offset"
+    ]
+  },
+  "iter/impl_Utf8CharIndices/size_hint": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_size_hint'0",
+    "expected_roots": [
+      "vc_size_hint",
+      "vc_size_hint'0"
+    ]
+  },
+  "iter/impl_Utf8Chars/as_slice": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_as_slice",
+    "expected_roots": [
+      "vc_as_slice"
+    ]
+  },
+  "iter/impl_Utf8Chars/count": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_count'0",
+    "expected_roots": [
+      "vc_count",
+      "vc_count'0"
+    ]
+  },
+  "iter/impl_Utf8Chars/last": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_last",
+    "expected_roots": [
+      "vc_last",
+      "vc_next_back"
+    ]
+  },
+  "iter/impl_Utf8Chars/new": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_new",
+    "expected_roots": [
+      "vc_new"
+    ]
+  },
+  "iter/impl_Utf8Chars/next": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_front",
+      "vc_lossy",
+      "vc_next"
+    ]
+  },
+  "iter/impl_Utf8Chars/next_back": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next_back",
+    "expected_roots": [
+      "vc_back",
+      "vc_elim_Some",
+      "vc_lossy",
+      "vc_next_back"
+    ]
+  },
+  "iter/impl_Utf8Chars/size_hint": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_size_hint",
+    "expected_roots": [
+      "vc_len_u8",
+      "vc_size_hint"
+    ]
+  },
+  "iter/impl_Utf8CharsEx_for_slice_u8/char_indices": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_char_indices_slice_u8",
+    "expected_roots": [
+      "vc_char_indices_slice_u8",
+      "vc_new"
+    ]
+  },
+  "iter/impl_Utf8CharsEx_for_slice_u8/char_indices__refines": {
+    "kind": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "iter/impl_Utf8CharsEx_for_slice_u8/chars": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_chars_slice_u8",
+    "expected_roots": [
+      "vc_chars_slice_u8",
+      "vc_new"
+    ]
+  },
+  "iter/lossy": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_lossy",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_lossy"
+    ]
+  },
+  "iter/reporting": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_reporting",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_reporting"
+    ]
+  },
+  "iter/window_slice": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_window_slice",
+    "expected_roots": [
+      "vc_window_slice"
+    ]
+  },
+  "partition/back_candidate": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_back_candidate",
+    "expected_roots": [
+      "vc_back_candidate"
+    ]
+  },
+  "partition/back_maximal": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_back_maximal",
+    "expected_roots": [
+      "vc_back_maximal"
+    ]
+  },
+  "partition/back_partition": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_back_partition",
+    "expected_roots": [
+      "vc_back_partition"
+    ]
+  },
+  "partition/back_skip_front": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_back_skip_front",
+    "expected_roots": [
+      "vc_back_skip_front"
+    ]
+  },
+  "partition/back_span": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_back_span",
+    "expected_roots": [
+      "vc_back_span"
+    ]
+  },
+  "partition/back_well_formed": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_back_well_formed",
+    "expected_roots": [
+      "vc_back_well_formed"
+    ]
+  },
+  "partition/continuation_cannot_start": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_continuation_cannot_start",
+    "expected_roots": [
+      "vc_continuation_cannot_start"
+    ]
+  },
+  "partition/count_bounds": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_count_bounds",
+    "expected_roots": [
+      "vc_count_bounds"
+    ]
+  },
+  "partition/count_is_partition_length": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_count_is_partition_length",
+    "expected_roots": [
+      "vc_count_is_partition_length"
+    ]
+  },
+  "partition/count_step": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_count_step",
+    "expected_roots": [
+      "vc_count_step"
+    ]
+  },
+  "partition/ends_commute": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_ends_commute",
+    "expected_roots": [
+      "vc_ends_commute"
+    ]
+  },
+  "partition/front_candidate": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_front_candidate",
+    "expected_roots": [
+      "vc_front_candidate"
+    ]
+  },
+  "partition/front_interior": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_front_interior",
+    "expected_roots": [
+      "vc_front_interior"
+    ]
+  },
+  "partition/front_partition": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_front_partition",
+    "expected_roots": [
+      "vc_front_partition"
+    ]
+  },
+  "partition/front_proper": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_front_proper",
+    "expected_roots": [
+      "vc_front_proper"
+    ]
+  },
+  "partition/front_span": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_front_span",
+    "expected_roots": [
+      "vc_front_span"
+    ]
+  },
+  "partition/front_truncate": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_front_truncate",
+    "expected_roots": [
+      "vc_front_truncate"
+    ]
+  },
+  "partition/front_well_formed": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_front_well_formed",
+    "expected_roots": [
+      "vc_front_well_formed"
+    ]
+  },
+  "partition/front_whole": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_front_whole",
+    "expected_roots": [
+      "vc_front_whole"
+    ]
+  },
+  "partition/interior": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_interior",
+    "expected_roots": [
+      "vc_interior"
+    ]
+  },
+  "partition/last_partition": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_last_partition",
+    "expected_roots": [
+      "vc_last_partition"
+    ]
+  },
+  "partition/subprefix": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_subprefix",
+    "expected_roots": [
+      "vc_subprefix"
+    ]
+  },
+  "partition/subsuffix": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_subsuffix",
+    "expected_roots": [
+      "vc_subsuffix"
+    ]
+  },
+  "partition/token_count": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_token_count",
+    "expected_roots": [
+      "vc_token_count"
+    ]
+  },
+  "partition/words": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_words",
+    "expected_roots": [
+      "vc_words"
+    ]
+  },
+  "scalar/ascii": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_ascii",
+    "expected_roots": [
+      "vc_ascii",
+      "vc_from_u32_unchecked"
+    ]
+  },
+  "scalar/four": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_four",
+    "expected_roots": [
+      "vc_four",
+      "vc_from_u32_unchecked"
+    ]
+  },
+  "scalar/three": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_three",
+    "expected_roots": [
+      "vc_from_u32_unchecked",
+      "vc_three"
+    ]
+  },
+  "scalar/two": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_two",
+    "expected_roots": [
+      "vc_from_u32_unchecked",
+      "vc_two"
+    ]
+  },
+  "spec/complete_prefix": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_complete_prefix",
+    "expected_roots": [
+      "vc_complete_prefix"
+    ]
+  },
+  "spec/prefix_of_word": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_prefix_of_word",
+    "expected_roots": [
+      "vc_prefix_of_word"
+    ]
+  },
+  "spec/scalar_payload": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_scalar_payload",
+    "expected_roots": [
+      "vc_scalar_payload"
+    ]
+  },
+  "valid/advance": {
+    "kind": "checked logic lemma",
+    "primary_root": "vc_advance",
+    "expected_roots": [
+      "vc_advance"
+    ]
+  },
+  "valid/first": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_first",
+    "expected_roots": [
+      "vc_as_bytes",
+      "vc_elim_Some",
+      "vc_first",
+      "vc_front",
+      "vc_len_u8",
+      "vc_split_at_checked",
+      "vc_unwrap_char",
+      "vc_unwrap_tup2_ref_str_ref_str"
+    ]
+  },
+  "valid/impl_Clone_for_StrCharIndices/clone": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_clone_StrCharIndices",
+    "expected_roots": [
+      "vc_clone_StrCharIndices",
+      "vc_clone_StrChars"
+    ]
+  },
+  "valid/impl_Clone_for_StrCharIndices/clone__refines": {
+    "kind": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "valid/impl_Clone_for_StrChars/clone": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_clone_StrChars",
+    "expected_roots": [
+      "vc_clone_StrChars"
+    ]
+  },
+  "valid/impl_StrCharIndices/as_str": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_as_str'0",
+    "expected_roots": [
+      "vc_as_str",
+      "vc_as_str'0"
+    ]
+  },
+  "valid/impl_StrCharIndices/count": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_count'0",
+    "expected_roots": [
+      "vc_count",
+      "vc_count'0"
+    ]
+  },
+  "valid/impl_StrCharIndices/last": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_last",
+    "expected_roots": [
+      "vc_last",
+      "vc_next_back"
+    ]
+  },
+  "valid/impl_StrCharIndices/new": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_new'0",
+    "expected_roots": [
+      "vc_len",
+      "vc_new",
+      "vc_new'0"
+    ]
+  },
+  "valid/impl_StrCharIndices/next": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next'0",
+    "expected_roots": [
+      "vc_as_str",
+      "vc_elim_Some",
+      "vc_len",
+      "vc_next",
+      "vc_next'0"
+    ]
+  },
+  "valid/impl_StrCharIndices/next_back": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next_back'0",
+    "expected_roots": [
+      "vc_as_str",
+      "vc_elim_Some",
+      "vc_len",
+      "vc_next_back",
+      "vc_next_back'0"
+    ]
+  },
+  "valid/impl_StrCharIndices/offset": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_offset",
+    "expected_roots": [
+      "vc_offset"
+    ]
+  },
+  "valid/impl_StrCharIndices/size_hint": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_size_hint'0",
+    "expected_roots": [
+      "vc_size_hint",
+      "vc_size_hint'0"
+    ]
+  },
+  "valid/impl_StrChars/as_str": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_as_str",
+    "expected_roots": [
+      "vc_as_str"
+    ]
+  },
+  "valid/impl_StrChars/count": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_count",
+    "expected_roots": [
+      "vc_as_bytes",
+      "vc_count",
+      "vc_len_u8",
+      "vc_next"
+    ]
+  },
+  "valid/impl_StrChars/last": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_last",
+    "expected_roots": [
+      "vc_last",
+      "vc_next_back"
+    ]
+  },
+  "valid/impl_StrChars/new": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_new",
+    "expected_roots": [
+      "vc_new"
+    ]
+  },
+  "valid/impl_StrChars/next": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_first",
+      "vc_next"
+    ]
+  },
+  "valid/impl_StrChars/next_back": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next_back",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_last",
+      "vc_next_back"
+    ]
+  },
+  "valid/impl_StrChars/next_with_minimum_lead": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_next_with_minimum_lead",
+    "expected_roots": [
+      "vc_as_bytes",
+      "vc_is_empty_u8",
+      "vc_next",
+      "vc_next_with_minimum_lead",
+      "vc_unwrap_char"
+    ]
+  },
+  "valid/impl_StrChars/size_hint": {
+    "kind": "concrete adapter method",
+    "primary_root": "vc_size_hint",
+    "expected_roots": [
+      "vc_as_bytes",
+      "vc_len_u8",
+      "vc_size_hint"
+    ]
+  },
+  "valid/last": {
+    "kind": "checked runtime helper",
+    "primary_root": "vc_last",
+    "expected_roots": [
+      "vc_as_bytes",
+      "vc_back",
+      "vc_elim_Some",
+      "vc_last",
+      "vc_len_u8",
+      "vc_split_at_checked",
+      "vc_unwrap_char",
+      "vc_unwrap_tup2_ref_str_ref_str"
+    ]
+  }
+}

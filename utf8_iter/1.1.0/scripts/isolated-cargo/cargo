@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${1:-}" == test && "${2:-}" == --no-run && -f ../charon-ml/src/dune &&
+      -f ./Cargo.toml && -f ./Cargo.lock ]]; then
+    manifest="$PWD/Cargo.toml"
+    export CARGO_TARGET_DIR="$PWD/target"
+    cd "$UTF8_ITER_NEUTRAL_CWD"
+    exec "$UTF8_ITER_REAL_CARGO" +nightly-2026-09-17 "$@" --locked \
+        --manifest-path "$manifest"
+fi
+
+exec "$UTF8_ITER_REAL_CARGO" "$@"

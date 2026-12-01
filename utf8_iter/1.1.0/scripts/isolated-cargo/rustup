@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${CHARON_USING_CARGO:-}" == 1 && "${1:-}" == run &&
+      "${2:-}" == "$AENEAS_EXTRACT_RUST" && "${3:-}" == cargo &&
+      "${4:-}" == build && (
+      "$PWD" == "$UTF8_ITER_ROOT" || "$PWD" == "$UTF8_ITER_ROOT/.work/adapted") ]]; then
+    manifest="$PWD/Cargo.toml"
+    cd "$UTF8_ITER_NEUTRAL_CWD"
+    export CARGO_HOME="$UTF8_ITER_ROOT/.work/cargo-home"
+    exec "$UTF8_ITER_REAL_RUSTUP" "$@" --manifest-path "$manifest"
+fi
+
+exec "$UTF8_ITER_REAL_RUSTUP" "$@"

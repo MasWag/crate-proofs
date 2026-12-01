@@ -1,0 +1,5 @@
+
+[workspace]
+
+[patch.crates-io]
+utf_types = { path = "utf_types" }

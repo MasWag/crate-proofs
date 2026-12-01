@@ -1,0 +1,107 @@
+[report]
+title = "Generic byte-slice UTF-8 decoding in utf8_iter 1.1.0"
+explanation = '''
+For every byte slice, the checked adapted generic decoder steps select the first or last token of a common UTF-8 partition. Valid tokens carry the original bytes; malformed sequences consume a maximal subpart and invoke the error interpretation. The returned remainder is the unconsumed interval. Empty steps return `None` and preserve the state.
+
+For a total, pure handler interpretation, nonempty steps return its result for the selected typed bytes or error. Starting from construction, the indexed steps also return the token's original byte position. The front offset advances by the consumed length on a front step and stays fixed on a back step. The indexed contracts require the front offset plus the remaining byte length to fit in `usize`; construction establishes this bound and the steps preserve it. The checked size hint for `n` remaining bytes is `(ceil(n/4), Some(n))`, and these bounds apply to the number of pending tokens. Selected constructors, accessors, clones, `last`, and the default error delegation are also covered by their stated contracts.
+'''
+trusted_assumptions = '''
+For each width and every valid payload, the handler callback must succeed with the value of the supplied pure interpretation; the error callback must likewise return its assigned error value. The clone contract similarly assumes a successful handler clone. These contracts do not describe callback effects or a state resumed after a panic. The result relies on the Rust-to-Lean translation and Lean's kernel, with the audited Lean axioms `propext`, `Classical.choice`, and `Quot.sound`.
+'''
+limitations = '''
+The checked bodies are derived from the release. Slice splitting is rewritten using guarded indexing and subslicing, byte-enum transmutes become explicit matches, and the size-hint calculation uses quotient and remainder. The original decoder branch order and lookup table remain. Source-level correspondence arguments and finite native comparisons support these changes, but whole-program equivalence to the published release is not proved. The enum correspondence depends on valid discriminants; the checked decoder calls establish their applicable bounds.
+
+Concrete character-producing wrappers, valid-string iterators, `count`, and other unmapped APIs are outside this proof. In particular, the pure handler contract does not establish the behavior of a concrete character conversion or recovery after a callback unwinds. The findings below describe two independently reproduced release observations.
+'''
+environment = '''
+The accepted managed default profile run `default-hxgh6o5m` passed on macOS arm64 using unmodified Aeneas and Charon and Lean 4.35.0. It checked 18 adapted API contracts and audited 64 named theorems; helper theorems are not additional API coverage. The release and derived source also passed finite native comparisons, which are separate from the proof.
+'''
+
+[[report.findings]]
+title = "Caught front-handler panic can leave byte indices stale"
+body = '''
+## Description
+
+After a handler panics during a front step, reusing either `Utf8CharIndicesWithHandler` or `CharIndicesWithHandler` after catching the unwind can return an index that no longer refers to the character's position in the original input. The API does not explicitly promise recovery after a caught handler panic; should the iterator preserve its index invariant in this situation, or should this limitation be documented?
+
+## Steps to Reproduce
+
+With `utf8_iter = "1.1.0"` and `utf_types = "1.0.0"`, run:
+
+```rust
+use std::panic::{catch_unwind, AssertUnwindSafe};
+use utf8_iter::{Utf8CharIndicesWithHandler, Utf8Handler};
+use utf_types::utf8::{Ascii, TwoByteSequence, ThreeByteSequence, FourByteSequence};
+
+struct RejectA;
+impl Utf8Handler for RejectA {
+    type Output = char;
+    fn single_byte(&self, x: Ascii) -> char {
+        let c = x.to_char();
+        assert_ne!(c, 'a');
+        c
+    }
+    fn two_byte(&self, x: TwoByteSequence) -> char { x.to_char() }
+    fn three_byte(&self, x: ThreeByteSequence) -> char { x.to_char() }
+    fn four_byte(&self, x: FourByteSequence) -> char { x.to_char() }
+}
+
+let mut iter = Utf8CharIndicesWithHandler::new(b"ab", RejectA);
+assert!(catch_unwind(AssertUnwindSafe(|| iter.next())).is_err());
+assert_eq!(iter.as_slice(), b"b");
+assert_eq!(iter.next(), Some((1, 'b')));
+```
+
+## Expected Behavior
+
+If reuse after a caught panic is supported, the remaining `b` has original byte index 1.
+
+## Actual Behavior
+
+The last assertion fails: `next()` returns `Some((0, 'b'))`. The string adapter likewise returns index 0 for `b` after the same front panic, including when the next call is `next_back()`.
+
+## Environment
+
+`utf8_iter` 1.1.0, `utf_types` 1.0.0, Rust 1.94.1, unwinding enabled.
+
+## Additional Context
+
+The example deliberately uses `AssertUnwindSafe` to retain the mutable iterator across the unwind. That assertion does not itself guarantee that the iterator's logical invariants survive the panic.
+'''
+
+[[report.findings]]
+title = "Clarify generic offset after reverse exhaustion"
+body = '''
+## Description
+
+The `offset()` documentation for `Utf8CharIndicesWithHandler` and `CharIndicesWithHandler` says it returns the underlying string's length when no characters remain. Reverse exhaustion can instead leave the offset at the front of the former remaining interval.
+
+## Steps to Reproduce
+
+With `utf8_iter = "1.1.0"`, run:
+
+```rust
+use utf8_iter::{CharIndicesWithHandler, DefaultHandler};
+
+let mut iter = CharIndicesWithHandler::new("x", DefaultHandler::new());
+assert_eq!(iter.next_back(), Some((0, 'x')));
+assert!(iter.as_str().is_empty());
+assert_eq!(iter.offset(), 1);
+```
+
+## Expected Behavior
+
+The documented exhaustion rule suggests an offset of 1.
+
+## Actual Behavior
+
+The final assertion fails because `offset()` returns 0. The byte-slice generic adapter behaves the same way. Forward exhaustion of this input returns offset 1.
+
+## Environment
+
+`utf8_iter` 1.1.0, Rust 1.94.1.
+
+## Additional Context
+
+Would it be appropriate to describe the offset as the front of the remaining window, including after reverse exhaustion?
+'''

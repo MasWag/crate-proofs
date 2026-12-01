@@ -1,0 +1,54 @@
+{
+  "entries": [
+    "crate::handler::Utf8CharsWithHandler::new",
+    "crate::handler::Utf8CharsWithHandler::as_slice",
+    "crate::handler::Utf8CharsWithHandler::handler",
+    "crate::indices::Utf8CharIndicesWithHandler::new",
+    "crate::indices::Utf8CharIndicesWithHandler::as_slice",
+    "crate::indices::Utf8CharIndicesWithHandler::handler",
+    "crate::indices::Utf8CharIndicesWithHandler::offset"
+  ],
+  "foreign_impl_entries": [
+    "{impl core::iter::traits::iterator::Iterator for crate::handler::Utf8CharsWithHandler}::next",
+    "{impl core::iter::traits::double_ended::DoubleEndedIterator for crate::handler::Utf8CharsWithHandler}::next_back",
+    "{impl core::iter::traits::iterator::Iterator for crate::indices::Utf8CharIndicesWithHandler}::next",
+    "{impl core::iter::traits::double_ended::DoubleEndedIterator for crate::indices::Utf8CharIndicesWithHandler}::next_back",
+    "{impl core::iter::traits::iterator::Iterator for crate::handler::Utf8CharsWithHandler}::last",
+    "{impl core::iter::traits::iterator::Iterator for crate::handler::Utf8CharsWithHandler}::size_hint",
+    "{impl core::clone::Clone for crate::handler::Utf8CharsWithHandler}::clone",
+    "{impl core::iter::traits::iterator::Iterator for crate::indices::Utf8CharIndicesWithHandler}::last",
+    "{impl core::iter::traits::iterator::Iterator for crate::indices::Utf8CharIndicesWithHandler}::size_hint",
+    "{impl core::clone::Clone for crate::indices::Utf8CharIndicesWithHandler}::clone"
+  ],
+  "dependency_include": [
+    "utf_types::utf8"
+  ],
+  "llbc": "Core.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "models": {
+    "Core.lean": [
+      "handler.split_first",
+      "handler.split_last",
+      "handler.Utf8CharsWithHandler.next_fallback",
+      "handler.Utf8CharsWithHandler.next_back_fallback",
+      "handler.Utf8CharsWithHandler.Insts.CoreIterTraitsIteratorIterator.next",
+      "handler.Utf8CharsWithHandler.Insts.CoreIterTraitsDouble_endedDoubleEndedIterator.next_back",
+      "utf_types.utf8.Utf8Data.lookup",
+      "utf_types.utf8.ThreeByteSequence.try_new_with_prepared",
+      "utf_types.utf8.FourByteSequence.try_new_with_prepared",
+      "indices.Utf8CharIndicesWithHandler.new",
+      "indices.Utf8CharIndicesWithHandler.offset",
+      "indices.Utf8CharIndicesWithHandler.Insts.CoreIterTraitsIteratorIteratorPairUsizeClause0_Output.next",
+      "indices.Utf8CharIndicesWithHandler.Insts.CoreIterTraitsDouble_endedDoubleEndedIteratorPairUsizeClause0_Output.next_back",
+      "handler.Utf8CharsWithHandler.Insts.CoreIterTraitsIteratorIterator.last",
+      "handler.Utf8CharsWithHandler.Insts.CoreIterTraitsIteratorIterator.size_hint",
+      "handler.Utf8CharsWithHandler.Insts.CoreCloneClone.clone",
+      "indices.Utf8CharIndicesWithHandler.Insts.CoreIterTraitsIteratorIteratorPairUsizeClause0_Output.last",
+      "indices.Utf8CharIndicesWithHandler.Insts.CoreIterTraitsIteratorIteratorPairUsizeClause0_Output.size_hint",
+      "indices.Utf8CharIndicesWithHandler.Insts.CoreCloneClone.clone"
+    ]
+  }
+}

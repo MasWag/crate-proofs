@@ -1,0 +1,37 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling getrandom v0.4.3
+   Compiling cfg-if v1.0.5
+   Compiling syn v2.0.119
+   Compiling uuid v1.29.2
+   Compiling pearlite-syn v0.14.0
+   Compiling creusot-std-proc v0.14.0
+    Checking creusot-std v0.14.0
+    Checking utf8-iter-creusot v1.1.0 (/private/tmp/utf8-char-constant.w0zotd)
+
+thread 'rustc' (25096016) panicked at /rustc-dev/11177f2235f0c842b00f82c558ad9480c0c3a895/compiler/rustc_metadata/src/rmeta/decoder/cstore_impl.rs:230:1:
+DefId(2:6722 ~ core[138f]::char::methods::{impl#0}::REPLACEMENT_CHARACTER) does not have a "mir_for_ctfe"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+error: the compiler unexpectedly panicked. This is a bug
+
+note: using internal features is not supported and expected to cause internal compiler errors when used incorrectly
+
+note: please attach the file at `/private/tmp/utf8-char-constant.w0zotd/rustc-ice-2026-12-01T17_06_13-96597.txt` to your bug report
+
+note: rustc 1.99.0-nightly (11177f223 2026-08-02) running on aarch64-apple-darwin
+
+note: compiler flags: --crate-type lib -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked
+
+note: some of the compiler flags provided by cargo are hidden
+
+query stack during panic:
+#0 [mir_for_ctfe] caching mir of `core::char::methods::<impl char>::REPLACEMENT_CHARACTER` for CTFE
+end of query stack
+error: could not compile `utf8-iter-creusot` (lib)
+
+Caused by:
+  process didn't exit successfully: `/private/tmp/cesu8-creusot014.3RbvMr/data/toolchains/nightly-2026-08-03/bin/creusot-rustc --crate-name utf8_iter_creusot --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --warn=unexpected_cfgs --check-cfg 'cfg(creusot)' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=0751afdeaddf2160 -C extra-filename=-35d1ca172ae38ce4 --out-dir /private/tmp/utf8-char-constant.w0zotd/target/creusot/debug/build/utf8-iter-creusot/35d1ca172ae38ce4/out -L dependency=/private/tmp/utf8-char-constant.w0zotd/target/creusot/debug/build/creusot-std/17b3ab93bd18a1b3/out -L dependency=/private/tmp/utf8-char-constant.w0zotd/target/creusot/debug/build/creusot-std-proc/7045e5d7eef87afd/out --extern creusot_std=/private/tmp/utf8-char-constant.w0zotd/target/creusot/debug/build/creusot-std/17b3ab93bd18a1b3/out/libcreusot_std-17b3ab93bd18a1b3.rmeta` (exit status: 101)
+Error: Compilation failed

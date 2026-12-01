@@ -1,0 +1,16 @@
+   Compiling utf_types v1.0.0
+   Compiling utf8_iter v1.1.0
+   Compiling utf8-iter-native-checks v0.1.0 (/private/tmp/utf8-report-repros-nk0dched)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.84s
+     Running `target/debug/finding1`
+
+thread 'main' (25129088) panicked at src/bin/finding1.rs:11:9:
+assertion `left != right` failed
+  left: 'a'
+ right: 'a'
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (25129088) panicked at src/bin/finding1.rs:22:1:
+assertion `left == right` failed
+  left: Some((0, 'b'))
+ right: Some((1, 'b'))

@@ -1,0 +1,24 @@
+[report]
+title = "Concrete UTF-8 scalar adapters in utf8_iter 1.1.0"
+explanation = '''
+The checked adapted byte iterators decode arbitrary bytes into Unicode scalars, selecting the first or last token of the same UTF-8 partition. A malformed maximal subpart produces U+FFFD in replacement mode or an error in reporting mode; an encoded U+FFFD is a successful character in reporting mode. Indexed steps return original byte positions and retain the corresponding interval of input. The contracts also cover construction, remaining bytes, clone, count, last, size hints and the slice extension methods.
+
+For valid strings, the checked scalar specialization of `DefaultHandler` removes the first or last scalar; its indexed adapter maintains the original byte position. Its minimum-lead search returns the first scalar whose UTF-8 lead byte meets the bound, consuming through that scalar, or exhausts the input when none qualifies. These guarantees concern the adapted concrete methods and their stated contracts.
+'''
+trusted_assumptions = '''
+The proof assumes the pinned Creusot standard models for integer operations, slices, characters and sequences. It also assumes that `char::from_u32_unchecked` returns the character with the supplied scalar value; checked callers establish the Unicode scalar bounds. The string models assume that `str::as_bytes` reflects the UTF-8 encoding and that a checked split at a scalar boundary returns the corresponding text and byte subsequences. The adapter proves the boundary it uses. These contracts model standard-library behavior; they do not verify its implementation.
+'''
+limitations = '''
+The verified code adapts the release: explicit byte-range checks replace the generic decoder's fast paths and typed classifiers, concrete scalar adapters replace generic callbacks, and valid-string traversal uses checked decoding and string splits. Arithmetic scalar conversion replaces masks and shifts. Native comparisons against the release provide finite evidence for the selected outputs and states; they do not prove equivalence to the distributed bodies.
+
+Original typed generic callbacks, callback effects and panic recovery, standard `Iterator` and `DoubleEndedIterator` refinements and generic consumers remain open. The original valid-string implementation, dependency constructors, formatting and other unselected traits are not established by this proof. The companion Aeneas report records two separately reproduced release observations about caught handler panics and reverse-exhaustion offset documentation.
+'''
+environment = '''
+The Creusot 0.14.0 run `run-7hrri51v` on macOS arm64 closed 229 root goals across 103 generated files with proof caching disabled. Separate native comparisons against the pinned release exercised Unicode scalars, byte inputs and valid-string corpora; they are tests of finite inputs, not the formal proof or a proof of release equivalence.
+'''
+
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+archived_utf8_iter = true

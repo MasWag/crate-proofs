@@ -1,0 +1,138 @@
+--- a/src/handler.rs
++++ b/src/handler.rs
+@@ -31,6 +31,26 @@
+ use utf_types::utf8::ThreeByteSequence;
+ use utf_types::utf8::TwoByteSequence;
+ 
++#[inline(always)]
++fn split_first(bytes: &[u8]) -> Option<(&u8, &[u8])> {
++    if bytes.len() == 0 {
++        None
++    } else {
++        Some((&bytes[0], &bytes[1..]))
++    }
++}
++
++#[inline(always)]
++fn split_last(bytes: &[u8]) -> Option<(&u8, &[u8])> {
++    let len = bytes.len();
++    if len == 0 {
++        None
++    } else {
++        let last = len - 1;
++        Some((&bytes[last], &bytes[..last]))
++    }
++}
++
+ const SEQUENCE_FOR_REPLACEMENT_CHARACTER: ThreeByteSequence = const {
+     if let Ok(sequence) = ThreeByteSequence::try_new(0xEF, 0xBF, 0xBD) {
+         sequence
+@@ -153,18 +173,20 @@
+     #[cold]
+     #[inline(never)]
+     fn next_fallback(&mut self) -> Option<H::Output> {
+-        let (&first, after_one) = self.remaining.split_first()?;
++        let Some((&first, after_one)) = split_first(self.remaining) else {
++            return None;
++        };
+         if let Ok(ascii) = Ascii::try_new(first) {
+             self.remaining = after_one;
+             return Some(self.handler.single_byte(ascii));
+         }
+-        if let Some((&second, after_two)) = after_one.split_first() {
++        if let Some((&second, after_two)) = split_first(after_one) {
+             if let Ok(two_byte) = TwoByteSequence::try_new(first, second) {
+                 self.remaining = after_two;
+                 return Some(self.handler.two_byte(two_byte));
+             }
+             let prepared_two = PreparedTwoBytes::new(first, second);
+-            if let Some((&third, after_three)) = after_two.split_first() {
++            if let Some((&third, after_three)) = split_first(after_two) {
+                 let prepared_three = PreparedThreeBytes::new_with_prepared(prepared_two, third);
+                 if let Ok(three_byte) = ThreeByteSequence::try_new_with_prepared(prepared_three) {
+                     self.remaining = after_three;
+@@ -198,18 +220,20 @@
+     #[cold]
+     #[inline(never)]
+     fn next_back_fallback(&mut self) -> Option<H::Output> {
+-        let (&last, before_one) = self.remaining.split_last()?;
++        let Some((&last, before_one)) = split_last(self.remaining) else {
++            return None;
++        };
+         if let Ok(ascii) = Ascii::try_new(last) {
+             self.remaining = before_one;
+             return Some(self.handler.single_byte(ascii));
+         }
+-        if let Some((&second_last, before_two)) = before_one.split_last() {
++        if let Some((&second_last, before_two)) = split_last(before_one) {
+             if let Ok(two_byte) = TwoByteSequence::try_new(second_last, last) {
+                 self.remaining = before_two;
+                 return Some(self.handler.two_byte(two_byte));
+             }
+             let prepared_two = PreparedTwoBytes::new(second_last, last);
+-            if let Some((&third_last, before_three)) = before_two.split_last() {
++            if let Some((&third_last, before_three)) = split_last(before_two) {
+                 let prepared_three = PreparedThreeBytes::new(third_last, second_last, last);
+                 if let Ok(three_byte) = ThreeByteSequence::try_new_with_prepared(prepared_three) {
+                     self.remaining = before_three;
+@@ -246,26 +270,26 @@
+     fn next(&mut self) -> Option<Self::Item> {
+         if self.remaining.len() >= 4 {
+             // UNWRAP: Length checked at the start of the method.
+-            let (&first, after_one) = self.remaining.split_first().unwrap();
++            let (&first, after_one) = split_first(self.remaining).unwrap();
+             if let Ok(ascii) = Ascii::try_new(first) {
+                 self.remaining = after_one;
+                 return Some(self.handler.single_byte(ascii));
+             }
+             // UNWRAP: Length checked at the start of the method.
+-            let (&second, after_two) = after_one.split_first().unwrap();
++            let (&second, after_two) = split_first(after_one).unwrap();
+             if let Ok(two_byte) = TwoByteSequence::try_new(first, second) {
+                 self.remaining = after_two;
+                 return Some(self.handler.two_byte(two_byte));
+             }
+             // UNWRAP: Length checked at the start of the method.
+-            let (&third, after_three) = after_two.split_first().unwrap();
++            let (&third, after_three) = split_first(after_two).unwrap();
+             let prepared_three = PreparedThreeBytes::new(first, second, third);
+             if let Ok(three_byte) = ThreeByteSequence::try_new_with_prepared(prepared_three) {
+                 self.remaining = after_three;
+                 return Some(self.handler.three_byte(three_byte));
+             }
+             // UNWRAP: Length checked at the start of the method.
+-            let (&fourth, after_four) = after_three.split_first().unwrap();
++            let (&fourth, after_four) = split_first(after_three).unwrap();
+             if let Ok(four_byte) = FourByteSequence::try_new_with_prepared(prepared_three, fourth) {
+                 self.remaining = after_four;
+                 return Some(self.handler.four_byte(four_byte));
+@@ -297,25 +321,25 @@
+     fn next_back(&mut self) -> Option<H::Output> {
+         if self.remaining.len() >= 4 {
+             // UNWRAP: Length checked at the start of the method.
+-            let (&last, before_one) = self.remaining.split_last().unwrap();
++            let (&last, before_one) = split_last(self.remaining).unwrap();
+             if let Ok(ascii) = Ascii::try_new(last) {
+                 self.remaining = before_one;
+                 return Some(self.handler.single_byte(ascii));
+             }
+             // UNWRAP: Length checked at the start of the method.
+-            let (&second_last, before_two) = before_one.split_last().unwrap();
++            let (&second_last, before_two) = split_last(before_one).unwrap();
+             if let Ok(two_byte) = TwoByteSequence::try_new(second_last, last) {
+                 self.remaining = before_two;
+                 return Some(self.handler.two_byte(two_byte));
+             }
+             // UNWRAP: Length checked at the start of the method.
+-            let (&third_last, before_three) = before_two.split_last().unwrap();
++            let (&third_last, before_three) = split_last(before_two).unwrap();
+             if let Ok(three_byte) = ThreeByteSequence::try_new(third_last, second_last, last) {
+                 self.remaining = before_three;
+                 return Some(self.handler.three_byte(three_byte));
+             }
+             // UNWRAP: Length checked at the start of the method.
+-            let (&fourth_last, before_four) = before_three.split_last().unwrap();
++            let (&fourth_last, before_four) = split_last(before_three).unwrap();
+             if let Ok(four_byte) =
+                 FourByteSequence::try_new(fourth_last, third_last, second_last, last)
+             {

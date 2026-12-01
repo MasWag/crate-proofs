@@ -1,0 +1,290 @@
+[
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8CharIndices as Clone>::clone",
+    "target": "iter/impl_Clone_for_ErrorReportingUtf8CharIndices/clone",
+    "first_line": 321,
+    "declaration_line": 325,
+    "last_line": 331,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8Chars as Clone>::clone",
+    "target": "iter/impl_Clone_for_ErrorReportingUtf8Chars/clone",
+    "first_line": 132,
+    "declaration_line": 134,
+    "last_line": 136,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<utf8_iter::Utf8CharIndices as Clone>::clone",
+    "target": "iter/impl_Clone_for_Utf8CharIndices/clone",
+    "first_line": 321,
+    "declaration_line": 325,
+    "last_line": 331,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset."
+  },
+  {
+    "api": "<utf8_iter::Utf8Chars as Clone>::clone",
+    "target": "iter/impl_Clone_for_Utf8Chars/clone",
+    "first_line": 132,
+    "declaration_line": 134,
+    "last_line": 136,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "utf8_iter::ErrorReportingUtf8CharIndices::as_slice",
+    "target": "iter/impl_ErrorReportingUtf8CharIndices/as_slice",
+    "first_line": 224,
+    "declaration_line": 226,
+    "last_line": 228,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8CharIndices as Iterator>::count",
+    "target": "iter/impl_ErrorReportingUtf8CharIndices/count",
+    "first_line": 304,
+    "declaration_line": 306,
+    "last_line": 308,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8CharIndices as Iterator>::last",
+    "target": "iter/impl_ErrorReportingUtf8CharIndices/last",
+    "first_line": 293,
+    "declaration_line": 300,
+    "last_line": 302,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::ErrorReportingUtf8CharIndices::new",
+    "target": "iter/impl_ErrorReportingUtf8CharIndices/new",
+    "first_line": 216,
+    "declaration_line": 219,
+    "last_line": 222,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8CharIndices as Iterator>::next",
+    "target": "iter/impl_ErrorReportingUtf8CharIndices/next",
+    "first_line": 236,
+    "declaration_line": 249,
+    "last_line": 266,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8CharIndices as DoubleEndedIterator>::next_back",
+    "target": "iter/impl_ErrorReportingUtf8CharIndices/next_back",
+    "first_line": 268,
+    "declaration_line": 277,
+    "last_line": 291,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::ErrorReportingUtf8CharIndices::offset",
+    "target": "iter/impl_ErrorReportingUtf8CharIndices/offset",
+    "first_line": 230,
+    "declaration_line": 232,
+    "last_line": 234,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8CharIndices as Iterator>::size_hint",
+    "target": "iter/impl_ErrorReportingUtf8CharIndices/size_hint",
+    "first_line": 310,
+    "declaration_line": 315,
+    "last_line": 317,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::ErrorReportingUtf8Chars::as_slice",
+    "target": "iter/impl_ErrorReportingUtf8Chars/as_slice",
+    "first_line": 66,
+    "declaration_line": 68,
+    "last_line": 70,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8Chars as Iterator>::count",
+    "target": "iter/impl_ErrorReportingUtf8Chars/count",
+    "first_line": 110,
+    "declaration_line": 112,
+    "last_line": 114,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8Chars as Iterator>::last",
+    "target": "iter/impl_ErrorReportingUtf8Chars/last",
+    "first_line": 100,
+    "declaration_line": 106,
+    "last_line": 108,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::ErrorReportingUtf8Chars::new",
+    "target": "iter/impl_ErrorReportingUtf8Chars/new",
+    "first_line": 60,
+    "declaration_line": 62,
+    "last_line": 64,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8Chars as Iterator>::next",
+    "target": "iter/impl_ErrorReportingUtf8Chars/next",
+    "first_line": 72,
+    "declaration_line": 78,
+    "last_line": 84,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8Chars as DoubleEndedIterator>::next_back",
+    "target": "iter/impl_ErrorReportingUtf8Chars/next_back",
+    "first_line": 86,
+    "declaration_line": 92,
+    "last_line": 98,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::ErrorReportingUtf8Chars as Iterator>::size_hint",
+    "target": "iter/impl_ErrorReportingUtf8Chars/size_hint",
+    "first_line": 116,
+    "declaration_line": 121,
+    "last_line": 128,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::Utf8CharIndices::as_slice",
+    "target": "iter/impl_Utf8CharIndices/as_slice",
+    "first_line": 224,
+    "declaration_line": 226,
+    "last_line": 228,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset."
+  },
+  {
+    "api": "<utf8_iter::Utf8CharIndices as Iterator>::count",
+    "target": "iter/impl_Utf8CharIndices/count",
+    "first_line": 304,
+    "declaration_line": 306,
+    "last_line": 308,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::Utf8CharIndices as Iterator>::last",
+    "target": "iter/impl_Utf8CharIndices/last",
+    "first_line": 293,
+    "declaration_line": 300,
+    "last_line": 302,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::Utf8CharIndices::new",
+    "target": "iter/impl_Utf8CharIndices/new",
+    "first_line": 216,
+    "declaration_line": 219,
+    "last_line": 222,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<utf8_iter::Utf8CharIndices as Iterator>::next",
+    "target": "iter/impl_Utf8CharIndices/next",
+    "first_line": 236,
+    "declaration_line": 249,
+    "last_line": 266,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::Utf8CharIndices as DoubleEndedIterator>::next_back",
+    "target": "iter/impl_Utf8CharIndices/next_back",
+    "first_line": 268,
+    "declaration_line": 277,
+    "last_line": 291,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::Utf8CharIndices::offset",
+    "target": "iter/impl_Utf8CharIndices/offset",
+    "first_line": 230,
+    "declaration_line": 232,
+    "last_line": 234,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset."
+  },
+  {
+    "api": "<utf8_iter::Utf8CharIndices as Iterator>::size_hint",
+    "target": "iter/impl_Utf8CharIndices/size_hint",
+    "first_line": 310,
+    "declaration_line": 315,
+    "last_line": 317,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The input iterator satisfies the modeled invariant relating its original bytes, remaining window and front offset. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::Utf8Chars::as_slice",
+    "target": "iter/impl_Utf8Chars/as_slice",
+    "first_line": 66,
+    "declaration_line": 68,
+    "last_line": 70,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<utf8_iter::Utf8Chars as Iterator>::count",
+    "target": "iter/impl_Utf8Chars/count",
+    "first_line": 110,
+    "declaration_line": 112,
+    "last_line": 114,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::Utf8Chars as Iterator>::last",
+    "target": "iter/impl_Utf8Chars/last",
+    "first_line": 100,
+    "declaration_line": 106,
+    "last_line": 108,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "utf8_iter::Utf8Chars::new",
+    "target": "iter/impl_Utf8Chars/new",
+    "first_line": 60,
+    "declaration_line": 62,
+    "last_line": 64,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<utf8_iter::Utf8Chars as Iterator>::next",
+    "target": "iter/impl_Utf8Chars/next",
+    "first_line": 72,
+    "declaration_line": 78,
+    "last_line": 84,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::Utf8Chars as DoubleEndedIterator>::next_back",
+    "target": "iter/impl_Utf8Chars/next_back",
+    "first_line": 86,
+    "declaration_line": 92,
+    "last_line": 98,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<utf8_iter::Utf8Chars as Iterator>::size_hint",
+    "target": "iter/impl_Utf8Chars/size_hint",
+    "first_line": 116,
+    "declaration_line": 121,
+    "last_line": 128,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models. The checked body is the adapter’s inherent method. The release trait implementation and generic iterator laws are outside this claim."
+  },
+  {
+    "api": "<[u8] as utf8_iter::Utf8CharsEx>::char_indices",
+    "target": "iter/impl_Utf8CharsEx_for_slice_u8/char_indices",
+    "first_line": 384,
+    "declaration_line": 387,
+    "last_line": 389,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<[u8] as utf8_iter::Utf8CharsEx>::chars",
+    "target": "iter/impl_Utf8CharsEx_for_slice_u8/chars",
+    "first_line": 378,
+    "declaration_line": 380,
+    "last_line": 382,
+    "precondition": "For the verified concrete adaptation under the report’s standard-library models."
+  }
+]
