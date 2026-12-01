@@ -1,0 +1,15 @@
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -49,7 +49,11 @@
+ pub fn publication_profile(project: &Project, tool: &Tool) -> bool {
+     project.name == "strsim" && project.version == "0.11.1"
+         && tool.is_aeneas() && tool.expand_api
+-        && tool.version == "b434e6e83413c88a359dd15a2068885ccc4744c2"
++        && matches!(
++            tool.version.as_str(),
++            "b434e6e83413c88a359dd15a2068885ccc4744c2"
++                | "be86ab0f1989d04944292b345b24c435be3ad10a"
++        )
+ }
+ 
+ pub fn publication_inventory(project: &Project, tool: &Tool, log: &str) -> Result<()> {
