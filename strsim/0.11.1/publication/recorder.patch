@@ -282,6 +282,32 @@ index 69059cc..907f458 100644
      if v.get("prover").and_then(Value::as_str).is_some() {
          return true;
      }
+diff --git a/cli/src/scan.rs b/cli/src/scan.rs
+index 79f0973..43dd825 100644
+--- a/cli/src/scan.rs
++++ b/cli/src/scan.rs
+@@ -739,6 +739,10 @@ impl Scanner<'_> {
+                 let tr = self.resolve(&segments(&bare_trait)?, module, 0)?;
+                 let nominal = self.nominal_type(self_ty, module)?;
+                 let legacy = nominal.as_ref().is_some_and(|ty| self.types.contains(ty));
++                let local_trait = self.traits.contains(&tr);
++                if !legacy && !local_trait {
++                    return Ok(vec![]);
++                }
+                 let types = if legacy {
+                     self.creusot_public_paths(nominal.as_ref().unwrap())?
+                         .into_iter()
+@@ -747,10 +751,6 @@ impl Scanner<'_> {
+                 } else {
+                     vec![self.render_type_in(self_ty, module, generics, true)?]
+                 };
+-                let local_trait = self.traits.contains(&tr);
+-                if !legacy && !local_trait {
+-                    return Ok(vec![]);
+-                }
+                 let suffix = self.render_arguments_in(
+                     &trait_path.segments.last().unwrap().arguments,
+                     module,
 diff --git a/cli/src/strsim_import.rs b/cli/src/strsim_import.rs
 new file mode 100644
 index 0000000..2001ff6
