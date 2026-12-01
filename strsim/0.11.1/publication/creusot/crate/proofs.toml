@@ -21,6 +21,8 @@ environment = '''
 The accepted local run `run-64yugy4z` used Creusot 0.14.0 on 64-bit `aarch64-apple-darwin`, with the prover cache disabled. Its 86 root goals across 25 generated files were proved and audited. The profile's results, source correspondence, assumptions and evidence summary identify the selected inputs and retained local archive. Native comparisons are finite tests and are separate from the proof.
 
 The publication recording imports the historical run after checking the original proof trees and Why3 sessions. See the [Creusot profile results](https://github.com/MasWag/crate-proofs/blob/38ab16d14bb862fddae26d239e8dc70558e8f537/strsim/0.11.1/creusot/results.md) and the [original execution archive](https://github.com/MasWag/crate-proofs/blob/38ab16d14bb862fddae26d239e8dc70558e8f537/strsim/0.11.1/publication/evidence/99ed41d4201c6b3adfb32398a88a3993cea7d1981e89304383de0bb878fd8dac.tar.gz).
+
+The separate [Aeneas and Lean verification](https://github.com/MasWag/crate-proofs/blob/c0d4e8c05bf7b3ade936eaad3fbbbe4ce0ae4214/strsim/0.11.1/aeneas/profiles/default/results.md) and its [original execution archive](https://github.com/MasWag/crate-proofs/blob/38ab16d14bb862fddae26d239e8dc70558e8f537/strsim/0.11.1/publication/evidence/111ee8ba37082edf4b4babb5879efbe45d37e7857944a6773bb51af2da2023c0.tar.gz) cover unchanged `generic_hamming` under its iterator and comparison premises and two adapted scalar kernels. Those results are outside this report’s Creusot claims.
 '''
 
 [tool]
