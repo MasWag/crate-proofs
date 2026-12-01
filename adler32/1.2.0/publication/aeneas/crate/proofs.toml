@@ -1,0 +1,132 @@
+[report]
+title = "Selected rolling checksum operations in adler32 1.2.0"
+explanation = '''
+Adler-32 maintains two sums modulo 65,521. For every state whose two components each fit in 16 bits and every byte, `update` computes the reference single-byte transition. `update_buffer` computes the corresponding left-to-right fold over the entire slice, starting with each imported state component reduced modulo 65,521; this includes empty input and the block and tail paths; `from_buffer` computes the same fold starting at (1, 0). These operations succeed under the buffer length condition described below. Empty input reduces both components of an imported state modulo 65,521.
+
+`from_value` unpacks any 32-bit value into two 16-bit components, and `hash` repacks such a state. `new` and `default` produce (1, 0); `clone` and `clone_from` copy the source state.
+
+`remove` succeeds and returns the release's exact wrapping arithmetic for every state whose two components each fit in 16 bits, byte and `usize` age. For a nonempty window hashed from (1, 0), passing its original length and oldest byte to `remove` gives the checksum of the remaining window when the original length is at most 65,521 bytes. This rolling property does not hold for all lengths: the finding shows a 66,033-byte counterexample.
+'''
+trusted_assumptions = '''
+The results rely on Rust-to-Charon-to-Aeneas translation, the modeled Rust operations, Lean's kernel and underlying logic. The buffer proof requires that the slice length plus 5,552 fit in `usize`; a checked implication uses Rust's byte-slice validity bound to establish this on the selected target. The `clone_from` connection relies on the pinned standard-library default corresponding to the checked trait dictionary.
+'''
+limitations = '''
+The generic `adler32(reader)` I/O API is outside this proof. Other targets, wasm and the sysroot-internal `rustc-dep-of-std` feature are outside scope. The removal theorem establishes the release arithmetic, not the unrestricted rolling property; see the finding for an observable mismatch.
+
+The selected implementation is the unchanged 1.2.0 release. Native tests, including reader tests, are separate observations and do not extend the formal coverage.
+'''
+environment = '''
+The managed run used `aarch64-apple-darwin`, Lean 4.35.0, Aeneas and Charon at the revisions in the tool lock. Default-feature and no-default-feature extraction produced byte-identical core models. The audit checked 27 named theorem roots, including the ten public API mappings. Aeneas and Charon were unmodified.
+
+The [managed preparation tool](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/aeneas/profiles/default/patches/cargo-proofs-preparation.patch) was patched to prepare pinned inputs, select the profile and record provenance while retaining standard Lake and audit output. Its regression checks include extraction and rejection tests. The [publication recorder](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/publication/aeneas-recorder.patch) was also patched to check all 27 audit markers, build the default targets, verify a pinned dependency cache when supplied, and compile a `Clone::clone_from` function-item probe. These patches do not change extraction, the models or proof semantics; the guarantees still depend on the translation and models described above. The fresh publication build checked all 27 audit markers. The [managed results](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/aeneas/profiles/default/results.md) and [tool lock](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/aeneas/profiles/default/toolchain.lock.json) record the earlier run and pins.
+'''
+
+[[report.findings]]
+title = "Removing the oldest byte can corrupt a large-window checksum"
+api_paths = ["adler32::RollingAdler32::remove"]
+body = '''
+## Description
+
+`RollingAdler32::remove` can produce a checksum that differs from hashing the remaining bytes after removing the oldest byte from a large window. This occurs in `adler32` 1.2.0 with a window of 66,033 bytes beginning with `255` and followed by zeros.
+
+## Steps to Reproduce
+
+Run this program with `adler32 = "=1.2.0"`.
+
+```rust
+use adler32::RollingAdler32;
+
+fn main() {
+    let mut bytes = vec![0u8; 66_033];
+    bytes[0] = 255;
+    let mut rolling = RollingAdler32::from_buffer(&bytes);
+
+    rolling.remove(bytes.len(), bytes[0]);
+
+    // The 66,032 remaining zeros keep A = 1 and add 1 each to B.
+    assert_eq!(rolling.hash(), 0x01ff_0001);
+}
+```
+
+## Expected Behavior
+
+Removing the first byte should give the checksum of the 66,032 remaining zeros. The first Adler component stays at 1, and the second is 511 because each zero contributes one modulo 65,521. The expected checksum is `0x01ff0001`.
+
+## Actual Behavior
+
+`remove` returns normally and `hash()` yields `0x02e00001`. Wrapping the negative intermediate adds `2^32` before reduction modulo 65,521, which changes the second component by 225.
+
+## Environment
+
+Reproduced with default features in debug and release on macOS arm64 using Rust 1.100.0, and independently in release using Rust 1.94.1.
+
+## Additional Context
+
+The wrapping arithmetic shipped in 1.2.0 was proposed for an earlier panic at large ages. [Related issue #4](https://github.com/remram44/adler32-rs/issues/4).
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "RollingAdler32::new"
+module = "Proofs.Codec"
+theorem = "adler32.new_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "RollingAdler32::from_value"
+module = "Proofs.Codec"
+theorem = "adler32.from_value_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "RollingAdler32::hash"
+module = "Proofs.Codec"
+theorem = "adler32.hash_spec"
+precondition = "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+
+[[tool.proofs]]
+api = "RollingAdler32::update"
+module = "Proofs.Basic"
+theorem = "adler32.update_spec"
+precondition = "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+
+[[tool.proofs]]
+api = "RollingAdler32::remove"
+module = "Proofs.Remove"
+theorem = "adler32.remove_spec"
+precondition = "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+
+[[tool.proofs]]
+api = "RollingAdler32::update_buffer"
+module = "Proofs.Buffer"
+theorem = "adler32.update_buffer_spec"
+precondition = "State limbs are each below 65536 (all states obtainable through the public constructors and updates). Buffer length plus 5552 fits in usize (satisfied by every valid Rust byte slice on the verified target)."
+
+[[tool.proofs]]
+api = "RollingAdler32::from_buffer"
+module = "Proofs.Buffer"
+theorem = "adler32.from_buffer_spec"
+precondition = "Buffer length plus 5552 fits in usize (satisfied by every valid Rust byte slice on the verified target)."
+
+[[tool.proofs]]
+api = "<adler32::RollingAdler32 as Default>::default"
+module = "Proofs.Clone"
+theorem = "adler32.default_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler32::RollingAdler32 as Clone>::clone"
+module = "Proofs.Clone"
+theorem = "adler32.clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler32::RollingAdler32 as Clone>::clone_from"
+module = "Proofs.Clone"
+theorem = "adler32.clone_from_spec"
+precondition = "true"
