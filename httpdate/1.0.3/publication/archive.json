@@ -1,0 +1,15 @@
+{
+  "run": "httpdate-run-Nh8aCaki",
+  "manifest_sha256": "528cb7465e8de245d8509e6fcb5c21cb87a2396015faacf7c4c0bd0ee06192d0",
+  "selected_targets": 64,
+  "closed_roots": 268,
+  "open_targets": 1,
+  "excluded_targets": 1,
+  "additional_log_sha256": {
+    "compile.log": "ab849debcda5cf5f0c550af3543c32b4f35617905204fea1acb77854a57dca80",
+    "prove.log": "31aa8ee2f3b97af6453f0da32e1cc4e157f4ec478c7d025540d9e7d2db142835",
+    "open-prove.log": "8228fda8bafbc99245530800d3e19a7ec8c876b657e9adbd64a83248618d7701",
+    "open-prove.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "versions.txt": "f374c65e0a7cf1f5a37877cb46087dcd91bcc7dc896446e73c64adc78d8ec9b5"
+  }
+}

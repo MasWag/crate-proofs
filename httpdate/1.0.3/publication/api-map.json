@@ -1,0 +1,93 @@
+[
+  {
+    "api": "<httpdate::Error as Debug>::fmt",
+    "target": "impl_Debug_for_Error/fmt",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 259,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::Error as Display>::fmt",
+    "target": "impl_Display_for_Error/fmt",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 83,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::Error as Error>::cause",
+    "target": "impl_Error_for_Error/cause",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 65,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::Error as Error>::description",
+    "target": "impl_Error_for_Error/description",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 51,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::Error as Error>::source",
+    "target": "impl_Error_for_Error/source",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 61,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::HttpDate as Clone>::clone",
+    "target": "date/impl_Clone_for_HttpDate/clone",
+    "file": "crate/src/date.rs",
+    "declaration_line": 70,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::HttpDate as Debug>::fmt",
+    "target": "date/debug/impl_Debug_for_HttpDate/fmt",
+    "file": "crate/src/date/debug.rs",
+    "declaration_line": 76,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::HttpDate as Hash>::hash",
+    "target": "date/hash/impl_Hash_for_HttpDate/hash",
+    "file": "crate/src/date/hash.rs",
+    "declaration_line": 26,
+    "precondition": "(supported_hasher::<H>())"
+  },
+  {
+    "api": "<httpdate::HttpDate as Ord>::cmp",
+    "target": "date/impl_Ord_for_HttpDate/cmp",
+    "file": "crate/src/date.rs",
+    "declaration_line": 711,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::HttpDate as PartialEq>::eq",
+    "target": "date/impl_PartialEq_for_HttpDate/eq",
+    "file": "crate/src/date.rs",
+    "declaration_line": 154,
+    "precondition": "true"
+  },
+  {
+    "api": "<httpdate::HttpDate as PartialOrd>::partial_cmp",
+    "target": "date/impl_PartialOrd_for_HttpDate/partial_cmp",
+    "file": "crate/src/date.rs",
+    "declaration_line": 718,
+    "precondition": "true"
+  },
+  {
+    "api": "<std::io::Error as From<httpdate::Error>>::from",
+    "target": "impl_From_for_Error/from",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 97,
+    "precondition": "true"
+  },
+  {
+    "api": "<std::time::SystemTime as From<httpdate::HttpDate>>::from",
+    "target": "date/impl_From_for_SystemTime/from",
+    "file": "crate/src/date.rs",
+    "declaration_line": 531,
+    "precondition": "true"
+  }
+]

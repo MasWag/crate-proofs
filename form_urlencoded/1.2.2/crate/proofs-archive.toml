@@ -1,0 +1,25 @@
+[report]
+title = "Form parsing and byte serialization in form_urlencoded 1.2.2"
+explanation = '''
+The selected verification fork parses form bytes into name-value pairs, skipping empty ampersand-separated segments and splitting each pair at its first equals sign. It replaces plus with space, decodes valid percent escapes once, preserves malformed escapes and converts bytes using lossy UTF-8. The checked iterator contracts describe returned contents, borrow or ownership choices, remaining input, cloning and successive steps; owned parsing produces owned strings with the same contents.
+
+Byte serialization emits unchanged runs of ASCII letters, digits, `*`, `-`, `.` and `_`, `+` for space, and uppercase `%HH` for other bytes. The checked contracts describe chunks, remaining input and size hints. The selected concrete `Target` implementations for `String` and `&mut String` preserve contents through access and finish. Iterator laws and refinements are checked alongside the bodies.
+'''
+trusted_assumptions = '''
+The text and ownership results depend on Creusot's standard-library models and local contracts for lossy UTF-8, slices, vector copying and strings. The lossy model specifies replacement and the borrowed or owned branch. Before unchecked string construction, the caller establishes ASCII or valid UTF-8 contents; the unsafe library implementation and pointer provenance are not established by that precondition. Verification also relies on translation, Why3 and solver correctness.
+'''
+limitations = '''
+The verified fork replaces release scanning and percent decoding with indexed scanners and buffer helpers, makes ownership branches explicit, constructs ASCII chunks and changes a pointer-identity debug assertion to a content assertion. Finite native comparisons against the captured release support correspondence on tested cases; all-input source equivalence is not proved.
+
+`Serializer` and `EncodingOverride`, arbitrary `Target` implementations, derived Debug rendering and individual standard-library iterator defaults are excluded. Allocation identity, capacity, out-of-memory behavior and complete Rust memory safety are not established. An alloc-only native build is separate from the formal result.
+'''
+environment = '''
+The accepted standard Why3find run used Creusot 0.13 on `aarch64-apple-darwin`, Z3 and CVC5, and closed 159 original roots across 88 selected targets. It used standard proof sessions without custom SMT editing or assumption removal. Version-local results and evidence identify the inputs and reproduction procedure; native comparisons are separate execution evidence.
+
+The recorded callable contracts map to the two constructors, the selected iterator methods and clone, the owned-iterator conversion, and both concrete Target implementations. The archive also preserves the supporting helper, law, and refinement proofs. Publication imports the original accepted SMT sessions and compiler and prover logs. The read-only audit reconstructs the archived root inventory without running SMT. It records the current Why3 binary hash separately from the original proof tool hashes. [Original evidence manifest](https://github.com/MasWag/crate-proofs/blob/38245e373b95c0b988787bf97226d063d461a8a9/form_urlencoded/1.2.2/verification/evidence/form-urlencoded-etJOlOat/manifest.json)
+'''
+
+[tool]
+name = "creusot"
+version = "0.13.0"
+target = "annotated"

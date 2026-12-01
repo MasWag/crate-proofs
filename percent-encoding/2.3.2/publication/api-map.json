@@ -1,0 +1,163 @@
+[
+  {
+    "api": "<alloc::borrow::Cow<'a, [u8]> as From<percent_encoding::PercentDecode<'a>>>::from",
+    "target": "impl_From_for_Cow_slice_u8/from",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1097,
+    "precondition": "true"
+  },
+  {
+    "api": "<alloc::borrow::Cow<'a, str> as From<percent_encoding::PercentEncode<'a>>>::from",
+    "target": "impl_From_for_Cow_str/from",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 779,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::AsciiSet as Add>::add",
+    "target": "ascii_set/impl_Add_for_AsciiSet/add",
+    "file": "crate/src/ascii_set.rs",
+    "declaration_line": 197,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::AsciiSet as Not>::not",
+    "target": "ascii_set/impl_Not_for_AsciiSet/not",
+    "file": "crate/src/ascii_set.rs",
+    "declaration_line": 207,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::AsciiSet as PartialEq>::eq",
+    "target": "ascii_set/impl_PartialEq_for_AsciiSet/eq",
+    "file": "crate/src/ascii_set.rs",
+    "declaration_line": 94,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::PercentDecode as Clone>::clone",
+    "target": "impl_Clone_for_PercentDecode/clone",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 872,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::PercentDecode as Iterator>::next",
+    "target": "impl_Iterator_for_PercentDecode/next",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1003,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::PercentDecode as Iterator>::size_hint",
+    "target": "impl_Iterator_for_PercentDecode/size_hint",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1016,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::PercentEncode as Clone>::clone",
+    "target": "impl_Clone_for_PercentEncode/clone",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 574,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::PercentEncode as Iterator>::next",
+    "target": "impl_Iterator_for_PercentEncode/next",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 678,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::PercentEncode as Iterator>::size_hint",
+    "target": "impl_Iterator_for_PercentEncode/size_hint",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 701,
+    "precondition": "true"
+  },
+  {
+    "api": "<percent_encoding::PercentEncode as PartialEq>::eq",
+    "target": "impl_PartialEq_for_PercentEncode/eq",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 559,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::AsciiSet::add",
+    "target": "ascii_set/impl_AsciiSet/add",
+    "file": "crate/src/ascii_set.rs",
+    "declaration_line": 148,
+    "precondition": "(byte@ < 128)"
+  },
+  {
+    "api": "percent_encoding::AsciiSet::complement",
+    "target": "ascii_set/impl_AsciiSet/complement",
+    "file": "crate/src/ascii_set.rs",
+    "declaration_line": 179,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::AsciiSet::remove",
+    "target": "ascii_set/impl_AsciiSet/remove",
+    "file": "crate/src/ascii_set.rs",
+    "declaration_line": 157,
+    "precondition": "(byte@ < 128)"
+  },
+  {
+    "api": "percent_encoding::AsciiSet::union",
+    "target": "ascii_set/impl_AsciiSet/union",
+    "file": "crate/src/ascii_set.rs",
+    "declaration_line": 166,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::PercentDecode::decode_utf8",
+    "target": "impl_PercentDecode_2/decode_utf8",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1311,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::PercentDecode::decode_utf8_lossy",
+    "target": "impl_PercentDecode_2/decode_utf8_lossy",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1332,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::percent_decode",
+    "target": "percent_decode",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 815,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::percent_decode_str",
+    "target": "percent_decode_str",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 791,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::percent_encode",
+    "target": "percent_encode",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 458,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::percent_encode_byte",
+    "target": "percent_encode_byte",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 157,
+    "precondition": "true"
+  },
+  {
+    "api": "percent_encoding::utf8_percent_encode",
+    "target": "utf8_percent_encode",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 479,
+    "precondition": "true"
+  }
+]

@@ -1,0 +1,21 @@
+[report]
+title = "Percent encoding and decoding in percent-encoding 2.3.2"
+explanation = '''
+The selected verification fork has checked contracts for ASCII-set operations, byte encoding and decoding, iterator traces and size hints, current-state cloning and equality, and Cow conversions. Encoding uses uppercase `%HH`; the contracts describe emitted chunks and remaining input. Strict UTF-8 conversion specifies success or failure and the observed error offset and length; lossy conversion specifies contents and the modeled borrowed or owned branch. Display and Debug contracts describe requests made to the formatter, rather than rendered output.
+'''
+trusted_assumptions = '''
+The results depend on the pinned checked form_urlencoded byte models and on standard-library contracts for UTF-8 validation and conversion, strings, slices and Cow observations. The checked caller establishes the modeled UTF-8 preconditions before unchecked construction; the unsafe library implementation, pointer provenance and allocation behavior remain outside those models. Formatter request traces do not model arbitrary sink effects. Translation, Why3 and solver correctness are also trusted.
+'''
+limitations = '''
+The results apply to the verification fork. Finite native differential comparisons with the captured release provide execution evidence but do not prove all-input equivalence. `AsciiSet` indexing operations have a byte-below-128 precondition; behavior outside their specified domain is not covered. Rendered formatting text, arbitrary sink effects, allocation and out-of-memory behavior, inherited standard-library default methods and all-platform behavior remain outside scope.
+'''
+environment = '''
+The standard Why3find run used Creusot 0.13 on `aarch64-apple-darwin` with Z3 and CVC5. It closed 305 original roots across 121 selected targets with standard proof sessions and no custom SMT editing or assumption removal. It reaudited the pinned form_urlencoded dependency evidence. Version-local results and evidence describe the inputs and reproduction procedure; native comparisons are separate execution evidence.
+
+The recorded callable contracts cover selected annotated constructors, iterators, equality and clone methods, ASCII-set operations, and Cow and UTF-8 conversions. The local archive also covers the formatter request-trace wrappers, constants, and supporting obligations. Publication imports the original accepted SMT sessions and compiler and prover logs. The read-only audit reconstructs the archived root inventory without running SMT. It records the current Why3 binary hash separately from the original proof tool hashes. [Original evidence manifest](https://github.com/MasWag/crate-proofs/blob/b826981a4e037190c02ec7cef8aadd832911f3be/percent-encoding/2.3.2/verification/evidence/why3find-wQmj7m3T/manifest.json)
+'''
+
+[tool]
+name = "creusot"
+version = "0.13.0"
+target = "annotated"
