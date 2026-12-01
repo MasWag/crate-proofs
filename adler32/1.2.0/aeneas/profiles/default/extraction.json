@@ -1,0 +1,31 @@
+{
+  "entries": [
+    "crate::RollingAdler32::new",
+    "crate::RollingAdler32::from_value",
+    "crate::RollingAdler32::hash",
+    "crate::RollingAdler32::update",
+    "crate::RollingAdler32::remove",
+    "crate::RollingAdler32::from_buffer",
+    "crate::RollingAdler32::update_buffer"
+  ],
+  "foreign_impl_entries": [
+    "{impl core::default::Default for crate::RollingAdler32}::default"
+  ],
+  "foreign_impl_roots": [
+    "{impl core::clone::Clone for crate::RollingAdler32}"
+  ],
+  "charon_include": ["core::clone::Clone::clone_from"],
+  "llbc": "adler32.llbc",
+  "cargo_args": ["--lib", "--locked"],
+  "models": {
+    "Adler32.lean": [
+      "RollingAdler32.new", "RollingAdler32.from_value", "RollingAdler32.hash",
+      "RollingAdler32.update", "RollingAdler32.remove", "RollingAdler32.from_buffer",
+      "RollingAdler32.update_buffer", "do1", "do2", "do4", "do8", "do16",
+      "RollingAdler32.update_buffer_loop0", "RollingAdler32.update_buffer_loop1",
+      "RollingAdler32.update_buffer_loop1_loop0", "RollingAdler32.update_buffer_loop2",
+      "RollingAdler32.update_buffer_loop3", "RollingAdler32.Insts.CoreCloneClone",
+      "RollingAdler32.Insts.CoreCloneClone.clone", "RollingAdler32.Insts.CoreDefaultDefault.default"
+    ]
+  }
+}

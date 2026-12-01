@@ -1,0 +1,9 @@
+Warning, file "/tmp/cesu8-creusot014.3RbvMr/data/share/why3find/packages/creusot/creusot/int.coma", line 158, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "/tmp/cesu8-creusot014.3RbvMr/data/share/why3find/packages/creusot/creusot/int.coma", line 462, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "/tmp/cesu8-creusot014.3RbvMr/data/share/why3find/packages/creusot/creusot/int.coma", line 766, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "/tmp/cesu8-creusot014.3RbvMr/data/share/why3find/packages/creusot/creusot/int.coma", line 1070, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "/tmp/cesu8-creusot014.3RbvMr/data/share/why3find/packages/creusot/creusot/int.coma", line 1374, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "verif/adler32_reader_creusot_rlib/impl_RollingAdler32/update_buffer.coma", line 208, characters 56-64: unused variable expected
+Warning, file "verif/adler32_reader_creusot_rlib/impl_RollingAdler32/update_buffer.coma", line 208, characters 19-25: unused variable actual
+Warning, file "verif/adler32_reader_creusot_rlib/impl_RollingAdler32/update_buffer.coma", line 207, characters 133-134: unused variable n
+Warning, file "verif/adler32_reader_creusot_rlib/impl_RollingAdler32/update_buffer.coma", line 211, characters 6-21: axiom cover_part_spec does not contain any local abstract symbol (contains: int, (-), (<=), seq, ([..]), t, t_Context, at', covers)

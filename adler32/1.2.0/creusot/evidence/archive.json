@@ -1,0 +1,8 @@
+{
+  "archive_sha256": "0021040fbe35c390da0827113612bf81d9effcdde50ebd18cf4faa34509bf514",
+  "availability": "local-only",
+  "file": "0021040fbe35c390da0827113612bf81d9effcdde50ebd18cf4faa34509bf514.tar.gz",
+  "local_store": ".work/evidence-archives",
+  "run": "run-1oh0yy6e",
+  "schema_version": 1
+}

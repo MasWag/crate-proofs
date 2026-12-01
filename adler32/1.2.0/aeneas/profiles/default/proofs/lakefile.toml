@@ -1,0 +1,10 @@
+name = "adler32_proofs"
+defaultTargets = ["Proofs"]
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+[[lean_lib]]
+name = "Adler32"
+srcDir = "Generated/@TARGET@"
+[[lean_lib]]
+name = "Proofs"

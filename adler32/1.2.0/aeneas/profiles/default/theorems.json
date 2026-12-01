@@ -1,0 +1,198 @@
+{
+  "checked": [
+    {
+      "name": "adler32.new_spec",
+      "module": "Proofs.Codec",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "adler32.from_value_spec",
+      "module": "Proofs.Codec",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "adler32.hash_spec",
+      "module": "Proofs.Codec",
+      "scope": "public-model",
+      "precondition": "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+    },
+    {
+      "name": "adler32.update_spec",
+      "module": "Proofs.Basic",
+      "scope": "public-model",
+      "precondition": "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+    },
+    {
+      "name": "adler32.remove_spec",
+      "module": "Proofs.Remove",
+      "scope": "public-model",
+      "precondition": "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+    },
+    {
+      "name": "adler32.update_buffer_spec",
+      "module": "Proofs.Buffer",
+      "scope": "public-model",
+      "precondition": "State limbs are each below 65536 (all states obtainable through the public constructors and updates). Buffer length plus 5552 fits in usize (satisfied by every valid Rust byte slice on the verified target)."
+    },
+    {
+      "name": "adler32.from_buffer_spec",
+      "module": "Proofs.Buffer",
+      "scope": "public-model",
+      "precondition": "Buffer length plus 5552 fits in usize (satisfied by every valid Rust byte slice on the verified target)."
+    },
+    {
+      "name": "adler32.default_spec",
+      "module": "Proofs.Clone",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "adler32.clone_spec",
+      "module": "Proofs.Clone",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "adler32.clone_from_spec",
+      "module": "Proofs.Clone",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "adler32.hash_from_value",
+      "module": "Proofs.Codec",
+      "scope": "composition"
+    },
+    {
+      "name": "Adler32Spec.rawBuffer_fits",
+      "module": "Proofs.Spec",
+      "scope": "arithmetic"
+    },
+    {
+      "name": "Adler32Spec.rolling_bounded",
+      "module": "Proofs.Spec",
+      "scope": "mathematical-specification"
+    },
+    {
+      "name": "Adler32Spec.rolling_counterexample",
+      "module": "Proofs.Spec",
+      "scope": "mathematical-counterexample"
+    },
+    {
+      "name": "adler32.do16_spec",
+      "module": "Proofs.Blocks",
+      "scope": "group-kernel"
+    },
+    {
+      "name": "adler32.update_buffer_short_spec",
+      "module": "Proofs.Short",
+      "scope": "short-buffer-branch"
+    },
+    {
+      "name": "adler32.inner_loop_spec",
+      "module": "Proofs.Groups",
+      "scope": "full-block-loop"
+    },
+    {
+      "name": "adler32.tail_groups_spec",
+      "module": "Proofs.Groups",
+      "scope": "tail-unrolled-loop"
+    },
+    {
+      "name": "adler32.tail_bytes_spec",
+      "module": "Proofs.Buffer",
+      "scope": "tail-scalar-loop"
+    },
+    {
+      "name": "adler32.outer_loop_spec",
+      "module": "Proofs.Buffer",
+      "scope": "block-loop"
+    },
+    {
+      "name": "adler32.sliceHeadroom_of_rust_length",
+      "module": "Proofs.Buffer",
+      "scope": "slice-domain-bridge"
+    },
+    {
+      "name": "adler32.remove_head_bounded_spec",
+      "module": "Proofs.Remove",
+      "scope": "bounded-rolling-law"
+    },
+    {
+      "name": "adler32.remove_large_window_counterexample",
+      "module": "Proofs.Remove",
+      "scope": "concrete-remove-counterexample"
+    },
+    {
+      "name": "adler32.clone_from_default_connection",
+      "module": "Proofs.Clone",
+      "scope": "standard-library-model-bridge"
+    },
+    {
+      "name": "adler32.update_buffer_append_spec",
+      "module": "Proofs.Compose",
+      "scope": "composition"
+    },
+    {
+      "name": "adler32.from_buffer_hash_spec",
+      "module": "Proofs.Compose",
+      "scope": "composition"
+    },
+    {
+      "name": "adler32.hash_remove_large_window",
+      "module": "Proofs.Compose",
+      "scope": "end-to-end-counterexample"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "RollingAdler32::new",
+      "theorem": "adler32.new_spec"
+    },
+    {
+      "api": "RollingAdler32::from_value",
+      "theorem": "adler32.from_value_spec"
+    },
+    {
+      "api": "RollingAdler32::hash",
+      "theorem": "adler32.hash_spec"
+    },
+    {
+      "api": "RollingAdler32::update",
+      "theorem": "adler32.update_spec"
+    },
+    {
+      "api": "RollingAdler32::remove",
+      "theorem": "adler32.remove_spec"
+    },
+    {
+      "api": "RollingAdler32::update_buffer",
+      "theorem": "adler32.update_buffer_spec"
+    },
+    {
+      "api": "RollingAdler32::from_buffer",
+      "theorem": "adler32.from_buffer_spec"
+    },
+    {
+      "api": "<adler32::RollingAdler32 as Default>::default",
+      "theorem": "adler32.default_spec"
+    },
+    {
+      "api": "<adler32::RollingAdler32 as Clone>::clone",
+      "theorem": "adler32.clone_spec"
+    },
+    {
+      "api": "<adler32::RollingAdler32 as Clone>::clone_from",
+      "theorem": "adler32.clone_from_spec"
+    }
+  ],
+  "extracted_but_unproved": [
+    {
+      "api": "adler32",
+      "module": "adler32",
+      "reason": "Generic reader probe emits external I/O axioms. Explicit inclusion encounters unsupported BorrowedBuf raw mutable reference with metadata."
+    }
+  ]
+}

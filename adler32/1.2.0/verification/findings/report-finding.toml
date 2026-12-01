@@ -1,0 +1,43 @@
+[[report.findings]]
+title = "Removing the oldest byte can corrupt a large-window checksum"
+api_paths = ["adler32::RollingAdler32::remove"]
+body = '''
+## Description
+
+`RollingAdler32::remove` can produce a checksum that differs from hashing the remaining bytes after removing the oldest byte from a large window. This occurs in `adler32` 1.2.0 with a window of 66,033 bytes beginning with `255` and followed by zeros.
+
+## Steps to Reproduce
+
+Run this program with `adler32 = "=1.2.0"`.
+
+```rust
+use adler32::RollingAdler32;
+
+fn main() {
+    let mut bytes = vec![0u8; 66_033];
+    bytes[0] = 255;
+    let mut rolling = RollingAdler32::from_buffer(&bytes);
+
+    rolling.remove(bytes.len(), bytes[0]);
+
+    // The 66,032 remaining zeros keep A = 1 and add 1 each to B.
+    assert_eq!(rolling.hash(), 0x01ff_0001);
+}
+```
+
+## Expected Behavior
+
+Removing the first byte should give the checksum of the 66,032 remaining zeros. The first Adler component stays at 1, and the second is 511 because each zero contributes one modulo 65,521. The expected checksum is `0x01ff0001`.
+
+## Actual Behavior
+
+`remove` returns normally and `hash()` yields `0x02e00001`. Wrapping the negative intermediate adds `2^32` before reduction modulo 65,521, which changes the second component by 225.
+
+## Environment
+
+Reproduced with default features in debug and release on macOS arm64 using Rust 1.100.0, and independently in release using Rust 1.94.1.
+
+## Additional Context
+
+The wrapping arithmetic shipped in 1.2.0 was proposed for an earlier panic at large ages. [Related issue #4](https://github.com/remram44/adler32-rs/issues/4).
+'''
