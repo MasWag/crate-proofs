@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "crate": "strsim",
+  "version": "0.11.1",
+  "source_branch": "reports/strsim-0.11.1",
+  "archives": {
+    "creusot": {
+      "sha256": "99ed41d4201c6b3adfb32398a88a3993cea7d1981e89304383de0bb878fd8dac",
+      "url": "https://raw.githubusercontent.com/MasWag/crate-proofs/38ab16d14bb862fddae26d239e8dc70558e8f537/strsim/0.11.1/publication/evidence/99ed41d4201c6b3adfb32398a88a3993cea7d1981e89304383de0bb878fd8dac.tar.gz"
+    },
+    "aeneas": {
+      "sha256": "111ee8ba37082edf4b4babb5879efbe45d37e7857944a6773bb51af2da2023c0",
+      "url": "https://raw.githubusercontent.com/MasWag/crate-proofs/38ab16d14bb862fddae26d239e8dc70558e8f537/strsim/0.11.1/publication/evidence/111ee8ba37082edf4b4babb5879efbe45d37e7857944a6773bb51af2da2023c0.tar.gz"
+    }
+  },
+  "reports": {
+    "creusot": {
+      "status": "published",
+      "report_id": 56,
+      "revision": 2,
+      "url": "https://proofs.rs/report/56",
+      "revision_url": "https://proofs.rs/report/56?v=2",
+      "source_commit": "8983dfee979d00a2b1d2f841c2148851f135ae70",
+      "report_config_commit": "6d22665dff935ce13b1768e0da58dcc93b814e19",
+      "run_id": "fbdb2f9f-2e3b-49d7-89e3-3a41f73a13a4",
+      "sarif_url": "https://proofs.rs/api/v1/runs/fbdb2f9f-2e3b-49d7-89e3-3a41f73a13a4/sarif",
+      "sarif_sha256": "38ebf4b2ae4ca654715986d3843667ca4daf73209b033506656ab4b48cd96da5",
+      "claim_count": 4,
+      "recorded_pass_count": 16,
+      "claims": [
+        {
+          "display_path": "strsim::hamming",
+          "precondition": "For the verified adaptation under the report’s UTF-8 and vector models: All valid Rust strings.",
+          "evidence_url": "https://github.com/MasWag/crate-proofs/blob/8983dfee979d00a2b1d2f841c2148851f135ae70/strsim/0.11.1/publication/creusot/crate/src/lib.rs#L19-L55",
+          "evidence_ref": null
+        },
+        {
+          "display_path": "strsim::levenshtein",
+          "precondition": "For the verified adaptation under the report’s UTF-8 and vector models: The sum of the input Unicode scalar counts fits in usize.",
+          "evidence_url": "https://github.com/MasWag/crate-proofs/blob/8983dfee979d00a2b1d2f841c2148851f135ae70/strsim/0.11.1/publication/creusot/crate/src/lib.rs#L57-L62",
+          "evidence_ref": null
+        },
+        {
+          "display_path": "strsim::osa_distance",
+          "precondition": "For the verified adaptation under the report’s UTF-8 and vector models: The sum of the input Unicode scalar counts and the right input scalar count plus one both fit in usize.",
+          "evidence_url": "https://github.com/MasWag/crate-proofs/blob/8983dfee979d00a2b1d2f841c2148851f135ae70/strsim/0.11.1/publication/creusot/crate/src/lib.rs#L126-L131",
+          "evidence_ref": null
+        },
+        {
+          "display_path": "strsim::damerau_levenshtein",
+          "precondition": "For the verified adaptation under the report’s UTF-8 and vector models: The sum of the input Unicode scalar counts is strictly less than usize::MAX.",
+          "evidence_url": "https://github.com/MasWag/crate-proofs/blob/8983dfee979d00a2b1d2f841c2148851f135ae70/strsim/0.11.1/publication/creusot/crate/src/damerau.rs#L285-L290",
+          "evidence_ref": null
+        }
+      ],
+      "historical_import": {
+        "compiledPackage": "strsim-creusot",
+        "mode": "audit-import",
+        "provedRoots": 86,
+        "provedTargets": 25,
+        "sourceRun": "run-64yugy4z"
+      },
+      "findings": [
+        {
+          "id": "33ab124a-85fb-481c-b192-b4c11138b613",
+          "url": "https://proofs.rs/finding/33ab124a-85fb-481c-b192-b4c11138b613",
+          "title": "Sørensen–Dice undercounts similarity for UTF-8 text",
+          "api_paths": [
+            "strsim::sorensen_dice"
+          ],
+          "origin_revision": 2,
+          "upstream_status": "reported_upstream",
+          "upstream_links": [
+            {
+              "kind": "issue",
+              "url": "https://github.com/rapidfuzz/strsim-rs/issues/79"
+            }
+          ]
+        },
+        {
+          "id": "1579926a-e6a6-4a6c-a7a1-2098544342cf",
+          "url": "https://proofs.rs/finding/1579926a-e6a6-4a6c-a7a1-2098544342cf",
+          "title": "The README's Jaro–Winkler example fails",
+          "api_paths": [
+            "strsim::jaro_winkler"
+          ],
+          "origin_revision": 2,
+          "upstream_status": "not_reported"
+        },
+        {
+          "id": "30d46971-07ec-4fff-a079-4febeed675cf",
+          "url": "https://proofs.rs/finding/30d46971-07ec-4fff-a079-4febeed675cf",
+          "title": "Generic Levenshtein assumes repeatable borrowed traversal",
+          "api_paths": [
+            "strsim::generic_levenshtein"
+          ],
+          "origin_revision": 2,
+          "upstream_status": "not_reported"
+        }
+      ]
+    },
+    "aeneas": {
+      "status": "blocked-by-unregistered-tool-version",
+      "report_id": null,
+      "tool_version": "b434e6e83413c88a359dd15a2068885ccc4744c2",
+      "source_commit": "c0d4e8c05bf7b3ade936eaad3fbbbe4ce0ae4214",
+      "report_config_url": "https://github.com/MasWag/crate-proofs/blob/c0d4e8c05bf7b3ade936eaad3fbbbe4ce0ae4214/strsim/0.11.1/publication/aeneas/crate/proofs.toml",
+      "run_id": "9736ac4c-95e9-4b01-9dd2-207a4201a00e",
+      "recording_status": "successful-local-recording",
+      "supplementary_sarif_url": "https://raw.githubusercontent.com/MasWag/crate-proofs/e1701c9dcf0a800e45fbf26ac0df4bcae1ad04ca/strsim/0.11.1/publication/evidence/aeneas-9736ac4c.sarif.json",
+      "sarif_sha256": "ca127c408cb6d45ea4b79ed39ada6f082ede99fc91c563675e41c29ba22835ad",
+      "dry_run_error_url": "https://raw.githubusercontent.com/MasWag/crate-proofs/e1701c9dcf0a800e45fbf26ac0df4bcae1ad04ca/strsim/0.11.1/publication/evidence/aeneas-registration-error.txt",
+      "dry_run_error": "error: aeneas version b434e6e83413c88a359dd15a2068885ccc4744c2 is not registered/selectable on this server; request it before publishing",
+      "original_run": "default-vy4n8g_y",
+      "audited_theorem_count": 3,
+      "recorded_pass_count": 1,
+      "recorded_claims": [
+        {
+          "display_path": "strsim::generic_hamming",
+          "precondition": "Successful iterator construction, finite observation traces for both iterators, total successful PartialEq::ne for the supplied comparison relation, and paired-prefix mismatch count at most Usize.max.",
+          "theorem": "StrsimProofs.generic_hamming_spec",
+          "evidence_url": "https://github.com/MasWag/crate-proofs/blob/c0d4e8c05bf7b3ade936eaad3fbbbe4ce0ae4214/strsim/0.11.1/publication/aeneas/crate/proofs/Proofs/Hamming.lean#L97-L122"
+        }
+      ]
+    }
+  }
+}
