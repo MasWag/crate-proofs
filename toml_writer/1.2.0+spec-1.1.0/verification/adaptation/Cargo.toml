@@ -1,0 +1,9 @@
+[package]
+name = "toml_writer"
+version = "1.2.0+spec-1.1.0"
+edition = "2024"
+[features]
+default = ["std"]
+std = ["alloc"]
+alloc = []
+[workspace]

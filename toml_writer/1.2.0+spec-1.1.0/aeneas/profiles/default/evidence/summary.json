@@ -1,0 +1,295 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "671350745d3fc0359ae0e7d71f3c60901ea76431453b541fca399ee723c9edc1",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.format_new",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.format_default",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.as_decimal",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.as_hex_upper",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.as_hex_lower",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.as_octal",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.as_binary",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.integer_new",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.format_correct",
+        "precondition": "For a nondecimal radix, the supplied less-than comparison with zero returns successfully with the indicated Boolean.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.format_i32_correct",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Integer",
+        "name": "WriterProofs.Integer.dispatch_integer_correct",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.ShortEscape",
+        "name": "WriterStringProof.short_escape_correct",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.string_as_basic",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.string_as_ml_basic",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.string_as_literal",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.string_as_ml_literal",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.string_as_basic_pretty",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.string_as_ml_basic_pretty",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.string_as_default",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.key_as_basic",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.key_as_unquoted",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.key_as_literal",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.key_as_basic_pretty",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.key_as_default",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.key_calculate_bytes",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.value_calculate_bytes",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.escape_byte",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.scan_escaped_chunk",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.key_default_bytes",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.String",
+        "name": "WriterStringProof.string_default_bytes",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.open_table_header",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.close_table_header",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.open_array_of_tables_header",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.close_array_of_tables_header",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.open_inline_table",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.close_inline_table",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.open_array",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.close_array",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.key_sep",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.keyval_sep",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.val_sep",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.space",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.open_comment",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Tokens",
+        "name": "WriterProofs.Tokens.newline",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Specs.Writer",
+        "name": "WriterSpec.keyFold",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Writer",
+        "name": "WriterSpec.valueFold",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Writer",
+        "name": "WriterSpec.scanChunk_maximal",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Writer",
+        "name": "WriterSpec.bareFastPath",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Writer",
+        "name": "WriterSpec.subsetFastPath",
+        "scope": "model-lemma"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "06bf002bec3466a03d5e1db428c1f58654c59bcb5212273f349891a48bd00a17"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "06bf002bec3466a03d5e1db428c1f58654c59bcb5212273f349891a48bd00a17"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "9fbda754101c8ed75b3f12e92cc3d2e52d79c17c3f2fb6a99e42a689a024196b"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "961a265c8d35e3826420860c6c65941e2a2930c19058b291c8739721ad274ca4"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

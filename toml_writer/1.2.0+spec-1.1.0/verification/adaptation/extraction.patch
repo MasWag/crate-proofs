@@ -1,0 +1,584 @@
+--- a/src/integer.rs
++++ b/src/integer.rs
+@@ -207,14 +207,56 @@
+     format: &TomlIntegerFormat,
+     writer: &mut W,
+ ) -> fmt::Result {
++    dispatch_integer(value, format, writer)
++}
++
++trait RenderInteger<N> {
++    fn decimal(&mut self, value: N) -> fmt::Result;
++    fn hex_upper(&mut self, value: N) -> fmt::Result;
++    fn hex_lower(&mut self, value: N) -> fmt::Result;
++    fn octal(&mut self, value: N) -> fmt::Result;
++    fn binary(&mut self, value: N) -> fmt::Result;
++}
++
++impl<N, W> RenderInteger<N> for W
++where
++    N: Display + fmt::UpperHex + fmt::LowerHex + fmt::Octal + fmt::Binary,
++    W: fmt::Write + ?Sized,
++{
++    fn decimal(&mut self, value: N) -> fmt::Result {
++        write!(self, "{value}")
++    }
++
++    fn hex_upper(&mut self, value: N) -> fmt::Result {
++        write!(self, "0x{value:X}")
++    }
++
++    fn hex_lower(&mut self, value: N) -> fmt::Result {
++        write!(self, "0x{value:x}")
++    }
++
++    fn octal(&mut self, value: N) -> fmt::Result {
++        write!(self, "0o{value:o}")
++    }
++
++    fn binary(&mut self, value: N) -> fmt::Result {
++        write!(self, "0b{value:b}")
++    }
++}
++
++fn dispatch_integer<N, W: RenderInteger<N> + ?Sized>(
++    value: N,
++    format: &TomlIntegerFormat,
++    writer: &mut W,
++) -> fmt::Result {
+     match format.radix {
+-        Radix::Decimal => write!(writer, "{value}")?,
++        Radix::Decimal => writer.decimal(value)?,
+         Radix::Hexadecimal { case } => match case {
+-            HexCase::Upper => write!(writer, "0x{value:X}")?,
+-            HexCase::Lower => write!(writer, "0x{value:x}")?,
++            HexCase::Upper => writer.hex_upper(value)?,
++            HexCase::Lower => writer.hex_lower(value)?,
+         },
+-        Radix::Octal => write!(writer, "0o{value:o}")?,
+-        Radix::Binary => write!(writer, "0b{value:b}")?,
++        Radix::Octal => writer.octal(value)?,
++        Radix::Binary => writer.binary(value)?,
+     }
+     Ok(())
+ }
+--- a/src/string.rs
++++ b/src/string.rs
+@@ -1,5 +1,3 @@
+-use core::num::Saturating;
+-
+ /// Describes how a TOML string (key or value) should be formatted.
+ ///
+ /// # Example
+@@ -33,17 +31,19 @@
+     }
+ 
+     pub fn as_default(&self) -> TomlString<'s> {
+-        self.as_basic_pretty()
+-            .or_else(|| self.as_literal())
+-            .or_else(|| self.as_ml_basic_pretty())
+-            .or_else(|| self.as_ml_literal())
+-            .unwrap_or_else(|| {
+-                if self.metrics.newline {
+-                    self.as_ml_basic()
+-                } else {
+-                    self.as_basic()
+-                }
+-            })
++        if let Some(value) = self.as_basic_pretty() {
++            value
++        } else if let Some(value) = self.as_literal() {
++            value
++        } else if let Some(value) = self.as_ml_basic_pretty() {
++            value
++        } else if let Some(value) = self.as_ml_literal() {
++            value
++        } else if self.metrics.newline {
++            self.as_ml_basic()
++        } else {
++            self.as_basic()
++        }
+     }
+ 
+     pub fn as_literal(&self) -> Option<TomlString<'s>> {
+@@ -152,10 +152,15 @@
+     }
+ 
+     pub fn as_default(&self) -> TomlKey<'s> {
+-        self.as_unquoted()
+-            .or_else(|| self.as_basic_pretty())
+-            .or_else(|| self.as_literal())
+-            .unwrap_or_else(|| self.as_basic())
++        if let Some(value) = self.as_unquoted() {
++            value
++        } else if let Some(value) = self.as_basic_pretty() {
++            value
++        } else if let Some(value) = self.as_literal() {
++            value
++        } else {
++            self.as_basic()
++        }
+     }
+ 
+     pub fn as_unquoted(&self) -> Option<TomlKey<'s>> {
+@@ -259,65 +264,13 @@
+             writer.newline()?;
+         }
+         if escaped {
+-            // ```bnf
+-            // basic-unescaped = wschar / %x21 / %x23-5B / %x5D-7E / non-ascii
+-            // wschar =  %x20  ; Space
+-            // wschar =/ %x09  ; Horizontal tab
+-            // escape = %x5C                   ; \
+-            // ```
+-            let max_seq_double_quotes = if is_ml { 2 } else { 0 };
+             let mut stream = decoded;
+             while !stream.is_empty() {
+-                let mut unescaped_end = 0;
+-                let mut escaped = None;
+-                let mut seq_double_quotes = 0;
+-                for (i, b) in stream.as_bytes().iter().enumerate() {
+-                    if *b == b'"' {
+-                        seq_double_quotes += 1;
+-                        if max_seq_double_quotes < seq_double_quotes {
+-                            escaped = Some(r#"\""#);
+-                            break;
+-                        }
+-                    } else {
+-                        seq_double_quotes = 0;
+-                    }
+-
+-                    match *b {
+-                        0x8 => {
+-                            escaped = Some(r#"\b"#);
+-                            break;
+-                        }
+-                        0x9 => {
+-                            escaped = Some(r#"\t"#);
+-                            break;
+-                        }
+-                        0xa => {
+-                            if !is_ml {
+-                                escaped = Some(r#"\n"#);
+-                                break;
+-                            }
+-                        }
+-                        0xc => {
+-                            escaped = Some(r#"\f"#);
+-                            break;
+-                        }
+-                        0xd => {
+-                            escaped = Some(r#"\r"#);
+-                            break;
+-                        }
+-                        0x22 => {} // double quote handled earlier
+-                        0x5c => {
+-                            escaped = Some(r#"\\"#);
+-                            break;
+-                        }
+-                        c if c <= 0x1f || c == 0x7f => {
+-                            break;
+-                        }
+-                        _ => {}
+-                    }
+-
+-                    unescaped_end = i + 1;
+-                }
++                let (unescaped_end, escape) = scan_escaped_chunk(stream.as_bytes(), is_ml);
++                let escaped_bytes = short_escape(escape);
++                let escaped = escaped_bytes
++                    .as_ref()
++                    .map(|bytes| core::str::from_utf8(bytes).expect("short TOML escapes are ASCII"));
+                 let unescaped = &stream[0..unescaped_end];
+                 let escaped_str = escaped.unwrap_or("");
+                 let end = unescaped_end + if escaped.is_some() { 1 } else { 0 };
+@@ -339,6 +292,68 @@
+     Ok(())
+ }
+ 
++#[derive(Copy, Clone, PartialEq)]
++enum Escape {
++    None,
++    Quote,
++    Backspace,
++    Tab,
++    Newline,
++    FormFeed,
++    CarriageReturn,
++    Backslash,
++    Unicode,
++}
++
++fn short_escape(escape: Escape) -> Option<[u8; 2]> {
++    match escape {
++        Escape::Quote => Some([b'\\', b'"']),
++        Escape::Backspace => Some([b'\\', b'b']),
++        Escape::Tab => Some([b'\\', b't']),
++        Escape::Newline => Some([b'\\', b'n']),
++        Escape::FormFeed => Some([b'\\', b'f']),
++        Escape::CarriageReturn => Some([b'\\', b'r']),
++        Escape::Backslash => Some([b'\\', b'\\']),
++        Escape::Unicode | Escape::None => None,
++    }
++}
++
++fn escape_byte(byte: u8, is_ml: bool, quote_run: u8) -> Escape {
++    match byte {
++        b'"' => {
++            if !is_ml || quote_run > 2 { Escape::Quote } else { Escape::None }
++        }
++        0x08 => Escape::Backspace,
++        0x09 => Escape::Tab,
++        0x0a => {
++            if is_ml { Escape::None } else { Escape::Newline }
++        }
++        0x0c => Escape::FormFeed,
++        0x0d => Escape::CarriageReturn,
++        0x5c => Escape::Backslash,
++        c if c <= 0x1f || c == 0x7f => Escape::Unicode,
++        _ => Escape::None,
++    }
++}
++
++fn scan_escaped_chunk(bytes: &[u8], is_ml: bool) -> (usize, Escape) {
++    let mut index = 0;
++    let mut quote_run = 0;
++    let mut escape = Escape::None;
++    while index < bytes.len() {
++        let byte = bytes[index];
++        quote_run = next_run(quote_run, byte == b'"');
++        let current = escape_byte(byte, is_ml, quote_run);
++        if let Escape::None = current {
++            index += 1;
++        } else {
++            escape = current;
++            break;
++        }
++    }
++    (index, escape)
++}
++
+ #[derive(Copy, Clone, Debug)]
+ struct ValueMetrics {
+     // Subset of all string types
+@@ -351,68 +366,58 @@
+ }
+ 
+ impl ValueMetrics {
+-    fn new() -> Self {
+-        Self {
+-            subset: false,
++    fn calculate(s: &str) -> Self {
++        Self::calculate_bytes(s.as_bytes())
++    }
++
++    fn calculate_bytes(bytes: &[u8]) -> Self {
++        let mut metrics = Self {
++            subset: true,
+             max_seq_single_quotes: 0,
+             max_seq_double_quotes: 0,
+             escape_codes: false,
+             escape: false,
+             newline: false,
+-        }
+-    }
+-
+-    fn calculate(s: &str) -> Self {
+-        let mut metrics = Self::new();
+-
+-        // Is the string a perfwct subset of all encodings? Only focused on most common characters
+-        // for no to be safe against changes to "pretty" formatting that might arise.
+-        if s.bytes()
+-            .all(|b| is_bare_key_byte(b) || matches!(b, b'.' | b'/' | b' ' | b':'))
+-        {
+-            metrics.subset = true;
+-            return metrics;
+-        }
+-
+-        let mut prev_single_quotes = Saturating(0);
+-        let mut prev_double_quotes = Saturating(0);
+-        for byte in s.as_bytes() {
+-            if *byte == b'\'' {
+-                prev_single_quotes += 1;
+-                metrics.max_seq_single_quotes =
+-                    metrics.max_seq_single_quotes.max(prev_single_quotes.0);
+-            } else {
+-                prev_single_quotes = Saturating(0);
+-            }
+-            if *byte == b'"' {
+-                prev_double_quotes += 1;
+-                metrics.max_seq_double_quotes =
+-                    metrics.max_seq_double_quotes.max(prev_double_quotes.0);
+-            } else {
+-                prev_double_quotes = Saturating(0);
+-            }
+-
+-            // ```bnf
+-            // literal-char = %x09 / %x20-26 / %x28-7E / non-ascii
+-            //
+-            // basic-unescaped = wschar / %x21 / %x23-5B / %x5D-7E / non-ascii
+-            // wschar =  %x20  ; Space
+-            // wschar =/ %x09  ; Horizontal tab
+-            // escape = %x5C                   ; \
+-            // ```
+-            match *byte {
+-                b'\\' => metrics.escape = true,
+-                // Escape codes are needed if any ascii control
+-                // characters are present, including \b \f \r.
+-                b'\t' => {} // always allowed; remaining neutral on this
+-                b'\n' => metrics.newline = true,
+-                c if c <= 0x1f || c == 0x7f => metrics.escape_codes = true,
+-                _ => {}
+-            }
+-        }
+-
++        };
++        let mut prev_single_quotes = 0;
++        let mut prev_double_quotes = 0;
++        let mut index = 0;
++        while index < bytes.len() {
++            let byte = bytes[index];
++            prev_single_quotes = next_run(prev_single_quotes, byte == b'\'');
++            prev_double_quotes = next_run(prev_double_quotes, byte == b'"');
++            metrics.max_seq_single_quotes = max_byte(metrics.max_seq_single_quotes, prev_single_quotes);
++            metrics.max_seq_double_quotes = max_byte(metrics.max_seq_double_quotes, prev_double_quotes);
++            metrics.subset = metrics.subset & subset_byte(byte);
++            metrics.escape_codes = metrics.escape_codes | (key_control(byte) & (byte != b'\n'));
++            metrics.escape = metrics.escape | (byte == b'\\');
++            metrics.newline = metrics.newline | (byte == b'\n');
++            index += 1;
++        }
+         metrics
+     }
++}
++
++fn next_run(prev: u8, same: bool) -> u8 {
++    if !same {
++        0
++    } else if prev == 255 {
++        255
++    } else {
++        prev + 1
++    }
++}
++
++fn max_byte(a: u8, b: u8) -> u8 {
++    if a < b { b } else { a }
++}
++
++fn subset_byte(byte: u8) -> bool {
++    is_bare_key_byte(byte) | (byte == b'.') | (byte == b'/') | (byte == b' ') | (byte == b':')
++}
++
++fn key_control(byte: u8) -> bool {
++    ((byte <= 0x1f) | (byte == 0x7f)) & (byte != b'\t')
+ }
+ 
+ #[derive(Copy, Clone, Debug)]
+@@ -425,50 +430,36 @@
+ }
+ 
+ impl KeyMetrics {
+-    fn new() -> Self {
+-        Self {
+-            unquoted: true,
++    fn calculate(s: &str) -> Self {
++        Self::calculate_bytes(s.as_bytes())
++    }
++
++    fn calculate_bytes(bytes: &[u8]) -> Self {
++        let mut metrics = Self {
++            unquoted: bytes.len() != 0,
+             single_quotes: false,
+             double_quotes: false,
+             escape_codes: false,
+             escape: false,
+-        }
+-    }
+-
+-    fn calculate(s: &str) -> Self {
+-        let mut metrics = Self::new();
+-
+-        if !s.is_empty() && s.bytes().all(is_bare_key_byte) {
+-            return metrics;
+-        }
+-        metrics.unquoted = false;
+-
+-        for byte in s.as_bytes() {
+-            // ```bnf
+-            // literal-char = %x09 / %x20-26 / %x28-7E / non-ascii
+-            //
+-            // basic-unescaped = wschar / %x21 / %x23-5B / %x5D-7E / non-ascii
+-            // wschar =  %x20  ; Space
+-            // wschar =/ %x09  ; Horizontal tab
+-            // escape = %x5C                   ; \
+-            // ```
+-            match *byte {
+-                b'\'' => metrics.single_quotes = true,
+-                b'"' => metrics.double_quotes = true,
+-                b'\\' => metrics.escape = true,
+-                // Escape codes are needed if any ascii control
+-                // characters are present, including \b \f \r.
+-                b'\t' => {} // always allowed
+-                c if c <= 0x1f || c == 0x7f => metrics.escape_codes = true,
+-                _ => {}
+-            }
+-        }
+-
++        };
++        let mut index = 0;
++        while index < bytes.len() {
++            let byte = bytes[index];
++            metrics.unquoted = metrics.unquoted & is_bare_key_byte(byte);
++            metrics.single_quotes = metrics.single_quotes | (byte == b'\'');
++            metrics.double_quotes = metrics.double_quotes | (byte == b'"');
++            metrics.escape_codes = metrics.escape_codes | key_control(byte);
++            metrics.escape = metrics.escape | (byte == b'\\');
++            index += 1;
++        }
+         metrics
+     }
+ }
+ 
+ fn is_bare_key_byte(byte: u8) -> bool {
+-    // unquoted-key = 1*( ALPHA / DIGIT / %x2D / %x5F ) ; A-Z / a-z / 0-9 / - / _
+-    byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_')
+-}
++    ((b'A' <= byte) & (byte <= b'Z'))
++        | ((b'a' <= byte) & (byte <= b'z'))
++        | ((b'0' <= byte) & (byte <= b'9'))
++        | (byte == b'-')
++        | (byte == b'_')
++}
+--- a/src/write.rs
++++ b/src/write.rs
+@@ -1,38 +1,38 @@
+ pub trait TomlWrite: core::fmt::Write {
+     fn open_table_header(&mut self) -> core::fmt::Result {
+-        self.write_str("[")
++        open_table_header(self)
+     }
+     fn close_table_header(&mut self) -> core::fmt::Result {
+-        self.write_str("]")
++        close_table_header(self)
+     }
+ 
+     fn open_array_of_tables_header(&mut self) -> core::fmt::Result {
+-        self.write_str("[[")
++        open_array_of_tables_header(self)
+     }
+     fn close_array_of_tables_header(&mut self) -> core::fmt::Result {
+-        self.write_str("]]")
++        close_array_of_tables_header(self)
+     }
+ 
+     fn open_inline_table(&mut self) -> core::fmt::Result {
+-        self.write_str("{")
++        open_inline_table(self)
+     }
+     fn close_inline_table(&mut self) -> core::fmt::Result {
+-        self.write_str("}")
++        close_inline_table(self)
+     }
+ 
+     fn open_array(&mut self) -> core::fmt::Result {
+-        self.write_str("[")
++        open_array(self)
+     }
+     fn close_array(&mut self) -> core::fmt::Result {
+-        self.write_str("]")
++        close_array(self)
+     }
+ 
+     fn key_sep(&mut self) -> core::fmt::Result {
+-        self.write_str(".")
++        key_sep(self)
+     }
+ 
+     fn keyval_sep(&mut self) -> core::fmt::Result {
+-        self.write_str("=")
++        keyval_sep(self)
+     }
+ 
+     /// Write an encoded TOML key
+@@ -69,20 +69,76 @@
+     }
+ 
+     fn val_sep(&mut self) -> core::fmt::Result {
+-        self.write_str(",")
++        val_sep(self)
+     }
+ 
+     fn space(&mut self) -> core::fmt::Result {
+-        self.write_str(" ")
++        space(self)
+     }
+ 
+     fn open_comment(&mut self) -> core::fmt::Result {
+-        self.write_str("#")
++        open_comment(self)
+     }
+ 
+     fn newline(&mut self) -> core::fmt::Result {
+-        self.write_str("\n")
++        newline(self)
+     }
+ }
+ 
+ impl<W> TomlWrite for W where W: core::fmt::Write {}
++
++fn open_table_header<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("[")
++}
++
++fn close_table_header<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("]")
++}
++
++fn open_array_of_tables_header<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("[[")
++}
++
++fn close_array_of_tables_header<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("]]")
++}
++
++fn open_inline_table<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("{")
++}
++
++fn close_inline_table<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("}")
++}
++
++fn open_array<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("[")
++}
++
++fn close_array<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("]")
++}
++
++fn key_sep<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str(".")
++}
++
++fn keyval_sep<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("=")
++}
++
++fn val_sep<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str(",")
++}
++
++fn space<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str(" ")
++}
++
++fn open_comment<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("#")
++}
++
++fn newline<W: core::fmt::Write + ?Sized>(writer: &mut W) -> core::fmt::Result {
++    writer.write_str("\n")
++}

@@ -1,0 +1,194 @@
+[report]
+title = "Selected string and integer formatting choices"
+explanation = '''
+toml_writer selects representations for TOML strings, keys and integers. The checked profile covers 12 public string and key style choices and 9 public integer construction and format methods, using an adapted version of the release on the default macOS arm64 profile.
+
+Successful string and key choices preserve the input. String choices also preserve the stored subset and newline flags. Optional choices accept or reject a style using stored bare-key, control, quote, backslash and newline metrics. Default selection tries the specified styles in order. Applying these choices to input requires the stored metrics to describe the same bytes. Separate helper theorems connect metric calculation to default selection at the modeled byte level, but do not cover the public constructors or their conversion from strings to bytes.
+
+Integer constructors select decimal, and each radix selector replaces the previous selection. Decimal formatting preserves the supplied value. For another radix, if comparing the value with zero using `< 0` succeeds, a true result successfully returns `None` and a false result produces the value with the selected format. For `i32`, negative values are therefore rejected for nondecimal formats. The generic contract assumes no total ordering for other types. The Rust trait bounds still apply.
+
+Separate helper proofs cover byte metrics, one maximal escaped-chunk scan, short escape byte mapping, integer renderer dispatch and fixed-token writes. They do not establish complete rendering or add public API coverage. Fixed-token writes match the supplied writer's result, including errors and resulting state.
+'''
+trusted_assumptions = '''
+The results rely on Charon and Aeneas translation and their models of Rust integers, bounded slices, indexing, options, results and trait calls, and on the Lean kernel. Strings are modeled as byte slices. Fixed token literals are represented by their ASCII UTF-8 bytes. Nondecimal integer selection assumes the supplied comparison with zero returns successfully. Fixed-token guarantees are relative to the supplied sink. Its writes need not succeed or roll back on error.
+'''
+limitations = '''
+The verified source adapts the release for extraction. Iterator scans become indexed loops, and short-circuit choices and trait calls are expressed through explicit branches and helpers. Source review, model lemmas for particular fast paths, and finite native comparisons support correspondence for the selected behavior, but equivalence of the adapted program to the release has not been formally proved. Public string and key builder constructors and their conversion to bytes are outside the modeled composition.
+
+The outer string renderer, UTF-8 slicing, short escape UTF-8 conversion and `expect`, Unicode escape emission, integer digit emission, floating-point and collection formatting, general key and value dispatch, concrete sinks, complete document validity and parser round trips are outside the proof. Tables require unique decoded key names across quoting styles. Explicit integer formatting has a `PartialOrd<i32>` bound. Of the twelve primitive integer types, native probes found only `i32` satisfies it. Native comparisons and parser readback are finite tests, separate from formal proof.
+'''
+environment = '''
+toml_writer 1.2.0+spec-1.1.0, default std and alloc features, aarch64-apple-darwin. The managed Aeneas profile and evidence are in aeneas/profiles/default. The source adaptation is verification/adaptation/extraction.patch. The archived 2026-12-13 managed run passed its extraction checks, Lean build and named theorem audit. Native comparison inputs and results are documented in verification/native/README.md. The recorder patch verifies pinned Lake dependencies and adds an audit of all 49 named theorems. Aeneas and Charon are unchanged. Separate Creusot results in creusot/results.md cover adapted byte and event models and contribute no API claims here.
+'''
+
+[[report.findings]]
+title = "Mixed key styles can produce duplicate inline table keys"
+body = '''
+A map can contain `TomlKey` values with different styles that represent the same decoded name. Serializing it as an inline table emits both, producing invalid TOML. Should map serialization reject this case, or should callers be told to ensure decoded names are unique across styles?
+
+These assertions pass with toml_writer 1.2.0+spec-1.1.0 and default features.
+
+```rust
+use std::collections::BTreeMap;
+use toml_writer::{TomlKeyBuilder, ToTomlValue};
+
+let key = TomlKeyBuilder::new("a");
+let map = BTreeMap::from([
+    (key.as_unquoted().unwrap(), 1),
+    (key.as_literal().unwrap(), 2),
+]);
+assert_eq!(map.len(), 2);
+assert_eq!(map.to_toml_value(), "{ a = 1, 'a' = 2 }");
+```
+
+Both spellings denote the same key under [TOML 1.1](https://toml.io/en/v1.1.0#keys), which requires keys to be unique. The low-level writer does not promise collision detection, so callers may need to enforce uniqueness themselves.
+'''
+
+[[report.findings]]
+title = "Explicit integer format requires PartialOrd<i32>"
+body = '''
+`TomlIntegerFormat::format` requires `PartialOrd<i32>`, so explicit format selection does not compile for primitive integer types other than `i32`, even when decimal output for those types works through `TomlInteger::new`. The bound also applies when the selected format is decimal.
+
+This example uses toml_writer 1.2.0+spec-1.1.0.
+
+```rust
+use toml_writer::{TomlInteger, TomlIntegerFormat, ToTomlValue};
+
+assert_eq!(TomlInteger::new(42u32).to_toml_value(), "42");
+let _ = TomlIntegerFormat::new().as_hex_lower().format(42u32);
+```
+
+The final line fails with E0277 because `u32` does not implement `PartialOrd<i32>`. Using `42i32` succeeds and produces `0x2a`. Is the restriction intentional, or should explicit formatting support the other primitive integer types supported by decimal writing? The positive `u32` value does not reach the sign check. The [upstream design discussion](https://github.com/toml-rs/toml/issues/812#issuecomment-3062719109) describes supporting multiple integer sizes.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::new"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.format_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<toml_writer::TomlIntegerFormat as Default>::default"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.format_default"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_decimal"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_decimal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_hex_upper"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_hex_upper"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_hex_lower"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_hex_lower"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_octal"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_octal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_binary"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_binary"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlInteger::new"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.integer_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::format"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.format_correct"
+precondition = "For a nondecimal radix, the supplied less-than comparison with zero returns successfully with the indicated Boolean."
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_basic"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_basic"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_ml_basic"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_ml_basic"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_literal"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_literal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_ml_literal"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_ml_literal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_basic_pretty"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_basic_pretty"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_ml_basic_pretty"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_ml_basic_pretty"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_default"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_default"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_basic"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_basic"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_unquoted"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_unquoted"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_literal"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_literal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_basic_pretty"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_basic_pretty"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_default"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_default"
+precondition = "true"

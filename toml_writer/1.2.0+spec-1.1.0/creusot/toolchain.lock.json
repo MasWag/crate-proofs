@@ -1,0 +1,22 @@
+{
+  "creusot_release": "0.14.0",
+  "creusot_revision": "65349025c67e69fcd7479f1f420fa5904f69bc27",
+  "rust_toolchain": "nightly-2026-08-03",
+  "target": "aarch64-apple-darwin",
+  "files_sha256": {
+    "cargo-creusot": "e8d5138349212a3485c7edbcec1e0106c6bd97356c439c3665004101bca6f531",
+    "creusot-rustc": "244d94d3cc33f05c6a18f8398e8c9dc5b4437b031232db576947878aac6a1fd0",
+    "why3": "96d2436f5eaa60355258d1323bdd9aab2b35880b495c167f6948798833bfc52b",
+    "why3find": "57534112085a1a330502896432d901e7a1843102dda0e4433e7f5f46595fdc9b",
+    "z3": "164c85de5f5dcb7d57cbab64b1a11580a982c1658384120b2b65358f41847418",
+    "alt-ergo": "083d2d432d4954a2c234b1ca88a97b8c7e98bcbd3dcbae1753be401eb1633196",
+    "why3-config": "fccb16e91dde40cbd0ab41e93dc624e78bf041d70591812fa4661a93f48ef0a6"
+  },
+  "prelude_sha256": {
+    "float.coma": "c05148aafd64fd532c654a118a725e6f5118366f92826e4c20796edfad3fffcc",
+    "int.coma": "a6f2addb613a8f563400e4fd68b8ceef4e02920388b487521724561b28c08b02",
+    "prelude.coma": "7d72861f6c685d21ea0a530a50856b88853596d9c80cedcea22e3084a327bdf4",
+    "slice.coma": "987b19170f1038c05ae5b801355ca616e8e4a8e452562acd0ed6ae0d94ff1e17"
+  },
+  "native_rust_toolchain": "1.94.1"
+}

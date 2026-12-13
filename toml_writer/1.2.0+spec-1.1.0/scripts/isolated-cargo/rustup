@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${CHARON_USING_CARGO:-}" == 1 && "${1:-}" == run &&
+      "${3:-}" == cargo && "${4:-}" == build &&
+      "$PWD" == "$TOML_WRITER_ROOT/.work/extract" ]]; then
+    manifest="$PWD/Cargo.toml"
+    cd "$TOML_WRITER_NEUTRAL_CWD"
+    export CARGO_HOME="$TOML_WRITER_ROOT/.work/cargo-home"
+    exec "$TOML_WRITER_REAL_RUSTUP" "$@" --manifest-path "$manifest"
+fi
+exec "$TOML_WRITER_REAL_RUSTUP" "$@"
