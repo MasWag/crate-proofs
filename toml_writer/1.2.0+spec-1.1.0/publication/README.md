@@ -4,7 +4,7 @@ The package under aeneas/crate contains the derived Rust sources, pinned Lean
 dependencies and the checked proofs. Its PublicationAudit checks every theorem
 in the local inventory in addition to the public claims audited by cargo-proofs.
 The [recorder patch](recorder.patch) applies to proofs-rs commit
-9272bb9c36c57f9f0dea6ccb95c435092a84bbcb. It adds the audit to the build,
+9272bb9c36c57f9f0dea6ccb95c435092a84bbcb. It recognizes inherent methods on generic types during expanded API discovery, adds the audit to the build,
 requires all 49 results and supports AENEAS_PUBLICATION_PACKAGE_CACHE for
 revision-checked Lake dependencies. It does not modify Aeneas or Charon.
 Run cargo proofs run --manifest-path ../Cargo.toml -- lake build from the

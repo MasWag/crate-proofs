@@ -100,3 +100,16 @@ index 69059cc..997f7ff 100644
                  crate::aeneas::extract(&captured, &config.tool, &source)
              })().map(|(contracts, out, err, source)| {
                  extraction_source = Some(source);
+diff --git a/cli/src/scan.rs b/cli/src/scan.rs
+index 79f0973..a11adc0 100644
+--- a/cli/src/scan.rs
++++ b/cli/src/scan.rs
+@@ -1057,7 +1057,7 @@ impl Scanner<'_> {
+                         let syn::Type::Path(owner) = &*i.self_ty else {
+                             continue;
+                         };
+-                        if owner.qself.is_some() || segments(&owner.path).is_err() {
++                        if owner.qself.is_some() || (!self.expanded && segments(&owner.path).is_err()) {
+                             continue;
+                         }
+                         CallableContext::Inherent {
