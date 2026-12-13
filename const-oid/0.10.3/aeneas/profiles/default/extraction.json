@@ -1,0 +1,38 @@
+{
+  "entries": [
+    "crate::arcs::Arcs::try_next",
+    "crate::ObjectIdentifier::push_arc",
+    "crate::buffer::Buffer::eq",
+    "crate::buffer::Buffer::len",
+    "crate::ObjectIdentifier::as_bytes",
+    "crate::ObjectIdentifier::starts_with"
+  ],
+  "llbc": "OidCore.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "models": {
+    "OidCore.lean": [
+      "arcs.RootArcs.new",
+      "arcs.Arcs.try_next_loop.body",
+      "arcs.Arcs.try_next",
+      "encoder.base128_len",
+      "encoder.base128_byte",
+      "encoder.Encoder.write_base128",
+      "encoder.Encoder.encode_base128",
+      "ObjectIdentifier.push_arc",
+      "arcs.Arcs.Insts.CoreIterTraitsIteratorIteratorU32.next",
+      "buffer.Buffer.eq",
+      "buffer.Buffer.eq_loop.body",
+      "buffer.Buffer.len",
+      "buffer.Buffer.as_bytes",
+      "ObjectIdentifier.as_bytes",
+      "ObjectIdentifier.starts_with",
+      "ObjectIdentifier.starts_with_loop.body"
+    ]
+  },
+  "foreign_impl_entries": [
+    "{impl core::iter::traits::iterator::Iterator for crate::arcs::Arcs}::next"
+  ]
+}

@@ -1,0 +1,886 @@
+{
+  "closed_root_count": 136,
+  "compile_exit": 0,
+  "hashes": {
+    "compile.log": "1e57176045379c31b16177042566be21741457521497cfadfc941c85c053f28f",
+    "inputs-after.json": "67c54714d3e8eff8fc98d5159bba4a39d4f2fa8d9feb51d67f53a88ea3967e29",
+    "inputs-before.json": "67c54714d3e8eff8fc98d5159bba4a39d4f2fa8d9feb51d67f53a88ea3967e29",
+    "proof.log": "cb15fe2b956be9c009b38bee79e972fd2fd961d9c06eddaf79c62fc3951f7b27",
+    "result.json": "2f5d7c703f750b5c2fcb405d538110d6fd1702c4f6cd26a00a77ba7336d2331b"
+  },
+  "inputs_unchanged": true,
+  "modules": 47,
+  "native_log_sha256": "3dd437fe6e85d53fca2d9e39bbd8bc2c7280fa7922d1804b6fe5dd0b9667ed01",
+  "native_status": "passed",
+  "native_test_exit": 0,
+  "prove_exit": 0,
+  "prover_cache": false,
+  "root_count": 136,
+  "run": "run-yf4nnjm0",
+  "source_files": {
+    "AGENTS.md": "e06abcebc00782ed727a795209aded0b98f5d3de5c6585989c6e36861b966f6e",
+    "Cargo.lock": "64b93d8229176272e75dd011c7d13dfe8ecb7cc2c4fb4482c4da8100706aab40",
+    "Cargo.toml": "3f40d0496a9841b2c5be37ccb11f891c4b100ce3f36b9347df87ae103a685e70",
+    "README.md": "a1a5a39601b5cc2789a8678265cca49569f515646e6c041e9a5ef6e803f52cd5",
+    "correspondence.md": "d59089a46c56ebfc4d0d989aab1f8650f0a86be1abd24c0e4e60f5a06bcda78d",
+    "native/comparison.rs": "1f8b657360e212bb578cff11470616081bca22990d99c9cf0b336c04b3ec5354",
+    "scripts/native-comparisons.sh": "48542aa3e46f8a51f9ce424e517a6ef6e5adf77b02659e4f7b969b921c14fb72",
+    "scripts/verify.py": "dfb9a22bb3a14cb716afe9e09b000184ffb6d0f6055eaccb5ba34e4aff73029a",
+    "specification.md": "af32939c3c79a5b19b68927ea52becf17cb0f7f10be4768c536d8aae107773e8",
+    "src/checked.rs": "c28ccef9a95b0a20dfe2c6c710b55399fda53802bbb1f379a7112daf5daec1fa",
+    "src/decoder.rs": "ca28ce4ca91ff66cc44d87c75813929ce964df77c1fd46c9f69cb3c32cf7986a",
+    "src/encoder.rs": "4b8b31a1aba5f09970be520dd23904849f9bf50995865f7b0a613f906114defa",
+    "src/error.rs": "184292ec1657cefb3704e0e1ea366f1776abd3758b4a8cca7a7d3fec51846efd",
+    "src/lib.rs": "f428a02adb03847c98a63902b0649bcbf3e373d6a97f4d60840ea834a766c966",
+    "src/parser.rs": "b37cd5318b5b9ae57157d14c74bb31320a8bcc5f3216dc9544208b880c1a37ef",
+    "src/traits.rs": "c4c136058b145b5e28bbc2335b4f262c6f0d1cee1cb4d72bd0e7fafb858f278c",
+    "src/witnesses.rs": "7e304bd5ebdcca6c261ef90c9867f11d6d7d704bca46fa50812ef15e1541676c",
+    "targets.json": "aa51f0219cbee324ed65cd1d8c7cfdbf711486a85491ed80d6063bfd610f495b",
+    "toolchain.lock.json": "0bcad51ee8b688546a0d7ace9ee2cc3c789fb3e399d56544093701d28903d234",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "targets": {
+    "decoder/decode_tail": {
+      "closed": true,
+      "expected_roots": [
+        "vc_decode_tail",
+        "vc_len_u8"
+      ],
+      "roots": [
+        "vc_decode_tail",
+        "vc_len_u8"
+      ],
+      "valid_roots": [
+        "vc_decode_tail",
+        "vc_len_u8"
+      ]
+    },
+    "decoder/encode_parent_tails": {
+      "closed": true,
+      "expected_roots": [
+        "vc_arc",
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Ok'0",
+        "vc_elim_Ok'1",
+        "vc_elim_Some",
+        "vc_encode_parent_tails",
+        "vc_finish"
+      ],
+      "roots": [
+        "vc_arc",
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Ok'0",
+        "vc_elim_Ok'1",
+        "vc_elim_Some",
+        "vc_encode_parent_tails",
+        "vc_finish"
+      ],
+      "valid_roots": [
+        "vc_arc",
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Ok'0",
+        "vc_elim_Ok'1",
+        "vc_elim_Some",
+        "vc_encode_parent_tails",
+        "vc_finish"
+      ]
+    },
+    "decoder/encode_prefix": {
+      "closed": true,
+      "expected_roots": [
+        "vc_encode_prefix"
+      ],
+      "roots": [
+        "vc_encode_prefix"
+      ],
+      "valid_roots": [
+        "vc_encode_prefix"
+      ]
+    },
+    "decoder/impl_ObjectIdentifier/from_bytes": {
+      "closed": true,
+      "expected_roots": [
+        "vc_from_bytes",
+        "vc_from_bytes_sized"
+      ],
+      "roots": [
+        "vc_from_bytes",
+        "vc_from_bytes_sized"
+      ],
+      "valid_roots": [
+        "vc_from_bytes",
+        "vc_from_bytes_sized"
+      ]
+    },
+    "decoder/impl_ObjectIdentifier_0/from_bytes_sized": {
+      "closed": true,
+      "expected_roots": [
+        "vc_as_bytes",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_from_bytes",
+        "vc_from_bytes_sized",
+        "vc_len_u8"
+      ],
+      "roots": [
+        "vc_as_bytes",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_from_bytes",
+        "vc_from_bytes_sized",
+        "vc_len_u8"
+      ],
+      "valid_roots": [
+        "vc_as_bytes",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_from_bytes",
+        "vc_from_bytes_sized",
+        "vc_len_u8"
+      ]
+    },
+    "decoder/impl_ObjectIdentifier_1/parent": {
+      "closed": true,
+      "expected_roots": [
+        "vc_arc",
+        "vc_as_bytes",
+        "vc_elim_Ok",
+        "vc_encode_parent_tails",
+        "vc_from_str",
+        "vc_len",
+        "vc_new",
+        "vc_parent"
+      ],
+      "roots": [
+        "vc_arc",
+        "vc_as_bytes",
+        "vc_elim_Ok",
+        "vc_encode_parent_tails",
+        "vc_from_str",
+        "vc_len",
+        "vc_new",
+        "vc_parent"
+      ],
+      "valid_roots": [
+        "vc_arc",
+        "vc_as_bytes",
+        "vc_elim_Ok",
+        "vc_encode_parent_tails",
+        "vc_from_str",
+        "vc_len",
+        "vc_new",
+        "vc_parent"
+      ]
+    },
+    "decoder/impl_ValidatedBytes/as_bytes": {
+      "closed": true,
+      "expected_roots": [
+        "vc_as_bytes"
+      ],
+      "roots": [
+        "vc_as_bytes"
+      ],
+      "valid_roots": [
+        "vc_as_bytes"
+      ]
+    },
+    "decoder/impl_ValidatedBytes/from_bytes": {
+      "closed": true,
+      "expected_roots": [
+        "vc_decode_tail",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_from_bytes",
+        "vc_is_empty_u8"
+      ],
+      "roots": [
+        "vc_decode_tail",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_from_bytes",
+        "vc_is_empty_u8"
+      ],
+      "valid_roots": [
+        "vc_decode_tail",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_from_bytes",
+        "vc_is_empty_u8"
+      ]
+    },
+    "decoder/impl_ValidatedBytes_0/arc": {
+      "closed": true,
+      "expected_roots": [
+        "vc_arc",
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Some"
+      ],
+      "roots": [
+        "vc_arc",
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Some"
+      ],
+      "valid_roots": [
+        "vc_arc",
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Some"
+      ]
+    },
+    "decoder/impl_ValidatedBytes_0/len": {
+      "closed": true,
+      "expected_roots": [
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_len"
+      ],
+      "roots": [
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_len"
+      ],
+      "valid_roots": [
+        "vc_decode_tail",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_len"
+      ]
+    },
+    "decoder/tail_at": {
+      "closed": true,
+      "expected_roots": [
+        "vc_tail_at"
+      ],
+      "roots": [
+        "vc_tail_at"
+      ],
+      "valid_roots": [
+        "vc_tail_at"
+      ]
+    },
+    "decoder/tail_values": {
+      "closed": true,
+      "expected_roots": [
+        "vc_tail_values"
+      ],
+      "roots": [
+        "vc_tail_values"
+      ],
+      "valid_roots": [
+        "vc_tail_values"
+      ]
+    },
+    "decoder/tails_status": {
+      "closed": true,
+      "expected_roots": [
+        "vc_tails_status"
+      ],
+      "roots": [
+        "vc_tails_status"
+      ],
+      "valid_roots": [
+        "vc_tails_status"
+      ]
+    },
+    "encoder/base128_byte": {
+      "closed": true,
+      "expected_roots": [
+        "vc_base128_byte",
+        "vc_checked_add",
+        "vc_checked_sub",
+        "vc_elim_Some"
+      ],
+      "roots": [
+        "vc_base128_byte",
+        "vc_checked_add",
+        "vc_checked_sub",
+        "vc_elim_Some"
+      ],
+      "valid_roots": [
+        "vc_base128_byte",
+        "vc_checked_add",
+        "vc_checked_sub",
+        "vc_elim_Some"
+      ]
+    },
+    "encoder/base128_len": {
+      "closed": true,
+      "expected_roots": [
+        "vc_base128_len"
+      ],
+      "roots": [
+        "vc_base128_len"
+      ],
+      "valid_roots": [
+        "vc_base128_len"
+      ]
+    },
+    "encoder/impl_Clone_for_Encoder/clone": {
+      "closed": true,
+      "expected_roots": [
+        "vc_clone_Encoder"
+      ],
+      "roots": [
+        "vc_clone_Encoder"
+      ],
+      "valid_roots": [
+        "vc_clone_Encoder"
+      ]
+    },
+    "encoder/impl_Clone_for_Encoder/clone__refines": {
+      "closed": true,
+      "expected_roots": [
+        "refines"
+      ],
+      "roots": [
+        "refines"
+      ],
+      "valid_roots": [
+        "refines"
+      ]
+    },
+    "encoder/impl_Clone_for_State/clone": {
+      "closed": true,
+      "expected_roots": [
+        "vc_clone_State"
+      ],
+      "roots": [
+        "vc_clone_State"
+      ],
+      "valid_roots": [
+        "vc_clone_State"
+      ]
+    },
+    "encoder/impl_Encoder/arc": {
+      "closed": true,
+      "expected_roots": [
+        "vc_arc",
+        "vc_checked_add",
+        "vc_checked_mul",
+        "vc_elim_FirstArc",
+        "vc_elim_Some",
+        "vc_encode_base128"
+      ],
+      "roots": [
+        "vc_arc",
+        "vc_checked_add",
+        "vc_checked_mul",
+        "vc_elim_FirstArc",
+        "vc_elim_Some",
+        "vc_encode_base128"
+      ],
+      "valid_roots": [
+        "vc_arc",
+        "vc_checked_add",
+        "vc_checked_mul",
+        "vc_elim_FirstArc",
+        "vc_elim_Some",
+        "vc_encode_base128"
+      ]
+    },
+    "encoder/impl_Encoder/encode_base128": {
+      "closed": true,
+      "expected_roots": [
+        "vc_base128_byte",
+        "vc_base128_len",
+        "vc_checked_add",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_encode_base128"
+      ],
+      "roots": [
+        "vc_base128_byte",
+        "vc_base128_len",
+        "vc_checked_add",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_encode_base128"
+      ],
+      "valid_roots": [
+        "vc_base128_byte",
+        "vc_base128_len",
+        "vc_checked_add",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_encode_base128"
+      ]
+    },
+    "encoder/impl_Encoder/extend": {
+      "closed": true,
+      "expected_roots": [
+        "vc_extend"
+      ],
+      "roots": [
+        "vc_extend"
+      ],
+      "valid_roots": [
+        "vc_extend"
+      ]
+    },
+    "encoder/impl_Encoder/finish": {
+      "closed": true,
+      "expected_roots": [
+        "vc_finish"
+      ],
+      "roots": [
+        "vc_finish"
+      ],
+      "valid_roots": [
+        "vc_finish"
+      ]
+    },
+    "encoder/impl_Encoder/new": {
+      "closed": true,
+      "expected_roots": [
+        "vc_new"
+      ],
+      "roots": [
+        "vc_new"
+      ],
+      "valid_roots": [
+        "vc_new"
+      ]
+    },
+    "error/impl_Clone_for_Error/clone": {
+      "closed": true,
+      "expected_roots": [
+        "vc_clone_Error"
+      ],
+      "roots": [
+        "vc_clone_Error"
+      ],
+      "valid_roots": [
+        "vc_clone_Error"
+      ]
+    },
+    "error/impl_Debug_for_Error/fmt": {
+      "closed": true,
+      "expected_roots": [
+        "vc_debug_struct_field1_finish",
+        "vc_elim_ArcInvalid",
+        "vc_elim_DigitExpected",
+        "vc_fmt_Error",
+        "vc_write_str"
+      ],
+      "roots": [
+        "vc_debug_struct_field1_finish",
+        "vc_elim_ArcInvalid",
+        "vc_elim_DigitExpected",
+        "vc_fmt_Error",
+        "vc_write_str"
+      ],
+      "valid_roots": [
+        "vc_debug_struct_field1_finish",
+        "vc_elim_ArcInvalid",
+        "vc_elim_DigitExpected",
+        "vc_fmt_Error",
+        "vc_write_str"
+      ]
+    },
+    "impl_Clone_for_Buffer/clone": {
+      "closed": true,
+      "expected_roots": [
+        "vc_clone_Buffer"
+      ],
+      "roots": [
+        "vc_clone_Buffer"
+      ],
+      "valid_roots": [
+        "vc_clone_Buffer"
+      ]
+    },
+    "impl_Clone_for_Buffer/clone__refines": {
+      "closed": true,
+      "expected_roots": [
+        "refines"
+      ],
+      "roots": [
+        "refines"
+      ],
+      "valid_roots": [
+        "refines"
+      ]
+    },
+    "impl_Clone_for_ObjectIdentifier/clone": {
+      "closed": true,
+      "expected_roots": [
+        "vc_clone_ObjectIdentifier"
+      ],
+      "roots": [
+        "vc_clone_ObjectIdentifier"
+      ],
+      "valid_roots": [
+        "vc_clone_ObjectIdentifier"
+      ]
+    },
+    "impl_Clone_for_ObjectIdentifier/clone__refines": {
+      "closed": true,
+      "expected_roots": [
+        "refines"
+      ],
+      "roots": [
+        "refines"
+      ],
+      "valid_roots": [
+        "refines"
+      ]
+    },
+    "impl_ObjectIdentifier/as_bytes": {
+      "closed": true,
+      "expected_roots": [
+        "vc_as_bytes",
+        "vc_as_slice_u8",
+        "vc_split_at_u8"
+      ],
+      "roots": [
+        "vc_as_bytes",
+        "vc_as_slice_u8",
+        "vc_split_at_u8"
+      ],
+      "valid_roots": [
+        "vc_as_bytes",
+        "vc_as_slice_u8",
+        "vc_split_at_u8"
+      ]
+    },
+    "parser/dotted": {
+      "closed": true,
+      "expected_roots": [
+        "vc_dotted"
+      ],
+      "roots": [
+        "vc_dotted"
+      ],
+      "valid_roots": [
+        "vc_dotted"
+      ]
+    },
+    "parser/encode_arcs": {
+      "closed": true,
+      "expected_roots": [
+        "vc_arc",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_encode_arcs",
+        "vc_encode_arcs'0",
+        "vc_finish",
+        "vc_len_u32"
+      ],
+      "roots": [
+        "vc_arc",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_encode_arcs",
+        "vc_encode_arcs'0",
+        "vc_finish",
+        "vc_len_u32"
+      ],
+      "valid_roots": [
+        "vc_arc",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_encode_arcs",
+        "vc_encode_arcs'0",
+        "vc_finish",
+        "vc_len_u32"
+      ]
+    },
+    "parser/from_sequence": {
+      "closed": true,
+      "expected_roots": [
+        "vc_from_sequence"
+      ],
+      "roots": [
+        "vc_from_sequence"
+      ],
+      "valid_roots": [
+        "vc_from_sequence"
+      ]
+    },
+    "parser/impl_FromStr_for_ObjectIdentifier/from_str": {
+      "closed": true,
+      "expected_roots": [
+        "vc_from_str_ObjectIdentifier",
+        "vc_new"
+      ],
+      "roots": [
+        "vc_from_str_ObjectIdentifier",
+        "vc_new"
+      ],
+      "valid_roots": [
+        "vc_from_str_ObjectIdentifier",
+        "vc_new"
+      ]
+    },
+    "parser/impl_ObjectIdentifier/new": {
+      "closed": true,
+      "expected_roots": [
+        "vc_as_bytes",
+        "vc_is_empty_u8",
+        "vc_new",
+        "vc_new'0",
+        "vc_parse_bytes"
+      ],
+      "roots": [
+        "vc_as_bytes",
+        "vc_is_empty_u8",
+        "vc_new",
+        "vc_new'0",
+        "vc_parse_bytes"
+      ],
+      "valid_roots": [
+        "vc_as_bytes",
+        "vc_is_empty_u8",
+        "vc_new",
+        "vc_new'0",
+        "vc_parse_bytes"
+      ]
+    },
+    "parser/impl_ObjectIdentifier_0/push_arc": {
+      "closed": true,
+      "expected_roots": [
+        "vc_extend",
+        "vc_push_arc",
+        "vc_submit_arc"
+      ],
+      "roots": [
+        "vc_extend",
+        "vc_push_arc",
+        "vc_submit_arc"
+      ],
+      "valid_roots": [
+        "vc_extend",
+        "vc_push_arc",
+        "vc_submit_arc"
+      ]
+    },
+    "parser/impl_ObjectIdentifier_1/from_arc_slice": {
+      "closed": true,
+      "expected_roots": [
+        "vc_encode_arcs",
+        "vc_from_arc_slice",
+        "vc_new"
+      ],
+      "roots": [
+        "vc_encode_arcs",
+        "vc_from_arc_slice",
+        "vc_new"
+      ],
+      "valid_roots": [
+        "vc_encode_arcs",
+        "vc_from_arc_slice",
+        "vc_new"
+      ]
+    },
+    "parser/impl_ObjectIdentifier_2/new_unwrap": {
+      "closed": true,
+      "expected_roots": [
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_new",
+        "vc_new_unwrap"
+      ],
+      "roots": [
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_new",
+        "vc_new_unwrap"
+      ],
+      "valid_roots": [
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_new",
+        "vc_new_unwrap"
+      ]
+    },
+    "parser/parse_bytes": {
+      "closed": true,
+      "expected_roots": [
+        "vc_arc",
+        "vc_checked_add",
+        "vc_checked_mul",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_len_u8",
+        "vc_parse_bytes",
+        "vc_parse_bytes'0",
+        "vc_saturating_sub",
+        "vc_submit_arc"
+      ],
+      "roots": [
+        "vc_arc",
+        "vc_checked_add",
+        "vc_checked_mul",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_len_u8",
+        "vc_parse_bytes",
+        "vc_parse_bytes'0",
+        "vc_saturating_sub",
+        "vc_submit_arc"
+      ],
+      "valid_roots": [
+        "vc_arc",
+        "vc_checked_add",
+        "vc_checked_mul",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_elim_Some",
+        "vc_len_u8",
+        "vc_parse_bytes",
+        "vc_parse_bytes'0",
+        "vc_saturating_sub",
+        "vc_submit_arc"
+      ]
+    },
+    "parser/submit_arc": {
+      "closed": true,
+      "expected_roots": [
+        "vc_arc",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_finish",
+        "vc_submit_arc"
+      ],
+      "roots": [
+        "vc_arc",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_finish",
+        "vc_submit_arc"
+      ],
+      "valid_roots": [
+        "vc_arc",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_finish",
+        "vc_submit_arc"
+      ]
+    },
+    "traits/impl_AsRef_for_ObjectIdentifier/as_ref": {
+      "closed": true,
+      "expected_roots": [
+        "vc_as_bytes",
+        "vc_as_ref_ObjectIdentifier"
+      ],
+      "roots": [
+        "vc_as_bytes",
+        "vc_as_ref_ObjectIdentifier"
+      ],
+      "valid_roots": [
+        "vc_as_bytes",
+        "vc_as_ref_ObjectIdentifier"
+      ]
+    },
+    "traits/impl_AsRef_for_ObjectIdentifier/as_ref__refines": {
+      "closed": true,
+      "expected_roots": [
+        "refines"
+      ],
+      "roots": [
+        "refines"
+      ],
+      "valid_roots": [
+        "refines"
+      ]
+    },
+    "traits/impl_AsRef_for_ValidatedBytes/as_ref": {
+      "closed": true,
+      "expected_roots": [
+        "vc_as_bytes",
+        "vc_as_ref_ValidatedBytes"
+      ],
+      "roots": [
+        "vc_as_bytes",
+        "vc_as_ref_ValidatedBytes"
+      ],
+      "valid_roots": [
+        "vc_as_bytes",
+        "vc_as_ref_ValidatedBytes"
+      ]
+    },
+    "traits/impl_AsRef_for_ValidatedBytes/as_ref__refines": {
+      "closed": true,
+      "expected_roots": [
+        "refines"
+      ],
+      "roots": [
+        "refines"
+      ],
+      "valid_roots": [
+        "refines"
+      ]
+    },
+    "traits/impl_TryFrom_for_ObjectIdentifier/try_from": {
+      "closed": true,
+      "expected_roots": [
+        "vc_from_bytes",
+        "vc_try_from_ObjectIdentifier"
+      ],
+      "roots": [
+        "vc_from_bytes",
+        "vc_try_from_ObjectIdentifier"
+      ],
+      "valid_roots": [
+        "vc_from_bytes",
+        "vc_try_from_ObjectIdentifier"
+      ]
+    },
+    "traits/impl_TryFrom_for_ValidatedBytes/try_from": {
+      "closed": true,
+      "expected_roots": [
+        "vc_from_bytes",
+        "vc_try_from_ValidatedBytes"
+      ],
+      "roots": [
+        "vc_from_bytes",
+        "vc_try_from_ValidatedBytes"
+      ],
+      "valid_roots": [
+        "vc_from_bytes",
+        "vc_try_from_ValidatedBytes"
+      ]
+    },
+    "witnesses/accepts_nonminimal_zero": {
+      "closed": true,
+      "expected_roots": [
+        "vc_accepts_nonminimal_zero",
+        "vc_from_bytes"
+      ],
+      "roots": [
+        "vc_accepts_nonminimal_zero",
+        "vc_from_bytes"
+      ],
+      "valid_roots": [
+        "vc_accepts_nonminimal_zero",
+        "vc_from_bytes"
+      ]
+    }
+  },
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

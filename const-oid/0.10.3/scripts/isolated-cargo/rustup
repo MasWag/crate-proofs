@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${CHARON_USING_CARGO:-}" == 1 && "${1:-}" == run &&
+      "${3:-}" == cargo && "${4:-}" == build &&
+      "$PWD" == "$CONST_OID_ROOT/.work/extract" ]]; then
+    manifest="$PWD/Cargo.toml"
+    cd "$CONST_OID_NEUTRAL_CWD"
+    export CARGO_HOME="$CONST_OID_ROOT/.work/cargo-home"
+    exec "$CONST_OID_REAL_RUSTUP" "$@" --manifest-path "$manifest"
+fi
+exec "$CONST_OID_REAL_RUSTUP" "$@"

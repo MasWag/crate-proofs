@@ -1,0 +1,14 @@
+{
+  "archive": "b0b71adcce91352c363ee651c3bb6baebf1df670cdaf4819baeca05f16f0261e.tar.gz",
+  "availability": "local-only",
+  "compressed_bytes": 125762,
+  "files": 28,
+  "kind": "local-evidence-archive",
+  "manifest_sha256": "cb2d6660c0ab0685f3de8883b444f57e88f759db216aa9b170d332f839515992",
+  "member_root": "payload/",
+  "public_url": null,
+  "schema_version": 1,
+  "scope": "Original execution records; not a new verification or SARIF result.",
+  "sha256": "b0b71adcce91352c363ee651c3bb6baebf1df670cdaf4819baeca05f16f0261e",
+  "uncompressed_bytes": 1028903
+}

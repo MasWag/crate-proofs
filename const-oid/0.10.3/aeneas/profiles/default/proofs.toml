@@ -1,0 +1,67 @@
+[report]
+title = "const-oid 0.10.3 base-128 append and arc decoding"
+explanation = '''
+Appending a u32 arc with `ObjectIdentifier::push_arc` writes its canonical base-128 octets into the backing buffer and preserves every other slot. The method returns `Error::Length` when the buffer cannot hold the existing length plus those octets. On success the stored length is the new length modulo 256. The checked model includes a 256-byte buffer whose length wraps to zero when appending to a 255-byte value.
+
+The buffer contracts give its stored length and, when that length fits its capacity, its exact occupied prefix and equality by occupied bytes. `ObjectIdentifier::starts_with` returns true exactly when the other value’s occupied bytes are a prefix, provided both stored lengths fit their buffers.
+
+The internal decoder step has a separate checked contract. It decodes both root arcs and accumulates each following base-128 arc through its terminating byte, preserving the input bytes. Its result distinguishes exhaustion, an unfinished arc, u32 overflow and an invalid root. The public `Arcs::next` returns the decoded option and advances the cursor on a successful step. A decoder error reaches the adapted panic branch. The theorem also models the out-of-bounds failure for an inconsistent raw iterator state with cursor zero and empty bytes.
+'''
+trusted_assumptions = '''
+The contracts depend on Charon and Aeneas translating the selected Rust bodies, the Aeneas models of Rust scalar and slice operations, and the Lean kernel. The specification bridge proves the decoder result against a base-128 fold that accepts leading zero groups. That is the behavior of this release's decoder.
+'''
+limitations = '''
+The extraction source replaces a bounded encoder loop with recursion, expands three decoder convenience operations into direct indexing and option matches, and renames one append binding to avoid a generated Lean identifier collision. The prefix loop uses a flag for the same early-exit conditions. The iterator wrapper uses a fixed panic message for decoder errors, while the release includes the error detail. The native comparisons run the pinned release and extraction source separately in debug and optimized builds. Source review and the finite native comparisons support correspondence to the release. All-input release equivalence remains open.
+
+The public constructors, dotted parser, whole-byte validation, formatting, ordering and optional feature APIs are outside the proved contracts. The root contract describes the crate's one-octet representation, which restricts the second arc to 0 through 39 even when the first arc is 2.
+'''
+environment = '''
+The profile uses the default feature set on aarch64-apple-darwin, native Rust 1.94.1, extraction Rust nightly-2026-09-17, Lean 4.35.0 and registered unmodified Aeneas revision be86ab0f1989d04944292b345b24c435be3ad10a. The separate cargo-proofs preparation patch is pinned in the toolchain lock.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "ObjectIdentifier::push_arc"
+module = "Proofs.Encoding"
+theorem = "OidProof.push_arc_total"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Buffer::len"
+module = "Proofs.Buffer"
+theorem = "OidProof.buffer_len_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Buffer::eq"
+module = "Proofs.Buffer"
+theorem = "OidProof.buffer_eq_spec"
+precondition = "Both stored byte lengths fit the backing capacity."
+
+[[tool.proofs]]
+api = "Buffer::as_bytes"
+module = "Proofs.Buffer"
+theorem = "OidProof.buffer_as_bytes_spec"
+precondition = "The stored byte length fits the backing capacity."
+
+[[tool.proofs]]
+api = "ObjectIdentifier::as_bytes"
+module = "Proofs.Buffer"
+theorem = "OidProof.oid_as_bytes_spec"
+precondition = "The stored byte length fits the backing capacity."
+
+[[tool.proofs]]
+api = "<const_oid::Arcs as Iterator>::next"
+module = "Proofs.Decoder"
+theorem = "OidProofs.arcs_next"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ObjectIdentifier::starts_with"
+module = "Proofs.Buffer"
+theorem = "OidProof.oid_starts_with_spec"
+precondition = "Both stored byte lengths fit their respective backing capacities."

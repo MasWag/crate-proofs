@@ -1,0 +1,8 @@
+[package]
+name = "const-oid"
+version = "0.10.3"
+edition = "2024"
+[features]
+db = []
+arbitrary = []
+[workspace]
