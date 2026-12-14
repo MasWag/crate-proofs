@@ -1,0 +1,106 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "05be27097ef74eeee5a11407de12c0d7814d851932418a8acf9adcd61552b3a0",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs",
+        "name": "clap_lex.cursor_spec",
+        "precondition": "true",
+        "scope": "unchanged release body"
+      },
+      {
+        "module": "Proofs",
+        "name": "clap_lex.seek_spec",
+        "precondition": "usize is 64-bit",
+        "scope": "unchanged release body"
+      },
+      {
+        "module": "Proofs",
+        "name": "clap_lex.cursor_clone_spec",
+        "precondition": "true",
+        "scope": "unchanged release body"
+      },
+      {
+        "module": "Proofs",
+        "name": "clap_lex.cursor_eq_spec",
+        "precondition": "true",
+        "scope": "unchanged release body"
+      },
+      {
+        "module": "Proofs",
+        "name": "clap_lex.cursor_cmp_spec",
+        "precondition": "true",
+        "scope": "unchanged release body"
+      },
+      {
+        "module": "Proofs",
+        "name": "clap_lex.cursor_partial_cmp_spec",
+        "precondition": "true",
+        "scope": "unchanged release body"
+      },
+      {
+        "module": "Proofs",
+        "name": "clap_lex.raw_args_clone_spec",
+        "precondition": "true",
+        "scope": "unchanged release body"
+      },
+      {
+        "module": "FragmentProofs",
+        "name": "clap_lex_cursor_fragments.cursor_next_spec",
+        "scope": "release-derived fragment"
+      },
+      {
+        "module": "FragmentProofs",
+        "name": "clap_lex_cursor_fragments.cursor_peek_spec",
+        "scope": "release-derived fragment"
+      },
+      {
+        "module": "FragmentProofs",
+        "name": "clap_lex_cursor_fragments.parsed_arg_identity_spec",
+        "scope": "release-derived fragment"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "ecfbff14b565f3e84045f0273937b64379a612da7e4eefdaeeb699bd8a4f075d"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "ecfbff14b565f3e84045f0273937b64379a612da7e4eefdaeeb699bd8a4f075d"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "5f4173be22f799e758bcf8b56b88ad55815e0866fa13f040b73afb5c209e86ce"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "e36b955cfbe6768ab6e899cb9e5723f3480b9402a5e2be5dbd7b28a5bcc8409b"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

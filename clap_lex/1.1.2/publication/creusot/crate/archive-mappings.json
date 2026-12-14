@@ -1,0 +1,312 @@
+[
+  {
+    "api": "clap_lex::ext::Split::next",
+    "target": "ext/impl_Iterator_for_Split/next",
+    "source": "src/ext.rs",
+    "owner": "<ext::Split<'s, '_> as std::iter::Iterator>",
+    "first_line": 607,
+    "declaration_line": 614,
+    "last_line": 639,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts. The iterator must retain a nonempty delimiter."
+  },
+  {
+    "api": "clap_lex::OsStrExt::contains",
+    "target": "ext/impl_OsStrExt_for_OsStr/contains",
+    "source": "src/ext.rs",
+    "owner": "<std::ffi::OsStr as ext::OsStrExt>",
+    "first_line": 295,
+    "declaration_line": 297,
+    "last_line": 299,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::OsStrExt::find",
+    "target": "ext/impl_OsStrExt_for_OsStr/find",
+    "source": "src/ext.rs",
+    "owner": "<std::ffi::OsStr as ext::OsStrExt>",
+    "first_line": 301,
+    "declaration_line": 307,
+    "last_line": 326,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::OsStrExt::split",
+    "target": "ext/impl_OsStrExt_for_OsStr/split",
+    "source": "src/ext.rs",
+    "owner": "<std::ffi::OsStr as ext::OsStrExt>",
+    "first_line": 351,
+    "declaration_line": 355,
+    "last_line": 361,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts. The delimiter must be nonempty."
+  },
+  {
+    "api": "clap_lex::OsStrExt::split_once",
+    "target": "ext/impl_OsStrExt_for_OsStr/split_once",
+    "source": "src/ext.rs",
+    "owner": "<std::ffi::OsStr as ext::OsStrExt>",
+    "first_line": 363,
+    "declaration_line": 368,
+    "last_line": 385,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::OsStrExt::starts_with",
+    "target": "ext/impl_OsStrExt_for_OsStr/starts_with",
+    "source": "src/ext.rs",
+    "owner": "<std::ffi::OsStr as ext::OsStrExt>",
+    "first_line": 344,
+    "declaration_line": 346,
+    "last_line": 349,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::OsStrExt::strip_prefix",
+    "target": "ext/impl_OsStrExt_for_OsStr/strip_prefix",
+    "source": "src/ext.rs",
+    "owner": "<std::ffi::OsStr as ext::OsStrExt>",
+    "first_line": 328,
+    "declaration_line": 334,
+    "last_line": 342,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::OsStrExt::try_str",
+    "target": "ext/impl_OsStrExt_for_OsStr/try_str",
+    "source": "src/ext.rs",
+    "owner": "<std::ffi::OsStr as ext::OsStrExt>",
+    "first_line": 288,
+    "declaration_line": 290,
+    "last_line": 293,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ShortFlags::next",
+    "target": "impl_Iterator_for_ShortFlags/next",
+    "source": "src/lib.rs",
+    "owner": "<ShortFlags<'s> as std::iter::Iterator>",
+    "first_line": 674,
+    "declaration_line": 680,
+    "last_line": 691,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::is_empty",
+    "target": "impl_ParsedArg/is_empty",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 349,
+    "declaration_line": 350,
+    "last_line": 352,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::is_escape",
+    "target": "impl_ParsedArg/is_escape",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 363,
+    "declaration_line": 365,
+    "last_line": 368,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::is_long",
+    "target": "impl_ParsedArg/is_long",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 435,
+    "declaration_line": 440,
+    "last_line": 442,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::is_negative_number",
+    "target": "impl_ParsedArg/is_negative_number",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 374,
+    "declaration_line": 380,
+    "last_line": 383,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::is_short",
+    "target": "impl_ParsedArg/is_short",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 472,
+    "declaration_line": 477,
+    "last_line": 481,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::is_stdio",
+    "target": "impl_ParsedArg/is_stdio",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 355,
+    "declaration_line": 357,
+    "last_line": 360,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::to_long",
+    "target": "impl_ParsedArg/to_long",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 386,
+    "declaration_line": 406,
+    "last_line": 432,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::to_short",
+    "target": "impl_ParsedArg/to_short",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 445,
+    "declaration_line": 455,
+    "last_line": 469,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::to_value",
+    "target": "impl_ParsedArg/to_value",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 502,
+    "declaration_line": 504,
+    "last_line": 506,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ParsedArg::to_value_os",
+    "target": "impl_ParsedArg/to_value_os",
+    "source": "src/lib.rs",
+    "owner": "ParsedArg<'s>",
+    "first_line": 490,
+    "declaration_line": 491,
+    "last_line": 493,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::RawArgs::cursor",
+    "target": "impl_RawArgs/cursor",
+    "source": "src/lib.rs",
+    "owner": "RawArgs",
+    "first_line": 213,
+    "declaration_line": 214,
+    "last_line": 216,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::RawArgs::is_end",
+    "target": "impl_RawArgs/is_end",
+    "source": "src/lib.rs",
+    "owner": "RawArgs",
+    "first_line": 304,
+    "declaration_line": 305,
+    "last_line": 307,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::RawArgs::next",
+    "target": "impl_RawArgs/next",
+    "source": "src/lib.rs",
+    "owner": "RawArgs",
+    "first_line": 219,
+    "declaration_line": 221,
+    "last_line": 223,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::RawArgs::next_os",
+    "target": "impl_RawArgs/next_os",
+    "source": "src/lib.rs",
+    "owner": "RawArgs",
+    "first_line": 226,
+    "declaration_line": 228,
+    "last_line": 232,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::RawArgs::peek",
+    "target": "impl_RawArgs/peek",
+    "source": "src/lib.rs",
+    "owner": "RawArgs",
+    "first_line": 235,
+    "declaration_line": 236,
+    "last_line": 238,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::RawArgs::peek_os",
+    "target": "impl_RawArgs/peek_os",
+    "source": "src/lib.rs",
+    "owner": "RawArgs",
+    "first_line": 241,
+    "declaration_line": 242,
+    "last_line": 244,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::RawArgs::remaining",
+    "target": "impl_RawArgs/remaining",
+    "source": "src/lib.rs",
+    "owner": "RawArgs",
+    "first_line": 259,
+    "declaration_line": 260,
+    "last_line": 276,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts. The initial cursor position must be at most the argument count. The suffix and cursor assertions are checked inside the body."
+  },
+  {
+    "api": "clap_lex::ShortFlags::advance_by",
+    "target": "impl_ShortFlags/advance_by",
+    "source": "src/lib.rs",
+    "owner": "ShortFlags<'s>",
+    "first_line": 564,
+    "declaration_line": 571,
+    "last_line": 584,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts. The result and final state are specified on return."
+  },
+  {
+    "api": "clap_lex::ShortFlags::is_empty",
+    "target": "impl_ShortFlags/is_empty",
+    "source": "src/lib.rs",
+    "owner": "ShortFlags<'s>",
+    "first_line": 587,
+    "declaration_line": 589,
+    "last_line": 591,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ShortFlags::is_negative_number",
+    "target": "impl_ShortFlags/is_negative_number",
+    "source": "src/lib.rs",
+    "owner": "ShortFlags<'s>",
+    "first_line": 596,
+    "declaration_line": 598,
+    "last_line": 600,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ShortFlags::next_flag",
+    "target": "impl_ShortFlags/next_flag",
+    "source": "src/lib.rs",
+    "owner": "ShortFlags<'s>",
+    "first_line": 605,
+    "declaration_line": 607,
+    "last_line": 631,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  },
+  {
+    "api": "clap_lex::ShortFlags::next_value_os",
+    "target": "impl_ShortFlags/next_value_os",
+    "source": "src/lib.rs",
+    "owner": "ShortFlags<'s>",
+    "first_line": 634,
+    "declaration_line": 640,
+    "last_line": 668,
+    "precondition": "For the checked adaptation under the stated Unix byte and standard-library contracts."
+  }
+]

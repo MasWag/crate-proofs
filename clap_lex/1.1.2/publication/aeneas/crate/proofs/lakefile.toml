@@ -1,0 +1,35 @@
+name = "clap_lex_proofs"
+defaultTargets = ["Proofs", "FragmentProofs", "PublicationAudit"]
+
+[[require]]
+name = "aeneas"
+git = "https://github.com/AeneasVerif/aeneas.git"
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+subDir = "backends/lean"
+
+[[lean_lib]]
+name = "ClapLex"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "CursorSpec"
+
+[[lean_lib]]
+name = "CursorFragments"
+
+[[lean_lib]]
+name = "FragmentProofs"
+
+[[lean_lib]]
+name = "Bytes"
+
+[[lean_lib]]
+name = "LexProof"
+
+[[lean_lib]]
+name = "NumberProof"
+
+[[lean_lib]]
+name = "PublicationAudit"

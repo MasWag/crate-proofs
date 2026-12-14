@@ -1,0 +1,19 @@
+name = "clap_lex_byte_proofs"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "Bytes"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "LexProof"
+
+[[lean_lib]]
+name = "NumberProof"

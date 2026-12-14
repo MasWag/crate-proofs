@@ -1,0 +1,437 @@
+{
+  "archive_sha256": "795cd8270c6096ab033a1c0e7faaa80894d6bdfb18fbbd18eb85ebdf0b434c4b",
+  "closed_root_count": 222,
+  "compile_exit": 0,
+  "inputs_unchanged": true,
+  "logs_and_fingerprints_sha256": {
+    "compile.log": "8f9c016010e0f15c02830f21f7ee889cf150212c2858e7dfff30a9a66f9fd3d4",
+    "inputs-after.json": "e279285d13590a399b048714640e71a810112d178eaeab5af1316ca3dbc0a4fd",
+    "inputs-before.json": "e279285d13590a399b048714640e71a810112d178eaeab5af1316ca3dbc0a4fd",
+    "metadata.json": "624ec1c1ff41207e52aa47473f63605d0a8f7feed894c0690a2b97abf6b9d1fd",
+    "native-tests.log": "a195ae5191d77e9c7b337f44cfaf8f09ca5ff3d25afd291a4cf3a5358cf42e12",
+    "proof.log": "7977bfa2314db3aea09a109bc22bb5c01ad403a89417c6bca8dd96ee6b4a541e",
+    "workspace-path.txt": "ee7456cd2c3d0d2fa3e27ca9d1f6797793ee644f169892998aa7d2ec2b4847c8"
+  },
+  "modules": 76,
+  "native_status": "passed",
+  "native_test_exit": 0,
+  "prove_exit": 0,
+  "prover_cache": false,
+  "release_archive_sha256": "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79",
+  "release_lock_sha256": "90650f1ad9ed74f1e3e05d0b998696717a44a5132f0bd93dc15a828296746e9a",
+  "result_sha256": "e7665397cfc4cc0d95425003294098f8106bee2c1e11f772f2c0c038d0bdffaa",
+  "root_count": 222,
+  "run": "run-lyykle4x",
+  "schema_version": 1,
+  "scope": "Selected Rust methods, modeled standard-library boundaries and release adaptations on arm64 macOS.",
+  "source_files_sha256": {
+    "AGENTS.md": "13ba4120028a31597868dbfeff3ad4b3389fa87a4a5e990d65ed8d16dcb46a90",
+    "Cargo.lock": "c2abb7a3410aa1ae90fc1d454d0177a324b5703f723578f7afee5b5a012fc09a",
+    "Cargo.toml": "557bcd9dba7ed9aa8f563c92e02551a808a56548748be7689a630fa98e60215c",
+    "README.md": "d1bec17002bbaee0d780046e00c1a470f5713044cdd349a1feac098814c9174e",
+    "correspondence.md": "c61d7f666084813044e74d7a64d629cfc0b5f5b98037b06fba90a29096950644",
+    "native/comparison.rs": "42483af41cf53fb99f57f17e506d2db9cd71abee841084598914402ded4c58a7",
+    "scripts/env.sh": "6b2ba9628ea300a7e812f1ef09fffcc07280a66e257b7381c934b2df9ac23537",
+    "scripts/native-comparisons.sh": "7057d37c6dd09198632cd93dfe79a77887ad86e0662d7ecb7dd2115c1380b97e",
+    "scripts/negative-control.sh": "2f4c3f2f413a11dd2437201f15b0194ccb2f21904a9d5b05a4899c568771d8ef",
+    "scripts/probe-methods.sh": "2834ae0c4e160847db8397c44036fd81c5815427617eff0a79de055c544a27cc",
+    "scripts/release-probe.sh": "66786f1db5ced19f397738cbefa71bbf92444d4ec3e9b074415a9885cd7c0838",
+    "scripts/verify.py": "ee910f1f1d25012910e1f42be2edc7df0b33da1c01fe61f93eeb583404cb3613",
+    "specification.md": "5be31d20b9c97ede2d81191d18823d04afbc5f6d0ea968e594918d7a5ed6c63c",
+    "src/ext.rs": "30e6d4a36c2d3e16acf45f36ecb54ef5f324d673f3f45474b59f9deda41b8be4",
+    "src/flags_model.rs": "63a3d4dd3eaae27ac294ff43cc0c6914dd8a9c77e416c04edca7cbd2da2089ba",
+    "src/lib.rs": "7d94f7122c7451bfd904cf08a7555b4c96e3bc8e1b70d787a014780f9a5bcdcd",
+    "src/os_model.rs": "c261e52859af2a368b0428e7b2ae2a500f7d936accd0dbdb9d9edf44b41be09c",
+    "targets.json": "f47b6d57396efd7d5841ee7210ffa86dbac61f31ec17752e8998a40e14300857",
+    "toolchain.lock.json": "0bcad51ee8b688546a0d7ace9ee2cc3c789fb3e399d56544093701d28903d234",
+    "verification/translation.md": "d652740ab7e1ba95f7dc215e9b5f317b9c840315f42d3df03e74b441611559a1",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "targets": {
+    "ascii_pattern": [
+      "vc_ascii_pattern",
+      "vc_from_utf8",
+      "vc_unwrap_ref_str"
+    ],
+    "ext/bytes_match_at": [
+      "vc_bytes_match_at",
+      "vc_len_u8"
+    ],
+    "ext/concatenate_split": [
+      "vc_concatenate_split"
+    ],
+    "ext/impl_IteratorSpec_for_Split/produces_refl": [
+      "vc_produces_refl_Split"
+    ],
+    "ext/impl_IteratorSpec_for_Split/produces_refl__refines": [
+      "refines"
+    ],
+    "ext/impl_IteratorSpec_for_Split/produces_trans": [
+      "vc_produces_trans_Split"
+    ],
+    "ext/impl_IteratorSpec_for_Split/produces_trans__refines": [
+      "refines"
+    ],
+    "ext/impl_Iterator_for_Split/next": [
+      "vc_elim_Some",
+      "vc_elim_Some'0",
+      "vc_is_empty",
+      "vc_len",
+      "vc_next_Split",
+      "vc_split_once_OsStr"
+    ],
+    "ext/impl_Iterator_for_Split/next__refines": [
+      "refines"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/contains": [
+      "vc_contains_OsStr",
+      "vc_find_OsStr",
+      "vc_is_some_usize"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/contains__refines": [
+      "refines"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/find": [
+      "vc_as_bytes",
+      "vc_as_encoded_bytes",
+      "vc_bytes_match_at",
+      "vc_checked_sub",
+      "vc_elim_Some",
+      "vc_find_OsStr",
+      "vc_len",
+      "vc_len'0"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/find__refines": [
+      "refines"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/split": [
+      "vc_as_bytes",
+      "vc_is_empty_u8",
+      "vc_split_OsStr"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/split__refines": [
+      "refines"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/split_once": [
+      "vc_as_encoded_bytes",
+      "vc_elim_Some",
+      "vc_find_OsStr",
+      "vc_from_encoded_bytes_unchecked",
+      "vc_index_slice_u8",
+      "vc_index_slice_u8'0",
+      "vc_len",
+      "vc_split_once_OsStr"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/split_once__refines": [
+      "refines"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/starts_with": [
+      "vc_as_bytes",
+      "vc_as_encoded_bytes",
+      "vc_bytes_match_at",
+      "vc_starts_with_OsStr"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/starts_with__refines": [
+      "refines"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/strip_prefix": [
+      "vc_as_bytes",
+      "vc_as_encoded_bytes",
+      "vc_bytes_match_at",
+      "vc_from_encoded_bytes_unchecked",
+      "vc_index_slice_u8",
+      "vc_len",
+      "vc_strip_prefix_OsStr"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/strip_prefix__refines": [
+      "refines"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/try_str": [
+      "vc_as_encoded_bytes",
+      "vc_from_utf8",
+      "vc_try_str_OsStr"
+    ],
+    "ext/impl_OsStrExt_for_OsStr/try_str__refines": [
+      "refines"
+    ],
+    "ext/join": [
+      "vc_join"
+    ],
+    "ext/join_trace": [
+      "vc_join_trace"
+    ],
+    "ext/split_at": [
+      "vc_as_encoded_bytes",
+      "vc_from_encoded_bytes_unchecked",
+      "vc_split_at",
+      "vc_split_at_u8"
+    ],
+    "ext/split_fields_reconstruct": [
+      "vc_split_fields_reconstruct"
+    ],
+    "ext/trace_one": [
+      "vc_trace_one_S"
+    ],
+    "ext/trace_refl": [
+      "vc_trace_refl_S"
+    ],
+    "ext/trace_trans": [
+      "vc_trace_trans_S"
+    ],
+    "flags_model/drop_one_more": [
+      "vc_drop_one_more"
+    ],
+    "flags_model/extend_number_prefix": [
+      "vc_extend_number_prefix"
+    ],
+    "flags_model/extract_partition": [
+      "vc_extract_partition"
+    ],
+    "flags_model/impl_IteratorSpec_for_ShortFlags/produces_refl": [
+      "vc_produces_refl_ShortFlags"
+    ],
+    "flags_model/impl_IteratorSpec_for_ShortFlags/produces_refl__refines": [
+      "refines"
+    ],
+    "flags_model/impl_IteratorSpec_for_ShortFlags/produces_trans": [
+      "vc_produces_trans_ShortFlags"
+    ],
+    "flags_model/impl_IteratorSpec_for_ShortFlags/produces_trans__refines": [
+      "refines"
+    ],
+    "flags_model/initial_pending": [
+      "vc_initial_pending"
+    ],
+    "flags_model/iterator_step": [
+      "vc_iterator_step"
+    ],
+    "flags_model/number_digits": [
+      "vc_number_digits"
+    ],
+    "flags_model/partition_bytes": [
+      "vc_partition_bytes"
+    ],
+    "flags_model/transfer_scalar": [
+      "vc_transfer_scalar"
+    ],
+    "flags_model/utf8_empty": [
+      "vc_utf8_empty"
+    ],
+    "impl_ArgCursor/new": [
+      "vc_new"
+    ],
+    "impl_Clone_for_ShortFlags/clone": [
+      "vc_clone_CharIndices",
+      "vc_clone_Option_ref_OsStr",
+      "vc_clone_ShortFlags",
+      "vc_clone_ref_OsStr"
+    ],
+    "impl_Clone_for_ShortFlags/clone__refines": [
+      "refines"
+    ],
+    "impl_Debug_for_ShortFlags/fmt": [
+      "vc_debug_struct_field3_finish",
+      "vc_fmt_ShortFlags"
+    ],
+    "impl_Iterator_for_ShortFlags/next": [
+      "vc_next_ShortFlags",
+      "vc_next_flag"
+    ],
+    "impl_Iterator_for_ShortFlags/next__refines": [
+      "refines"
+    ],
+    "impl_ParsedArg/is_empty": [
+      "vc_is_empty",
+      "vc_is_empty'0"
+    ],
+    "impl_ParsedArg/is_escape": [
+      "vc_as_encoded_bytes",
+      "vc_is_escape",
+      "vc_len_u8"
+    ],
+    "impl_ParsedArg/is_long": [
+      "vc_ascii_pattern",
+      "vc_is_escape",
+      "vc_is_long",
+      "vc_starts_with_OsStr"
+    ],
+    "impl_ParsedArg/is_negative_number": [
+      "vc_as_encoded_bytes",
+      "vc_index_slice_u8",
+      "vc_is_empty_u8",
+      "vc_is_negative_number",
+      "vc_is_number_bytes"
+    ],
+    "impl_ParsedArg/is_short": [
+      "vc_ascii_pattern",
+      "vc_is_short",
+      "vc_is_stdio",
+      "vc_starts_with_OsStr"
+    ],
+    "impl_ParsedArg/is_stdio": [
+      "vc_as_encoded_bytes",
+      "vc_is_stdio",
+      "vc_len_u8"
+    ],
+    "impl_ParsedArg/new": [
+      "vc_new"
+    ],
+    "impl_ParsedArg/to_long": [
+      "vc_ascii_pattern",
+      "vc_elim_Some",
+      "vc_elim_Some'0",
+      "vc_is_empty",
+      "vc_is_escape",
+      "vc_ok_or_ref_str",
+      "vc_split_once_OsStr",
+      "vc_strip_prefix_OsStr",
+      "vc_to_long",
+      "vc_to_str"
+    ],
+    "impl_ParsedArg/to_short": [
+      "vc_ascii_pattern",
+      "vc_elim_Some",
+      "vc_is_empty",
+      "vc_is_stdio",
+      "vc_new",
+      "vc_starts_with_OsStr",
+      "vc_strip_prefix_OsStr",
+      "vc_to_short"
+    ],
+    "impl_ParsedArg/to_value": [
+      "vc_ok_or_ref_str",
+      "vc_to_str",
+      "vc_to_value"
+    ],
+    "impl_ParsedArg/to_value_os": [
+      "vc_to_value_os"
+    ],
+    "impl_RawArgs/cursor": [
+      "vc_cursor'0",
+      "vc_new"
+    ],
+    "impl_RawArgs/is_end": [
+      "vc_is_end",
+      "vc_is_none_ref_OsStr",
+      "vc_peek_os"
+    ],
+    "impl_RawArgs/next": [
+      "vc_map_ref_OsStr",
+      "vc_new",
+      "vc_next",
+      "vc_next_os"
+    ],
+    "impl_RawArgs/next_os": [
+      "vc_as_os_str",
+      "vc_closure0",
+      "vc_deref_Vec_OsString_Global",
+      "vc_get_OsString",
+      "vc_map_ref_OsString",
+      "vc_next_os",
+      "vc_saturating_add"
+    ],
+    "impl_RawArgs/peek": [
+      "vc_map_ref_OsStr",
+      "vc_new",
+      "vc_peek",
+      "vc_peek_os"
+    ],
+    "impl_RawArgs/peek_os": [
+      "vc_as_os_str",
+      "vc_closure0",
+      "vc_deref_Vec_OsString_Global",
+      "vc_get_OsString",
+      "vc_map_ref_OsString",
+      "vc_peek_os"
+    ],
+    "impl_RawArgs/remaining": [
+      "vc_as_os_str",
+      "vc_index_Vec_OsString_Global",
+      "vc_iter_OsString",
+      "vc_len_OsString",
+      "vc_map_Iter_OsString",
+      "vc_remaining"
+    ],
+    "impl_ShortFlags/advance_by": [
+      "vc_advance_by",
+      "vc_branch_Result_Result_char_ref_OsStr_usize",
+      "vc_branch_Result_char_usize",
+      "vc_closure2",
+      "vc_elim_Break",
+      "vc_elim_Break'0",
+      "vc_elim_Continue",
+      "vc_elim_Continue'0",
+      "vc_elim_Some",
+      "vc_from_residual_Result_unit_usize",
+      "vc_from_usize",
+      "vc_into_iter_Range_usize",
+      "vc_map_err_char",
+      "vc_next_Range_usize",
+      "vc_next_ShortFlags",
+      "vc_ok_or_Result_char_ref_OsStr"
+    ],
+    "impl_ShortFlags/is_empty": [
+      "vc_as_str",
+      "vc_is_empty",
+      "vc_is_empty'0",
+      "vc_is_none_ref_OsStr"
+    ],
+    "impl_ShortFlags/is_negative_number": [
+      "vc_as_str",
+      "vc_is_negative_number",
+      "vc_is_none_ref_OsStr",
+      "vc_is_number"
+    ],
+    "impl_ShortFlags/new": [
+      "vc_char_indices",
+      "vc_new",
+      "vc_split_nonutf8_once"
+    ],
+    "impl_ShortFlags/next_flag": [
+      "vc_elim_Some",
+      "vc_elim_Some'0",
+      "vc_next_char_index",
+      "vc_next_flag"
+    ],
+    "impl_ShortFlags/next_value_os": [
+      "vc_char_indices",
+      "vc_default_ref_str",
+      "vc_elim_Some",
+      "vc_elim_Some'0",
+      "vc_next_char_index",
+      "vc_next_value_os",
+      "vc_split_at"
+    ],
+    "is_number": [
+      "vc_as_bytes",
+      "vc_is_number",
+      "vc_is_number_bytes"
+    ],
+    "is_number_bytes": [
+      "vc_elim_Some",
+      "vc_is_none_usize",
+      "vc_is_number_bytes",
+      "vc_len_u8"
+    ],
+    "split_nonutf8_once": [
+      "vc_elim_Err",
+      "vc_elim_Ok",
+      "vc_split_at",
+      "vc_split_nonutf8_once",
+      "vc_try_str_OsStr",
+      "vc_unwrap_ref_str",
+      "vc_valid_up_to'0"
+    ]
+  },
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

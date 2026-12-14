@@ -1,0 +1,376 @@
+{
+  "ascii_pattern": [
+    "vc_ascii_pattern",
+    "vc_from_utf8",
+    "vc_unwrap_ref_str"
+  ],
+  "ext/bytes_match_at": [
+    "vc_bytes_match_at",
+    "vc_len_u8"
+  ],
+  "ext/concatenate_split": [
+    "vc_concatenate_split"
+  ],
+  "ext/impl_IteratorSpec_for_Split/produces_refl": [
+    "vc_produces_refl_Split"
+  ],
+  "ext/impl_IteratorSpec_for_Split/produces_refl__refines": [
+    "refines"
+  ],
+  "ext/impl_IteratorSpec_for_Split/produces_trans": [
+    "vc_produces_trans_Split"
+  ],
+  "ext/impl_IteratorSpec_for_Split/produces_trans__refines": [
+    "refines"
+  ],
+  "ext/impl_Iterator_for_Split/next": [
+    "vc_elim_Some",
+    "vc_elim_Some'0",
+    "vc_is_empty",
+    "vc_len",
+    "vc_next_Split",
+    "vc_split_once_OsStr"
+  ],
+  "ext/impl_Iterator_for_Split/next__refines": [
+    "refines"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/contains": [
+    "vc_contains_OsStr",
+    "vc_find_OsStr",
+    "vc_is_some_usize"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/contains__refines": [
+    "refines"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/find": [
+    "vc_as_bytes",
+    "vc_as_encoded_bytes",
+    "vc_bytes_match_at",
+    "vc_checked_sub",
+    "vc_elim_Some",
+    "vc_find_OsStr",
+    "vc_len",
+    "vc_len'0"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/find__refines": [
+    "refines"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/split": [
+    "vc_as_bytes",
+    "vc_is_empty_u8",
+    "vc_split_OsStr"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/split__refines": [
+    "refines"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/split_once": [
+    "vc_as_encoded_bytes",
+    "vc_elim_Some",
+    "vc_find_OsStr",
+    "vc_from_encoded_bytes_unchecked",
+    "vc_index_slice_u8",
+    "vc_index_slice_u8'0",
+    "vc_len",
+    "vc_split_once_OsStr"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/split_once__refines": [
+    "refines"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/starts_with": [
+    "vc_as_bytes",
+    "vc_as_encoded_bytes",
+    "vc_bytes_match_at",
+    "vc_starts_with_OsStr"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/starts_with__refines": [
+    "refines"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/strip_prefix": [
+    "vc_as_bytes",
+    "vc_as_encoded_bytes",
+    "vc_bytes_match_at",
+    "vc_from_encoded_bytes_unchecked",
+    "vc_index_slice_u8",
+    "vc_len",
+    "vc_strip_prefix_OsStr"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/strip_prefix__refines": [
+    "refines"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/try_str": [
+    "vc_as_encoded_bytes",
+    "vc_from_utf8",
+    "vc_try_str_OsStr"
+  ],
+  "ext/impl_OsStrExt_for_OsStr/try_str__refines": [
+    "refines"
+  ],
+  "ext/join": [
+    "vc_join"
+  ],
+  "ext/join_trace": [
+    "vc_join_trace"
+  ],
+  "ext/split_at": [
+    "vc_as_encoded_bytes",
+    "vc_from_encoded_bytes_unchecked",
+    "vc_split_at",
+    "vc_split_at_u8"
+  ],
+  "ext/split_fields_reconstruct": [
+    "vc_split_fields_reconstruct"
+  ],
+  "ext/trace_one": [
+    "vc_trace_one_S"
+  ],
+  "ext/trace_refl": [
+    "vc_trace_refl_S"
+  ],
+  "ext/trace_trans": [
+    "vc_trace_trans_S"
+  ],
+  "flags_model/drop_one_more": [
+    "vc_drop_one_more"
+  ],
+  "flags_model/extend_number_prefix": [
+    "vc_extend_number_prefix"
+  ],
+  "flags_model/extract_partition": [
+    "vc_extract_partition"
+  ],
+  "flags_model/impl_IteratorSpec_for_ShortFlags/produces_refl": [
+    "vc_produces_refl_ShortFlags"
+  ],
+  "flags_model/impl_IteratorSpec_for_ShortFlags/produces_refl__refines": [
+    "refines"
+  ],
+  "flags_model/impl_IteratorSpec_for_ShortFlags/produces_trans": [
+    "vc_produces_trans_ShortFlags"
+  ],
+  "flags_model/impl_IteratorSpec_for_ShortFlags/produces_trans__refines": [
+    "refines"
+  ],
+  "flags_model/initial_pending": [
+    "vc_initial_pending"
+  ],
+  "flags_model/iterator_step": [
+    "vc_iterator_step"
+  ],
+  "flags_model/number_digits": [
+    "vc_number_digits"
+  ],
+  "flags_model/partition_bytes": [
+    "vc_partition_bytes"
+  ],
+  "flags_model/transfer_scalar": [
+    "vc_transfer_scalar"
+  ],
+  "flags_model/utf8_empty": [
+    "vc_utf8_empty"
+  ],
+  "impl_ArgCursor/new": [
+    "vc_new"
+  ],
+  "impl_Clone_for_ShortFlags/clone": [
+    "vc_clone_CharIndices",
+    "vc_clone_Option_ref_OsStr",
+    "vc_clone_ShortFlags",
+    "vc_clone_ref_OsStr"
+  ],
+  "impl_Clone_for_ShortFlags/clone__refines": [
+    "refines"
+  ],
+  "impl_Debug_for_ShortFlags/fmt": [
+    "vc_debug_struct_field3_finish",
+    "vc_fmt_ShortFlags"
+  ],
+  "impl_Iterator_for_ShortFlags/next": [
+    "vc_next_ShortFlags",
+    "vc_next_flag"
+  ],
+  "impl_Iterator_for_ShortFlags/next__refines": [
+    "refines"
+  ],
+  "impl_ParsedArg/is_empty": [
+    "vc_is_empty",
+    "vc_is_empty'0"
+  ],
+  "impl_ParsedArg/is_escape": [
+    "vc_as_encoded_bytes",
+    "vc_is_escape",
+    "vc_len_u8"
+  ],
+  "impl_ParsedArg/is_long": [
+    "vc_ascii_pattern",
+    "vc_is_escape",
+    "vc_is_long",
+    "vc_starts_with_OsStr"
+  ],
+  "impl_ParsedArg/is_negative_number": [
+    "vc_as_encoded_bytes",
+    "vc_index_slice_u8",
+    "vc_is_empty_u8",
+    "vc_is_negative_number",
+    "vc_is_number_bytes"
+  ],
+  "impl_ParsedArg/is_short": [
+    "vc_ascii_pattern",
+    "vc_is_short",
+    "vc_is_stdio",
+    "vc_starts_with_OsStr"
+  ],
+  "impl_ParsedArg/is_stdio": [
+    "vc_as_encoded_bytes",
+    "vc_is_stdio",
+    "vc_len_u8"
+  ],
+  "impl_ParsedArg/new": [
+    "vc_new"
+  ],
+  "impl_ParsedArg/to_long": [
+    "vc_ascii_pattern",
+    "vc_elim_Some",
+    "vc_elim_Some'0",
+    "vc_is_empty",
+    "vc_is_escape",
+    "vc_ok_or_ref_str",
+    "vc_split_once_OsStr",
+    "vc_strip_prefix_OsStr",
+    "vc_to_long",
+    "vc_to_str"
+  ],
+  "impl_ParsedArg/to_short": [
+    "vc_ascii_pattern",
+    "vc_elim_Some",
+    "vc_is_empty",
+    "vc_is_stdio",
+    "vc_new",
+    "vc_starts_with_OsStr",
+    "vc_strip_prefix_OsStr",
+    "vc_to_short"
+  ],
+  "impl_ParsedArg/to_value": [
+    "vc_ok_or_ref_str",
+    "vc_to_str",
+    "vc_to_value"
+  ],
+  "impl_ParsedArg/to_value_os": [
+    "vc_to_value_os"
+  ],
+  "impl_RawArgs/cursor": [
+    "vc_cursor'0",
+    "vc_new"
+  ],
+  "impl_RawArgs/is_end": [
+    "vc_is_end",
+    "vc_is_none_ref_OsStr",
+    "vc_peek_os"
+  ],
+  "impl_RawArgs/next": [
+    "vc_map_ref_OsStr",
+    "vc_new",
+    "vc_next",
+    "vc_next_os"
+  ],
+  "impl_RawArgs/next_os": [
+    "vc_as_os_str",
+    "vc_closure0",
+    "vc_deref_Vec_OsString_Global",
+    "vc_get_OsString",
+    "vc_map_ref_OsString",
+    "vc_next_os",
+    "vc_saturating_add"
+  ],
+  "impl_RawArgs/peek": [
+    "vc_map_ref_OsStr",
+    "vc_new",
+    "vc_peek",
+    "vc_peek_os"
+  ],
+  "impl_RawArgs/peek_os": [
+    "vc_as_os_str",
+    "vc_closure0",
+    "vc_deref_Vec_OsString_Global",
+    "vc_get_OsString",
+    "vc_map_ref_OsString",
+    "vc_peek_os"
+  ],
+  "impl_RawArgs/remaining": [
+    "vc_as_os_str",
+    "vc_index_Vec_OsString_Global",
+    "vc_iter_OsString",
+    "vc_len_OsString",
+    "vc_map_Iter_OsString",
+    "vc_remaining"
+  ],
+  "impl_ShortFlags/advance_by": [
+    "vc_advance_by",
+    "vc_branch_Result_Result_char_ref_OsStr_usize",
+    "vc_branch_Result_char_usize",
+    "vc_closure2",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_elim_Some",
+    "vc_from_residual_Result_unit_usize",
+    "vc_from_usize",
+    "vc_into_iter_Range_usize",
+    "vc_map_err_char",
+    "vc_next_Range_usize",
+    "vc_next_ShortFlags",
+    "vc_ok_or_Result_char_ref_OsStr"
+  ],
+  "impl_ShortFlags/is_empty": [
+    "vc_as_str",
+    "vc_is_empty",
+    "vc_is_empty'0",
+    "vc_is_none_ref_OsStr"
+  ],
+  "impl_ShortFlags/is_negative_number": [
+    "vc_as_str",
+    "vc_is_negative_number",
+    "vc_is_none_ref_OsStr",
+    "vc_is_number"
+  ],
+  "impl_ShortFlags/new": [
+    "vc_char_indices",
+    "vc_new",
+    "vc_split_nonutf8_once"
+  ],
+  "impl_ShortFlags/next_flag": [
+    "vc_elim_Some",
+    "vc_elim_Some'0",
+    "vc_next_char_index",
+    "vc_next_flag"
+  ],
+  "impl_ShortFlags/next_value_os": [
+    "vc_char_indices",
+    "vc_default_ref_str",
+    "vc_elim_Some",
+    "vc_elim_Some'0",
+    "vc_next_char_index",
+    "vc_next_value_os",
+    "vc_split_at"
+  ],
+  "is_number": [
+    "vc_as_bytes",
+    "vc_is_number",
+    "vc_is_number_bytes"
+  ],
+  "is_number_bytes": [
+    "vc_elim_Some",
+    "vc_is_none_usize",
+    "vc_is_number_bytes",
+    "vc_len_u8"
+  ],
+  "split_nonutf8_once": [
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_split_at",
+    "vc_split_nonutf8_once",
+    "vc_try_str_OsStr",
+    "vc_unwrap_ref_str",
+    "vc_valid_up_to'0"
+  ]
+}

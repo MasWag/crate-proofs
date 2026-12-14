@@ -1,0 +1,14 @@
+{
+  "entries": [
+    "crate::cursor_next",
+    "crate::cursor_peek",
+    "crate::ParsedArg::new",
+    "crate::ParsedArg::to_value_os"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "CursorFragments.lean": ["cursor_next", "cursor_peek", "ParsedArg.new", "ParsedArg.to_value_os"]
+  },
+  "llbc": "CursorFragments.llbc",
+  "cargo_args": ["--lib", "--locked"]
+}

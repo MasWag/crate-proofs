@@ -1,0 +1,94 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "665f4952ba2e9a9405e35bef34278861557e3ada4194dd7650c6080a4ad0894a",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "LexProof",
+        "name": "ClapLex.Byte.is_empty_spec",
+        "scope": "adapted-byte-core"
+      },
+      {
+        "module": "LexProof",
+        "name": "ClapLex.Byte.is_stdio_spec",
+        "scope": "adapted-byte-core"
+      },
+      {
+        "module": "LexProof",
+        "name": "ClapLex.Byte.is_escape_spec",
+        "scope": "adapted-byte-core"
+      },
+      {
+        "module": "LexProof",
+        "name": "ClapLex.Byte.is_short_spec",
+        "scope": "adapted-byte-core"
+      },
+      {
+        "module": "LexProof",
+        "name": "ClapLex.Byte.is_long_spec",
+        "scope": "adapted-byte-core"
+      },
+      {
+        "module": "LexProof",
+        "name": "ClapLex.Byte.short_remainder_spec",
+        "scope": "adapted-byte-core"
+      },
+      {
+        "module": "LexProof",
+        "name": "ClapLex.Byte.long_parts_spec",
+        "scope": "adapted-byte-core"
+      },
+      {
+        "module": "NumberProof",
+        "name": "ClapLex.NumberProof.is_number_spec",
+        "scope": "adapted-byte-core"
+      },
+      {
+        "module": "NumberProof",
+        "name": "ClapLex.NumberProof.is_negative_number_spec",
+        "scope": "adapted-byte-core"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "9772514f98393f5e651b4c1c33b9019eae0a4be0d609be07d956b7bc0048bcb8"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "9772514f98393f5e651b4c1c33b9019eae0a4be0d609be07d956b7bc0048bcb8"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "062538eae4c850f5128880828f74375ababe82505a82990ec4d6877b5b5d02cf"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "5df0818f6d2a46f0981d538a7ec650d4057e5ab552fc3bf9f501e7f1978a6b0f"
+  },
+  "profile": "bytes",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}
