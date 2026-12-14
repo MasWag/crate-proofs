@@ -1,0 +1,26 @@
+{
+  "entries": [
+    "crate::enc::encode_bytes",
+    "crate::enc::to_hex_digit",
+    "crate::enc::Encoded::new",
+    "crate::enc::Encoded::str"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "EncCore.lean": [
+      "enc.Encoded",
+      "enc.Encoded.new",
+      "enc.EncodedSharedAStr.str",
+      "enc.is_safe",
+      "enc.to_hex_digit",
+      "enc.encode_bytes_loop.body",
+      "enc.encode_bytes_loop",
+      "enc.encode_bytes"
+    ]
+  },
+  "llbc": "EncCore.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ]
+}

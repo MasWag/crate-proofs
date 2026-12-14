@@ -1,0 +1,26 @@
+name = "urlencoding_proofs"
+defaultTargets = ["Proofs", "Specs", "PublicationAudit"]
+
+[[require]]
+name = "aeneas"
+git = "https://github.com/AeneasVerif/aeneas.git"
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+subDir = "backends/lean"
+
+[[lean_lib]]
+name = "DecCore"
+
+[[lean_lib]]
+name = "EncCore"
+
+[[lean_lib]]
+name = "StreamCore"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Specs"
+
+[[lean_lib]]
+name = "PublicationAudit"

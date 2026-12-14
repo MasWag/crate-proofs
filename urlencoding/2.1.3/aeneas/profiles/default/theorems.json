@@ -1,0 +1,141 @@
+{
+  "checked": [
+    {
+      "name": "UrlencodingVerification.decode_binary_spec",
+      "module": "Proofs.Decode",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "EncodeProof.is_safe_spec",
+      "module": "Proofs.Encode",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "EncodeProof.to_hex_digit_spec",
+      "module": "Proofs.Encode",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "EncodeProof.encode_bytes_spec",
+      "module": "Proofs.Encode",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "EncodeProof.encoded_new_spec",
+      "module": "Proofs.Encode",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "EncodeProof.encoded_str_spec",
+      "module": "Proofs.Encode",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "EncodeProof.encode_bytes_ascii",
+      "module": "Proofs.Encode",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "RoundTripProof.decode_encode_core",
+      "module": "Proofs.RoundTrip",
+      "scope": "extracted-core-composition"
+    },
+    {
+      "name": "StreamProof.stream_byte_safe_spec",
+      "module": "Proofs.Stream",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "StreamProof.safe_run_spec",
+      "module": "Proofs.Stream",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "StreamProof.escape_digit_spec",
+      "module": "Proofs.Stream",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "StreamProof.escape_spec",
+      "module": "Proofs.Stream",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "StreamProof.release_nibbles",
+      "module": "Proofs.Stream",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "StreamProof.stream_step_spec",
+      "module": "Proofs.Stream",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "Codec.decode_cons",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.decode_pct",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.decode_length",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.encode_length",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.unhex_hex",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.encode_ascii",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.decode_encode",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.encode_of_borrow",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.decode_of_borrow",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "Codec.decode_bad_second",
+      "module": "Specs.Codec",
+      "scope": "model-lemma"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "decode_binary",
+      "theorem": "UrlencodingVerification.decode_binary_spec"
+    },
+    {
+      "api": "Encoded::new",
+      "theorem": "EncodeProof.encoded_new_spec"
+    },
+    {
+      "api": "Encoded::str",
+      "theorem": "EncodeProof.encoded_str_spec"
+    }
+  ],
+  "extracted_but_unproved": [
+    "to_hex_digit and escape_digit are checked on nibbles. decode_step requires an in-range cursor. Loop contracts use reachable states."
+  ]
+}

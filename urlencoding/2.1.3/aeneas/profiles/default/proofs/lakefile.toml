@@ -1,0 +1,24 @@
+name = "urlencoding_proofs"
+defaultTargets = ["Proofs", "Specs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "EncCore"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "DecCore"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Specs"
+
+[[lean_lib]]
+name = "StreamCore"
+srcDir = "Generated/@TARGET@"

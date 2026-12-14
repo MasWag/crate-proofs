@@ -1,0 +1,41 @@
+[report]
+title = "Percent encoding and binary decoding"
+explanation = """
+Binary decoding accepts arbitrary bytes, including invalid UTF-8. A valid percent escape decodes to one byte. If the next escape is invalid or incomplete, the decoder copies one byte and retries. Thus `%2%26` gives `%2&`, and `+` remains `+`. The contract also specifies the `Cow` choice. Input without a percent sign is borrowed, while input containing one is owned.
+
+The encoding byte helper computes the canonical encoding. ASCII letters, digits, `-._~` pass through, and all other bytes become `%` followed by two uppercase hexadecimal digits. Its output is ASCII and its borrow flag identifies inputs needing no escaping. This contract requires the encoded length to fit in `usize`. Passing the resulting vector as a byte slice to the adapted decoder recovers the original bytes under the same bound. The selected scope includes the input-preserving constructors `Encoded::new` and `Encoded::str`, plus the streaming helper that finds the maximal safe prefix and the helper that produces an escape triplet. These helper contracts do not by themselves establish correctness of a complete formatting or writer operation.
+"""
+trusted_assumptions = """
+The contracts rely on Charon, Aeneas, the Lean kernel and the models of Rust operations and their standard library abstractions. The byte model does not establish allocator success or all unsafe-code obligations. The vector model tracks contents and length. It abstracts away the actual heap capacity.
+"""
+limitations = """
+The release source is kept unchanged. Verification uses an adaptation with indexed byte loops and vector pushes in place of the release's batched writes, split iterators and `NeverRealloc` guards. Equivalence to the release is a separate source review obligation and has not been established by these contracts. The model does not cover UTF-8 conversion or error objects, formatting, writer effects, pointer identity, or allocator behavior.
+
+Native comparisons exercised 150,950 inputs in both debug and release builds. These finite tests are separate from formal proof and do not establish equivalence for all inputs.
+"""
+environment = """
+For urlencoding 2.1.3 the selected Aeneas and Lean profile and its byte specification are under `aeneas/profiles/default`. The generated definitions used here target aarch64-apple-darwin. The source adaptation and native investigations are under `verification`.
+"""
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "decode_binary"
+module = "Proofs.Decode"
+theorem = "UrlencodingVerification.decode_binary_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Encoded::new"
+module = "Proofs.Encode"
+theorem = "EncodeProof.encoded_new_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Encoded::str"
+module = "Proofs.Encode"
+theorem = "EncodeProof.encoded_str_spec"
+precondition = "true"

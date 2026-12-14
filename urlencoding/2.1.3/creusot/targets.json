@@ -1,0 +1,166 @@
+{
+  "decode/decode": [
+    "vc_as_bytes",
+    "vc_decode",
+    "vc_decode_binary",
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_elim_Owned",
+    "vc_from_utf8"
+  ],
+  "decode/decode_binary": [
+    "vc_decode_binary",
+    "vc_decode_owned",
+    "vc_needs_decoding"
+  ],
+  "decode/decode_owned": [
+    "vc_decode_owned",
+    "vc_decode_step",
+    "vc_len_u8",
+    "vc_push_u8",
+    "vc_with_capacity_u8"
+  ],
+  "decode/decode_step": [
+    "vc_decode_step",
+    "vc_elim_Some",
+    "vc_from_hex_digit",
+    "vc_len_u8"
+  ],
+  "decode/decode_suffix": [
+    "vc_decode_suffix"
+  ],
+  "decode/from_hex_digit": [
+    "vc_from_hex_digit"
+  ],
+  "decode/needs_decoding": [
+    "vc_len_u8",
+    "vc_needs_decoding"
+  ],
+  "decode/observe_error": [
+    "vc_as_bytes",
+    "vc_observe_error"
+  ],
+  "decode/unchanged_suffix": [
+    "vc_unchanged_suffix"
+  ],
+  "encode/append_byte": [
+    "vc_append_byte",
+    "vc_push"
+  ],
+  "encode/append_encoding": [
+    "vc_append_byte",
+    "vc_append_encoding",
+    "vc_hex_digit",
+    "vc_is_safe",
+    "vc_len_u8"
+  ],
+  "encode/concat_triplet": [
+    "vc_concat_triplet"
+  ],
+  "encode/encode": [
+    "vc_as_bytes",
+    "vc_encode",
+    "vc_encode_binary"
+  ],
+  "encode/encode_binary": [
+    "vc_append_encoding",
+    "vc_encode_binary",
+    "vc_from_utf8_unchecked",
+    "vc_new",
+    "vc_unchanged"
+  ],
+  "encode/encoding_step": [
+    "vc_encoding_step"
+  ],
+  "encode/hex_digit": [
+    "vc_hex_digit"
+  ],
+  "encode/impl_Encoded_Str/append_to": [
+    "vc_append_encoding",
+    "vc_append_to_Str",
+    "vc_as_ref_Str"
+  ],
+  "encode/impl_Encoded_Str/new": [
+    "vc_new_Str"
+  ],
+  "encode/impl_Encoded_Str/to_str": [
+    "vc_as_ref_Str",
+    "vc_encode_binary",
+    "vc_to_str_Str"
+  ],
+  "encode/impl_Encoded_Str/to_string": [
+    "vc_as_ref_Str",
+    "vc_elim_Borrowed",
+    "vc_elim_Owned",
+    "vc_to_owned_str",
+    "vc_to_str_Str",
+    "vc_to_string_Str"
+  ],
+  "encode/impl_Encoded_ref_str/str": [
+    "vc_str"
+  ],
+  "encode/is_safe": [
+    "vc_is_safe"
+  ],
+  "encode/observe_owned_encoding": [
+    "vc_as_ref_ref_str",
+    "vc_as_ref_str",
+    "vc_observe_owned_encoding",
+    "vc_str",
+    "vc_to_string_ref_str"
+  ],
+  "encode/observe_str_encoding": [
+    "vc_as_ref_ref_str",
+    "vc_as_ref_str",
+    "vc_observe_str_encoding",
+    "vc_to_str_ref_str"
+  ],
+  "encode/unchanged": [
+    "vc_is_safe",
+    "vc_len_u8",
+    "vc_unchanged"
+  ],
+  "writer/encode_into": [
+    "vc_elim_Err",
+    "vc_encode_into_S",
+    "vc_index_slice_u8",
+    "vc_len_u8",
+    "vc_safe_run_end",
+    "vc_send_S",
+    "vc_triplet"
+  ],
+  "writer/extend_trace": [
+    "vc_extend_trace_E"
+  ],
+  "writer/impl_ChunkSink_for_LimitedSink/write": [
+    "vc_deref_Ghost_Seq_u8",
+    "vc_deref_Ghost_tup2_Int_Int",
+    "vc_deref_mut_Ghost_Seq_tup4_Int_Int_Seq_u8_Result_unit_u32",
+    "vc_into_ghost_Seq_u8",
+    "vc_into_ghost_tup2_Int_Int",
+    "vc_new_unit",
+    "vc_push_back_ghost_tup4_Int_Int_Seq_u8_Result_unit_u32",
+    "vc_write_LimitedSink"
+  ],
+  "writer/impl_ChunkSink_for_LimitedSink/write__refines": [
+    "refines"
+  ],
+  "writer/impl_LimitedSink/new": [
+    "vc_new",
+    "vc_new_tup4_Int_Int_Seq_u8_Result_unit_u32"
+  ],
+  "writer/safe_run_end": [
+    "vc_is_safe",
+    "vc_len_u8",
+    "vc_safe_run_end"
+  ],
+  "writer/send": [
+    "vc_from_utf8_unchecked",
+    "vc_send_S",
+    "vc_write_S"
+  ],
+  "writer/triplet": [
+    "vc_hex_digit",
+    "vc_triplet"
+  ]
+}

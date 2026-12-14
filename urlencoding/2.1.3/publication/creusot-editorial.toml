@@ -1,0 +1,20 @@
+[report]
+title = "Percent encoding and decoding in an adapted urlencoding 2.1.3"
+explanation = '''
+The adapted `encode_binary` and `encode` produce uppercase percent escapes for bytes other than ASCII letters, digits and `-._~`, borrowing exactly when no escaping is needed. `decode_binary` decodes valid escapes, leaves malformed escapes and `+` as specified, and borrows exactly when the input contains no percent sign. `decode` also distinguishes valid UTF-8 from invalid decoded bytes under the stated standard-library contracts; on failure the error retains the entire decoded byte sequence.
+
+`Encoded::new` and `Encoded::str` preserve their inputs. The adapted `to_str`, `to_string` and `append_to` relate their output to a byte view permitted by the input's `AsRef` contract; `append_to` preserves the existing prefix. Their precision depends on that implementation's contract. These nine public API contracts are partial correctness results; `Encoded::write` and `Display::fmt` are not included.
+
+The adapted streaming driver additionally specifies attempted safe runs and escapes, skip behavior and the first error, including the failed call. Other sink effects remain abstract; this helper result does not establish the concrete writer or formatter integrations.
+'''
+trusted_assumptions = '''
+The proof uses Creusot's models of sequences, slices, character encoding, mutable borrows and vectors, together with the pinned Why3 prelude and solvers. Generic `AsRef` preconditions remain in force. External standard-library contracts relate string bytes and ASCII pushes to UTF-8, and specify UTF-8 conversion and the bytes retained on failure. The caller proves ASCII before unchecked conversion; the conversion implementation and UTF-8 validator are not proved here. Heap availability and resource limits are outside the results.
+'''
+limitations = '''
+The verified source is a fork, not the release body. Encoding scans and appends rather than using iterator runs and a closure, and defers allocation until needed. Decoding scans twice on the owned path and retries after malformed escapes; source review explains why retrying a valid first hex digit copies the same byte as the release. The streaming loop uses a cursor and callback interface instead of the release closure. Native comparisons support correspondence, but neither equivalence to the release nor equivalence to the Lean specifications has been proved.
+
+Concrete writer and formatter effects, derived traits, arbitrary sink effects, pointer identity, allocation failure and the original `NeverRealloc` guard remain outside the contracts. Two concrete string clients exercise the generic view contracts, but do not establish them for arbitrary `AsRef` implementations without their stated premises.
+'''
+environment = '''
+The integrated Creusot 0.14.0 run on 2026-12-14 used the default release configuration without optional features on Apple Silicon. It closed 98 root obligations across 33 modules, including helpers and client checks; these counts are not API counts. Separately, Rust 1.94.1 native comparisons checked 150,950 inputs in both debug and optimized builds. A custom cargo-proofs recorder handles the API inventory and generic discovery, and imports the archived Creusot run without re-solving. See the [results](../creusot/results.md), [correspondence and assumptions](../creusot/correspondence.md), and [run summary](../creusot/evidence/summary.json).
+'''
