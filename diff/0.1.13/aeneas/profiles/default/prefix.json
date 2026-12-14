@@ -1,0 +1,13 @@
+{
+  "entries": ["crate::prefix::common_run"],
+  "remove_unused_clauses": true,
+  "models": {
+    "PrefixCore.lean": [
+      "prefix.common_run_loop.body",
+      "prefix.common_run_loop",
+      "prefix.common_run"
+    ]
+  },
+  "llbc": "PrefixCore.llbc",
+  "cargo_args": ["--lib", "--locked"]
+}

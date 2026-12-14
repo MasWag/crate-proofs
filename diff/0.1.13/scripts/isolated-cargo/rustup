@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${CHARON_USING_CARGO:-}" == 1 && "${1:-}" == run &&
+      "${3:-}" == cargo && "${4:-}" == build &&
+      ("$PWD" == "$DIFF_ROOT/.work/extract" || "$PWD" == "$DIFF_ROOT/verification/adaptation") ]]; then
+    manifest="$PWD/Cargo.toml"
+    cd "$DIFF_NEUTRAL_CWD"
+    export CARGO_HOME="$DIFF_ROOT/.work/cargo-home"
+    exec "$DIFF_REAL_RUSTUP" "$@" --manifest-path "$manifest"
+fi
+exec "$DIFF_REAL_RUSTUP" "$@"

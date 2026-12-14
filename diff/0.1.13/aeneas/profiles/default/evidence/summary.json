@@ -1,0 +1,229 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "136124099f1d3b0626e05d63b938f2c3a9079f1494a8c2d01902a1e1ba73dbc8",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.trimLeft",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.trimRight",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.cell_optimal",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.Alignment.bound",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.Table.optimal",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.step_score",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.trace_exists",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.Trace.projections",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.Trace.score",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "DiffSpec.Table.traceback",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Trimming",
+        "name": "DiffSpec.Alignment.dropPrefix",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Trimming",
+        "name": "DiffSpec.Alignment.prepend",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Trimming",
+        "name": "DiffSpec.Optimal.prepend",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Trimming",
+        "name": "DiffSpec.Optimal.append",
+        "scope": "model"
+      },
+      {
+        "module": "Specs.Trimming",
+        "name": "DiffSpec.trimming_optimal",
+        "scope": "model"
+      },
+      {
+        "module": "Proofs.Compose",
+        "name": "DiffProofs.good_table",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Compose",
+        "name": "DiffProofs.good_table_scores_representable",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Compose",
+        "name": "DiffProofs.row_major_traceback_optimal",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Compose",
+        "name": "DiffProofs.initialized_traceback_optimal",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Compose",
+        "name": "DiffProofs.initialized_trimmed_traceback_optimal",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.offset_lt",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.vec2_new_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.vec2_new_overflow",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.vec2_get_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.vec2_set_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.vec2_new_zero",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.fill_cell_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.fill_cell_optimal",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.row_major_optimal",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.DP",
+        "name": "DiffDP.row_major_from_new",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Prefix",
+        "name": "DiffProofs.common_run_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Steps",
+        "name": "DiffProofs.trace_realized",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Steps",
+        "name": "DiffProofs.traceback_calls_optimal",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Trace",
+        "name": "DiffProofs.traceback_step_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Trace",
+        "name": "DiffProofs.traceback_step_progress",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Trace",
+        "name": "DiffProofs.newline_sentinel_spec",
+        "scope": "extracted-core-helper"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "f99ddb7452e1f72dd4c60d333101b5507554a335259107037cd74022cfe990ef"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "f99ddb7452e1f72dd4c60d333101b5507554a335259107037cd74022cfe990ef"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "e000f78d85f51aa27aa0a69fae1cccabdb821b5afc15400ead526365318f7233"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "7b0839574992a52bfd21afa85bfc760fd63b6c2cc6929fc5e893ddf900578fd3"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

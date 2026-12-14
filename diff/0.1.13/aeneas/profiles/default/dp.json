@@ -1,0 +1,22 @@
+{
+  "entries": [
+    "crate::dp::fill_cell",
+    "crate::dp::Vec2::new",
+    "crate::dp::Vec2::get",
+    "crate::dp::Vec2::set"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "DpCore.lean": [
+      "dp.Vec2.new",
+      "dp.Vec2.get",
+      "dp.Vec2.set",
+      "dp.fill_cell"
+    ]
+  },
+  "llbc": "DpCore.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ]
+}
