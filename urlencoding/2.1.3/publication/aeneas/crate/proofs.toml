@@ -1,0 +1,98 @@
+[report]
+title = "Binary decoding and selected encoding properties in urlencoding 2.1.3"
+explanation = '''
+For every modeled byte slice, the adapted `decode_binary` succeeds and decodes valid percent escapes, copies malformed or incomplete escapes a byte at a time and leaves `+` unchanged. It returns borrowed input exactly when there is no percent sign; otherwise it returns owned bytes. For example, `%2%26` decodes to `%2&`. `Encoded::new` and `Encoded::str` preserve their wrapped inputs. These are the three mapped public contracts.
+
+When the encoded length fits in `usize`, the extracted encoding loop produces ASCII output with uppercase percent escapes for bytes other than ASCII letters, digits and `-._~`, and indicates borrowing exactly when no byte needs escaping. Under the same condition, decoding its output recovers the input. A streaming step establishes the next safe prefix and escape, but does not establish a complete writer or formatter operation.
+'''
+trusted_assumptions = '''
+The results rely on Charon and Aeneas translation, their Rust and standard-library models, and the Lean kernel. The theorem audit permits `propext`, `Classical.choice` and `Quot.sound`. The vector model tracks contents and length, not actual allocation capacity; it does not establish allocator success or all unsafe-code obligations.
+'''
+limitations = '''
+The proof uses an adaptation of the release. Indexed scans replace split iterators in decoding, and vector pushes replace batched encoding writes. For a malformed second escape digit the adapted decoder retries a byte that the release copies; the byte model proves the corresponding equality. Native comparisons support the source correspondence, but there is no general machine-checked equivalence to the release. The original `NeverRealloc` guards and capacity behavior are outside the proof.
+
+String conversion and UTF-8 error objects, the complete public encoding APIs, `Encoded::to_str`, `to_string`, `write`, `append_to`, formatting, I/O effects, allocation and pointer identity are not established end to end. Native tests and comparisons are finite checks, separate from formal proof.
+'''
+environment = '''
+The managed default run passed on aarch64-apple-darwin using unmodified Aeneas and Charon and Lean 4.35.0. It audited 24 named theorems, including the three public contracts and supporting helper and model results. Rust 1.94.1 native comparisons checked 150,950 inputs at each of two optimization levels. A custom cargo-proofs recorder supplies the audited inventory for publication. See the [results and evidence](https://github.com/MasWag/crate-proofs/blob/d539109a509592b2a1f66b17c8e2bf111a5ad088/urlencoding/2.1.3/aeneas/profiles/default/results.md).
+'''
+
+[[report.findings]]
+title = "Borrowed encoding still allocates a temporary string"
+body = '''
+## Description
+
+In urlencoding 2.1.3, `encode` and `encode_binary` can allocate a temporary string even when all input bytes are already URL-safe and the result is borrowed. The [documentation](https://docs.rs/urlencoding/2.1.3/urlencoding/) describes `Cow` as avoiding allocation when conversion is unnecessary.
+
+## Steps to Reproduce
+
+With `urlencoding = "=2.1.3"`, run this single-threaded program:
+
+```rust
+use std::alloc::{GlobalAlloc, Layout, System};
+use std::borrow::Cow;
+use std::hint::black_box;
+use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
+
+struct Counting;
+static CALLS: AtomicUsize = AtomicUsize::new(0);
+#[global_allocator]
+static ALLOC: Counting = Counting;
+unsafe impl GlobalAlloc for Counting {
+    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+        CALLS.fetch_add(1, SeqCst);
+        unsafe { System.alloc(layout) }
+    }
+    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+        unsafe { System.dealloc(ptr, layout) }
+    }
+}
+fn main() {
+    CALLS.store(0, SeqCst);
+    let result = black_box(urlencoding::encode(black_box("abc")));
+    let calls = CALLS.load(SeqCst);
+    assert!(matches!(result, Cow::Borrowed("abc")));
+    assert_eq!(calls, 0);
+}
+```
+
+## Expected Behavior
+
+The unchanged, borrowed result requires no allocation, as the documentation suggests.
+
+## Actual Behavior
+
+The allocation assertion fails with one allocation observed. The implementation creates a buffer before checking for bytes that need encoding. Counts are observations for the tested builds, not a guarantee under every optimization.
+
+## Environment
+
+Rust 1.94.1 on aarch64-apple-darwin, both unoptimized and optimized builds.
+
+## Additional Context
+
+The empty input also returned a borrowed result after one observed allocation. Deferring allocation until the first byte needing encoding, or clarifying the documentation, would address the discrepancy. [Issue 5](https://github.com/kornelski/rust_urlencoding/issues/5) concerns the decoder return variant.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "decode_binary"
+module = "Proofs.Decode"
+theorem = "UrlencodingVerification.decode_binary_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Encoded::new"
+module = "Proofs.Encode"
+theorem = "EncodeProof.encoded_new_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Encoded::str"
+module = "Proofs.Encode"
+theorem = "EncodeProof.encoded_str_spec"
+precondition = "true"
