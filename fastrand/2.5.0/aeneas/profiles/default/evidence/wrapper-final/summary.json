@@ -1,0 +1,248 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "bdd3d7a6b6d2dd5fedc28b893c71c9191130e1a8b1753783e8c2bccffd9450c1",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.with_seed_spec",
+        "scope": "public-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.clone_spec",
+        "scope": "public-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.seed_spec",
+        "scope": "public-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.get_seed_spec",
+        "scope": "public-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.fork_spec",
+        "scope": "public-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.eq_spec",
+        "scope": "public-derived-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.gen_u32_spec",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.gen_u64_spec",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.gen_u128_spec",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.gen_u64_trace_spec",
+        "scope": "composition"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.fork_equal_states",
+        "scope": "counterexample"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.fork_equal_streams",
+        "scope": "counterexample"
+      },
+      {
+        "module": "Proofs.ExtraProof",
+        "name": "Fastrand.mul_high_u32_exact",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.GenModProof",
+        "name": "Fastrand.gen_mod_u32_trace",
+        "precondition": "Positive bound and a finite accepting draw trace",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.GenModProof",
+        "name": "Fastrand.gen_mod_u32_zero",
+        "precondition": "Zero bound",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.DivisorProof",
+        "name": "Fastrand.gen_mod_u32_divisor",
+        "precondition": "The bound divides 2^32",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.ExtraProof",
+        "name": "Fastrand.mul_high_u64_exact",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.GenModProof",
+        "name": "Fastrand.gen_mod_u64_trace",
+        "precondition": "Positive bound and a finite accepting draw trace",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.GenModProof",
+        "name": "Fastrand.gen_mod_u64_zero",
+        "precondition": "Zero bound",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.DivisorProof",
+        "name": "Fastrand.gen_mod_u64_divisor",
+        "precondition": "The bound divides 2^64",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.ExtraProof",
+        "name": "Fastrand.mul_high_u128_exact",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.GenModProof",
+        "name": "Fastrand.gen_mod_u128_trace",
+        "precondition": "Positive bound and a finite accepting draw trace",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.GenModProof",
+        "name": "Fastrand.gen_mod_u128_zero",
+        "precondition": "Zero bound",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.DivisorProof",
+        "name": "Fastrand.gen_mod_u128_divisor",
+        "precondition": "The bound divides 2^128",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.Termination",
+        "name": "Fastrand.consecutive_has_accepted",
+        "precondition": "Bound is positive and below the word modulus",
+        "scope": "model"
+      },
+      {
+        "module": "Proofs.Termination",
+        "name": "Fastrand.orbit_step",
+        "scope": "model"
+      },
+      {
+        "module": "Proofs.Termination",
+        "name": "Fastrand.stateAt_reaches",
+        "precondition": "Both seeds are representable as u64",
+        "scope": "model"
+      },
+      {
+        "module": "Proofs.Termination",
+        "name": "Fastrand.accepting_trace_from_index",
+        "precondition": "An orbit with consistent state steps contains an accepted draw",
+        "scope": "model"
+      },
+      {
+        "module": "Proofs.Termination",
+        "name": "Fastrand.gen_mod_u32_has_trace",
+        "precondition": "Representable seed and positive u32 bound",
+        "scope": "model"
+      },
+      {
+        "module": "Proofs.Termination",
+        "name": "Fastrand.gen_mod_u64_has_trace",
+        "precondition": "Representable seed and positive u64 bound",
+        "scope": "model"
+      },
+      {
+        "module": "Proofs.Termination",
+        "name": "Fastrand.gen_mod_u32_total",
+        "precondition": "Positive bound",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.Termination",
+        "name": "Fastrand.gen_mod_u64_total",
+        "precondition": "Positive bound",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.CoreProof",
+        "name": "fastrand.stateAt_succ",
+        "scope": "model"
+      },
+      {
+        "module": "Proofs.Small128",
+        "name": "Fastrand.gen_mod_u128_small_total",
+        "precondition": "Positive bound at most 30610519421262447233",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.Small128",
+        "name": "Fastrand.gen_mod_u128_scaled_total",
+        "precondition": "Positive bound divisible by 2^64",
+        "scope": "private-actual-body"
+      },
+      {
+        "module": "Proofs.Small128",
+        "name": "Fastrand.gen_mod_u128_from_target",
+        "precondition": "Positive bound and a representable target seed of matching parity with an accepted draw",
+        "scope": "private-actual-body"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "636967d3d2409b29030f4bbb94dd7472424187ea1d1fc5300854d451ea57cf9a"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "636967d3d2409b29030f4bbb94dd7472424187ea1d1fc5300854d451ea57cf9a"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "9a1fcf3a0ae4fc83bbf957849f7715c04ffef46e2a3f418f535e2ce3acfb89e6"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "cc49b4d92eef1ea7030a9710c0e3a9bd344d26da4b8e40ece122967e05ba66ff"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

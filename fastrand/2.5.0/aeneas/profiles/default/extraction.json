@@ -1,0 +1,56 @@
+{
+  "entries": [
+    "crate::Rng::gen_u32",
+    "crate::Rng::gen_u64",
+    "crate::Rng::gen_u128",
+    "crate::mul_high_u32",
+    "crate::mul_high_u64",
+    "crate::mul_high_u128",
+    "crate::Rng::with_seed",
+    "crate::Rng::seed",
+    "crate::Rng::get_seed",
+    "crate::Rng::fork",
+    "crate::Rng::gen_mod_u32",
+    "crate::Rng::gen_mod_u64",
+    "crate::Rng::gen_mod_u128"
+  ],
+  "foreign_impl_entries": [
+    "{impl core::clone::Clone for crate::Rng}::clone",
+    "{impl core::cmp::PartialEq for crate::Rng}::eq"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "FastrandCore.lean": [
+      "Rng",
+      "Rng.gen_u32",
+      "Rng.gen_u64",
+      "Rng.gen_u128",
+      "mul_high_u32",
+      "mul_high_u64",
+      "mul_high_u128",
+      "Rng.with_seed",
+      "Rng.Insts.CoreCloneClone.clone",
+      "Rng.seed",
+      "Rng.get_seed",
+      "Rng.fork",
+      "Rng.gen_mod_u32",
+      "Rng.gen_mod_u32_loop",
+      "Rng.gen_mod_u32_loop.body",
+      "Rng.gen_mod_u64",
+      "Rng.gen_mod_u64_loop",
+      "Rng.gen_mod_u64_loop.body",
+      "Rng.gen_mod_u128",
+      "Rng.gen_mod_u128_loop",
+      "Rng.gen_mod_u128_loop.body",
+      "Rng.Insts.CoreCmpPartialEqRng.eq"
+    ]
+  },
+  "llbc": "FastrandCore.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "dependency_include": [
+    "core::num::_::wrapping_neg"
+  ]
+}

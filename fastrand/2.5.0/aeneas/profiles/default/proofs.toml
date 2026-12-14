@@ -1,0 +1,34 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "Rng::with_seed"
+module = "Proofs.CoreProof"
+theorem = "fastrand.with_seed_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<fastrand::Rng as Clone>::clone"
+module = "Proofs.CoreProof"
+theorem = "fastrand.clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Rng::seed"
+module = "Proofs.CoreProof"
+theorem = "fastrand.seed_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Rng::get_seed"
+module = "Proofs.CoreProof"
+theorem = "fastrand.get_seed_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Rng::fork"
+module = "Proofs.CoreProof"
+theorem = "fastrand.fork_spec"
+precondition = "true"
