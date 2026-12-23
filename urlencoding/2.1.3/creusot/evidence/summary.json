@@ -1,0 +1,53 @@
+{
+  "closed_root_count": 98,
+  "compile_exit": 0,
+  "hashes": {
+    "compile.log": "135a0b0baaf3181f88d835fe5137e0cbc9eb90b6cfdf66be953c85bdbd2fa303",
+    "inputs-after.json": "fb15587902e080bf32fdedfd8e4393d59b46ae538d9bcc8a578754748c08bcd3",
+    "inputs-before.json": "fb15587902e080bf32fdedfd8e4393d59b46ae538d9bcc8a578754748c08bcd3",
+    "proof.log": "3d71face38140e0b30d72312bf9e77bf5439fa5ca9c62fcee2938dd4b5589e4f",
+    "result.json": "67e9170b7ca00cfbd6c2a605ce27bd8abdab706d8570732ee354230caeda3425"
+  },
+  "inputs_unchanged": true,
+  "modules": 33,
+  "native_log_sha256": "8de6f4cc2c6a05c602b4043d6dab8c85af84fa365bde2e7cd203528b2cfed716",
+  "native_status": "passed",
+  "native_test_exit": 0,
+  "prove_exit": 0,
+  "prover_cache": false,
+  "release_lock_sha256": "d2a05f450196cdee9523dd8765a3295bb7d0040d87b1abc71169aae5885a525f",
+  "root_count": 98,
+  "run": "run-qzmdbedx",
+  "scope": "Adapted encoding, decoding and callback traces with standard library models. Excludes release equivalence, concrete IO and formatting.",
+  "source_files": {
+    "AGENTS.md": "3a4586d4a6bd3b8caa462ebc8be56f31a49ccd3104c0e488b68d01a6219b3cf7",
+    "Cargo.lock": "72c9a3070486876cb72ed113d44b32e8f4092991e18be0e20d4bb31b2c82a35d",
+    "Cargo.toml": "2e4bc8ea0bb3be311f7d6aac78acc3ab4e90b1beefe97540ab6bd2d559be42ba",
+    "README.md": "3c4a7ece742fa7ef9a1cb67ae1c5eaf8cf1c128040f575a321dfcc8cda9e76a9",
+    "correspondence.md": "85d07aab740efff792774cbec050a3e1abe51a2ce1d40e0e8a24fb8bfcece1a9",
+    "native/comparison.rs": "147032fbb9f35aaed165c0e5e1cb4458fc0593bc874ad8524cfb0a38b9c10a4f",
+    "scripts/env.sh": "8bf13ec5d4427b4d760416b73d94aa41b59ff0c2459e20c7a8cdcc6bb903ffaf",
+    "scripts/native-comparisons.sh": "e08f63f27125a7964e2dc2a1958a1787a3672db781f335c0dd3a9f2cc5a2c480",
+    "scripts/probe.sh": "e54f3017289f3935c7ee7ba61a1d7fe514d27d9650832d8e16257f3d77111307",
+    "scripts/verify.py": "70fe2454eebd7df77104354d2ca1971125212f4b8cbf5d1c398db839a340c331",
+    "specification.md": "543137cebf30cfbd255fb0f5e2c310606832abeafa677ad37a67a79a883e8070",
+    "src/decode.rs": "964bb20f9013900a858d185154a2ebedb8fe52ca4e30dc6aea95523e37eb047b",
+    "src/encode.rs": "e7888a89477da1443cb3f69cb63c13f8e2634b26c2acf9be6882655863a667a2",
+    "src/lib.rs": "601dfb4b0a825ef80f47104146a35ae1cb4dceebce717ae9023850c1df05d580",
+    "src/writer.rs": "9441d88a02fb31b730d61eaf34b219ecf03ef951395e8f6ed6e78e2e1d12576f",
+    "targets.json": "3c708f4aab20b148e8b8e81ebc6d6b9167fdc9a53b4b94d314b3bc5ebdfd1477",
+    "toolchain.lock.json": "0bcad51ee8b688546a0d7ace9ee2cc3c789fb3e399d56544093701d28903d234",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

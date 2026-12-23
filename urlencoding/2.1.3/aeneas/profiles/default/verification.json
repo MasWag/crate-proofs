@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "bash",
+      "scripts/native.sh"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "enc.json",
+      "cwd": "verification/adaptation",
+      "models": {
+        "EncCore.lean": "proofs/Generated/@TARGET@/EncCore.lean"
+      }
+    },
+    {
+      "config": "dec.json",
+      "cwd": "verification/adaptation",
+      "models": {
+        "DecCore.lean": "proofs/Generated/@TARGET@/DecCore.lean"
+      }
+    },
+    {
+      "config": "stream.json",
+      "cwd": "verification/adaptation",
+      "models": {
+        "StreamCore.lean": "proofs/Generated/@TARGET@/StreamCore.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "additional_checks": [
+    [
+      "python3.11",
+      "scripts/check-adaptation.py"
+    ]
+  ],
+  "post_checks": [
+    [
+      "python3.11",
+      "scripts/check-adaptation.py"
+    ]
+  ]
+}

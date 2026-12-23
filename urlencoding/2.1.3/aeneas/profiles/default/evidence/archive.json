@@ -1,0 +1,14 @@
+{
+  "archive": "eb733892441ac1f38fbaf2ad51e3a2db8f19ff2069ecc2bd6315d65492666deb.tar.gz",
+  "availability": "local-only",
+  "compressed_bytes": 106184,
+  "files": 40,
+  "kind": "local-evidence-archive",
+  "manifest_sha256": "93b775f1c34bf37a21683a7ade9bbb18461e17844b91c496e7ceb6772ba94fbd",
+  "member_root": "payload/",
+  "public_url": null,
+  "schema_version": 1,
+  "scope": "Original execution records; not a new verification or SARIF result.",
+  "sha256": "eb733892441ac1f38fbaf2ad51e3a2db8f19ff2069ecc2bd6315d65492666deb",
+  "uncompressed_bytes": 795040
+}

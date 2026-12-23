@@ -1,0 +1,169 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "eb733892441ac1f38fbaf2ad51e3a2db8f19ff2069ecc2bd6315d65492666deb",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Decode",
+        "name": "UrlencodingVerification.decode_binary_spec",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Encode",
+        "name": "EncodeProof.is_safe_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Encode",
+        "name": "EncodeProof.to_hex_digit_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Encode",
+        "name": "EncodeProof.encode_bytes_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Encode",
+        "name": "EncodeProof.encoded_new_spec",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Encode",
+        "name": "EncodeProof.encoded_str_spec",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Encode",
+        "name": "EncodeProof.encode_bytes_ascii",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.RoundTrip",
+        "name": "RoundTripProof.decode_encode_core",
+        "scope": "extracted-core-composition"
+      },
+      {
+        "module": "Proofs.Stream",
+        "name": "StreamProof.stream_byte_safe_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Stream",
+        "name": "StreamProof.safe_run_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Stream",
+        "name": "StreamProof.escape_digit_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Stream",
+        "name": "StreamProof.escape_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Stream",
+        "name": "StreamProof.release_nibbles",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Stream",
+        "name": "StreamProof.stream_step_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.decode_cons",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.decode_pct",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.decode_length",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.encode_length",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.unhex_hex",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.encode_ascii",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.decode_encode",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.encode_of_borrow",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.decode_of_borrow",
+        "scope": "model-lemma"
+      },
+      {
+        "module": "Specs.Codec",
+        "name": "Codec.decode_bad_second",
+        "scope": "model-lemma"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "cc2f1de6f939dd746a76d81ebeaff1cb0e09b7455f69e644c5f683dc1915037f"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "cc2f1de6f939dd746a76d81ebeaff1cb0e09b7455f69e644c5f683dc1915037f"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "282eaf5186c1437667c33869e91da2fe9f87ca191a814bf3e253afe8cc13e5e1"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "e6d9cf412f22f84abb0d2fe386705ec4a8970482189f9840bef66502d219ceb8"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

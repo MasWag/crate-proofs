@@ -1,0 +1,22 @@
+{
+  "entries": [
+    "crate::stream::safe_run",
+    "crate::stream::escape"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "StreamCore.lean": [
+      "stream.stream_byte_safe",
+      "stream.safe_run_loop.body",
+      "stream.safe_run_loop",
+      "stream.safe_run",
+      "stream.escape_digit",
+      "stream.escape"
+    ]
+  },
+  "llbc": "StreamCore.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "api": "urlencoding::decode",
+    "target": "decode/decode",
+    "source": "src/decode.rs",
+    "owner": "",
+    "first_line": 118,
+    "declaration_line": 130,
+    "last_line": 137,
+    "precondition": "For the checked adaptation under the stated standard-library contracts."
+  },
+  {
+    "api": "urlencoding::decode_binary",
+    "target": "decode/decode_binary",
+    "source": "src/decode.rs",
+    "owner": "",
+    "first_line": 141,
+    "declaration_line": 146,
+    "last_line": 152,
+    "precondition": "For the checked adaptation under the stated standard-library contracts."
+  },
+  {
+    "api": "urlencoding::encode",
+    "target": "encode/encode",
+    "source": "src/encode.rs",
+    "owner": "",
+    "first_line": 179,
+    "declaration_line": 180,
+    "last_line": 182,
+    "precondition": "For the checked adaptation under the stated standard-library contracts."
+  },
+  {
+    "api": "urlencoding::encode_binary",
+    "target": "encode/encode_binary",
+    "source": "src/encode.rs",
+    "owner": "",
+    "first_line": 185,
+    "declaration_line": 186,
+    "last_line": 198,
+    "precondition": "For the checked adaptation under the stated standard-library contracts."
+  },
+  {
+    "api": "urlencoding::Encoded::append_to",
+    "target": "encode/impl_Encoded_Str/append_to",
+    "source": "src/encode.rs",
+    "owner": "encode::Encoded<Str>",
+    "first_line": 232,
+    "declaration_line": 236,
+    "last_line": 238,
+    "precondition": "For the checked adaptation under the stated standard-library contracts. The AsRef<[u8]> precondition must hold. The result is specified for a byte view permitted by that implementation."
+  },
+  {
+    "api": "urlencoding::Encoded::new",
+    "target": "encode/impl_Encoded_Str/new",
+    "source": "src/encode.rs",
+    "owner": "encode::Encoded<Str>",
+    "first_line": 207,
+    "declaration_line": 208,
+    "last_line": 210,
+    "precondition": "For the checked adaptation under the stated standard-library contracts."
+  },
+  {
+    "api": "urlencoding::Encoded::to_str",
+    "target": "encode/impl_Encoded_Str/to_str",
+    "source": "src/encode.rs",
+    "owner": "encode::Encoded<Str>",
+    "first_line": 212,
+    "declaration_line": 216,
+    "last_line": 218,
+    "precondition": "For the checked adaptation under the stated standard-library contracts. The AsRef<[u8]> precondition must hold. The result is specified for a byte view permitted by that implementation."
+  },
+  {
+    "api": "urlencoding::Encoded::to_string",
+    "target": "encode/impl_Encoded_Str/to_string",
+    "source": "src/encode.rs",
+    "owner": "encode::Encoded<Str>",
+    "first_line": 220,
+    "declaration_line": 225,
+    "last_line": 229,
+    "precondition": "For the checked adaptation under the stated standard-library contracts. The AsRef<[u8]> precondition must hold. The result is specified for a byte view permitted by that implementation."
+  },
+  {
+    "api": "urlencoding::Encoded::str",
+    "target": "encode/impl_Encoded_ref_str/str",
+    "source": "src/encode.rs",
+    "owner": "encode::Encoded<&'a str>",
+    "first_line": 242,
+    "declaration_line": 243,
+    "last_line": 245,
+    "precondition": "For the checked adaptation under the stated standard-library contracts."
+  }
+]

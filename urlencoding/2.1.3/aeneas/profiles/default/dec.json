@@ -1,0 +1,28 @@
+{
+  "entries": [
+    "crate::dec::decode_binary",
+    "crate::dec::needs_decoding",
+    "crate::dec::decode_owned",
+    "crate::dec::decode_step",
+    "crate::dec::from_hex_digit"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "DecCore.lean": [
+      "dec.from_hex_digit",
+      "dec.decode_step",
+      "dec.decode_owned_loop.body",
+      "dec.decode_owned_loop",
+      "dec.decode_owned",
+      "dec.needs_decoding_loop.body",
+      "dec.needs_decoding_loop",
+      "dec.needs_decoding",
+      "dec.decode_binary"
+    ]
+  },
+  "llbc": "DecCore.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ]
+}
