@@ -1,0 +1,84 @@
+{
+  "aliases": [],
+  "files": {
+    ".cargo_vcs_info.json": {
+      "executable": false,
+      "sha256": "222fc72e1ca0621f9589c46f8f345215b267f04840cc1745adc67e740d2c6d03"
+    },
+    "CHANGELOG.md": {
+      "executable": false,
+      "sha256": "a4bb90bbf02de349901214f0d9ce568657bbee3bf46395f87bf269a0c15aca76"
+    },
+    "Cargo.lock": {
+      "executable": false,
+      "sha256": "e0fde286aa842d46c8c226144f91172fe88605dd71917f9bda03e9c3d5611f8a"
+    },
+    "Cargo.toml": {
+      "executable": false,
+      "sha256": "9e1d77fa8efa799dc1e55dba550a39567c08d97722f0bc39c096ab6d96e8372d"
+    },
+    "Cargo.toml.orig": {
+      "executable": false,
+      "sha256": "de6620fc612e7bc0a053d62c4f99613a29866bfa2dbacee4290395e126e001f6"
+    },
+    "LICENSE": {
+      "executable": false,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    "README.md": {
+      "executable": false,
+      "sha256": "e6b02050517761bc47d618061da490a74915977756ce647bb31f869c738a3234"
+    },
+    "benches/display.rs": {
+      "executable": false,
+      "sha256": "657c86c6de7fc004cce10ab14300de5aa3f35d9adba3dc5169b0d800a5d67969"
+    },
+    "benches/parse.rs": {
+      "executable": false,
+      "sha256": "c4e4f8008be5ef91d2ff42f9f92a9c1c0e318524803d3051454d38ec424083df"
+    },
+    "examples/download.rs": {
+      "executable": false,
+      "sha256": "570cbb59b6f2f9e384694d48b10f9d63c3429be9412ac2ad3ea40c48edd4c188"
+    },
+    "examples/ls.rs": {
+      "executable": false,
+      "sha256": "859ffa22269e2eb084e2abcab303901024246835b2bdb0717cbc6b3bd5af61fa"
+    },
+    "src/arbitrary.rs": {
+      "executable": false,
+      "sha256": "1904bfac43b141c49d5fcfa5b509b18bb35ad1337c10b5e279ea4e8c90f2ec6c"
+    },
+    "src/deser.rs": {
+      "executable": false,
+      "sha256": "c972a27e20a9a91d4689288816e940e0ec8d2940306325424116a1ddf85c0716"
+    },
+    "src/display.rs": {
+      "executable": false,
+      "sha256": "e98a56a3999a92681c0f10687f07af4068a40b3c2921028aeebda341a740fce2"
+    },
+    "src/lib.rs": {
+      "executable": false,
+      "sha256": "f068428638780277a9ae9269b3030b24f0d26017c6c1a7921c44578f1a9d0e0f"
+    },
+    "src/parse.rs": {
+      "executable": false,
+      "sha256": "d9550e72f2e3fd0aca95edcc946a326b275e7ffd847a3363f2867e924627babb"
+    },
+    "src/schemars.rs": {
+      "executable": false,
+      "sha256": "3fdd3f00b1732f5c5db0264477bab2c876525d6b7e3b296b292d1d76463df5b9"
+    },
+    "src/serde.rs": {
+      "executable": false,
+      "sha256": "145436a7b19f2350c6b4213f55c6f9e932d3cb2e932d71ca07265b770f037d25"
+    }
+  },
+  "kind": "registry",
+  "manifest_exceptions": {},
+  "name": "bytesize",
+  "schema_version": 1,
+  "sha256": "91f31660ea130ce1816a0025f078cc9805aa40e6d4bf9e6f464effaea7c4c6fc",
+  "url": "https://static.crates.io/crates/bytesize/bytesize-2.9.0.crate",
+  "version": "2.9.0"
+}

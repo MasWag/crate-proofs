@@ -1,0 +1,21 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Byte reads, cursor movement and callback results in untrusted"
+explanation = '''
+A reader begins at offset zero on the supplied bytes. Peeking compares the next byte without consuming it. A successful byte read advances once. A bulk read succeeds exactly when the requested range fits and returns that range. Failure leaves the reader unchanged, even when adding the requested length would overflow `usize`. A zero-length read succeeds at the end. Reading or skipping to the end requires a cursor within the input.
+
+For a callable reader callback, `read_all` propagates errors and accepts success only if the final reader has reached its end. Otherwise it returns the supplied incomplete-read error. With no input, `read_all_optional` passes `None` to the callback. For `read_partial`, a successful callback must finish at or beyond the starting offset within its final input. The returned bytes span those two offsets in that input.
+'''
+trusted_assumptions = '''
+The proofs rely on Creusot models of slices, checked addition, options, results and function calls. Callback behavior is described by the caller's contract. Relating the final reader to the original bytes requires a callback that preserves the input. The compiler, verifier, Why3 and solvers are trusted.
+'''
+limitations = '''
+The annotated copy preserves the handwritten bodies. Verification selects a contract-bearing equality derive for the unit error type and excludes `Reader::skip` and the two custom debug formatters because their library calls lack contracts. Sequence equality concerns contents. It gives no pointer identity guarantee. Byte reads, bulk reads and callbacks have partial correctness proofs without termination guarantees. The API list records the subset mapped by the recorder.
+'''
+environment = '''
+Creusot 0.14.0 with Rust nightly-2026-08-03 on aarch64-apple-darwin. Why3find uses Z3 and Alt-Ergo with the proof cache disabled.
+'''

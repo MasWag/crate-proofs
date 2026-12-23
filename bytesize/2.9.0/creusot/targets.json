@@ -1,0 +1,167 @@
+{
+  "conversion_domain": [
+    "vc_conversion_domain",
+    "vc_from_u64",
+    "vc_into_u64"
+  ],
+  "eb": [
+    "vc_eb_V",
+    "vc_into_V"
+  ],
+  "eib": [
+    "vc_eib_V",
+    "vc_into_V"
+  ],
+  "gb": [
+    "vc_gb_V",
+    "vc_into_V"
+  ],
+  "gib": [
+    "vc_gib_V",
+    "vc_into_V"
+  ],
+  "impl_ByteSize/as_u64": [
+    "vc_as_u64"
+  ],
+  "impl_ByteSize/b": [
+    "vc_b"
+  ],
+  "impl_ByteSize/checked_add": [
+    "vc_checked_add",
+    "vc_checked_add'0",
+    "vc_elim_Some"
+  ],
+  "impl_ByteSize/checked_div": [
+    "vc_checked_div",
+    "vc_checked_div'0",
+    "vc_elim_Some"
+  ],
+  "impl_ByteSize/checked_mul": [
+    "vc_checked_mul",
+    "vc_checked_mul'0",
+    "vc_elim_Some"
+  ],
+  "impl_ByteSize/checked_sub": [
+    "vc_checked_sub",
+    "vc_checked_sub'0",
+    "vc_elim_Some"
+  ],
+  "impl_ByteSize/eb": [
+    "vc_eb"
+  ],
+  "impl_ByteSize/eib": [
+    "vc_eib"
+  ],
+  "impl_ByteSize/from_unit_checked": [
+    "vc_bytes",
+    "vc_checked_mul",
+    "vc_elim_Some",
+    "vc_from_unit_checked"
+  ],
+  "impl_ByteSize/gb": [
+    "vc_gb"
+  ],
+  "impl_ByteSize/gib": [
+    "vc_gib"
+  ],
+  "impl_ByteSize/is_zero": [
+    "vc_is_zero"
+  ],
+  "impl_ByteSize/kb": [
+    "vc_kb"
+  ],
+  "impl_ByteSize/kib": [
+    "vc_kib"
+  ],
+  "impl_ByteSize/mb": [
+    "vc_mb"
+  ],
+  "impl_ByteSize/mib": [
+    "vc_mib"
+  ],
+  "impl_ByteSize/pb": [
+    "vc_pb"
+  ],
+  "impl_ByteSize/pib": [
+    "vc_pib"
+  ],
+  "impl_ByteSize/saturating_add": [
+    "vc_saturating_add",
+    "vc_saturating_add'0"
+  ],
+  "impl_ByteSize/saturating_mul": [
+    "vc_saturating_mul",
+    "vc_saturating_mul'0"
+  ],
+  "impl_ByteSize/saturating_sub": [
+    "vc_saturating_sub",
+    "vc_saturating_sub'0"
+  ],
+  "impl_ByteSize/tb": [
+    "vc_tb"
+  ],
+  "impl_ByteSize/tib": [
+    "vc_tib"
+  ],
+  "impl_Clone_for_ByteSize/clone": [
+    "vc_clone_ByteSize"
+  ],
+  "kb": [
+    "vc_into_impl_32_Into_60_u64_62_",
+    "vc_kb_impl_32_Into_60_u64_62_"
+  ],
+  "kib": [
+    "vc_into_V",
+    "vc_kib_V"
+  ],
+  "mb": [
+    "vc_into_V",
+    "vc_mb_V"
+  ],
+  "mib": [
+    "vc_into_V",
+    "vc_mib_V"
+  ],
+  "parse/impl_Clone_for_Unit/clone": [
+    "vc_clone_Unit"
+  ],
+  "parse/impl_Unit/bytes": [
+    "vc_bytes",
+    "vc_factor"
+  ],
+  "parse/impl_Unit/factor": [
+    "vc_factor"
+  ],
+  "parse/impl_Unit/symbol": [
+    "vc_set_BYTE",
+    "vc_set_EXABYTE",
+    "vc_set_EXBIBYTE",
+    "vc_set_GIBIBYTE",
+    "vc_set_GIGABYTE",
+    "vc_set_KIBIBYTE",
+    "vc_set_KILOBYTE",
+    "vc_set_MEBIBYTE",
+    "vc_set_MEGABYTE",
+    "vc_set_PEBIBYTE",
+    "vc_set_PETABYTE",
+    "vc_set_TEBIBYTE",
+    "vc_set_TERABYTE",
+    "vc_symbol"
+  ],
+  "pb": [
+    "vc_into_V",
+    "vc_pb_V"
+  ],
+  "pib": [
+    "vc_into_V",
+    "vc_pib_V"
+  ],
+  "tb": [
+    "vc_into_V",
+    "vc_tb_V"
+  ],
+  "tib": [
+    "vc_into_V",
+    "vc_tib_V"
+  ]
+}

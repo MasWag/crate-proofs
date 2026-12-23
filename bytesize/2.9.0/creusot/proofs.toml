@@ -1,0 +1,23 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Checked and saturating arithmetic for ByteSize"
+explanation = '''
+For any two byte counts, checked addition and subtraction return the exact representable result or `None` on overflow or underflow. Checked multiplication has the same guarantee for any `u64` multiplier. Checked division returns the integer quotient for a positive divisor and `None` for zero.
+
+Saturating operations clamp the mathematical answer to the range of `u64`. In particular, multiplying the largest byte count by two returns the largest count, and multiplying it by zero returns zero.
+
+The unit model gives each decimal and binary unit its exact factor. `from_unit_checked` rejects exactly the products above `u64::MAX`. The named scaled constructors require a representable product. Generic conversion functions additionally require a callable conversion whose permitted outputs can all be scaled without overflow.
+'''
+trusted_assumptions = '''
+Creusot models Rust integer operations including checked and saturating primitives. The proof checks how the wrapper uses those contracts and relies on their agreement with Rust. Generic inputs rely on the contract of their `Into<u64>` implementation. The verifier, compiler, Why3 and solvers are trusted.
+'''
+limitations = '''
+The verification workspace selects source ranges from bytesize 2.9.0 and adds contracts and proof constants. It retains the selected signatures and executable bodies and omits unrelated declarations and derives. The source comparison is mechanical. Generic conversions have partial correctness guarantees only. No guarantee covers allocation, parsing, formatted output, floating-point conversions, operator overloads or optional integrations. The API list records the subset mapped by the recorder.
+'''
+environment = '''
+Creusot 0.14.0 with Rust nightly-2026-08-03 on aarch64-apple-darwin. Why3find uses Z3 and Alt-Ergo with the proof cache disabled.
+'''

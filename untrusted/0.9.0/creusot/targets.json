@@ -1,0 +1,169 @@
+{
+  "input/impl_Clone_for_Input/clone": [
+    "vc_clone_Input"
+  ],
+  "input/impl_Clone_for_Input/clone__refines": [
+    "refines"
+  ],
+  "input/impl_From_for_Input/from": [
+    "vc_from_Input",
+    "vc_from_Input'0",
+    "vc_into_Slice",
+    "vc_new"
+  ],
+  "input/impl_From_for_Input/from__refines": [
+    "refines"
+  ],
+  "input/impl_From_for_Input_0/from": [
+    "vc_from_Input"
+  ],
+  "input/impl_From_for_Input_0/from__refines": [
+    "refines"
+  ],
+  "input/impl_Input_0/as_slice_less_safe": [
+    "vc_as_slice_less_safe",
+    "vc_as_slice_less_safe'0"
+  ],
+  "input/impl_Input_0/from": [
+    "vc_from",
+    "vc_new"
+  ],
+  "input/impl_Input_0/into_value": [
+    "vc_into_value"
+  ],
+  "input/impl_Input_0/is_empty": [
+    "vc_is_empty",
+    "vc_is_empty'0"
+  ],
+  "input/impl_Input_0/len": [
+    "vc_len",
+    "vc_len'0"
+  ],
+  "input/impl_Input_0/read_all": [
+    "vc_at_end",
+    "vc_branch_Result_R_E",
+    "vc_call_once_F",
+    "vc_elim_Break",
+    "vc_elim_Continue",
+    "vc_from_E",
+    "vc_from_residual_Result_R_E",
+    "vc_new",
+    "vc_read_all_F"
+  ],
+  "no_panic/impl_Clone_for_Slice/clone": [
+    "vc_clone_Slice"
+  ],
+  "no_panic/impl_Slice/data": [
+    "vc_data"
+  ],
+  "no_panic/impl_Slice_0/as_slice_less_safe": [
+    "vc_as_slice_less_safe"
+  ],
+  "no_panic/impl_Slice_0/get": [
+    "vc_get",
+    "vc_get_u8"
+  ],
+  "no_panic/impl_Slice_0/is_empty": [
+    "vc_is_empty",
+    "vc_is_empty_u8"
+  ],
+  "no_panic/impl_Slice_0/len": [
+    "vc_len",
+    "vc_len_u8"
+  ],
+  "no_panic/impl_Slice_0/new": [
+    "vc_new"
+  ],
+  "no_panic/impl_Slice_0/subslice": [
+    "vc_closure0",
+    "vc_get_u8",
+    "vc_map_ref_slice_u8",
+    "vc_subslice"
+  ],
+  "read_all_optional": [
+    "vc_at_end",
+    "vc_branch_Result_R_E",
+    "vc_call_once_F",
+    "vc_elim_Break",
+    "vc_elim_Continue",
+    "vc_elim_Some",
+    "vc_from_E",
+    "vc_from_residual_Result_R_E",
+    "vc_new",
+    "vc_read_all_optional_F"
+  ],
+  "reader/impl_Clone_for_EndOfInput/clone": [
+    "vc_clone_EndOfInput"
+  ],
+  "reader/impl_Debug_for_EndOfInput/fmt": [
+    "vc_fmt_EndOfInput",
+    "vc_write_str"
+  ],
+  "reader/impl_Eq_for_EndOfInput/assert_fields_are_eq": [
+    "vc_assert_fields_are_eq_EndOfInput"
+  ],
+  "reader/impl_PartialEq_for_EndOfInput/eq": [
+    "vc_eq_EndOfInput"
+  ],
+  "reader/impl_PartialEq_for_EndOfInput/eq__refines": [
+    "refines"
+  ],
+  "reader/impl_Reader_0/at_end": [
+    "vc_at_end",
+    "vc_len"
+  ],
+  "reader/impl_Reader_0/new": [
+    "vc_into_value",
+    "vc_new"
+  ],
+  "reader/impl_Reader_0/peek": [
+    "vc_elim_Some",
+    "vc_get",
+    "vc_peek"
+  ],
+  "reader/impl_Reader_0/read_byte": [
+    "vc_elim_Some",
+    "vc_get",
+    "vc_read_byte"
+  ],
+  "reader/impl_Reader_0/read_bytes": [
+    "vc_branch_Result_Input_EndOfInput",
+    "vc_branch_Result_usize_EndOfInput",
+    "vc_checked_add",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_EndOfInput",
+    "vc_from_Input",
+    "vc_from_residual_Result_Input_EndOfInput",
+    "vc_map_Slice",
+    "vc_ok_or_Input",
+    "vc_ok_or_usize",
+    "vc_read_bytes",
+    "vc_subslice"
+  ],
+  "reader/impl_Reader_0/read_bytes_to_end": [
+    "vc_len",
+    "vc_read_bytes",
+    "vc_read_bytes_to_end",
+    "vc_unwrap_Input"
+  ],
+  "reader/impl_Reader_0/read_partial": [
+    "vc_branch_Result_R_E",
+    "vc_call_once_F",
+    "vc_elim_Break",
+    "vc_elim_Continue",
+    "vc_from_E",
+    "vc_from_Input",
+    "vc_from_residual_Result_tup2_Input_R_E",
+    "vc_into_Slice",
+    "vc_read_partial_F",
+    "vc_subslice",
+    "vc_unwrap_Slice"
+  ],
+  "reader/impl_Reader_0/skip_to_end": [
+    "vc_read_bytes_to_end",
+    "vc_skip_to_end"
+  ]
+}
