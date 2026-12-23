@@ -1,0 +1,72 @@
+[report]
+title = "fastrand 2.5.0 seeded generator state and private sampling algorithms"
+explanation = '''
+For every 64-bit seed, the unchanged `fastrand` 2.5.0 release constructs, replaces and reads the generator state as specified. Cloning preserves the seed. `Rng::fork` advances the parent once and uses that step's output as the child's seed. These operations return successfully in the checked model. Equality of two generators is also checked separately and holds exactly when their seeds match.
+
+The private generator proofs describe the exact word and state after 32-, 64- and 128-bit draws, and the word sequence for any finite number of 64-bit draws. The 128-bit draw uses two steps, with the earlier word in the high half. The bounded-sampling proofs return `floor(draw × bound / 2^w)` for the first draw accepted by the rejection rule and the state after it, including rejected draws. For positive bounds, termination is established for every seed at widths 32 and 64. At width 128 it is established when the bound is at most 30,610,519,421,262,447,233 or is divisible by 2^64. For other bounds the result is conditional on a finite accepting trace. The private zero-bound case consumes one draw and returns zero. These private results do not by themselves verify their public callers.
+'''
+trusted_assumptions = '''
+The results rely on Rust compilation, extraction by Charon and Aeneas, the Aeneas Lean library's models of machine arithmetic and mutable borrows, and Lean's kernel. The audited theorems permit Lean's `propext`, `Classical.choice` and `Quot.sound`. See the [specification](../aeneas/profiles/default/specification.md) and [results](../aeneas/profiles/default/results.md) for the models and audit scope.
+'''
+limitations = '''
+The public mappings cover `Rng::with_seed`, `seed`, `get_seed`, `Clone::clone` and `fork`. The equality theorem is checked separately. Public integer range wrappers, floats, characters, slice and iterator consumers, formatting and thread-local APIs have no verified contracts in this profile. In particular, private sampling proofs do not establish public range conversion or panic behavior. Other targets and feature configurations are outside this run. The deterministic results do not establish uniformity, independence, distinct streams or cryptographic security.
+
+A [separate Creusot study](../creusot/results.md) checks adapted range, sequence and floating-point computations with supplied words and indices. These adapters use indexed slices, `Copy` reservoir elements and integer rounding, and return `None` for empty ranges. Neither a bridge to this generator proof nor equivalence to the release has been mechanically established, so they do not establish the behavior of seeded release calls. Native comparisons provide finite supporting evidence only. The `choose_multiple` capacity observation below is also a separate native result, not a formal proof claim.
+'''
+environment = '''
+The managed Aeneas profile extracted the unchanged registry release on little-endian `aarch64-apple-darwin` with default `std` and `alloc`. Offline run `default-0z42jtio` passed the audit of 36 named theorems, including helper and counterexample lemmas. That count is not a count of public APIs. The version-specific cargo-proofs recorder patch adds the 36-theorem audit and an optional exact-revision package cache, and maps five unchanged release bodies. See the [results](../aeneas/profiles/default/results.md), [run summary](../aeneas/profiles/default/evidence/with-creusot/summary.json), [source lock](../source.lock.json) and [toolchain lock](../aeneas/profiles/default/toolchain.lock.json). Native tests are separate from the formal results.
+'''
+
+[[report.findings]]
+title = "Rng::fork can produce the same stream as its parent in 2.5.0"
+body = '''
+## Description
+
+In fastrand 2.5.0, `Rng::fork` can create a generator with the same state as its parent, although its documentation says the new generator will produce a different sequence.
+
+## Steps to Reproduce
+
+Run the following with `fastrand = "=2.5.0"`.
+
+```rust
+let mut parent = fastrand::Rng::with_seed(0xd2ca_7233_5593_875b);
+let child = parent.fork();
+assert_ne!(parent.get_seed(), child.get_seed());
+```
+
+## Expected Behavior
+
+The fork documentation promises a different sequence for the new generator.
+
+## Actual Behavior
+
+The assertion fails and both seeds are zero. Identical subsequent calls to the two generators therefore produce identical results.
+
+## Additional Context
+
+This example concerns 2.5.0. [PR #129](https://github.com/smol-rs/fastrand/pull/129) replaced WyRand with a different generator on the upstream branch. This example does not establish the behavior of that changed implementation. The documentation could describe possible collisions, or the implementation could ensure the stated property.
+'''
+
+[[report.findings]]
+title = "Should choose_multiple reserve the requested amount for an empty iterator?"
+body = '''
+## Summary
+
+In fastrand 2.5.0, `Rng::choose_multiple` reserves the requested capacity before inspecting its iterator. An empty iterator can therefore trigger a capacity overflow even though the documented result length is the smaller of the requested amount and the available count.
+
+## Motivation
+
+With default features, this example panics with `capacity overflow` before the assertion on aarch64-apple-darwin.
+
+```rust
+let mut rng = fastrand::Rng::with_seed(1);
+let result = rng.choose_multiple(std::iter::empty::<u8>(), usize::MAX);
+assert!(result.is_empty());
+```
+
+The same empty input with amount 3 returns an empty vector. The requested byte capacity exceeds `isize::MAX` regardless of available memory.
+
+## Proposed Solution
+
+Should the API document an allocation limit on the requested amount, or should it avoid reserving the full amount when the input is known to be shorter? This is a specification question. The existing length description does not explicitly promise success for every requested capacity.
+'''

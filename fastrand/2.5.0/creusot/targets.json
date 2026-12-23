@@ -1,0 +1,532 @@
+{
+  "consumer/copy_bound": [
+    "vc_copy_bound_T",
+    "vc_elim_Excluded",
+    "vc_elim_Included"
+  ],
+  "consumer/i128": [
+    "vc_bounded",
+    "vc_copy_bound_i128",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_i128_R",
+    "vc_plan",
+    "vc_start_bound_R'0"
+  ],
+  "consumer/i16": [
+    "vc_bounded",
+    "vc_copy_bound_i16",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_i16_R",
+    "vc_plan",
+    "vc_start_bound_R'0"
+  ],
+  "consumer/i32": [
+    "vc_bounded",
+    "vc_copy_bound_i32",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_i32_R",
+    "vc_plan",
+    "vc_start_bound_R'0"
+  ],
+  "consumer/i64": [
+    "vc_bounded",
+    "vc_copy_bound_i64",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_i64_R",
+    "vc_plan",
+    "vc_start_bound_R'0"
+  ],
+  "consumer/i8": [
+    "vc_bounded",
+    "vc_copy_bound_i8",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_i8_R",
+    "vc_plan",
+    "vc_start_bound_R'0"
+  ],
+  "consumer/isize": [
+    "vc_bounded",
+    "vc_copy_bound_isize",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_isize_R",
+    "vc_plan",
+    "vc_start_bound_R'0"
+  ],
+  "consumer/u128": [
+    "vc_bounded",
+    "vc_copy_bound_u128",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_plan",
+    "vc_start_bound_R'0",
+    "vc_u128_R"
+  ],
+  "consumer/u16": [
+    "vc_bounded",
+    "vc_copy_bound_u16",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_plan",
+    "vc_start_bound_R'0",
+    "vc_u16_R"
+  ],
+  "consumer/u32": [
+    "vc_bounded",
+    "vc_copy_bound_u32",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_plan",
+    "vc_start_bound_R'0",
+    "vc_u32_R"
+  ],
+  "consumer/u64": [
+    "vc_bounded",
+    "vc_copy_bound_u64",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_plan",
+    "vc_start_bound_R'0",
+    "vc_u64_R"
+  ],
+  "consumer/u8": [
+    "vc_bounded",
+    "vc_copy_bound_u8",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_plan",
+    "vc_start_bound_R'0",
+    "vc_u8_R"
+  ],
+  "consumer/unicode": [
+    "vc_bounded",
+    "vc_copy_bound_char",
+    "vc_elim_Some",
+    "vc_end_bound_R'0",
+    "vc_plan",
+    "vc_start_bound_R'0",
+    "vc_unicode_R"
+  ],
+  "consumer/usize": [
+    "vc_bounded",
+    "vc_copy_bound_usize",
+    "vc_elim_Bounded",
+    "vc_end_bound_R'0",
+    "vc_full",
+    "vc_plan",
+    "vc_start_bound_R'0",
+    "vc_usize_R"
+  ],
+  "floats/binary32/exclusive": [
+    "vc_exclusive",
+    "vc_inclusive",
+    "vc_len_u64"
+  ],
+  "floats/binary32/inclusive": [
+    "vc_inclusive",
+    "vc_round",
+    "vc_scale"
+  ],
+  "floats/binary32/scale": [
+    "vc_scale"
+  ],
+  "floats/binary64/exclusive": [
+    "vc_exclusive",
+    "vc_inclusive",
+    "vc_len_u64"
+  ],
+  "floats/binary64/inclusive": [
+    "vc_inclusive",
+    "vc_round",
+    "vc_scale"
+  ],
+  "floats/binary64/scale": [
+    "vc_scale"
+  ],
+  "floats/round": [
+    "vc_round"
+  ],
+  "ranges/alphabetic": [
+    "vc_alphabetic",
+    "vc_lowercase",
+    "vc_uppercase"
+  ],
+  "ranges/alphanumeric": [
+    "vc_alphabetic",
+    "vc_alphanumeric",
+    "vc_digit"
+  ],
+  "ranges/boolean": [
+    "vc_boolean"
+  ],
+  "ranges/digit": [
+    "vc_digit"
+  ],
+  "ranges/digit_len": [
+    "vc_digit_len"
+  ],
+  "ranges/i128/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/i128/from_bits": [
+    "vc_from_bits",
+    "vc_from_position"
+  ],
+  "ranges/i128/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/i128/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/i128/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/i128/position": [
+    "vc_position"
+  ],
+  "ranges/i16/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/i16/from_bits": [
+    "vc_from_bits",
+    "vc_from_position"
+  ],
+  "ranges/i16/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/i16/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/i16/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/i16/position": [
+    "vc_position"
+  ],
+  "ranges/i32/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/i32/from_bits": [
+    "vc_from_bits",
+    "vc_from_position"
+  ],
+  "ranges/i32/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/i32/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/i32/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/i32/position": [
+    "vc_position"
+  ],
+  "ranges/i64/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/i64/from_bits": [
+    "vc_from_bits",
+    "vc_from_position"
+  ],
+  "ranges/i64/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/i64/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/i64/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/i64/position": [
+    "vc_position"
+  ],
+  "ranges/i8/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/i8/from_bits": [
+    "vc_from_bits",
+    "vc_from_position"
+  ],
+  "ranges/i8/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/i8/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/i8/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/i8/position": [
+    "vc_position"
+  ],
+  "ranges/isize/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/isize/from_bits": [
+    "vc_from_bits",
+    "vc_from_position"
+  ],
+  "ranges/isize/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/isize/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/isize/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/isize/position": [
+    "vc_position"
+  ],
+  "ranges/lowercase": [
+    "vc_lowercase"
+  ],
+  "ranges/u128/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/u128/from_bits": [
+    "vc_from_bits"
+  ],
+  "ranges/u128/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/u128/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/u128/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/u128/position": [
+    "vc_position"
+  ],
+  "ranges/u16/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/u16/from_bits": [
+    "vc_from_bits"
+  ],
+  "ranges/u16/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/u16/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/u16/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/u16/position": [
+    "vc_position"
+  ],
+  "ranges/u32/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/u32/from_bits": [
+    "vc_from_bits"
+  ],
+  "ranges/u32/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/u32/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/u32/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/u32/position": [
+    "vc_position"
+  ],
+  "ranges/u64/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/u64/from_bits": [
+    "vc_from_bits"
+  ],
+  "ranges/u64/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/u64/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/u64/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/u64/position": [
+    "vc_position"
+  ],
+  "ranges/u8/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/u8/from_bits": [
+    "vc_from_bits"
+  ],
+  "ranges/u8/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/u8/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/u8/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/u8/position": [
+    "vc_position"
+  ],
+  "ranges/unicode/bounded": [
+    "vc_bounded",
+    "vc_from_u32",
+    "vc_unwrap_char"
+  ],
+  "ranges/unicode/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_to_rank"
+  ],
+  "ranges/unicode/to_rank": [
+    "vc_from_u32",
+    "vc_to_rank"
+  ],
+  "ranges/uppercase": [
+    "vc_uppercase"
+  ],
+  "ranges/usize/bounded": [
+    "vc_bounded",
+    "vc_from_position",
+    "vc_position"
+  ],
+  "ranges/usize/from_bits": [
+    "vc_from_bits"
+  ],
+  "ranges/usize/from_position": [
+    "vc_from_position"
+  ],
+  "ranges/usize/full": [
+    "vc_from_bits",
+    "vc_full"
+  ],
+  "ranges/usize/plan": [
+    "vc_elim_Excluded",
+    "vc_elim_Included",
+    "vc_plan",
+    "vc_position"
+  ],
+  "ranges/usize/position": [
+    "vc_position"
+  ],
+  "sequence/choice": [
+    "vc_choice_T",
+    "vc_is_empty_T"
+  ],
+  "sequence/choose_multiple": [
+    "vc_capacity_T",
+    "vc_choose_multiple_T",
+    "vc_index_mut_Vec_T_Global",
+    "vc_len_T",
+    "vc_len_T'0",
+    "vc_push_T",
+    "vc_shrink_to_fit_T",
+    "vc_with_capacity_T"
+  ],
+  "sequence/fill": [
+    "vc_fill",
+    "vc_len_u8",
+    "vc_word_byte"
+  ],
+  "sequence/reservoir_position": [
+    "vc_reservoir_position"
+  ],
+  "sequence/shuffle": [
+    "vc_len_usize",
+    "vc_shuffle_T",
+    "vc_swap_T"
+  ],
+  "sequence/shuffled_position": [
+    "vc_shuffled_position"
+  ],
+  "sequence/word_byte": [
+    "vc_word_byte"
+  ]
+}

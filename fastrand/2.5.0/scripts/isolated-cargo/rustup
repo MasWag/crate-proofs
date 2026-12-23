@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${CHARON_USING_CARGO:-}" == 1 && "${1:-}" == run &&
+      "${3:-}" == cargo && "${4:-}" == build &&
+      "$PWD" == "$FASTRAND_ROOT" ]]; then
+    manifest="$PWD/Cargo.toml"
+    cd "$FASTRAND_NEUTRAL_CWD"
+    exec "$FASTRAND_REAL_RUSTUP" "$@" --manifest-path "$manifest"
+fi
+exec "$FASTRAND_REAL_RUSTUP" "$@"

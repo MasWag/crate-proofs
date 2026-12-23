@@ -1,0 +1,238 @@
+{
+  "checked": [
+    {
+      "name": "fastrand.with_seed_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "public-actual-body"
+    },
+    {
+      "name": "fastrand.clone_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "public-actual-body"
+    },
+    {
+      "name": "fastrand.seed_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "public-actual-body"
+    },
+    {
+      "name": "fastrand.get_seed_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "public-actual-body"
+    },
+    {
+      "name": "fastrand.fork_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "public-actual-body"
+    },
+    {
+      "name": "fastrand.eq_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "public-derived-body"
+    },
+    {
+      "name": "fastrand.gen_u32_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "private-actual-body"
+    },
+    {
+      "name": "fastrand.gen_u64_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "private-actual-body"
+    },
+    {
+      "name": "fastrand.gen_u128_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "private-actual-body"
+    },
+    {
+      "name": "fastrand.gen_u64_trace_spec",
+      "module": "Proofs.CoreProof",
+      "scope": "composition"
+    },
+    {
+      "name": "fastrand.fork_equal_states",
+      "module": "Proofs.CoreProof",
+      "scope": "counterexample"
+    },
+    {
+      "name": "fastrand.fork_equal_streams",
+      "module": "Proofs.CoreProof",
+      "scope": "counterexample"
+    },
+    {
+      "name": "Fastrand.mul_high_u32_exact",
+      "module": "Proofs.ExtraProof",
+      "scope": "private-actual-body"
+    },
+    {
+      "name": "Fastrand.gen_mod_u32_trace",
+      "module": "Proofs.GenModProof",
+      "scope": "private-actual-body",
+      "precondition": "Positive bound and a finite accepting draw trace"
+    },
+    {
+      "name": "Fastrand.gen_mod_u32_zero",
+      "module": "Proofs.GenModProof",
+      "scope": "private-actual-body",
+      "precondition": "Zero bound"
+    },
+    {
+      "name": "Fastrand.gen_mod_u32_divisor",
+      "module": "Proofs.DivisorProof",
+      "scope": "private-actual-body",
+      "precondition": "The bound divides 2^32"
+    },
+    {
+      "name": "Fastrand.mul_high_u64_exact",
+      "module": "Proofs.ExtraProof",
+      "scope": "private-actual-body"
+    },
+    {
+      "name": "Fastrand.gen_mod_u64_trace",
+      "module": "Proofs.GenModProof",
+      "scope": "private-actual-body",
+      "precondition": "Positive bound and a finite accepting draw trace"
+    },
+    {
+      "name": "Fastrand.gen_mod_u64_zero",
+      "module": "Proofs.GenModProof",
+      "scope": "private-actual-body",
+      "precondition": "Zero bound"
+    },
+    {
+      "name": "Fastrand.gen_mod_u64_divisor",
+      "module": "Proofs.DivisorProof",
+      "scope": "private-actual-body",
+      "precondition": "The bound divides 2^64"
+    },
+    {
+      "name": "Fastrand.mul_high_u128_exact",
+      "module": "Proofs.ExtraProof",
+      "scope": "private-actual-body"
+    },
+    {
+      "name": "Fastrand.gen_mod_u128_trace",
+      "module": "Proofs.GenModProof",
+      "scope": "private-actual-body",
+      "precondition": "Positive bound and a finite accepting draw trace"
+    },
+    {
+      "name": "Fastrand.gen_mod_u128_zero",
+      "module": "Proofs.GenModProof",
+      "scope": "private-actual-body",
+      "precondition": "Zero bound"
+    },
+    {
+      "name": "Fastrand.gen_mod_u128_divisor",
+      "module": "Proofs.DivisorProof",
+      "scope": "private-actual-body",
+      "precondition": "The bound divides 2^128"
+    },
+    {
+      "name": "Fastrand.consecutive_has_accepted",
+      "module": "Proofs.Termination",
+      "scope": "model",
+      "precondition": "Bound is positive and below the word modulus"
+    },
+    {
+      "name": "Fastrand.orbit_step",
+      "module": "Proofs.Termination",
+      "scope": "model"
+    },
+    {
+      "name": "Fastrand.stateAt_reaches",
+      "module": "Proofs.Termination",
+      "scope": "model",
+      "precondition": "Both seeds are representable as u64"
+    },
+    {
+      "name": "Fastrand.accepting_trace_from_index",
+      "module": "Proofs.Termination",
+      "scope": "model",
+      "precondition": "An orbit with consistent state steps contains an accepted draw"
+    },
+    {
+      "name": "Fastrand.gen_mod_u32_has_trace",
+      "module": "Proofs.Termination",
+      "scope": "model",
+      "precondition": "Representable seed and positive u32 bound"
+    },
+    {
+      "name": "Fastrand.gen_mod_u64_has_trace",
+      "module": "Proofs.Termination",
+      "scope": "model",
+      "precondition": "Representable seed and positive u64 bound"
+    },
+    {
+      "name": "Fastrand.gen_mod_u32_total",
+      "module": "Proofs.Termination",
+      "scope": "private-actual-body",
+      "precondition": "Positive bound"
+    },
+    {
+      "name": "Fastrand.gen_mod_u64_total",
+      "module": "Proofs.Termination",
+      "scope": "private-actual-body",
+      "precondition": "Positive bound"
+    },
+    {
+      "name": "fastrand.stateAt_succ",
+      "module": "Proofs.CoreProof",
+      "scope": "model"
+    },
+    {
+      "name": "Fastrand.gen_mod_u128_small_total",
+      "module": "Proofs.Small128",
+      "scope": "private-actual-body",
+      "precondition": "Positive bound at most 30610519421262447233"
+    },
+    {
+      "name": "Fastrand.gen_mod_u128_scaled_total",
+      "module": "Proofs.Small128",
+      "scope": "private-actual-body",
+      "precondition": "Positive bound divisible by 2^64"
+    },
+    {
+      "name": "Fastrand.gen_mod_u128_from_target",
+      "module": "Proofs.Small128",
+      "scope": "private-actual-body",
+      "precondition": "Positive bound and a representable target seed of matching parity with an accepted draw"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "Rng::with_seed",
+      "theorem": "fastrand.with_seed_spec"
+    },
+    {
+      "api": "<fastrand::Rng as Clone>::clone",
+      "theorem": "fastrand.clone_spec"
+    },
+    {
+      "api": "Rng::seed",
+      "theorem": "fastrand.seed_spec"
+    },
+    {
+      "api": "Rng::get_seed",
+      "theorem": "fastrand.get_seed_spec"
+    },
+    {
+      "api": "Rng::fork",
+      "theorem": "fastrand.fork_spec"
+    }
+  ],
+  "extracted_but_unproved": [
+    {
+      "symbol": "fastrand.Rng.gen_mod_u128",
+      "contract": "Termination for arbitrary positive bounds in the absence of an accepting trace or a proved sufficient condition."
+    }
+  ],
+  "derived_public_body_without_recorder_mapping": [
+    {
+      "api": "<fastrand::Rng as PartialEq>::eq",
+      "theorem": "fastrand.eq_spec",
+      "reason": "The pinned callable scanner does not expand derive macros."
+    }
+  ]
+}
