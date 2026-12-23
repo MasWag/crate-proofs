@@ -1,0 +1,136 @@
+# Verification and publication review, 2026-12-23
+
+## Published work
+
+The [inventory](publications.json) covers 43 public MasWag reports on 30 versions.
+The [README](../README.md#public-reports) links each report. All public records
+showed completed runs with zero failed checks. Their source commits are
+ancestors of the integration branch. These are author-recorded runs. This review
+did not replay the 43 historical recordings. Findings include conditions,
+ambiguities and defects. Overlapping profiles count separately.
+
+| Tool | Reports | Claims | Findings |
+|---|---:|---:|---:|
+| Aeneas | 24 | 326 | 40 |
+| Creusot | 18 | 292 | 13 |
+| Kani | 1 | 1 | 0 |
+
+Use Python 3.11+ and a full Git checkout. Run `python3 scripts/check-publications.py`
+offline. Add `--online` to compare the public catalogue and report metadata.
+Review new or revised reports against the original run, source, profile and
+premises before editing the JSON. Run with `--write-readme` to regenerate the
+table. A report ID resolves under `https://proofs.rs/report/` and a run UUID
+under `https://proofs.rs/api/v1/runs/{run}/sarif`. The profile is a short scope
+label. Exact features and limitations remain in the report and its source.
+The checker verifies metadata, history, selected file presence and TOML syntax.
+It cannot validate contract adequacy or the recorder schema.
+
+All 29 remote branch tips from this review were integrated. The standalone utf-8
+history contributed its crate while shared helpers retained the dependency
+trait selector and bs58 runner fix. The heck documentation links both tools.
+The local clock-dbm wrapper and archive were reconciled with the publication
+snapshot. Its archive comparison passed without a full Creusot replay.
+
+The isolated checkout excludes the original machine-specific Cargo patch.
+Locked offline metadata resolved for form_urlencoded, httpdate and percent-encoding.
+The 57 historical lockfiles mentioning creusot-std 0.15.0-dev list it only as
+an unused patch. Changing those files would change historical fingerprints.
+The adler2 submodule pin matches release documentation and resolves upstream.
+Its replay requires a submodule checkout.
+
+The original working directory remains separate. Local differences including
+the cesu8 development variant, lexical-parse-integer harness and leb128fmt draft
+remain there. This branch uses the published lineages. Local receipts, raw logs
+and unpublished workspaces were not imported as published code.
+
+## Candidate decisions
+
+The ten versions below are local drafts. Review used isolated copies of
+the original working tree, including its shared scripts. These results apply to
+those inputs. Local-only drafts and raw run files are absent from a fresh clone.
+Run IDs identify local records under each version's `.work/runs/` or
+`creusot/.work/runs/`. Recheck inputs when porting a draft to this branch.
+
+- **Review for limited default recording** — anstyle-parse, bit-set, bit-vec,
+  data-encoding, glob, humantime and mime. Verify discovered API names,
+  preconditions and report wording first. Remove or refresh statements about
+  changed supporting profiles. None was recorded in this campaign.
+- **Repair before recording** — ident_case has mismatched package files.
+  sha1_smol has a managed lint failure and incomplete Creusot results.
+- **Hold release mappings** — unicode-xid's two proposed claims rely on
+  adapted models. Its freshly checked release constant is not a callable API.
+- **Creusot** — no new package cleared all proof, derivation and recorder
+  checks. Start with mime's recorder compatibility and the data-encoding
+  inventory failure. The remaining dispositions are listed below.
+
+## Aeneas readiness
+
+All ten source inventories passed. Package checks use Python 3.12 and publication/check.py. Mappings count draft entries only. Runs use the locked offline default profile on aarch64-apple-darwin in an isolated copy. Passing requires regenerated models, a named theorem and transitive axiom audit, and stable fingerprints. Native tests are separate observations. No CLI recording or publication was attempted.
+
+| Crate | Package | Mappings | Default replay and audited theorems | Native | Scope and remaining work |
+|---|---|---:|---|---|---|
+| anstyle-parse 1.0.1 | Pass | 15 | Pass, 22 (default-y7gxl0xq) | Pass | Params, iteration and traits. State transitions and parser advancement are adapted. |
+| bit-set 0.11.1 | Pass | 11 | Pass, 13 (default-p5prr_9t) | Pass | u32 constructors, access, membership and clone require LawfulU32 and bit-vec 0.10.1. Set operations and iteration are adapted. |
+| bit-vec 0.10.2 | Pass | 14 | Pass, 15 (default-8zgjdh2j) | Pass | Generic access, creation, clone and owning iteration assume LawfulBlock. Borrowed iteration has its own profile. Adapted growth and mutation evidence needs refresh. |
+| data-encoding 2.11.1 | Pass | 16 | Pass, 18 (default-blyxd6yw) | Pass | Accessors, character tests and traits. Encoding and decoding use adapted bodies with changed proof files. |
+| glob 0.3.4 | Pass | 4 | Pass, 4 (default-5maugfms) | Pass | MatchOptions only. Parser and matcher use adapted bodies with changed proof files. |
+| humantime 2.4.0 | Pass | 2 | Pass, 3 (default-galkbmzj) | Pass | TimestampError traits only. Adapted duration and RFC 3339 processing has changed extraction and model inputs. |
+| ident_case 1.0.1 | Fail | 3 | Pass, 3 (default-c302e3hv) | Pass | Default, equality and clone. Hold package. Adapted case conversion and spelling package lacks RoundTrip, Scratch and Utf8 and differs in Proofs.lean. |
+| mime 0.3.18 | Pass | 7 | Pass, 10 (default-q99m7di7) | Pass | Selected accessors, constructor and traits. Parsing, comparisons and iteration rely on adaptations. |
+| sha1_smol 1.0.1 | Pass | 12 | Pass, 35 (default-6qgqkdc_) | Pass | Construction, reset, bytes and traits. Compression, streaming and finalization are adapted. Hold adapted work. Current lint rejects the apostrophe in Sha1Proofs.digest_cmp_spec'. |
+| unicode-xid 0.2.6 | Pass | 2 | Pass, 1 (default-aut5eixf) | Pass | Hold both proposed mappings. Only UNICODE_VERSION is proved on release code. Numeric transcriptions of XID lookups cannot establish the two release char methods. |
+
+Adapted and bit-vec iter profiles were not replayed. The cited historical adapted runs for bit-vec, data-encoding, glob, humantime, ident_case and sha1_smol differ from current Lean or extraction files. Review those changes and rerun before relying on the supporting results. No release equivalence follows from differential tests.
+
+Theorem names and modules for 84 of 86 draft entries appear in default inventories. The two exceptions are unicode-xid. Check API discovery for qualified names in mime, ident_case and data-encoding, and review expanded precondition prose in those packages and humantime. Mime::params covers iterator state only. Package derivation checks and managed-profile lint each passed for nine targets, with different exceptions as shown above.
+
+## Creusot review of the ten candidates
+
+Checks used isolated copies on Apple Silicon with Creusot 0.14.0. Run IDs below refer to local evidence under each Creusot workspace’s `.work/runs/`. Historical comparisons cover SHA-256 entries for repository files in `inputs-before.json`. Matching those files or passing a package checker alone does not establish a fresh proof or an accepted proofs.rs recording.
+
+| Candidate | Evidence and scope | Blocker and next action |
+| --- | --- | --- |
+| anstyle-parse 1.0.1 | Derivation passed. Historical `run-955gl8fb` closed 193 selected roots for UTF-8 accumulation and construction. Parser state transitions and the full parser step remain excluded. | Parser specification, correspondence notes and targets changed. Replay the annotated copy, check publication-only exclusions and validate mappings for embedded utf8parse before recording. |
+| bit-set 0.11.1 | Historical `run-8_99ujn6` closed 263/269 roots for a u32 profile with vendored bit-vec 0.10.1 and disclosed adaptations. Byte conversion and cloning depend on open helpers. | Package check failed for `src/bit_vec/mod.rs` and `src/iter.rs`. Recheck vendor correspondence, replay, regenerate the package and exclude conditional claims without closed dependencies. |
+| bit-vec 0.10.2 | Historical `run-g8nlcbrd` closed 27 selected modules including one helper for an annotation-only copy. | Package source lacks newer accessor and removal contracts. The checker expects 32 modules. Reconcile the changed specification and targets, rederive and replay before updating counts. |
+| data-encoding 2.11.1 | Historical `run-u1emp9xe` closed nine roots for defaults and traits, excluding encoding and decoding. Fresh `run-26i2vtrm` compiled then rejected eight unexpected Clone modules before proving. | Package source differs. Review new Clone derives, String model and refinements, classify every target and rerun before regenerating the package. |
+| glob 0.3.4 | Feasibility probe only. No Creusot proof or package. | Keep parser and matcher claims out of Creusot until translation and UTF-8, string and ASCII model gaps are resolved. |
+| humantime 2.4.0 | Draft checker matched 17 release and 10 adapted-derive entries against historical `run-yryz9lpj` for wrappers, constructors and traits. Parsing remains excluded. | Duration source and both adaptation and runner scripts changed. Replay both variants and their separate native comparisons, then refresh the mapping evidence. |
+| ident_case 1.0.1 | Fresh `run-1xbmbat4` passed after retrying outside the sandbox. Only the release default returning RenameRule::None is claimed. Both equality targets stayed open as expected. Debug and release native tests passed separately. | No Creusot report package. Keep equality, case conversion and parsing excluded. |
+| mime 0.3.18 | Historical `run-yq966cjw` matched local inputs and closed 38 selected roots. The nested `publication/creusot/crate` source, manifests and Why3 config match. All eight mapped methods match target names and declaration lines. | Validate the recording path and API import. Keep string boundary and offset premises beside accessor claims. No parser guarantee. |
+| sha1_smol 1.0.1 | Package check passed for the annotated compression, buffering and finalization draft with adaptations A1–A3. `run-n3bmhqc5` timed out after 5,400 seconds. No complete run result located. | Replace the literal RESULT_PARAGRAPH placeholder only after a complete replay and audit. Keep update, streaming composition and from outside coverage. |
+| unicode-xid 0.2.6 | Release classifier bodies with static-to-const tables and a trusted binary search contract. `run-u67j5jgd` timed out after 3,600 seconds. Later inventory generation supplies no proof. | Checker stops at missing publication Cargo.toml. Replay updated certificates and targets, audit both classifiers, run the native census separately and assemble the missing package. |
+
+## Independent assessment of the original local evidence
+
+The independent reviewer compared the ten Aeneas publication packages with their managed theorem inventories, Lean sources and the historical runs cited in each profile's results. Across 21 runs (default, adapted and the additional bit-vec iterator profile), all recorded statuses and theorem audits passed and every listed result-file SHA-256 matched the local file. These are historical records from the original workspace. They do not establish a fresh proof or authenticate the records themselves.
+
+Nine packages propose 84 mappings whose ordered theorem names match their default inventories. Each corresponding module and theorem appeared in its historical audit. The draft package Lean files containing those declarations matched managed copies byte for byte. Trait names are qualified differently for data-encoding, ident_case and mime. For `Mime::params`, the theorem and premise preserve the representation-only limit even though the API label omits it. Confirm the recorder's discovered API names before submission. The two additional unicode-xid proposals match only adapted theorems.
+
+The table compares existing path entries with SHA-256 values in the cited default run's input manifest against the original working tree. It excludes newly added paths absent from the manifest. A change to another verifier's files can affect the fingerprint without changing the theorem. Resolve drift before reusing any run as evidence for current inputs.
+
+| Candidate | Default run | Differing paths | Review decision |
+|---|---|---:|---|
+| anstyle-parse | `default-a0va8v5w` | 9 | Creusot inputs changed. Recheck the UTF-8 path separately from the adapted parser state machine. The archive importer needs embedded module resolution. |
+| bit-set | `default-edm40w6q` | 2 | Inspect the changed Creusot bit-vector and iterator files. Exclude the six recorded open roots from mapped claims. |
+| bit-vec | `default-dj8eu86t` | 18 | Reconcile the adapted proofs, theorem inventory and report. Keep iterator support separate from the 14 default mappings. |
+| data-encoding | `default-drnjde1t` | 4 | Recheck Creusot assumptions, source and comparisons. The release mappings do not establish the adapted codec. |
+| glob | `default-ss6bw10y` | 2 | Replay the adapted API and escape proofs. Keep the four default mappings limited to MatchOptions. |
+| humantime | `default-xasofslv` | 11 | Regenerate the adapted model and replay duration proofs. Separate the two error-value mappings from the parser and formatter work. |
+| ident_case | `default-h_28hn1m` | 1 | Replay the changed adapted Proofs.lean. Only three release trait methods are mapped. |
+| mime | `default-504mnc0c` | 0 | Validate the nested Creusot importer's eight mappings and boundary assumptions. Retain the limited parameter iterator guarantee. |
+| sha1_smol | `default-txzn4_b_` | 10 | Reconcile the default specification, Lake configuration and adapted proof changes. Hold the Creusot draft pending a successful complete run. Its results page and report still contain placeholders. |
+| unicode-xid | `default-6173nvjn` | 3 | Hold the two adapted-only mappings. The alternative Creusot draft still contains a run placeholder. Check its table storage change and binary search model independently. |
+
+The reviewer also inspected the historical Creusot result records. The anstyle-parse, bit-set, bit-vec, data-encoding, humantime and mime runs report success within their selected scopes. The ident_case manifest records success with only the default constructor claimed. No successful Creusot result file was present for sha1_smol or unicode-xid in the original run directories. Glob had only feasibility probes. These checks concern recorded scope and consistency only.
+
+## Remaining 14 targets
+
+This backlog describes the original local workspace. A mapping count is a draft inventory, not proof acceptance.
+
+| Priority | Targets | Next check |
+|---|---|---|
+| 1 — Replay historical results | adler2 2.0.1, crc 3.4.0, integer-encoding 4.1.0, ipnet 2.12.2 | Restore the pinned adler2 submodule, separate both crc profiles, use the nested integer-encoding workspace and distinguish the latest ipnet acceptance from its earlier archive. Compare fresh runs with their original scope before packaging. |
+| 2 — Validate draft mappings | bytesize 2.9.0 (23), ipnetwork 0.21.1 (16), phf_shared 0.14.0 (5), ucd-trie 0.1.8 (3) | Establish managed run evidence for arithmetic premises, prefix bounds, displacement and table membership respectively. No accepted local managed result file was found for these drafts. |
+| 3 — Resolve core coverage | base64ct 1.8.3 (2), lru-slab 0.1.3 (5), siphasher 1.0.5 (23), utf16_iter 1.1.0 (3) | Audit current mappings and track codec, mutation invariants, streaming computation and bidirectional decoding separately from accessor or constructor results. No accepted local managed result file was found for these drafts. |
+| 4 — Establish recordable scope | unicode-properties 0.1.5, untrusted 0.9.0 | Replay the five Creusot emoji predicates independently of table lookup. For untrusted, reproduce Lean name shadowing and callback extraction failures before proposing reader claims. |

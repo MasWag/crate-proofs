@@ -34,7 +34,7 @@ The checked Rust is the disclosed source adaptation, not identical release bytes
 
 **Native observations are separate:** the release crate's `cargo test --locked --offline` passed with zero unit tests and zero doctests. The version-local differential harness passed three trace tests in debug and three in release. They compare release and adapted `FxHasher`, `FxHasher32`, and `FxHasher64` over lengths 0–257, every split point, empty writes, integer extremes, state reads, and mixed call traces. Finite tests do not prove universal equivalence. The inherited ancestor `.cargo/config.toml` contributed an unused `creusot-std` patch during the main Cargo runs; the differential script used a temporary execution directory. Cargo execution directory/configuration and the macOS target are verification inputs.
 
-The full run is local and ignored under `.work`; no evidence was uploaded, recorded with proofs.rs, pushed, or published. Its files are not available from a fresh clone without rerunning setup and verification. Reproduction commands and the source relationship are in the version README.
+[Report #37](https://proofs.rs/report/37) records selected contracts. The complete managed run remains local under `.work`. Its files are not available from a fresh clone without rerunning setup and verification. Reproduction commands and the source relationship are in the version README.
 
 **Findings:** [FXHASH-001 — release README collection constructors do not compile](../../../verification/findings/FXHASH-001.md) records the reproduced `new()` errors and the passing `default()` control. This is a known documentation defect, not a newly established hash-algorithm bug. The issue-ready body is also in `proofs.toml`; no upstream issue was filed.
 

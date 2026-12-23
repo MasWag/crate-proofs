@@ -77,7 +77,7 @@ The standard CLI (official cargo-proofs 0.4.1 built from proofs-rs
 using the CLI-facing package in [`publication/`](../../../publication). All 29
 mapped theorems passed with only `propext`, `Classical.choice` and `Quot.sound`.
 
-[Report #41](https://proofs.rs/report/41), revision 1, is public (2026-11-28).
+[Report #41](https://proofs.rs/report/41), is now at revision 2. The following receipt describes revision 1.
 Read-back through its public API confirms 29 claims and 8 findings; all report
 prose fields and every finding title and body exactly match the local
 `publication/proofs.toml`. The `Report` accessor theorem is audited locally but

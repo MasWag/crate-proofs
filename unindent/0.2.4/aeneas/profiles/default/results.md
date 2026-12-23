@@ -103,7 +103,7 @@ local evidence. The standard CLI successfully recorded run
 `8a8b9769-e23d-447f-8204-e76e709fc466` against published source commit
 `cabbee9506c6abcc2b9a42e7694ddc2ebdf7f07d`.
 
-[Report #20](https://proofs.rs/report/20), revision 1, is public. Read-back through
+[Report #20](https://proofs.rs/report/20), is now at revision 2. The following receipt describes revision 1. Read-back through
 its public API confirms one conditional delegation claim and one CRLF finding;
 all report prose fields and the finding body exactly match the local TOML. The
 private classifier remains a separately locally audited support theorem. The

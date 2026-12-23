@@ -1,8 +1,58 @@
 # Verified Rust crates for proofs.rs
 
-This repository prepares independently verified Rust crate forks, contracts, reproducible evidence, and scope documentation for eventual submission to proofs.rs. Submission and publication are separate from local verification. Place each target under `<crate>/<version>/`, with its crate source, Cargo workspace, verification scripts, specifications, and results. Keep Cargo workspaces and lockfiles separate by version so multiple versions of the same package can be added. Do not add a Cargo workspace at the repository root.
+This repository prepares independently verified Rust crate forks, contracts, reproducible evidence, and scope documentation for proofs.rs. Submission and publication are separate from local verification. Place each target under `<crate>/<version>/`, with its crate source, Cargo workspace, verification scripts, specifications, and results. Keep Cargo workspaces and lockfiles separate by version so multiple versions of the same package can be added. Do not add a Cargo workspace at the repository root.
+
+## Public reports
+
+The [publication inventory](verification/publications.json) ties each report to a source commit,
+tool version, run and scope. Counts include overlapping profiles and tools. They describe
+author-recorded claims for selected contracts. Follow each report for premises, adaptations,
+trusted models and exclusions. Native observations and fresh candidate replays are tracked separately
+in the [consolidation review](verification/consolidation.md).
+
+<!-- publications:start -->
+
+**43 reports across 30 crate versions** with 619 recorded claims and 53 findings.
+
+| Crate version | Reports by tool and revision | Claims | Findings |
+|---|---|---:|---:|
+| [adler 1.0.2](adler/1.0.2/) | [aeneas #49 v1](https://proofs.rs/report/49), [aeneas #50 v1](https://proofs.rs/report/50) | 22 | 0 |
+| [adler32 1.2.0](adler32/1.2.0/) | [creusot #54 v1](https://proofs.rs/report/54), [aeneas #55 v1](https://proofs.rs/report/55) | 11 | 1 |
+| [bitflags 2.13.2](bitflags/2.13.2/) | [creusot #46 v1](https://proofs.rs/report/46), [aeneas #47 v1](https://proofs.rs/report/47) | 93 | 3 |
+| [block-padding 0.4.2](block-padding/0.4.2/) | [aeneas #15 v1](https://proofs.rs/report/15), [kani #17 v1](https://proofs.rs/report/17) | 13 | 1 |
+| [bs58 0.5.1](bs58/0.5.1/) | [aeneas #13 v1](https://proofs.rs/report/13), [creusot #19 v2](https://proofs.rs/report/19) | 25 | 6 |
+| [cesu8 1.1.0](cesu8/1.1.0/) | [creusot #43 v2](https://proofs.rs/report/43) | 6 | 1 |
+| [clap_lex 1.1.2](clap_lex/1.1.2/) | [creusot #67 v1](https://proofs.rs/report/67), [aeneas #68 v1](https://proofs.rs/report/68) | 38 | 2 |
+| [clock-dbm 0.1.0](clock-dbm/0.1.0/) | [creusot #38 v1](https://proofs.rs/report/38) | 70 | 0 |
+| [const-oid 0.10.3](const-oid/0.10.3/) | [aeneas #60 v1](https://proofs.rs/report/60), [creusot #61 v1](https://proofs.rs/report/61) | 24 | 5 |
+| [diff 0.1.13](diff/0.1.13/) | [creusot #65 v1](https://proofs.rs/report/65) | 3 | 1 |
+| [fastrand 2.5.0](fastrand/2.5.0/) | [aeneas #66 v1](https://proofs.rs/report/66) | 5 | 2 |
+| [form_urlencoded 1.2.2](form_urlencoded/1.2.2/) | [creusot #52 v1](https://proofs.rs/report/52) | 12 | 0 |
+| [fxhash 0.2.1](fxhash/0.2.1/) | [aeneas #37 v1](https://proofs.rs/report/37) | 24 | 0 |
+| [heck 0.5.0](heck/0.5.0/) | [creusot #44 v1](https://proofs.rs/report/44), [aeneas #48 v1](https://proofs.rs/report/48) | 11 | 2 |
+| [httpdate 1.0.3](httpdate/1.0.3/) | [creusot #51 v1](https://proofs.rs/report/51) | 13 | 0 |
+| [jsonptr 0.8.2](jsonptr/0.8.2/) | [aeneas #41 v2](https://proofs.rs/report/41) | 29 | 8 |
+| [leb128fmt 0.1.0](leb128fmt/0.1.0/) | [aeneas #42 v1](https://proofs.rs/report/42) | 53 | 4 |
+| [lexical-core 1.0.6](lexical-core/1.0.6/) | [aeneas #36 v1](https://proofs.rs/report/36) | 6 | 2 |
+| [lexical-parse-integer 1.0.6](lexical-parse-integer/1.0.6/) | [aeneas #35 v1](https://proofs.rs/report/35) | 13 | 2 |
+| [num-conv 0.2.2](num-conv/0.2.2/) | [aeneas #14 v1](https://proofs.rs/report/14) | 5 | 0 |
+| [option-ext 0.2.0](option-ext/0.2.0/) | [aeneas #16 v1](https://proofs.rs/report/16), [creusot #18 v1](https://proofs.rs/report/18) | 4 | 0 |
+| [percent-encoding 2.3.2](percent-encoding/2.3.2/) | [creusot #53 v1](https://proofs.rs/report/53) | 23 | 0 |
+| [strsim 0.11.1](strsim/0.11.1/) | [creusot #56 v2](https://proofs.rs/report/56), [aeneas #57 v1](https://proofs.rs/report/57) | 5 | 3 |
+| [toml_write 0.1.2](toml_write/0.1.2/) | [aeneas #39 v1](https://proofs.rs/report/39) | 12 | 1 |
+| [toml_writer 1.2.0+spec-1.1.0](toml_writer/1.2.0+spec-1.1.0/) | [aeneas #62 v1](https://proofs.rs/report/62) | 21 | 2 |
+| [unicode-ident 1.0.27](unicode-ident/1.0.27/) | [creusot #45 v2](https://proofs.rs/report/45) | 2 | 1 |
+| [unindent 0.2.4](unindent/0.2.4/) | [aeneas #20 v2](https://proofs.rs/report/20), [creusot #22 v1](https://proofs.rs/report/22) | 3 | 1 |
+| [urlencoding 2.1.3](urlencoding/2.1.3/) | [creusot #63 v1](https://proofs.rs/report/63), [aeneas #64 v1](https://proofs.rs/report/64) | 12 | 1 |
+| [utf-8 0.7.6](utf-8/0.7.6/) | [aeneas #40 v1](https://proofs.rs/report/40) | 7 | 2 |
+| [utf8_iter 1.1.0](utf8_iter/1.1.0/) | [aeneas #58 v1](https://proofs.rs/report/58), [creusot #59 v1](https://proofs.rs/report/59) | 54 | 2 |
+
+<!-- publications:end -->
 
 ## Native tests and differential comparisons
+
+The [clock-dbm 0.1.0 release replay](clock-dbm/0.1.0/README.md) uses its own
+pinned Creusot 0.14.0 environment.
 
 Use ordinary Rust/Cargo on PATH, a native linker, Bash, and Python 3. The repository selects Rust 1.91.0 through `rust-toolchain.toml`; Rustup installs it if necessary. No formal verification environment activation is needed:
 
@@ -47,9 +97,9 @@ results and trust boundaries; native tests remain separate from formal proof.
 The [evidence guide](verification/publication.md) explains local archives and
 current-input versus historical acceptance.
 
-## Work by crate
+## Selected reproduction guides
 
-Follow the commands and verification scope documented in each version's README, AGENTS.md, and skill. Specify that version's `Cargo.toml` for ordinary Cargo commands, and use its `scripts/verify.sh` for formal verification. Place additional crates and versions in the same layout.
+Follow the commands and verification scope documented in each version's README, AGENTS.md, and skill. Use the selected workspace manifest for Cargo commands and the target’s documented verification entry point. Place additional crates and versions in the same layout.
 
 Start investigations of a new crate with the [playbook](verification/playbook.md) and
 [plan template](verification/templates/crate-plan.md).

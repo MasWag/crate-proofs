@@ -33,4 +33,4 @@ bash unicode-ident/1.0.27/scripts/verify.sh
 ```
 
 Consult the results for the exact toolchain, platform and prerequisites that
-were used. No report or upstream issue has been published for this task.
+were used. The separate [Creusot report](https://proofs.rs/report/45) covers adapted classifiers on a 64-bit target.
