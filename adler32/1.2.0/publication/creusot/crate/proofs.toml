@@ -1,0 +1,26 @@
+[report]
+title = "Modeled reader checksums for an adaptation of adler32 1.2.0"
+explanation = '''
+The reader function reads into a 5,552-byte buffer and computes an Adler-32 checksum. For the verified adaptation, consider a finite sequence of returning reads: positive reads supply chunks of at most 5,552 bytes, followed by the first empty read or error. On an empty read, the function returns the checksum of the concatenated positive chunks, regardless of their partition; an immediately empty read returns 1. On an error it returns the same modeled error. It makes one read per event through the terminal event, with no retry after an error or extra read after an empty success.
+
+The checksum calculation starts at (1, 0) and applies the Adler recurrence to each byte. The proof checks the adapted checksum helpers, including the optimized block and tail paths for reader-sized buffers, as well as the reader loop. A concrete one-byte reader and its read contract are also checked. The loop and local checksum calculations terminate under the finite transcript premise if each external read returns.
+'''
+trusted_assumptions = '''
+A formal caller supplies a `ReaderModel` observation satisfying the finite transcript condition and a `Read` implementation satisfying the modeled read contract. Each returning successful read reports a length within the destination and supplies exactly that many bytes in its post-call prefix; a positive read advances the observation. The modeled error equality preserves the error value, but does not specify payload inspection or downcasting. An implementation driven by external mutable state may lack a suitable receiver observation.
+
+The proof relies on Creusot's translation and standard models, Why3 and the configured automated provers. External reads are assumed to return normally and conform to the model; their side effects are not specified.
+'''
+limitations = '''
+The verified code is an adaptation of the release. It adds an observation bound, moves reads to a common loop head, changes the short-buffer iterator to an index and factors arithmetic into helpers. Source comparison relates the paths and four native differential tests compare scripted reads and checksums with the release, but formal equivalence to the release is not proved. The tests are separate observations, not a proof of equivalence.
+
+The model excludes blocking or panicking reads, infinite positive transcripts, external I/O effects, destructor effects and allocation failures. It does not establish behavior for every Rust `Read` implementation. The formal scope is the reader adaptation and its reader-sized checksum helpers, not the other rolling APIs or unrestricted buffer lengths.
+'''
+environment = '''
+The original recorded run used the default-feature reader adaptation on `aarch64-apple-darwin`, Creusot 0.14.0 and Rust nightly-2026-08-03. It closed 51 root goals in 24 checked files; the retained audit checks proof sessions. The [results](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/creusot/results.md), [specification](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/creusot/specification.md), [assumptions](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/creusot/assumptions.md), [source correspondence](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/creusot/correspondence.md) and [tool lock](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/creusot/toolchain.lock.json) describe the evidence and boundary. The [publication importer](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/publication/creusot/crate/scripts/import-proof-run.py) reaudited the retained proof sessions and input identities. The [patched recorder](https://github.com/MasWag/crate-proofs/blob/d867b88a2487466f8c5f963daa47d73c022b69a7/adler32/1.2.0/publication/creusot-recorder.patch) imports the archived solver results and maps the adapted reader to the release API with the model premise; it does not replay the solvers or change the compiler, model or contracts.
+'''
+
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+archived_adler32_reader = true

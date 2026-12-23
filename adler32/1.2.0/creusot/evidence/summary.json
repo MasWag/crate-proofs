@@ -1,0 +1,439 @@
+{
+  "closed_root_count": 51,
+  "compile_exit": 0,
+  "fingerprint_sha256": "267789ffc73042c59eeb2b91f9d98a9751b354383c7f148233e2815f4d207aa7",
+  "inputs_unchanged": true,
+  "native_release_compile_exit": 0,
+  "native_test_count": 4,
+  "native_test_exit": 0,
+  "native_tests_log_sha256": "fd55d172052293f422cb63f3759fda7b2dc5f126046b017da8f6f5232ad3ca81",
+  "proof_file_count": 24,
+  "proof_tool": "cargo-creusot 0.14.0",
+  "prove_exit": 0,
+  "prover_cache": false,
+  "result_sha256": "9b036e23e82e733b6f6fcc07505812d3fb9c3a7ede6a50f75db9c5e27d1793aa",
+  "root_count": 51,
+  "run": "run-1oh0yy6e",
+  "schema_version": 1,
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "targets": {
+    "adler32": {
+      "closed": true,
+      "expected_roots": [
+        "vc_adler32_R",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_index_slice_u8",
+        "vc_new",
+        "vc_pack",
+        "vc_read_R",
+        "vc_update_buffer"
+      ],
+      "primary_root": "vc_adler32_R",
+      "role": "reader consumer",
+      "roots": [
+        "vc_adler32_R",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_index_slice_u8",
+        "vc_new",
+        "vc_pack",
+        "vc_read_R",
+        "vc_update_buffer"
+      ],
+      "valid_roots": [
+        "vc_adler32_R",
+        "vc_elim_Err",
+        "vc_elim_Ok",
+        "vc_index_slice_u8",
+        "vc_new",
+        "vc_pack",
+        "vc_read_R",
+        "vc_update_buffer"
+      ]
+    },
+    "advance_bound": {
+      "closed": true,
+      "expected_roots": [
+        "vc_advance_bound"
+      ],
+      "primary_root": "vc_advance_bound",
+      "role": "arithmetic lemma",
+      "roots": [
+        "vc_advance_bound"
+      ],
+      "valid_roots": [
+        "vc_advance_bound"
+      ]
+    },
+    "arithmetic/mod_add": {
+      "closed": true,
+      "expected_roots": [
+        "vc_mod_add"
+      ],
+      "primary_root": "vc_mod_add",
+      "role": "arithmetic lemma",
+      "roots": [
+        "vc_mod_add"
+      ],
+      "valid_roots": [
+        "vc_mod_add"
+      ]
+    },
+    "arithmetic/pack": {
+      "closed": true,
+      "expected_roots": [
+        "vc_pack"
+      ],
+      "primary_root": "vc_pack",
+      "role": "checksum packing",
+      "roots": [
+        "vc_pack"
+      ],
+      "valid_roots": [
+        "vc_pack"
+      ]
+    },
+    "complete": {
+      "closed": true,
+      "expected_roots": [
+        "vc_complete"
+      ],
+      "primary_root": "vc_complete",
+      "role": "transcript model",
+      "roots": [
+        "vc_complete"
+      ],
+      "valid_roots": [
+        "vc_complete"
+      ]
+    },
+    "cover_part": {
+      "closed": true,
+      "expected_roots": [
+        "vc_cover_part"
+      ],
+      "primary_root": "vc_cover_part",
+      "role": "slice composition lemma",
+      "roots": [
+        "vc_cover_part"
+      ],
+      "valid_roots": [
+        "vc_cover_part"
+      ]
+    },
+    "do1": {
+      "closed": true,
+      "expected_roots": [
+        "vc_do1",
+        "vc_from_u32"
+      ],
+      "primary_root": "vc_do1",
+      "role": "optimized checksum helper",
+      "roots": [
+        "vc_do1",
+        "vc_from_u32"
+      ],
+      "valid_roots": [
+        "vc_do1",
+        "vc_from_u32"
+      ]
+    },
+    "do16": {
+      "closed": true,
+      "expected_roots": [
+        "vc_do16",
+        "vc_do8",
+        "vc_index_slice_u8"
+      ],
+      "primary_root": "vc_do16",
+      "role": "optimized checksum helper",
+      "roots": [
+        "vc_do16",
+        "vc_do8",
+        "vc_index_slice_u8"
+      ],
+      "valid_roots": [
+        "vc_do16",
+        "vc_do8",
+        "vc_index_slice_u8"
+      ]
+    },
+    "do2": {
+      "closed": true,
+      "expected_roots": [
+        "vc_do1",
+        "vc_do2",
+        "vc_index_slice_u8"
+      ],
+      "primary_root": "vc_do2",
+      "role": "optimized checksum helper",
+      "roots": [
+        "vc_do1",
+        "vc_do2",
+        "vc_index_slice_u8"
+      ],
+      "valid_roots": [
+        "vc_do1",
+        "vc_do2",
+        "vc_index_slice_u8"
+      ]
+    },
+    "do4": {
+      "closed": true,
+      "expected_roots": [
+        "vc_do2",
+        "vc_do4",
+        "vc_index_slice_u8"
+      ],
+      "primary_root": "vc_do4",
+      "role": "optimized checksum helper",
+      "roots": [
+        "vc_do2",
+        "vc_do4",
+        "vc_index_slice_u8"
+      ],
+      "valid_roots": [
+        "vc_do2",
+        "vc_do4",
+        "vc_index_slice_u8"
+      ]
+    },
+    "do8": {
+      "closed": true,
+      "expected_roots": [
+        "vc_do4",
+        "vc_do8",
+        "vc_index_slice_u8"
+      ],
+      "primary_root": "vc_do8",
+      "role": "optimized checksum helper",
+      "roots": [
+        "vc_do4",
+        "vc_do8",
+        "vc_index_slice_u8"
+      ],
+      "valid_roots": [
+        "vc_do4",
+        "vc_do8",
+        "vc_index_slice_u8"
+      ]
+    },
+    "impl_RollingAdler32/new": {
+      "closed": true,
+      "expected_roots": [
+        "vc_new"
+      ],
+      "primary_root": "vc_new",
+      "role": "checksum initialization",
+      "roots": [
+        "vc_new"
+      ],
+      "valid_roots": [
+        "vc_new"
+      ]
+    },
+    "impl_RollingAdler32/update": {
+      "closed": true,
+      "expected_roots": [
+        "vc_from_u32",
+        "vc_update"
+      ],
+      "primary_root": "vc_update",
+      "role": "single-byte checksum",
+      "roots": [
+        "vc_from_u32",
+        "vc_update"
+      ],
+      "valid_roots": [
+        "vc_from_u32",
+        "vc_update"
+      ]
+    },
+    "impl_RollingAdler32/update_buffer": {
+      "closed": true,
+      "expected_roots": [
+        "vc_do1",
+        "vc_do16",
+        "vc_index_slice_u8",
+        "vc_len_u8",
+        "vc_update",
+        "vc_update_buffer"
+      ],
+      "primary_root": "vc_update_buffer",
+      "role": "bounded optimized checksum",
+      "roots": [
+        "vc_do1",
+        "vc_do16",
+        "vc_index_slice_u8",
+        "vc_len_u8",
+        "vc_update",
+        "vc_update_buffer"
+      ],
+      "valid_roots": [
+        "vc_do1",
+        "vc_do16",
+        "vc_index_slice_u8",
+        "vc_len_u8",
+        "vc_update",
+        "vc_update_buffer"
+      ]
+    },
+    "outcome": {
+      "closed": true,
+      "expected_roots": [
+        "vc_outcome"
+      ],
+      "primary_root": "vc_outcome",
+      "role": "transcript model",
+      "roots": [
+        "vc_outcome"
+      ],
+      "valid_roots": [
+        "vc_outcome"
+      ]
+    },
+    "prefix": {
+      "closed": true,
+      "expected_roots": [
+        "vc_prefix"
+      ],
+      "primary_root": "vc_prefix",
+      "role": "checksum model",
+      "roots": [
+        "vc_prefix"
+      ],
+      "valid_roots": [
+        "vc_prefix"
+      ]
+    },
+    "reader/witness/checksum_one_byte": {
+      "closed": true,
+      "expected_roots": [
+        "vc_adler32_OneByte",
+        "vc_checksum_one_byte",
+        "vc_one_byte"
+      ],
+      "primary_root": "vc_checksum_one_byte",
+      "role": "reader consumer witness",
+      "roots": [
+        "vc_adler32_OneByte",
+        "vc_checksum_one_byte",
+        "vc_one_byte"
+      ],
+      "valid_roots": [
+        "vc_adler32_OneByte",
+        "vc_checksum_one_byte",
+        "vc_one_byte"
+      ]
+    },
+    "reader/witness/impl_Read_for_OneByte/read": {
+      "closed": true,
+      "expected_roots": [
+        "vc_elim_Some",
+        "vc_is_empty_u8",
+        "vc_read_OneByte",
+        "vc_take_u8"
+      ],
+      "primary_root": "vc_read_OneByte",
+      "role": "concrete reader body",
+      "roots": [
+        "vc_elim_Some",
+        "vc_is_empty_u8",
+        "vc_read_OneByte",
+        "vc_take_u8"
+      ],
+      "valid_roots": [
+        "vc_elim_Some",
+        "vc_is_empty_u8",
+        "vc_read_OneByte",
+        "vc_take_u8"
+      ]
+    },
+    "reader/witness/impl_Read_for_OneByte/read__refines": {
+      "closed": true,
+      "expected_roots": [
+        "refines"
+      ],
+      "primary_root": "refines",
+      "role": "concrete reader refinement",
+      "roots": [
+        "refines"
+      ],
+      "valid_roots": [
+        "refines"
+      ]
+    },
+    "reader/witness/one_byte": {
+      "closed": true,
+      "expected_roots": [
+        "vc_one_byte"
+      ],
+      "primary_root": "vc_one_byte",
+      "role": "concrete reader constructor",
+      "roots": [
+        "vc_one_byte"
+      ],
+      "valid_roots": [
+        "vc_one_byte"
+      ]
+    },
+    "stream/agree": {
+      "closed": true,
+      "expected_roots": [
+        "vc_agree"
+      ],
+      "primary_root": "vc_agree",
+      "role": "prefix agreement lemma",
+      "roots": [
+        "vc_agree"
+      ],
+      "valid_roots": [
+        "vc_agree"
+      ]
+    },
+    "stream/bytes": {
+      "closed": true,
+      "expected_roots": [
+        "vc_bytes"
+      ],
+      "primary_root": "vc_bytes",
+      "role": "transcript flattening",
+      "roots": [
+        "vc_bytes"
+      ],
+      "valid_roots": [
+        "vc_bytes"
+      ]
+    },
+    "stream/concat": {
+      "closed": true,
+      "expected_roots": [
+        "vc_concat"
+      ],
+      "primary_root": "vc_concat",
+      "role": "checksum partition lemma",
+      "roots": [
+        "vc_concat"
+      ],
+      "valid_roots": [
+        "vc_concat"
+      ]
+    },
+    "stream/success": {
+      "closed": true,
+      "expected_roots": [
+        "vc_success"
+      ],
+      "primary_root": "vc_success",
+      "role": "stream equivalence lemma",
+      "roots": [
+        "vc_success"
+      ],
+      "valid_roots": [
+        "vc_success"
+      ]
+    }
+  }
+}

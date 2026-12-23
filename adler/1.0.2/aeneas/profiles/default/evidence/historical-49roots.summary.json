@@ -1,0 +1,294 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "a67fb46ac96eadb232c83cadd3d4290597d585bf40f7fcf2fd20c33759e4c802",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Smoke",
+        "name": "adler.new_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Smoke",
+        "name": "adler.initial_checksum",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Codec",
+        "name": "adler.checksum_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Codec",
+        "name": "adler.from_checksum_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Codec",
+        "name": "adler.checksum_from_checksum",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Codec",
+        "name": "adler.from_checksum_checksum",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.ChunkLemmas",
+        "name": "adler.chunksExact_length",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.ChunkLemmas",
+        "name": "adler.chunksExact_remainder_lt",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.ChunkLemmas",
+        "name": "adler.chunksExact_partition",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.ChunkLemmas",
+        "name": "adler.sliceChunksExact_partition",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.ChunkLemmas",
+        "name": "adler.chunksExact_getRemainder",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.ChunkLemmas",
+        "name": "adler.chunksExact_next_cons",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.ChunkLemmas",
+        "name": "adler.chunksExact_next_nil",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.AlgoHelpers",
+        "name": "adler.u32x4_from_spec",
+        "scope": "algorithm-helper"
+      },
+      {
+        "module": "Proofs.Spec",
+        "name": "adler.run_append",
+        "scope": "scalar-reference"
+      },
+      {
+        "module": "Proofs.Spec",
+        "name": "adler.run_normalize_seed",
+        "scope": "scalar-reference"
+      },
+      {
+        "module": "Proofs.AlgoOps",
+        "name": "adler.u32x4_rem_assign_spec",
+        "scope": "algorithm-helper"
+      },
+      {
+        "module": "Proofs.AlgoOps",
+        "name": "adler.u32x4_add_assign_spec",
+        "scope": "algorithm-helper"
+      },
+      {
+        "module": "Proofs.AlgoOps",
+        "name": "adler.u32x4_mul_assign_spec",
+        "scope": "algorithm-helper"
+      },
+      {
+        "module": "Proofs.LaneMath",
+        "name": "adler.laneInv_initial_normalized",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.LaneMath",
+        "name": "adler.laneInv_step",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.LaneMath",
+        "name": "adler.laneInv_mod",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.LaneMath",
+        "name": "adler.laneInv_combine",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.LaneLoop",
+        "name": "adler.compute_loop1_spec",
+        "scope": "algorithm-loop"
+      },
+      {
+        "module": "Proofs.LaneLoop",
+        "name": "adler.compute_loop0_loop0_spec",
+        "scope": "algorithm-loop"
+      },
+      {
+        "module": "Proofs.FourChunks",
+        "name": "adler.sliceChunks4_spec",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.FourChunks",
+        "name": "adler.sliceChunks4_full",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.FourChunks",
+        "name": "adler.sliceChunks4_short",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.Loop4",
+        "name": "adler.compute_loop4_spec",
+        "scope": "algorithm-loop"
+      },
+      {
+        "module": "Proofs.SumLoops",
+        "name": "adler.compute_loop2_spec",
+        "scope": "algorithm-loop"
+      },
+      {
+        "module": "Proofs.SumLoops",
+        "name": "adler.compute_loop3_spec",
+        "scope": "algorithm-loop"
+      },
+      {
+        "module": "Proofs.RawBridge",
+        "name": "adler.normalize_rawRun",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.GroupBridge",
+        "name": "adler.laneInv_groups",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.ComputeChunks",
+        "name": "adler.remainder_chunk_multiple4",
+        "scope": "standard-model-bridge"
+      },
+      {
+        "module": "Proofs.OuterLoop",
+        "name": "adler.loop0_body_cons_numeric",
+        "scope": "algorithm-loop"
+      },
+      {
+        "module": "Proofs.OuterLoop",
+        "name": "adler.compute_loop0_spec",
+        "scope": "algorithm-loop"
+      },
+      {
+        "module": "Proofs.SplitPrelude",
+        "name": "adler.split4Prelude_spec",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.FinalCombine",
+        "name": "adler.finalCombine_laneInv",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.FinalTail",
+        "name": "adler.finalTail_spec",
+        "scope": "algorithm-bridge"
+      },
+      {
+        "module": "Proofs.Compute",
+        "name": "adler.compute_spec",
+        "scope": "algorithm-core"
+      },
+      {
+        "module": "Proofs.PublicUpdate",
+        "name": "adler.write_slice_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.PublicUpdate",
+        "name": "adler.adler32_slice_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.PublicUpdate",
+        "name": "adler.split_update_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.PublicUpdate",
+        "name": "adler.write_slice_append_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.PublicUpdate",
+        "name": "adler.write_slice_resume_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.PublicUpdate",
+        "name": "adler.resume_checksum_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Traits",
+        "name": "adler.default_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Traits",
+        "name": "adler.hasher_write_spec",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Traits",
+        "name": "adler.hasher_finish_spec",
+        "scope": "public-model"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "7c922f9575ba934b1178c72606e95db93c64138b84afd7cf0e216504d0014782"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "7c922f9575ba934b1178c72606e95db93c64138b84afd7cf0e216504d0014782"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "b1a5e8f801d2f9d142970cfdffbce98030ea048cd11d4c4ccf80059e6d097507"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "bdc2a7db66027d6c1dde31d97b6a67887caec4e02a7453c31f445a2283030dcb"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

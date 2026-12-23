@@ -37,5 +37,5 @@ bash heck/0.5.0/scripts/verify.sh
 ```
 
 Use the profile's results to determine which target, feature set, tool revisions
-and proof inputs have actually passed. No report or issue has been published for
-this verification task.
+and proof inputs have actually passed. See the [Creusot adaptation](https://proofs.rs/report/44)
+and [Aeneas report](https://proofs.rs/report/48) for their respective scopes.

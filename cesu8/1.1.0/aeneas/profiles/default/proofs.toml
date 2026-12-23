@@ -1,0 +1,56 @@
+[report]
+title = "cesu8 1.1.0: selected private conversion helpers"
+explanation = '''
+Four private byte-level helper contracts have passed a Lean build and theorem audit. For every pair of input octets, the single-surrogate decoder returns a u32 equal to 0xD000 plus the twelve payload bits from the two octets. For every UTF-16 surrogate unit from D800 through DFFF, the surrogate encoder returns its specified three bytes. Given the four trailing bytes in the canonical high- and low-surrogate ranges, the pair decoder returns the four UTF-8 bytes of the corresponding scalar. For every possible leading octet, the width helper returns the specified UTF-8 width, including zero for invalid leaders. Each contract establishes successful execution in the modeled semantics.
+
+These helper results do not establish a public conversion API guarantee.
+'''
+trusted_assumptions = '''
+The results depend on the pinned Rust-to-Lean translation, Aeneas scalar and array models and the Lean kernel. These proofs concern generated helper bodies; they do not establish all Rust memory-safety obligations or the correctness of their callers.
+'''
+limitations = '''
+The public encoders, decoders and compatibility functions are not mapped to proofs. Helper contracts alone do not establish their callers' behavior, ownership, error handling, round trips or panic freedom. Native observations are separate from formal proof.
+'''
+environment = '''
+The subject is unchanged cesu8 1.1.0 release source, with unmodified pinned Aeneas and Charon and Lean 4.35.0 on aarch64-apple-darwin. The proofs-rs runner uses local patches for preparation and discovery. Reproduce with `bash scripts/verify.sh` from the version directory; the accepted run identity and scope are recorded in `results.md` when available.
+'''
+
+[[report.findings]]
+title = "Decoder strictness depends on whole-input UTF-8 validity"
+body = '''
+## Description
+
+`from_cesu8` and `from_java_cesu8` accept ordinary UTF-8 inputs that are not canonical in the respective encoding. Whether those same bytes are accepted can change when a valid CESU-8 sequence is appended.
+
+## Steps to Reproduce
+
+Using `cesu8 = "1.1.0"`, run:
+
+```rust
+fn main() {
+    assert!(cesu8::from_java_cesu8(b"\0").is_err());
+}
+```
+
+## Expected Behavior
+
+The assertion would pass under strict Java modified UTF-8 decoding: U+0000 is encoded as `C0 80`, not `00`. The crate-level security note says the library generally intends to reject malformed or unexpected input and discusses mixed UTF-8/CESU-8 as a separate permissive use case.
+
+## Actual Behavior
+
+The assertion fails because `from_java_cesu8(b"\0")` returns a borrowed NUL. Yet `from_java_cesu8(&[0, 0xc0, 0x80])` returns an error, while `[0xc0, 0x80]` decodes successfully. Similarly, both decoders accept four-byte UTF-8 for U+10000 alone, but reject it when followed by its six-byte CESU-8 encoding.
+
+## Environment
+
+cesu8 1.1.0, Rust 1.94.1, macOS 26.6.2 on aarch64, default features.
+
+## Additional Context
+
+The individual decoder documentation describes errors in terms of whether the data can be represented as valid UTF-8, so it is unclear whether acceptance of ordinary UTF-8 is intentional despite the crate-level strictness note. Should the decoders reject noncanonical forms consistently, or should the documentation describe the current whole-input behavior?
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+proofs = []

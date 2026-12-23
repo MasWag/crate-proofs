@@ -1,0 +1,7 @@
+{
+  "entries": ["crate::passthrough"],
+  "llbc": "nonnull_boundary.llbc",
+  "cargo_args": ["--lib", "--locked", "--offline"],
+  "charon_include": ["core::ptr::non_null::NonNull"],
+  "models": {"NonnullBoundary.lean": ["passthrough"]}
+}

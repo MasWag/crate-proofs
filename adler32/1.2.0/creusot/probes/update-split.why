@@ -1,0 +1,735 @@
+theory Coma
+  
+  (* use why3.BuiltIn.BuiltIn *)
+  
+  (* use why3.Bool.Bool *)
+  
+  (* use why3.Unit.Unit *)
+  
+  (* use creusot.slice.Slice64 *)
+  
+  (* use creusot.int.UInt32 *)
+  
+  (* use creusot.prelude.MutBorrow *)
+  
+  (* use creusot.int.UInt8 *)
+  
+  (* use creusot.prelude.Any *)
+  
+  type t_RollingAdler32 =
+    | T_RollingAdler32'mk (a:t) (b:t)
+  
+  (* meta model_record function b *)
+  
+  (* meta model_record function a *)
+  
+  type t_Context =
+    | T_Context'mk (bytes:seq t1) (start_a:int) (start_b:int) (pos:int)
+  
+  (* meta model_record function pos *)
+  
+  (* meta model_record function start_b *)
+  
+  (* meta model_record function start_a *)
+  
+  (* meta model_record function bytes *)
+  
+  goal vc_len_u8 : true
+  
+  type tup2_Int_Int =
+    | Tup2_Int_Int'mk (f0:int) (f1:int)
+  
+  (* meta model_record function f1 *)
+  
+  (* meta model_record function f0 *)
+  
+  function step (a'0:int) (b'0:int) (byte:t1) : tup2_Int_Int =
+    let next_a = mod (a'0 + t'int byte) 65521 in
+    Tup2_Int_Int'mk next_a (mod (b'0 + next_a) 65521)
+  
+  goal vc_update : true
+  
+  predicate resolve_refmut_RollingAdler32 (_1:t2 t_RollingAdler32) =
+    _1.final = _1.current
+  
+  (* meta rewrite_def predicate resolve_refmut_RollingAdler32 *)
+  
+  function bound_a (i:int) : int = 65520 + (255 * i)
+  
+  function twice_bound_b (i:int) : int =
+    (131040 * (i + 1)) + ((255 * i) * (i + 1))
+  
+  function prefix int int (seq t1) int : tup2_Int_Int
+  
+  axiom prefix_def :
+    forall a'0:int, b'0:int, bytes'0:seq t1, i:int
+     [prefix a'0 b'0 bytes'0 i].
+     prefix a'0 b'0 bytes'0 i =
+     (if i <= 0 then Tup2_Int_Int'mk a'0 b'0
+      else match prefix a'0 b'0 bytes'0 (i - 1) with
+      | Tup2_Int_Int'mk previous_a previous_b ->
+          step previous_a previous_b (get bytes'0 (i - 1))
+      end)
+  
+  predicate state (a'0:t) (b'0:t) (context:t_Context) =
+    t'int1 a'0 <= bound_a (context.pos) /\
+    (2 * t'int1 b'0) <= twice_bound_b (context.pos) /\
+    Tup2_Int_Int'mk (mod (t'int1 a'0) 65521) (mod (t'int1 b'0) 65521) =
+    prefix (context.start_a) (context.start_b) (context.bytes) (context.pos)
+  
+  function at' (context:t_Context) (offset:int) : t_Context =
+    T_Context'mk (context.bytes) (context.start_a) (context.start_b)
+    (context.pos + offset)
+  
+  type t_Range_usize =
+    | T_Range_usize'mk (start:t3) (end':t3)
+  
+  (* meta model_record function end' *)
+  
+  (* meta model_record function start *)
+  
+  predicate in_bounds_Range_usize (self:t_Range_usize) (seq:seq t1) =
+    t'int2 (self.start) <= t'int2 (self.end') /\
+    t'int2 (self.end') <= length seq
+  
+  predicate has_value_Range_usize (self:t_Range_usize) (seq:seq t1) (out:
+    slice t1) = seq[t'int2 (self.start)..t'int2 (self.end')] = view out
+  
+  goal vc_index_slice_u8 : true
+  
+  predicate covers (context:t_Context) (buf:seq t1) (n:int) =
+    0 <= context.pos /\
+    (context.pos + n) <= length (context.bytes) /\
+    (context.pos + n) <= 5552 /\
+    n <= length buf /\
+    buf[0..n] = (context.bytes)[context.pos..(context.pos + n)]
+  
+  function cover_part (context:t_Context) (buf:seq t1) (n:int) (lo:int) (hi:
+    int) : unit =
+    let actual = buf[lo..hi] in
+    let expected = (context.bytes)[(context.pos + lo)..(context.pos + hi)] in
+    ()
+  
+  axiom cover_part_spec :
+    forall context:t_Context, buf:seq t1, n:int, lo:int, hi:int.
+     covers context buf n ->
+     0 <= lo /\ lo <= hi /\ hi <= n ->
+     covers (at' context lo) buf[lo..hi] (hi - lo)
+  
+  goal vc_do1 : true
+  
+  predicate resolve_refmut_u32 (_1:t2 t) = _1.final = _1.current
+  
+  (* meta rewrite_def predicate resolve_refmut_u32 *)
+  
+  constant const_BASE : t = (65521:t)
+  
+  constant const_NMAX : t3 = (5552:t3)
+  
+  goal vc_do16 : true
+  
+  (* meta compute_max_steps 1000000 *)
+  
+  (* meta select_lsinst "all" *)
+  
+  goal vc_update_buffer :
+    forall self:t2 t_RollingAdler32, buffer:slice t1.
+     (t'int1 ((self.current).a) < 65521 /\ t'int1 ((self.current).b) < 65521) /\
+     length (view buffer) <= 5552 ->
+     (forall self1:t2 t_RollingAdler32, initial:t_Context, len:t3, _21:bool,
+       _31:bool, pos'1:t3, _96:bool, _97:t3, _147:bool, _160:bool, _161:t3,
+       _203:bool, _204:t3, _old'1:t_RollingAdler32, _old'2:t_RollingAdler32,
+       _old'3:t_RollingAdler32.
+       (forall self2:t2 t_RollingAdler32, initial1:t_Context, len1:t3, _211:
+         bool, _311:bool, pos'11:t3, _961:bool, _971:t3, _1471:bool, _1601:
+         bool, _1611:t3, _old'11:t_RollingAdler32, _old'21:t_RollingAdler32.
+         (forall self3:t2 t_RollingAdler32, initial2:t_Context, len2:t3,
+           _212:bool, _312:bool, pos'12:t3, _962:bool, _972:t3, _old'12:
+           t_RollingAdler32.
+           (forall self4:t2 t_RollingAdler32, initial3:t_Context, len3:t3,
+             _213:bool, _313:bool, pos'0:t3, _46:bool, chunk:slice t1, _50:
+             slice t1, _52:t_Range_usize, _54:t3, _68:t2 t, _69:t2 t, _70:t2
+             t, _71:t2 t, _73:t_Context, _79:bool, _old:t_RollingAdler32.
+             (forall self5:t2 t_RollingAdler32, initial4:t_Context, len4:t3,
+               _214:bool, _314:bool, pos'01:t3, _461:bool, _old1:
+               t_RollingAdler32.
+               (forall result:t3.
+                 length (view buffer) = t'int2 result ->
+                 (not result = (1:t3) ->
+                  (not lt result (16:t3) ->
+                   ((t'int2 (0:t3) = 0 \/
+                     t'int2 (0:t3) = t'int2 result /\ t'int2 result = 5552) &&
+                    (t'int1 ((self.current).a) < 65521 /\
+                     t'int1 ((self.current).b) < 65521) &&
+                    state ((self.current).a) ((self.current).b)
+                    (at'
+                     (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+                      (t'int1 ((self.current).b)) 0)
+                     (t'int2 (0:t3)))) /\
+                   (forall self6:t2 t_RollingAdler32, pos'13:t3.
+                     forall self7:t2 t_RollingAdler32, pos'14:t3, _963:bool,
+                      _973:t3, end''0:t3, _112:bool, _old'0:t_RollingAdler32.
+                      (self.final = self6.final ->
+                       t'int2 pos'13 = 0 \/
+                       t'int2 pos'13 = t'int2 result /\ t'int2 result = 5552 ->
+                       t'int1 ((self6.current).a) < 65521 /\
+                       t'int1 ((self6.current).b) < 65521 ->
+                       state ((self6.current).a) ((self6.current).b)
+                       (at'
+                        (T_Context'mk (view buffer)
+                         (t'int1 ((self.current).a))
+                         (t'int1 ((self.current).b)) 0)
+                        (t'int2 pos'13)) ->
+                       in_bounds (t'int2 pos'13 + t'int2 const_NMAX) /\
+                       (forall result1:t3.
+                         t'int2 result1 = (t'int2 pos'13 + t'int2 const_NMAX) ->
+                         le result1 result ->
+                         in_bounds (t'int2 pos'13 + t'int2 const_NMAX) /\
+                         (forall result2:t3.
+                           t'int2 result2 =
+                           (t'int2 pos'13 + t'int2 const_NMAX) ->
+                           ((t'int2 pos'13 <= t'int2 result2 /\
+                             mod (t'int2 pos'13) 16 = 0) &&
+                            state ((self6.current).a) ((self6.current).b)
+                            (at'
+                             (T_Context'mk (view buffer)
+                              (t'int1 ((self.current).a))
+                              (t'int1 ((self.current).b)) 0)
+                             (t'int2 pos'13))) /\
+                           (forall self8:t2 t_RollingAdler32, pos'15:t3.
+                             self6.final = self8.final ->
+                             t'int2 pos'15 <= t'int2 result2 /\
+                             mod (t'int2 pos'15) 16 = 0 ->
+                             state ((self8.current).a) ((self8.current).b)
+                             (at'
+                              (T_Context'mk (view buffer)
+                               (t'int1 ((self.current).a))
+                               (t'int1 ((self.current).b)) 0)
+                              (t'int2 pos'15)) ->
+                             lt pos'15 result2 ->
+                             in_bounds (t'int2 pos'15 + t'int2 (16:t3)) /\
+                             (forall result3:t3.
+                               t'int2 result3 =
+                               (t'int2 pos'15 + t'int2 (16:t3)) ->
+                               in_bounds_Range_usize
+                               (T_Range_usize'mk pos'15 result3)
+                               (view buffer) /\
+                               (forall result4:slice t1.
+                                 has_value_Range_usize
+                                 (T_Range_usize'mk pos'15 result3)
+                                 (view buffer) result4 ->
+                                 view result4 =
+                                 (view buffer)[t'int2 pos'15..(t'int2 pos'15
+                                                               + 16)] &&
+                                 cover_part
+                                 (T_Context'mk (view buffer)
+                                  (t'int1 ((self.current).a))
+                                  (t'int1 ((self.current).b)) 0)
+                                 (view buffer) (t'int2 result)
+                                 (t'int2 pos'15) (t'int2 pos'15 + 16) = () &&
+                                 (forall fin:t, id:int.
+                                   forall fin1:t, id1:int.
+                                    forall fin2:t.
+                                     forall fin3:t.
+                                      (covers
+                                       (at'
+                                        (T_Context'mk (view buffer)
+                                         (t'int1 ((self.current).a))
+                                         (t'int1 ((self.current).b)) 0)
+                                        (t'int2 pos'15))
+                                       (view result4) 16 /\
+                                       state ((self8.current).a)
+                                       ((self8.current).b)
+                                       (at'
+                                        (T_Context'mk (view buffer)
+                                         (t'int1 ((self.current).a))
+                                         (t'int1 ((self.current).b)) 0)
+                                        (t'int2 pos'15))) /\
+                                      (state fin2 fin3
+                                       (at'
+                                        (at'
+                                         (T_Context'mk (view buffer)
+                                          (t'int1 ((self.current).a))
+                                          (t'int1 ((self.current).b)) 0)
+                                         (t'int2 pos'15))
+                                        16) ->
+                                       resolve_refmut_u32
+                                       (t'mk fin3 fin1 id1) ->
+                                       resolve_refmut_u32 (t'mk fin2 fin id) ->
+                                       in_bounds
+                                       (t'int2 pos'15 + t'int2 (16:t3)) /\
+                                       (forall result5:t3.
+                                         t'int2 result5 =
+                                         (t'int2 pos'15 + t'int2 (16:t3)) ->
+                                         self6.final = self8.final &&
+                                         (t'int2 result5 <= t'int2 result2 /\
+                                          mod (t'int2 result5) 16 = 0) &&
+                                         state fin fin1
+                                         (at'
+                                          (T_Context'mk (view buffer)
+                                           (t'int1 ((self.current).a))
+                                           (t'int1 ((self.current).b)) 0)
+                                          (t'int2 result5))))))))))) /\
+                      (self.final = self6.final /\
+                       (t'int2 pos'13 = 0 \/
+                        t'int2 pos'13 = t'int2 result /\ t'int2 result = 5552) /\
+                       (t'int1 ((self6.current).a) < 65521 /\
+                        t'int1 ((self6.current).b) < 65521) /\
+                       state ((self6.current).a) ((self6.current).b)
+                       (at'
+                        (T_Context'mk (view buffer)
+                         (t'int1 ((self.current).a))
+                         (t'int1 ((self.current).b)) 0)
+                        (t'int2 pos'13)) /\
+                       t'int2 _973 = (t'int2 pos'13 + t'int2 const_NMAX) /\
+                       le _973 result /\
+                       t'int2 end''0 = (t'int2 pos'13 + t'int2 const_NMAX) /\
+                       self6.final = self7.final /\
+                       (t'int2 pos'14 <= t'int2 end''0 /\
+                        mod (t'int2 pos'14) 16 = 0) /\
+                       state ((self7.current).a) ((self7.current).b)
+                       (at'
+                        (T_Context'mk (view buffer)
+                         (t'int1 ((self.current).a))
+                         (t'int1 ((self.current).b)) 0)
+                        (t'int2 pos'14)) /\
+                       not lt pos'14 end''0 /\
+                       (if le _973 result then _963 = True else _963 = False) /\
+                       (if lt pos'14 end''0 then _112 = True
+                        else _112 = False) /\
+                       _old'0 = self6.final ->
+                       not const_BASE = (0:t) &&
+                       not t'int1 const_BASE = 0 /\
+                       (forall result1:t.
+                         t'int1 result1 =
+                         mod (t'int1 ((self7.current).a)) (t'int1 const_BASE) ->
+                         not const_BASE = (0:t) &&
+                         not t'int1 const_BASE = 0 /\
+                         (forall result2:t.
+                           t'int1 result2 =
+                           mod (t'int1 ((self7.current).b))
+                           (t'int1 const_BASE) ->
+                           self.final = self7.final &&
+                           (t'int2 pos'14 = 0 \/
+                            t'int2 pos'14 = t'int2 result /\
+                            t'int2 result = 5552) &&
+                           (t'int1 result1 < 65521 /\ t'int1 result2 < 65521) &&
+                           state result1 result2
+                           (at'
+                            (T_Context'mk (view buffer)
+                             (t'int1 ((self.current).a))
+                             (t'int1 ((self.current).b)) 0)
+                            (t'int2 pos'14))))))) /\
+                  (lt result (16:t3) ->
+                   (t'int2 (0:t3) <= t'int2 result &&
+                    state ((self.current).a) ((self.current).b)
+                    (at'
+                     (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+                      (t'int1 ((self.current).b)) 0)
+                     (t'int2 (0:t3)))) /\
+                   (forall self6:t2 t_RollingAdler32, pos'02:t3.
+                     self.final = self6.final ->
+                     t'int2 pos'02 <= t'int2 result ->
+                     state ((self6.current).a) ((self6.current).b)
+                     (at'
+                      (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+                       (t'int1 ((self.current).b)) 0)
+                      (t'int2 pos'02)) ->
+                     lt pos'02 result ->
+                     in_bounds (t'int2 pos'02 + t'int2 (1:t3)) /\
+                     (forall result1:t3.
+                       t'int2 result1 = (t'int2 pos'02 + t'int2 (1:t3)) ->
+                       in_bounds_Range_usize
+                       (T_Range_usize'mk pos'02 result1) (view buffer) /\
+                       (forall result2:slice t1.
+                         has_value_Range_usize
+                         (T_Range_usize'mk pos'02 result1) (view buffer)
+                         result2 ->
+                         view result2 =
+                         (view buffer)[t'int2 pos'02..(t'int2 pos'02 + 1)] &&
+                         cover_part
+                         (T_Context'mk (view buffer)
+                          (t'int1 ((self.current).a))
+                          (t'int1 ((self.current).b)) 0)
+                         (view buffer) (t'int2 result) (t'int2 pos'02)
+                         (t'int2 pos'02 + 1) = () &&
+                         (forall fin:t, id:int.
+                           forall fin1:t, id1:int.
+                            forall fin2:t.
+                             forall fin3:t.
+                              (covers
+                               (at'
+                                (T_Context'mk (view buffer)
+                                 (t'int1 ((self.current).a))
+                                 (t'int1 ((self.current).b)) 0)
+                                (t'int2 pos'02))
+                               (view result2) 1 /\
+                               state ((self6.current).a) ((self6.current).b)
+                               (at'
+                                (T_Context'mk (view buffer)
+                                 (t'int1 ((self.current).a))
+                                 (t'int1 ((self.current).b)) 0)
+                                (t'int2 pos'02))) /\
+                              (state fin2 fin3
+                               (at'
+                                (at'
+                                 (T_Context'mk (view buffer)
+                                  (t'int1 ((self.current).a))
+                                  (t'int1 ((self.current).b)) 0)
+                                 (t'int2 pos'02))
+                                1) ->
+                               resolve_refmut_u32 (t'mk fin3 fin1 id1) ->
+                               resolve_refmut_u32 (t'mk fin2 fin id) ->
+                               in_bounds (t'int2 pos'02 + t'int2 (1:t3)) /\
+                               (forall result3:t3.
+                                 t'int2 result3 =
+                                 (t'int2 pos'02 + t'int2 (1:t3)) ->
+                                 self.final = self6.final &&
+                                 t'int2 result3 <= t'int2 result &&
+                                 state fin fin1
+                                 (at'
+                                  (T_Context'mk (view buffer)
+                                   (t'int1 ((self.current).a))
+                                   (t'int1 ((self.current).b)) 0)
+                                  (t'int2 result3)))))))))) /\
+                 (result = (1:t3) ->
+                  lt (0:t3) (length1 buffer) &&
+                  t'int2 (0:t3) < length (buffer.elts) &&
+                  (forall fin:t_RollingAdler32.
+                    (t'int1 ((self.current).a) < 65521 /\
+                     t'int1 ((self.current).b) < 65521) /\
+                    ((t'int1 (fin.a) < 65521 /\ t'int1 (fin.b) < 65521) /\
+                     Tup2_Int_Int'mk (t'int1 (fin.a)) (t'int1 (fin.b)) =
+                     step (t'int1 ((self.current).a))
+                     (t'int1 ((self.current).b))
+                     (get (buffer.elts) (t'int2 (0:t3))) ->
+                     resolve_refmut_RollingAdler32
+                     (t'mk fin (self.final) (self.id)) ->
+                     (t'int1 ((self.final).a) < 65521 /\
+                      t'int1 ((self.final).b) < 65521) /\
+                     Tup2_Int_Int'mk (t'int1 ((self.final).a))
+                     (t'int1 ((self.final).b)) =
+                     prefix (t'int1 ((self.current).a))
+                     (t'int1 ((self.current).b)) (view buffer)
+                     (length (view buffer)))))) /\
+               (length (view buffer) = t'int2 len4 /\
+                not len4 = (1:t3) /\
+                lt len4 (16:t3) /\
+                self.final = self5.final /\
+                t'int2 pos'01 <= t'int2 len4 /\
+                state ((self5.current).a) ((self5.current).b)
+                (at'
+                 (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+                  (t'int1 ((self.current).b)) 0)
+                 (t'int2 pos'01)) /\
+                not lt pos'01 len4 /\
+                initial4 =
+                T_Context'mk (view buffer) (t'int1 ((self.current).a))
+                (t'int1 ((self.current).b)) 0 /\
+                (if len4 = (1:t3) then _214 = True else _214 = False) /\
+                (if lt len4 (16:t3) then _314 = True else _314 = False) /\
+                (if lt pos'01 len4 then _461 = True else _461 = False) /\
+                _old1 = self.final ->
+                ge ((self5.current).a) const_BASE ->
+                in_bounds1 (t'int1 ((self5.current).a) - t'int1 const_BASE))) /\
+             ((exists self5:t2 t_RollingAdler32, len4:t3, _214:bool, _314:
+                bool, pos'01:t3, _461:bool, chunk1:slice t1, _501:slice t1,
+                _521:t_Range_usize, _541:t3, _681:t2 t, _691:t2 t, _701:t2 t,
+                _711:t2 t, _731:t_Context.
+                (length (view buffer) = t'int2 len4 /\
+                 not len4 = (1:t3) /\
+                 lt len4 (16:t3) /\
+                 self.final = self5.final /\
+                 t'int2 pos'01 <= t'int2 len4 /\
+                 state ((self5.current).a) ((self5.current).b)
+                 (at'
+                  (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+                   (t'int1 ((self.current).b)) 0)
+                  (t'int2 pos'01)) /\
+                 not lt pos'01 len4 /\
+                 (if len4 = (1:t3) then _214 = True else _214 = False) /\
+                 (if lt len4 (16:t3) then _314 = True else _314 = False) /\
+                 (if lt pos'01 len4 then _461 = True else _461 = False)) /\
+                (not ge ((self5.current).a) const_BASE /\
+                 self4 = self5 /\
+                 initial3 =
+                 T_Context'mk (view buffer) (t'int1 ((self.current).a))
+                 (t'int1 ((self.current).b)) 0 /\
+                 len3 = len4 /\
+                 _213 = _214 /\
+                 _313 = _314 /\
+                 pos'0 = pos'01 /\
+                 _46 = _461 /\
+                 chunk = chunk1 /\
+                 _50 = _501 /\
+                 _52 = _521 /\
+                 _54 = _541 /\
+                 true /\
+                 _68 = _681 /\
+                 _69 = _691 /\
+                 _70 = _701 /\
+                 _71 = _711 /\
+                 _73 = _731 /\
+                 (if ge ((self5.current).a) const_BASE then _79 = True
+                  else _79 = False) /\
+                 _old = self.final \/
+                 ge ((self5.current).a) const_BASE /\
+                 (exists result:t.
+                   t'int1 result =
+                   (t'int1 ((self5.current).a) - t'int1 const_BASE) /\
+                   self4 =
+                   t'mk (T_RollingAdler32'mk result ((self5.current).b))
+                   (self5.final) (self5.id) /\
+                   initial3 =
+                   T_Context'mk (view buffer) (t'int1 ((self.current).a))
+                   (t'int1 ((self.current).b)) 0 /\
+                   len3 = len4 /\
+                   _213 = _214 /\
+                   _313 = _314 /\
+                   pos'0 = pos'01 /\
+                   _46 = _461 /\
+                   chunk = chunk1 /\
+                   _50 = _501 /\
+                   _52 = _521 /\
+                   _54 = _541 /\
+                   true /\
+                   _68 = _681 /\
+                   _69 = _691 /\
+                   _70 = _701 /\
+                   _71 = _711 /\
+                   _73 = _731 /\
+                   (if ge ((self5.current).a) const_BASE then _79 = True
+                    else _79 = False) /\
+                   _old = self.final))) ->
+              not const_BASE = (0:t) &&
+              not t'int1 const_BASE = 0 /\
+              (forall result:t.
+                t'int1 result =
+                mod (t'int1 ((self4.current).b)) (t'int1 const_BASE) ->
+                resolve_refmut_RollingAdler32
+                (t'mk (T_RollingAdler32'mk ((self4.current).a) result)
+                 (self4.final) (self4.id)) ->
+                (t'int1 ((self.final).a) < 65521 /\
+                 t'int1 ((self.final).b) < 65521) /\
+                Tup2_Int_Int'mk (t'int1 ((self.final).a))
+                (t'int1 ((self.final).b)) =
+                prefix (t'int1 ((self.current).a))
+                (t'int1 ((self.current).b)) (view buffer)
+                (length (view buffer))))) /\
+           (length (view buffer) = t'int2 len2 /\
+            not len2 = (1:t3) /\
+            not lt len2 (16:t3) /\
+            self.final = self3.final /\
+            (t'int2 pos'12 = 0 \/
+             t'int2 pos'12 = t'int2 len2 /\ t'int2 len2 = 5552) /\
+            (t'int1 ((self3.current).a) < 65521 /\
+             t'int1 ((self3.current).b) < 65521) /\
+            state ((self3.current).a) ((self3.current).b)
+            (at'
+             (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+              (t'int1 ((self.current).b)) 0)
+             (t'int2 pos'12)) /\
+            t'int2 _972 = (t'int2 pos'12 + t'int2 const_NMAX) /\
+            not le _972 len2 /\
+            initial2 =
+            T_Context'mk (view buffer) (t'int1 ((self.current).a))
+            (t'int1 ((self.current).b)) 0 /\
+            (if len2 = (1:t3) then _212 = True else _212 = False) /\
+            (if lt len2 (16:t3) then _312 = True else _312 = False) /\
+            (if le _972 len2 then _962 = True else _962 = False) /\
+            _old'12 = self.final ->
+            (not lt pos'12 len2 ->
+             resolve_refmut_RollingAdler32 self3 ->
+             (t'int1 ((self.final).a) < 65521 /\
+              t'int1 ((self.final).b) < 65521) /\
+             Tup2_Int_Int'mk (t'int1 ((self.final).a))
+             (t'int1 ((self.final).b)) =
+             prefix (t'int1 ((self.current).a)) (t'int1 ((self.current).b))
+             (view buffer) (length (view buffer))) /\
+            (lt pos'12 len2 ->
+             (t'int2 pos'12 <= t'int2 len2 &&
+              state ((self3.current).a) ((self3.current).b)
+              (at' initial2 (t'int2 pos'12))) /\
+             (forall self4:t2 t_RollingAdler32, pos'13:t3.
+               self3.final = self4.final ->
+               t'int2 pos'13 <= t'int2 len2 ->
+               state ((self4.current).a) ((self4.current).b)
+               (at' initial2 (t'int2 pos'13)) ->
+               in_bounds (t'int2 len2 - t'int2 pos'13) /\
+               (forall result:t3.
+                 t'int2 result = (t'int2 len2 - t'int2 pos'13) ->
+                 ge1 result (16:t3) ->
+                 in_bounds (t'int2 pos'13 + t'int2 (16:t3)) /\
+                 (forall result1:t3.
+                   t'int2 result1 = (t'int2 pos'13 + t'int2 (16:t3)) ->
+                   in_bounds_Range_usize (T_Range_usize'mk pos'13 result1)
+                   (view buffer) /\
+                   (forall result2:slice t1.
+                     has_value_Range_usize (T_Range_usize'mk pos'13 result1)
+                     (view buffer) result2 ->
+                     view result2 =
+                     (view buffer)[t'int2 pos'13..(t'int2 pos'13 + 16)] &&
+                     cover_part initial2 (view buffer) (t'int2 len2)
+                     (t'int2 pos'13) (t'int2 pos'13 + 16) = () &&
+                     (forall fin:t, id1:int.
+                       forall fin1:t, id2:int.
+                        forall fin2:t.
+                         forall fin3:t.
+                          (covers (at' initial2 (t'int2 pos'13))
+                           (view result2) 16 /\
+                           state ((self4.current).a) ((self4.current).b)
+                           (at' initial2 (t'int2 pos'13))) /\
+                          (state fin2 fin3
+                           (at' (at' initial2 (t'int2 pos'13)) 16) ->
+                           resolve_refmut_u32 (t'mk fin3 fin1 id2) ->
+                           resolve_refmut_u32 (t'mk fin2 fin id1) ->
+                           in_bounds (t'int2 pos'13 + t'int2 (16:t3)) /\
+                           (forall result3:t3.
+                             t'int2 result3 =
+                             (t'int2 pos'13 + t'int2 (16:t3)) ->
+                             self3.final = self4.final &&
+                             t'int2 result3 <= t'int2 len2 &&
+                             state fin fin1 (at' initial2 (t'int2 result3)))))))))))) /\
+         ((exists self3:t2 t_RollingAdler32, pos'12:t3.
+            (length (view buffer) = t'int2 len1 /\
+             not len1 = (1:t3) /\
+             not lt len1 (16:t3) /\
+             self.final = self3.final /\
+             (t'int2 pos'12 = 0 \/
+              t'int2 pos'12 = t'int2 len1 /\ t'int2 len1 = 5552) /\
+             (t'int1 ((self3.current).a) < 65521 /\
+              t'int1 ((self3.current).b) < 65521) /\
+             state ((self3.current).a) ((self3.current).b)
+             (at'
+              (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+               (t'int1 ((self.current).b)) 0)
+              (t'int2 pos'12)) /\
+             t'int2 _971 = (t'int2 pos'12 + t'int2 const_NMAX) /\
+             not le _971 len1 /\
+             (if len1 = (1:t3) then _211 = True else _211 = False) /\
+             (if lt len1 (16:t3) then _311 = True else _311 = False) /\
+             (if le _971 len1 then _961 = True else _961 = False)) /\
+            lt pos'12 len1 /\
+            self3.final = self2.final /\
+            t'int2 pos'11 <= t'int2 len1 /\
+            state ((self2.current).a) ((self2.current).b)
+            (at'
+             (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+              (t'int1 ((self.current).b)) 0)
+             (t'int2 pos'11)) /\
+            t'int2 _1611 = (t'int2 len1 - t'int2 pos'11) /\
+            not ge1 _1611 (16:t3) /\
+            initial1 =
+            T_Context'mk (view buffer) (t'int1 ((self.current).a))
+            (t'int1 ((self.current).b)) 0 /\
+            (if lt pos'12 len1 then _1471 = True else _1471 = False) /\
+            (if ge1 _1611 (16:t3) then _1601 = True else _1601 = False) /\
+            _old'11 = self.final /\ _old'21 = self3.final) ->
+          (t'int2 pos'11 <= t'int2 len1 &&
+           state ((self2.current).a) ((self2.current).b)
+           (at' initial1 (t'int2 pos'11))) /\
+          (forall self3:t2 t_RollingAdler32, pos'12:t3.
+            self2.final = self3.final ->
+            t'int2 pos'12 <= t'int2 len1 ->
+            state ((self3.current).a) ((self3.current).b)
+            (at' initial1 (t'int2 pos'12)) ->
+            in_bounds (t'int2 len1 - t'int2 pos'12) /\
+            (forall result:t3.
+              t'int2 result = (t'int2 len1 - t'int2 pos'12) ->
+              gt result (0:t3) ->
+              in_bounds (t'int2 pos'12 + t'int2 (1:t3)) /\
+              (forall result1:t3.
+                t'int2 result1 = (t'int2 pos'12 + t'int2 (1:t3)) ->
+                in_bounds_Range_usize (T_Range_usize'mk pos'12 result1)
+                (view buffer) /\
+                (forall result2:slice t1.
+                  has_value_Range_usize (T_Range_usize'mk pos'12 result1)
+                  (view buffer) result2 ->
+                  view result2 =
+                  (view buffer)[t'int2 pos'12..(t'int2 pos'12 + 1)] &&
+                  cover_part initial1 (view buffer) (t'int2 len1)
+                  (t'int2 pos'12) (t'int2 pos'12 + 1) = () &&
+                  (forall fin:t, id1:int.
+                    forall fin1:t, id2:int.
+                     forall fin2:t.
+                      forall fin3:t.
+                       (covers (at' initial1 (t'int2 pos'12)) (view result2)
+                        1 /\
+                        state ((self3.current).a) ((self3.current).b)
+                        (at' initial1 (t'int2 pos'12))) /\
+                       (state fin2 fin3
+                        (at' (at' initial1 (t'int2 pos'12)) 1) ->
+                        resolve_refmut_u32 (t'mk fin3 fin1 id2) ->
+                        resolve_refmut_u32 (t'mk fin2 fin id1) ->
+                        in_bounds (t'int2 pos'12 + t'int2 (1:t3)) /\
+                        (forall result3:t3.
+                          t'int2 result3 = (t'int2 pos'12 + t'int2 (1:t3)) ->
+                          self2.final = self3.final &&
+                          t'int2 result3 <= t'int2 len1 &&
+                          state fin fin1 (at' initial1 (t'int2 result3))))))))))) /\
+       ((exists self2:t2 t_RollingAdler32, pos'11:t3.
+          (exists self3:t2 t_RollingAdler32, pos'12:t3.
+            (length (view buffer) = t'int2 len /\
+             not len = (1:t3) /\
+             not lt len (16:t3) /\
+             self.final = self3.final /\
+             (t'int2 pos'12 = 0 \/
+              t'int2 pos'12 = t'int2 len /\ t'int2 len = 5552) /\
+             (t'int1 ((self3.current).a) < 65521 /\
+              t'int1 ((self3.current).b) < 65521) /\
+             state ((self3.current).a) ((self3.current).b)
+             (at'
+              (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+               (t'int1 ((self.current).b)) 0)
+              (t'int2 pos'12)) /\
+             t'int2 _97 = (t'int2 pos'12 + t'int2 const_NMAX) /\
+             not le _97 len /\
+             (if len = (1:t3) then _21 = True else _21 = False) /\
+             (if lt len (16:t3) then _31 = True else _31 = False) /\
+             (if le _97 len then _96 = True else _96 = False)) /\
+            lt pos'12 len /\
+            self3.final = self2.final /\
+            t'int2 pos'11 <= t'int2 len /\
+            state ((self2.current).a) ((self2.current).b)
+            (at'
+             (T_Context'mk (view buffer) (t'int1 ((self.current).a))
+              (t'int1 ((self.current).b)) 0)
+             (t'int2 pos'11)) /\
+            t'int2 _161 = (t'int2 len - t'int2 pos'11) /\
+            not ge1 _161 (16:t3) /\
+            initial =
+            T_Context'mk (view buffer) (t'int1 ((self.current).a))
+            (t'int1 ((self.current).b)) 0 /\
+            (if lt pos'12 len then _147 = True else _147 = False) /\
+            (if ge1 _161 (16:t3) then _160 = True else _160 = False) /\
+            _old'1 = self.final /\ _old'2 = self3.final) /\
+          self2.final = self1.final /\
+          t'int2 pos'1 <= t'int2 len /\
+          state ((self1.current).a) ((self1.current).b)
+          (at' initial (t'int2 pos'1)) /\
+          t'int2 _204 = (t'int2 len - t'int2 pos'1) /\
+          not gt _204 (0:t3) /\
+          (if gt _204 (0:t3) then _203 = True else _203 = False) /\
+          _old'3 = self2.final) ->
+        not const_BASE = (0:t) &&
+        not t'int1 const_BASE = 0 /\
+        (forall result:t.
+          t'int1 result =
+          mod (t'int1 ((self1.current).a)) (t'int1 const_BASE) ->
+          not const_BASE = (0:t) &&
+          not t'int1 const_BASE = 0 /\
+          (forall result1:t.
+            t'int1 result1 =
+            mod (t'int1 ((self1.current).b)) (t'int1 const_BASE) ->
+            resolve_refmut_RollingAdler32
+            (t'mk (T_RollingAdler32'mk result result1) (self1.final)
+             (self1.id)) ->
+            (t'int1 ((self.final).a) < 65521 /\
+             t'int1 ((self.final).b) < 65521) /\
+            Tup2_Int_Int'mk (t'int1 ((self.final).a))
+            (t'int1 ((self.final).b)) =
+            prefix (t'int1 ((self.current).a)) (t'int1 ((self.current).b))
+            (view buffer) (length (view buffer))))))
+  
+end
+

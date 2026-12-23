@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE why3session PUBLIC "-//Why3//proof session v5//EN"
+"https://www.why3.org/why3session.dtd">
+<why3session shape_version="6">
+<prover id="0" name="Z3" version="" timelimit="0.2" memlimit="1000"/>
+<prover id="1" name="Alt-Ergo" version="" timelimit="5.39712" memlimit="1000"/>
+<file format="coma">
+<path name=".."/><path name="update_buffer.coma"/>
+<theory name="Coma">
+ <goal name="vc_len_u8" proved="true">
+ <proof prover="0"><result status="valid" time="0.003337" steps="1595"/></proof>
+ </goal>
+ <goal name="vc_update" proved="true">
+ <proof prover="0"><result status="valid" time="0.002941" steps="1595"/></proof>
+ </goal>
+ <goal name="vc_index_slice_u8" proved="true">
+ <proof prover="0"><result status="valid" time="0.003519" steps="2465"/></proof>
+ </goal>
+ <goal name="vc_do1" proved="true">
+ <proof prover="0"><result status="valid" time="0.003576" steps="3145"/></proof>
+ </goal>
+ <goal name="vc_do16" proved="true">
+ <proof prover="0"><result status="valid" time="0.003461" steps="3145"/></proof>
+ </goal>
+ <goal name="vc_update_buffer">
+ <proof prover="0" timelimit="5"><result status="timeout" time="5.000000" steps="0"/></proof>
+ <proof prover="1"><result status="timeout" time="5.397122" steps="0"/></proof>
+ <transf name="split_vc" >
+  <goal name="vc_update_buffer.0" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.004085" steps="4016"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.1" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.004326" steps="5911"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.2" expl="loop invariant #2" proved="true">
+  <proof prover="0"><result status="valid" time="0.009615" steps="49476"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.3" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.010891" steps="52212"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.4" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.009671" steps="49627"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.5" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.009518" steps="50394"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.6" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.004338" steps="4345"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.7" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.009593" steps="51095"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.8" expl="index requires" proved="true">
+  <proof prover="0"><result status="valid" time="0.019931" steps="183727"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.9" expl="assertion" proved="true">
+  <proof prover="0"><result status="valid" time="0.010861" steps="57636"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.10" expl="assertion" proved="true">
+  <proof prover="0"><result status="valid" time="0.009954" steps="50720"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.11" expl="do16 requires">
+  <proof prover="0" timelimit="5"><result status="timeout" time="5.000000" steps="0"/></proof>
+  <proof prover="1"><result status="timeout" time="5.397122" steps="0"/></proof>
+  <transf name="split_vc" >
+   <goal name="vc_update_buffer.11.0" expl="do16 requires #0 (do16 requires)">
+   <proof prover="0" timelimit="5"><result status="timeout" time="5.000000" steps="0"/></proof>
+   <proof prover="1"><result status="timeout" time="5.397122" steps="0"/></proof>
+   <transf name="split_vc" >
+    <goal name="vc_update_buffer.11.0.0" expl="do16 requires #0 (do16 requires)">
+    <proof prover="0" timelimit="10"><result status="timeout" time="10.000000" steps="0"/></proof>
+    <proof prover="1" timelimit="10.7942"><result status="timeout" time="10.794243" steps="0"/></proof>
+    </goal>
+   </transf>
+   </goal>
+   <goal name="vc_update_buffer.11.1" expl="do16 requires #1 (do16 requires)" proved="true">
+   <proof prover="0"><result status="valid" time="0.004131" steps="4501"/></proof>
+   </goal>
+  </transf>
+  </goal>
+  <goal name="vc_update_buffer.12" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.010091" steps="57817"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.13" expl="inferred invariant: unchanged value" proved="true">
+  <proof prover="0"><result status="valid" time="0.004318" steps="4520"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.14" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.066953" steps="686200"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.15" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.013119" steps="65114"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.16" expl="remainder by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.006839" steps="30312"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.17" expl="division by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.003882" steps="4460"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.18" expl="remainder by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.004319" steps="4477"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.19" expl="division by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.004393" steps="4488"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.20" expl="inferred invariant: unchanged value" proved="true">
+  <proof prover="0"><result status="valid" time="0.006622" steps="30757"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.21" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.011318" steps="60524"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.22" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.010889" steps="60829"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.23" expl="loop invariant #2" proved="true">
+  <proof prover="0"><result status="valid" time="0.014410" steps="76777"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.24" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.009261" steps="45629"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.25" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.010247" steps="50337"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.26" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.009645" steps="48740"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.27" expl="index requires" proved="true">
+  <proof prover="0"><result status="valid" time="0.009916" steps="49869"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.28" expl="assertion" proved="true">
+  <proof prover="0"><result status="valid" time="0.010551" steps="54627"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.29" expl="assertion" proved="true">
+  <proof prover="0"><result status="valid" time="0.008917" steps="49114"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.30" expl="do1 requires" proved="true">
+  <proof prover="0" timelimit="5"><result status="timeout" time="5.000000" steps="0"/></proof>
+  <proof prover="1"><result status="timeout" time="5.397122" steps="0"/></proof>
+  <transf name="split_vc" proved="true" >
+   <goal name="vc_update_buffer.30.0" expl="do1 requires #0 (do1 requires)" proved="true">
+   <proof prover="0"><result status="valid" time="0.170195" steps="1154352"/></proof>
+   </goal>
+   <goal name="vc_update_buffer.30.1" expl="do1 requires #1 (do1 requires)" proved="true">
+   <proof prover="0"><result status="valid" time="0.004096" steps="4358"/></proof>
+   </goal>
+  </transf>
+  </goal>
+  <goal name="vc_update_buffer.31" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.010169" steps="55264"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.32" expl="inferred invariant: unchanged value" proved="true">
+  <proof prover="0"><result status="valid" time="0.004576" steps="4383"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.33" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.010377" steps="55387"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.34" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.012017" steps="61614"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.35" expl="index in bounds" proved="true">
+  <proof prover="0"><result status="valid" time="0.009207" steps="49252"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.36" expl="bounds check slice get" proved="true">
+  <proof prover="0"><result status="valid" time="0.009151" steps="48874"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.37" expl="update requires" proved="true">
+  <proof prover="0"><result status="valid" time="0.004078" steps="5832"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.38" expl="update_buffer ensures" proved="true">
+  <proof prover="0"><result status="valid" time="0.009432" steps="51468"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.39" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.009954" steps="53585"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.40" expl="remainder by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.007077" steps="31573"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.41" expl="division by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.004364" steps="4732"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.42" expl="update_buffer ensures" proved="true">
+  <proof prover="0"><result status="valid" time="0.030927" steps="271231"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.43" expl="update_buffer ensures" proved="true">
+  <proof prover="0"><result status="valid" time="0.011387" steps="62097"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.44" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.009714" steps="53535"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.45" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.005295" steps="14242"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.46" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.010263" steps="55473"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.47" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.010158" steps="55684"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.48" expl="index requires" proved="true">
+  <proof prover="0"><result status="valid" time="0.010516" steps="56969"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.49" expl="assertion" proved="true">
+  <proof prover="0"><result status="valid" time="0.012644" steps="65407"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.50" expl="assertion" proved="true">
+  <proof prover="0"><result status="valid" time="0.009813" steps="55744"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.51" expl="do16 requires" proved="true">
+  <proof prover="0"><result status="valid" time="0.069648" steps="592859"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.52" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.010535" steps="57841"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.53" expl="inferred invariant: unchanged value" proved="true">
+  <proof prover="0"><result status="valid" time="0.004525" steps="4588"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.54" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.011052" steps="58214"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.55" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.012991" steps="64787"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.56" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.004354" steps="4471"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.57" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.005349" steps="14711"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.58" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.010505" steps="56895"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.59" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.010327" steps="57105"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.60" expl="index requires" proved="true">
+  <proof prover="0"><result status="valid" time="0.010759" steps="58489"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.61" expl="assertion" proved="true">
+  <proof prover="0"><result status="valid" time="0.011867" steps="64354"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.62" expl="assertion" proved="true">
+  <proof prover="0"><result status="valid" time="0.009839" steps="56892"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.63" expl="do1 requires">
+  <proof prover="0" timelimit="5"><result status="timeout" time="5.000000" steps="0"/></proof>
+  <proof prover="1"><result status="timeout" time="5.397122" steps="0"/></proof>
+  <transf name="split_vc" >
+   <goal name="vc_update_buffer.63.0" expl="do1 requires #0 (do1 requires)">
+   <proof prover="0" timelimit="5"><result status="timeout" time="5.000000" steps="0"/></proof>
+   <proof prover="1"><result status="timeout" time="5.397122" steps="0"/></proof>
+   <transf name="split_vc" >
+    <goal name="vc_update_buffer.63.0.0" expl="do1 requires #0 (do1 requires)">
+    <proof prover="0" timelimit="10"><result status="timeout" time="10.000000" steps="0"/></proof>
+    <proof prover="1" timelimit="10.7942"><result status="timeout" time="10.794243" steps="0"/></proof>
+    </goal>
+   </transf>
+   </goal>
+   <goal name="vc_update_buffer.63.1" expl="do1 requires #1 (do1 requires)" proved="true">
+   <proof prover="0"><result status="valid" time="0.004319" steps="4662"/></proof>
+   </goal>
+  </transf>
+  </goal>
+  <goal name="vc_update_buffer.64" expl="integer overflow" proved="true">
+  <proof prover="0"><result status="valid" time="0.011041" steps="59263"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.65" expl="inferred invariant: unchanged value" proved="true">
+  <proof prover="0"><result status="valid" time="0.004882" steps="4708"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.66" expl="loop invariant #0" proved="true">
+  <proof prover="0"><result status="valid" time="0.010960" steps="59692"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.67" expl="loop invariant #1" proved="true">
+  <proof prover="0"><result status="valid" time="0.017826" steps="98835"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.68" expl="remainder by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.006920" steps="31156"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.69" expl="division by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.004294" steps="4605"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.70" expl="remainder by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.004334" steps="4622"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.71" expl="division by zero" proved="true">
+  <proof prover="0"><result status="valid" time="0.004575" steps="4633"/></proof>
+  </goal>
+  <goal name="vc_update_buffer.72" expl="update_buffer ensures" proved="true">
+  <proof prover="0"><result status="valid" time="0.011708" steps="62726"/></proof>
+  </goal>
+ </transf>
+ </goal>
+</theory>
+</file>
+</why3session>

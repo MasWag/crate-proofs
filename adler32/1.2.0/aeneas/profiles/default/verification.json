@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "python3.11",
+      "scripts/check-cargo-context.py",
+      "before"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked"
+    ],
+    [
+      "cargo",
+      "check",
+      "--locked",
+      "--no-default-features"
+    ],
+    [
+      "bash",
+      "scripts/check-native-controls.sh"
+    ]
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "additional_checks": [
+    [
+      "python3.11",
+      "scripts/check-clone-model.py"
+    ]
+  ],
+  "post_checks": [
+    [
+      "python3.11",
+      "scripts/check-cargo-context.py",
+      "after"
+    ]
+  ]
+}

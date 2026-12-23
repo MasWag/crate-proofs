@@ -1,0 +1,18 @@
+{
+  "entries": [
+    "crate::enc_surrogate",
+    "crate::dec_surrogate",
+    "crate::dec_surrogates",
+    "crate::unicode::utf8_char_width"
+  ],
+  "llbc": "CesuHelpers.llbc",
+  "cargo_args": ["--lib", "--locked"],
+  "models": {
+    "CesuHelpers.lean": [
+      "enc_surrogate",
+      "dec_surrogate",
+      "dec_surrogates",
+      "unicode.utf8_char_width"
+    ]
+  }
+}

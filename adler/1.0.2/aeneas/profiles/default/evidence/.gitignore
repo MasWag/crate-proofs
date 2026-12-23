@@ -1,0 +1,10 @@
+*
+!.gitignore
+!archive.json
+!summary.json
+!fixtures.json
+!README.md
+!registry-sparse-index.jsonl
+!boundary-original.archive.json
+!historical-49roots.archive.json
+!historical-49roots.summary.json

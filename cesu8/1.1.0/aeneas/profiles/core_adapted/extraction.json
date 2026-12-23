@@ -1,0 +1,22 @@
+{
+  "entries": [
+    "crate::valid_cesu8_bytes",
+    "crate::valid_java_cesu8_bytes",
+    "crate::encode_bytes",
+    "crate::decode_from_iter"
+  ],
+  "llbc": "CesuIndexed.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "models": {
+    "CesuIndexed.lean": [
+      "valid_cesu8_bytes",
+      "valid_java_cesu8_bytes",
+      "encode_bytes",
+      "decode_from_iter"
+    ]
+  },
+  "remove_unused_clauses": true
+}

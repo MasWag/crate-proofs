@@ -1,0 +1,321 @@
+{
+  "checked": [
+    {
+      "name": "adler.new_spec",
+      "module": "Proofs.Smoke",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.initial_checksum",
+      "module": "Proofs.Smoke",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.checksum_spec",
+      "module": "Proofs.Codec",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.from_checksum_spec",
+      "module": "Proofs.Codec",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.checksum_from_checksum",
+      "module": "Proofs.Codec",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.from_checksum_checksum",
+      "module": "Proofs.Codec",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.chunksExact_length",
+      "module": "Proofs.ChunkLemmas",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.chunksExact_remainder_lt",
+      "module": "Proofs.ChunkLemmas",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.chunksExact_partition",
+      "module": "Proofs.ChunkLemmas",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.sliceChunksExact_partition",
+      "module": "Proofs.ChunkLemmas",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.chunksExact_getRemainder",
+      "module": "Proofs.ChunkLemmas",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.chunksExact_next_cons",
+      "module": "Proofs.ChunkLemmas",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.chunksExact_next_nil",
+      "module": "Proofs.ChunkLemmas",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.u32x4_from_spec",
+      "module": "Proofs.AlgoHelpers",
+      "scope": "algorithm-helper"
+    },
+    {
+      "name": "adler.run_append",
+      "module": "Proofs.Spec",
+      "scope": "scalar-reference"
+    },
+    {
+      "name": "adler.run_normalize_seed",
+      "module": "Proofs.Spec",
+      "scope": "scalar-reference"
+    },
+    {
+      "name": "adler.u32x4_rem_assign_spec",
+      "module": "Proofs.AlgoOps",
+      "scope": "algorithm-helper"
+    },
+    {
+      "name": "adler.u32x4_add_assign_spec",
+      "module": "Proofs.AlgoOps",
+      "scope": "algorithm-helper"
+    },
+    {
+      "name": "adler.u32x4_mul_assign_spec",
+      "module": "Proofs.AlgoOps",
+      "scope": "algorithm-helper"
+    },
+    {
+      "name": "adler.laneInv_initial_normalized",
+      "module": "Proofs.LaneMath",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.laneInv_step",
+      "module": "Proofs.LaneMath",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.laneInv_mod",
+      "module": "Proofs.LaneMath",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.laneInv_combine",
+      "module": "Proofs.LaneMath",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.compute_loop1_spec",
+      "module": "Proofs.LaneLoop",
+      "scope": "algorithm-loop"
+    },
+    {
+      "name": "adler.compute_loop0_loop0_spec",
+      "module": "Proofs.LaneLoop",
+      "scope": "algorithm-loop"
+    },
+    {
+      "name": "adler.sliceChunks4_spec",
+      "module": "Proofs.FourChunks",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.sliceChunks4_full",
+      "module": "Proofs.FourChunks",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.sliceChunks4_short",
+      "module": "Proofs.FourChunks",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.compute_loop4_spec",
+      "module": "Proofs.Loop4",
+      "scope": "algorithm-loop"
+    },
+    {
+      "name": "adler.compute_loop2_spec",
+      "module": "Proofs.SumLoops",
+      "scope": "algorithm-loop"
+    },
+    {
+      "name": "adler.compute_loop3_spec",
+      "module": "Proofs.SumLoops",
+      "scope": "algorithm-loop"
+    },
+    {
+      "name": "adler.normalize_rawRun",
+      "module": "Proofs.RawBridge",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.laneInv_groups",
+      "module": "Proofs.GroupBridge",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.remainder_chunk_multiple4",
+      "module": "Proofs.ComputeChunks",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.loop0_body_cons_numeric",
+      "module": "Proofs.OuterLoop",
+      "scope": "algorithm-loop"
+    },
+    {
+      "name": "adler.compute_loop0_spec",
+      "module": "Proofs.OuterLoop",
+      "scope": "algorithm-loop"
+    },
+    {
+      "name": "adler.split4Prelude_spec",
+      "module": "Proofs.SplitPrelude",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.finalCombine_laneInv",
+      "module": "Proofs.FinalCombine",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.finalTail_spec",
+      "module": "Proofs.FinalTail",
+      "scope": "algorithm-bridge"
+    },
+    {
+      "name": "adler.compute_spec",
+      "module": "Proofs.Compute",
+      "scope": "algorithm-core"
+    },
+    {
+      "name": "adler.write_slice_spec",
+      "module": "Proofs.PublicUpdate",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.adler32_slice_spec",
+      "module": "Proofs.PublicUpdate",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.split_update_spec",
+      "module": "Proofs.PublicUpdate",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.write_slice_append_spec",
+      "module": "Proofs.PublicUpdate",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.write_slice_resume_spec",
+      "module": "Proofs.PublicUpdate",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.resume_checksum_spec",
+      "module": "Proofs.PublicUpdate",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.default_spec",
+      "module": "Proofs.Traits",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.hasher_write_spec",
+      "module": "Proofs.Traits",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.hasher_finish_spec",
+      "module": "Proofs.Traits",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.clone_spec",
+      "module": "Proofs.Clone",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.clone_from_spec",
+      "module": "Proofs.Clone",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.clone_from_default_connection",
+      "module": "Proofs.Clone",
+      "scope": "standard-model-bridge"
+    },
+    {
+      "name": "adler.hasher_write_u8_spec",
+      "module": "Proofs.ByteDefault",
+      "scope": "public-model"
+    },
+    {
+      "name": "adler.write_u8_default_connection",
+      "module": "Proofs.ByteDefault",
+      "scope": "standard-model-bridge"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "Adler32::new",
+      "theorem": "adler.new_spec"
+    },
+    {
+      "api": "Adler32::checksum",
+      "theorem": "adler.checksum_spec"
+    },
+    {
+      "api": "Adler32::from_checksum",
+      "theorem": "adler.from_checksum_spec"
+    },
+    {
+      "api": "Adler32::write_slice",
+      "theorem": "adler.write_slice_spec"
+    },
+    {
+      "api": "adler32_slice",
+      "theorem": "adler.adler32_slice_spec"
+    },
+    {
+      "api": "<adler::Adler32 as Default>::default",
+      "theorem": "adler.default_spec"
+    },
+    {
+      "api": "<adler::Adler32 as Hasher>::write",
+      "theorem": "adler.hasher_write_spec"
+    },
+    {
+      "api": "<adler::Adler32 as Hasher>::finish",
+      "theorem": "adler.hasher_finish_spec"
+    },
+    {
+      "api": "<adler::Adler32 as Clone>::clone",
+      "theorem": "adler.clone_spec"
+    },
+    {
+      "api": "<adler::Adler32 as Clone>::clone_from",
+      "theorem": "adler.clone_from_spec"
+    },
+    {
+      "api": "<adler::Adler32 as Hasher>::write_u8",
+      "theorem": "adler.hasher_write_u8_spec"
+    }
+  ],
+  "extracted_but_unproved": []
+}

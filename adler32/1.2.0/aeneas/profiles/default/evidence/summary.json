@@ -1,0 +1,194 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "d66ab6734cf9706e6293ef9f585bffc644bf02c1b47d9b9d8b533314a07bb5ee",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Codec",
+        "name": "adler32.new_spec",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Codec",
+        "name": "adler32.from_value_spec",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Codec",
+        "name": "adler32.hash_spec",
+        "precondition": "State limbs are each below 65536 (all states obtainable through the public constructors and updates).",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Basic",
+        "name": "adler32.update_spec",
+        "precondition": "State limbs are each below 65536 (all states obtainable through the public constructors and updates).",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Remove",
+        "name": "adler32.remove_spec",
+        "precondition": "State limbs are each below 65536 (all states obtainable through the public constructors and updates).",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "adler32.update_buffer_spec",
+        "precondition": "State limbs are each below 65536 (all states obtainable through the public constructors and updates). Buffer length plus 5552 fits in usize (satisfied by every valid Rust byte slice on the verified target).",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "adler32.from_buffer_spec",
+        "precondition": "Buffer length plus 5552 fits in usize (satisfied by every valid Rust byte slice on the verified target).",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Clone",
+        "name": "adler32.default_spec",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Clone",
+        "name": "adler32.clone_spec",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Clone",
+        "name": "adler32.clone_from_spec",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs.Codec",
+        "name": "adler32.hash_from_value",
+        "scope": "composition"
+      },
+      {
+        "module": "Proofs.Spec",
+        "name": "Adler32Spec.rawBuffer_fits",
+        "scope": "arithmetic"
+      },
+      {
+        "module": "Proofs.Spec",
+        "name": "Adler32Spec.rolling_bounded",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Proofs.Spec",
+        "name": "Adler32Spec.rolling_counterexample",
+        "scope": "mathematical-counterexample"
+      },
+      {
+        "module": "Proofs.Blocks",
+        "name": "adler32.do16_spec",
+        "scope": "group-kernel"
+      },
+      {
+        "module": "Proofs.Short",
+        "name": "adler32.update_buffer_short_spec",
+        "scope": "short-buffer-branch"
+      },
+      {
+        "module": "Proofs.Groups",
+        "name": "adler32.inner_loop_spec",
+        "scope": "full-block-loop"
+      },
+      {
+        "module": "Proofs.Groups",
+        "name": "adler32.tail_groups_spec",
+        "scope": "tail-unrolled-loop"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "adler32.tail_bytes_spec",
+        "scope": "tail-scalar-loop"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "adler32.outer_loop_spec",
+        "scope": "block-loop"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "adler32.sliceHeadroom_of_rust_length",
+        "scope": "slice-domain-bridge"
+      },
+      {
+        "module": "Proofs.Remove",
+        "name": "adler32.remove_head_bounded_spec",
+        "scope": "bounded-rolling-law"
+      },
+      {
+        "module": "Proofs.Remove",
+        "name": "adler32.remove_large_window_counterexample",
+        "scope": "concrete-remove-counterexample"
+      },
+      {
+        "module": "Proofs.Clone",
+        "name": "adler32.clone_from_default_connection",
+        "scope": "standard-library-model-bridge"
+      },
+      {
+        "module": "Proofs.Compose",
+        "name": "adler32.update_buffer_append_spec",
+        "scope": "composition"
+      },
+      {
+        "module": "Proofs.Compose",
+        "name": "adler32.from_buffer_hash_spec",
+        "scope": "composition"
+      },
+      {
+        "module": "Proofs.Compose",
+        "name": "adler32.hash_remove_large_window",
+        "scope": "end-to-end-counterexample"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "c5a19ba15772f738aa5d5d695f2bb9fb2a841c5885f02c252d3c25dd652c4f5a"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "c5a19ba15772f738aa5d5d695f2bb9fb2a841c5885f02c252d3c25dd652c4f5a"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "9d22a3819f1588c4b488abbe72a3cec58a687a76245d6ba2e7351d059c43e130"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "22b63e205e895aaaa4cd95d828eeb7030b62c1ac3335c02789b606b94c767614"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

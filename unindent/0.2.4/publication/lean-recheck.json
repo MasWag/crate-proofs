@@ -1,0 +1,33 @@
+{
+  "kind": "supplementary-theorem-recheck",
+  "date": "2026-12-01",
+  "host": "aarch64-apple-darwin",
+  "lean": "v4.35.0",
+  "aeneas_revision": "be86ab0f1989d04944292b345b24c435be3ad10a",
+  "rust_extraction_rerun": false,
+  "historical_archive_available": false,
+  "build_exit": 0,
+  "axiom_audit_exit": 0,
+  "theorems": [
+    "unindent.Proofs.line_end_total_exact",
+    "unindent.Proofs.leading_end_spec"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_sha256": {
+    "CoreAdapted.lean": "273b37f1ee5a49d00e74a4fd49a478b7390647c7684c94c6555a9e93e1764cfc",
+    "Scanners.lean": "facc519e9f5489475bfa7d15c03209da516ba3a11a6410a4a8436fe194f99cb6"
+  },
+  "commands": [
+    "lake build",
+    "lake env lean Audit.lean"
+  ],
+  "audit_commands": [
+    "import Scanners",
+    "#print axioms unindent.Proofs.line_end_total_exact",
+    "#print axioms unindent.Proofs.leading_end_spec"
+  ]
+}

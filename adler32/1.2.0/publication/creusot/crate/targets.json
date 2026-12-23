@@ -1,0 +1,197 @@
+{
+  "adler32": {
+    "expected_roots": [
+      "vc_adler32_R",
+      "vc_elim_Err",
+      "vc_elim_Ok",
+      "vc_index_slice_u8",
+      "vc_new",
+      "vc_pack",
+      "vc_read_R",
+      "vc_update_buffer"
+    ],
+    "primary_root": "vc_adler32_R",
+    "role": "reader consumer"
+  },
+  "advance_bound": {
+    "expected_roots": [
+      "vc_advance_bound"
+    ],
+    "primary_root": "vc_advance_bound",
+    "role": "arithmetic lemma"
+  },
+  "arithmetic/mod_add": {
+    "expected_roots": [
+      "vc_mod_add"
+    ],
+    "primary_root": "vc_mod_add",
+    "role": "arithmetic lemma"
+  },
+  "arithmetic/pack": {
+    "expected_roots": [
+      "vc_pack"
+    ],
+    "primary_root": "vc_pack",
+    "role": "checksum packing"
+  },
+  "complete": {
+    "expected_roots": [
+      "vc_complete"
+    ],
+    "primary_root": "vc_complete",
+    "role": "transcript model"
+  },
+  "cover_part": {
+    "expected_roots": [
+      "vc_cover_part"
+    ],
+    "primary_root": "vc_cover_part",
+    "role": "slice composition lemma"
+  },
+  "do1": {
+    "expected_roots": [
+      "vc_do1",
+      "vc_from_u32"
+    ],
+    "primary_root": "vc_do1",
+    "role": "optimized checksum helper"
+  },
+  "do16": {
+    "expected_roots": [
+      "vc_do16",
+      "vc_do8",
+      "vc_index_slice_u8"
+    ],
+    "primary_root": "vc_do16",
+    "role": "optimized checksum helper"
+  },
+  "do2": {
+    "expected_roots": [
+      "vc_do1",
+      "vc_do2",
+      "vc_index_slice_u8"
+    ],
+    "primary_root": "vc_do2",
+    "role": "optimized checksum helper"
+  },
+  "do4": {
+    "expected_roots": [
+      "vc_do2",
+      "vc_do4",
+      "vc_index_slice_u8"
+    ],
+    "primary_root": "vc_do4",
+    "role": "optimized checksum helper"
+  },
+  "do8": {
+    "expected_roots": [
+      "vc_do4",
+      "vc_do8",
+      "vc_index_slice_u8"
+    ],
+    "primary_root": "vc_do8",
+    "role": "optimized checksum helper"
+  },
+  "impl_RollingAdler32/new": {
+    "expected_roots": [
+      "vc_new"
+    ],
+    "primary_root": "vc_new",
+    "role": "checksum initialization"
+  },
+  "impl_RollingAdler32/update": {
+    "expected_roots": [
+      "vc_from_u32",
+      "vc_update"
+    ],
+    "primary_root": "vc_update",
+    "role": "single-byte checksum"
+  },
+  "impl_RollingAdler32/update_buffer": {
+    "expected_roots": [
+      "vc_do1",
+      "vc_do16",
+      "vc_index_slice_u8",
+      "vc_len_u8",
+      "vc_update",
+      "vc_update_buffer"
+    ],
+    "primary_root": "vc_update_buffer",
+    "role": "bounded optimized checksum"
+  },
+  "outcome": {
+    "expected_roots": [
+      "vc_outcome"
+    ],
+    "primary_root": "vc_outcome",
+    "role": "transcript model"
+  },
+  "prefix": {
+    "expected_roots": [
+      "vc_prefix"
+    ],
+    "primary_root": "vc_prefix",
+    "role": "checksum model"
+  },
+  "reader/witness/checksum_one_byte": {
+    "expected_roots": [
+      "vc_adler32_OneByte",
+      "vc_checksum_one_byte",
+      "vc_one_byte"
+    ],
+    "primary_root": "vc_checksum_one_byte",
+    "role": "reader consumer witness"
+  },
+  "reader/witness/impl_Read_for_OneByte/read": {
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_is_empty_u8",
+      "vc_read_OneByte",
+      "vc_take_u8"
+    ],
+    "primary_root": "vc_read_OneByte",
+    "role": "concrete reader body"
+  },
+  "reader/witness/impl_Read_for_OneByte/read__refines": {
+    "expected_roots": [
+      "refines"
+    ],
+    "primary_root": "refines",
+    "role": "concrete reader refinement"
+  },
+  "reader/witness/one_byte": {
+    "expected_roots": [
+      "vc_one_byte"
+    ],
+    "primary_root": "vc_one_byte",
+    "role": "concrete reader constructor"
+  },
+  "stream/agree": {
+    "expected_roots": [
+      "vc_agree"
+    ],
+    "primary_root": "vc_agree",
+    "role": "prefix agreement lemma"
+  },
+  "stream/bytes": {
+    "expected_roots": [
+      "vc_bytes"
+    ],
+    "primary_root": "vc_bytes",
+    "role": "transcript flattening"
+  },
+  "stream/concat": {
+    "expected_roots": [
+      "vc_concat"
+    ],
+    "primary_root": "vc_concat",
+    "role": "checksum partition lemma"
+  },
+  "stream/success": {
+    "expected_roots": [
+      "vc_success"
+    ],
+    "primary_root": "vc_success",
+    "role": "stream equivalence lemma"
+  }
+}

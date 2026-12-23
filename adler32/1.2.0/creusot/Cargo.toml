@@ -1,0 +1,13 @@
+[workspace]
+
+[package]
+name = "adler32-reader-creusot"
+version = "1.2.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

@@ -1,0 +1,11 @@
+{
+  "execution_roots": [
+    "/Users/mwaga/crate-proofs/adler/1.0.2",
+    "/Users/mwaga/crate-proofs/adler/1.0.2/verification/harness",
+    "/Users/mwaga/crate-proofs/adler/1.0.2/verification/extensions"
+  ],
+  "cargo_home": "/Users/mwaga/.cargo",
+  "configs": {
+    "/Users/mwaga/crate-proofs/.cargo/config.toml": "06f72117aa7d62643bcc985492d51243b06d64f8c28b1d766d35b3597f837bed"
+  }
+}

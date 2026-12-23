@@ -1,0 +1,25 @@
+name = "cesu8-indexed-proofs"
+defaultTargets = ["ScannerProofs", "DecoderTotal"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "CesuIndexed"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "IndexedSpecs"
+
+[[lean_lib]]
+name = "IndexedProofs"
+
+[[lean_lib]]
+name = "ScannerProofs"
+
+[[lean_lib]]
+name = "GrammarProofs"
+
+[[lean_lib]]
+name = "DecoderTotal"

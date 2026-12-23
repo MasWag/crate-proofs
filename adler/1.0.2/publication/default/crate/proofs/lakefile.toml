@@ -1,0 +1,19 @@
+name = "adler_proofs"
+defaultTargets = ["Proofs", "PublicationAudit"]
+[[require]]
+name = "aeneas"
+git = "https://github.com/AeneasVerif/aeneas"
+subDir = "backends/lean"
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+[[lean_lib]]
+name = "Adler"
+srcDir = "Generated/aarch64-apple-darwin"
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "HasherDefaults"
+srcDir = "Generated/aarch64-apple-darwin"
+
+[[lean_lib]]
+name = "PublicationAudit"

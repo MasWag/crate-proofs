@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "files": {
+    "registry-sparse-index.jsonl": {
+      "sha256": "42c49bc6ab58a38825c5ad874a5ea0a5125f0e0f0e4cc86252bca96152b085a8",
+      "bytes": 4518,
+      "mode": 420,
+      "consumers": [
+        "Source provenance review; original release1.0.2 cksum comparison with source.lock.json"
+      ]
+    },
+    "boundary-original.archive.json": {
+      "sha256": "7cea99521a21e785365058e44a45aa04a68a5f51a6c77adf327c3964b0a8fbe2",
+      "bytes": 559,
+      "mode": 420,
+      "consumers": [
+        "results.md original-source unsupported zip diagnostic; archive verify with .work/evidence-archives"
+      ]
+    },
+    "historical-49roots.archive.json": {
+      "sha256": "ef553d17c9bc6755024f1daf8c76ce16e72ff9f53806dd3396a0e817cf803c8d",
+      "bytes": 561,
+      "mode": 420,
+      "consumers": [
+        "results.md historical49-root8-API acceptance default-7vruilev; retained provenance only"
+      ]
+    },
+    "historical-49roots.summary.json": {
+      "sha256": "63c64c7f29ca438128325b20c19a973c092be5e01cdcc300ee1d757fa4d56390",
+      "bytes": 8312,
+      "mode": 420,
+      "consumers": [
+        "results.md historical49-root8-API acceptance default-7vruilev; retained provenance only"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "archive_vcs_revision": "2ff95ca1db58c9db85ddaf59e4755e4ae94ac49d",
+  "observed_versions": [
+    {
+      "version": "0.1.0",
+      "yanked": false
+    },
+    {
+      "version": "0.2.0",
+      "yanked": false
+    },
+    {
+      "version": "0.3.0",
+      "yanked": false
+    },
+    {
+      "version": "1.0.0",
+      "yanked": false
+    },
+    {
+      "version": "1.0.1",
+      "yanked": false
+    },
+    {
+      "version": "1.0.2",
+      "yanked": false
+    },
+    {
+      "version": "1.0.3",
+      "yanked": false
+    },
+    {
+      "version": "1.0.4",
+      "yanked": false
+    },
+    {
+      "version": "1.1.0",
+      "yanked": false
+    },
+    {
+      "version": "1.2.0",
+      "yanked": false
+    }
+  ],
+  "registry_index": "https://index.crates.io/ad/le/adler32",
+  "registry_index_sha256": "0ca4d6dc298728c06f4d35da8ce92fda5628bb70f9bcb1765a82c4d0c8b47a17",
+  "release": {
+    "archive_sha256": "aae1277d39aeec15cb388266ecc24b11c80469deae6067e17a1a7aa9e5c1f234",
+    "name": "adler32",
+    "version": "1.2.0",
+    "yanked": false
+  },
+  "retrieved_on": "2026-12-01"
+}

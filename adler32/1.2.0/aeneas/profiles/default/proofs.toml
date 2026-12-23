@@ -1,0 +1,85 @@
+[report]
+title = "Selected Adler-32 checksum and rolling operations in adler32 1.2.0"
+explanation = '''
+Adler-32 maintains two components modulo 65,521. For every public raw state and byte, `update` returns the reference single-byte transition. `update_buffer` returns the reference fold over the entire input, including empty input and all block and tail paths. `from_buffer` returns that fold starting from (1, 0). These are total-success results for slices whose length plus 5,552 fits in `usize`. A checked lemma shows that the normal Rust byte-slice length bound implies this condition on the selected target. Empty input reduces both components of an imported state modulo 65,521.
+
+`from_value` preserves both 16-bit components of its input. `hash` packs the components into a word, so calling it immediately after `from_value` recovers the input exactly. `new` and `default` initialize the state to (1, 0). `clone` and `clone_from` preserve the source state. The checked `clone_from` connection uses the pinned Aeneas model of the inherited standard trait default and the actual extracted dictionary, which exposes the clone field.
+
+`remove` is proved to return the release's exact wrapping arithmetic for every public raw state, byte, and `usize` length. For a nonempty window hashed from (1, 0), removing its first byte gives the checksum of the remaining window when the original window has at most 65,521 bytes. The checked counterexample uses a window of 66,033 bytes beginning with 255 and followed by zeros. The generated constructor, remover and hasher return `0x02e00001` after removal. The reference checksum of the remaining bytes is `0x01ff0001`. See the accompanying finding.
+'''
+trusted_assumptions = '''
+The guarantees rely on the correctness of Rust-to-Charon-to-Aeneas translation and the modeled Rust operations, and on Lean's kernel and its underlying logic. The slice-length argument relies on the Rust validity bound for byte slices. The checked `clone_from` connection relies on the pinned standard-library default implementation corresponding to the checked trait dictionary.
+'''
+limitations = '''
+The generic `adler32(reader)` I/O API is outside the proof scope because the pinned extractor encounters unsupported `Read` and error-model dependencies. The formal guarantees cover the selected APIs on the pinned target.
+
+Both extractions use the unchanged 1.2.0 release. The profile `results.md` records the managed run, formal audit, and separate native observations.
+'''
+environment = '''
+The selected target is `aarch64-apple-darwin`. The default-feature and no-default-feature extractions produce byte-identical core models. The release archive is pinned by `source.lock.json`. Extraction and proof tools are pinned by `aeneas/profiles/default/toolchain.lock.json`. Aeneas and Charon are unmodified at those pins. The managed proofs-rs preparation tool has a local patch recorded in that lock. The specification and proof modules are in `specification.md` and `aeneas/profiles/default/proofs/` respectively.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "RollingAdler32::new"
+module = "Proofs.Codec"
+theorem = "adler32.new_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "RollingAdler32::from_value"
+module = "Proofs.Codec"
+theorem = "adler32.from_value_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "RollingAdler32::hash"
+module = "Proofs.Codec"
+theorem = "adler32.hash_spec"
+precondition = "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+
+[[tool.proofs]]
+api = "RollingAdler32::update"
+module = "Proofs.Basic"
+theorem = "adler32.update_spec"
+precondition = "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+
+[[tool.proofs]]
+api = "RollingAdler32::remove"
+module = "Proofs.Remove"
+theorem = "adler32.remove_spec"
+precondition = "State limbs are each below 65536 (all states obtainable through the public constructors and updates)."
+
+[[tool.proofs]]
+api = "RollingAdler32::update_buffer"
+module = "Proofs.Buffer"
+theorem = "adler32.update_buffer_spec"
+precondition = "State limbs are each below 65536 (all states obtainable through the public constructors and updates). Buffer length plus 5552 fits in usize (satisfied by every valid Rust byte slice on the verified target)."
+
+[[tool.proofs]]
+api = "RollingAdler32::from_buffer"
+module = "Proofs.Buffer"
+theorem = "adler32.from_buffer_spec"
+precondition = "Buffer length plus 5552 fits in usize (satisfied by every valid Rust byte slice on the verified target)."
+
+[[tool.proofs]]
+api = "<adler32::RollingAdler32 as Default>::default"
+module = "Proofs.Clone"
+theorem = "adler32.default_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler32::RollingAdler32 as Clone>::clone"
+module = "Proofs.Clone"
+theorem = "adler32.clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<adler32::RollingAdler32 as Clone>::clone_from"
+module = "Proofs.Clone"
+theorem = "adler32.clone_from_spec"
+precondition = "true"
