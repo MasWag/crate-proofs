@@ -1,0 +1,199 @@
+{
+ "checked": [
+  {
+   "name": "DataEncodingProofs.character_is_symbol",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "C-CHAR-IS-SYMBOL"
+  },
+  {
+   "name": "DataEncodingProofs.character_is_padding",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "C-CHAR-IS-PADDING"
+  },
+  {
+   "name": "DataEncodingProofs.character_is_ignored",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "C-CHAR-IS-IGNORED"
+  },
+  {
+   "name": "DataEncodingProofs.character_is_invalid",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "C-CHAR-IS-INVALID"
+  },
+  {
+   "name": "DataEncodingProofs.bit_width_consts",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "self is one of the 18 documented constants (HEXLOWER \u2026 BASE64URL_NOPAD) with the parameters of its rustdoc",
+   "statement": "C-BITWIDTH"
+  },
+  {
+   "name": "DataEncodingProofs.encode_align_consts",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "self is one of the 18 documented constants (HEXLOWER \u2026 BASE64URL_NOPAD) with the parameters of its rustdoc",
+   "statement": "C-ALIGN"
+  },
+  {
+   "name": "DataEncodingProofs.decodeKind_eq",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.decodeKind_clone",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.decodeError_eq",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.decodeError_clone",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.decodePartial_eq",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.decodePartial_clone",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.character_eq",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.character_clone",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.encoding_eq",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.encoding_clone",
+   "module": "Proofs.Api",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "derived trait (no specification contract): structural equality / identity clone"
+  },
+  {
+   "name": "DataEncodingProofs.consts_valid",
+   "module": "Proofs.Consts",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "C-CONST-PARAMS: every constant's table is Valid for its documented SpecModel parameters"
+  },
+  {
+   "name": "DataEncodingProofs.consts_params",
+   "module": "Proofs.Consts",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "the constants' parameter list equals SpecModel.standard"
+  }
+ ],
+ "recorder_mappings": [
+  {
+   "api": "Character::is_symbol",
+   "theorem": "DataEncodingProofs.character_is_symbol"
+  },
+  {
+   "api": "Character::is_padding",
+   "theorem": "DataEncodingProofs.character_is_padding"
+  },
+  {
+   "api": "Character::is_ignored",
+   "theorem": "DataEncodingProofs.character_is_ignored"
+  },
+  {
+   "api": "Character::is_invalid",
+   "theorem": "DataEncodingProofs.character_is_invalid"
+  },
+  {
+   "api": "Encoding::bit_width",
+   "theorem": "DataEncodingProofs.bit_width_consts"
+  },
+  {
+   "api": "Encoding::encode_align",
+   "theorem": "DataEncodingProofs.encode_align_consts"
+  },
+  {
+   "api": "DecodeKind: PartialEq::eq",
+   "theorem": "DataEncodingProofs.decodeKind_eq"
+  },
+  {
+   "api": "DecodeKind: Clone::clone",
+   "theorem": "DataEncodingProofs.decodeKind_clone"
+  },
+  {
+   "api": "DecodeError: PartialEq::eq",
+   "theorem": "DataEncodingProofs.decodeError_eq"
+  },
+  {
+   "api": "DecodeError: Clone::clone",
+   "theorem": "DataEncodingProofs.decodeError_clone"
+  },
+  {
+   "api": "DecodePartial: PartialEq::eq",
+   "theorem": "DataEncodingProofs.decodePartial_eq"
+  },
+  {
+   "api": "DecodePartial: Clone::clone",
+   "theorem": "DataEncodingProofs.decodePartial_clone"
+  },
+  {
+   "api": "Character: PartialEq::eq",
+   "theorem": "DataEncodingProofs.character_eq"
+  },
+  {
+   "api": "Character: Clone::clone",
+   "theorem": "DataEncodingProofs.character_clone"
+  },
+  {
+   "api": "Encoding: PartialEq::eq",
+   "theorem": "DataEncodingProofs.encoding_eq"
+  },
+  {
+   "api": "Encoding: Clone::clone",
+   "theorem": "DataEncodingProofs.encoding_clone"
+  }
+ ],
+ "extracted_but_unproved": [
+  "Encoding::interpret_byte: DataEncodingProofs.interpret_byte_consts is proved in Lean but transitively depends on the Aeneas library axiom Aeneas.Std.core.fmt.Formatter (via Result::unwrap's Debug instance in Encoding::val); rejected by the axiom policy, not claimed"
+ ]
+}

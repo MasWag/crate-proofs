@@ -1,0 +1,1078 @@
+--- release/src/lib.rs
++++ adapted/src/lib.rs
+@@ -65,6 +65,9 @@
+ mod set;
+ mod util;
+ 
++#[doc(hidden)]
++pub mod adapted;
++
+ pub(crate) mod local_prelude {
+     pub use bit_vec::{BitBlock, BitVec, Blocks};
+     pub use core::cmp::Ordering;
+--- release/src/adapted.rs
++++ adapted/src/adapted.rs
+@@ -0,0 +1,732 @@
++//! Verification-only adapted bodies for bit-set 0.11.1 (add-only).
++//!
++//! Every item names the release body it mirrors. Standard-library iterator
++//! adaptors, the private `fn(B, B) -> B` merge pointer and private bit-vec
++//! helpers are replaced by explicit index loops, an operator enum and copies
++//! of the helpers. Branch order, arithmetic (including overflow checks),
++//! assertions and panics are kept. Release bodies that extract unchanged
++//! (`BitSet::contains`, `BitVec::{len, get, storage,
++//! storage_mut, set_len, clone, with_capacity_general}`, `util::blocks_for_bits`)
++//! are called, not copied. Equivalence to the release bodies is checked by the
++//! differential test `tests/adapted_differential.rs`, not by proof.
++#![allow(missing_docs)]
++#![allow(clippy::all)]
++
++use crate::local_prelude::*;
++use crate::{util, BitSet};
++
++// ---------------------------------------------------------------------------
++// bit-vec 0.10.1 private helpers and iterator-based bodies
++
++/// bit-vec 0.10.1 `mask_for_bits` (lib.rs:427).
++pub fn mask_for_bits_adapted<B: BitBlock>(bits: usize) -> B {
++    (!B::zero()) >> ((B::bits() - bits % B::bits()) % B::bits())
++}
++
++/// bit-vec 0.10.1 `fix_last_block` with `last_block_mut_with_mask` inlined
++/// (lib.rs:708, lib.rs:721).
++pub fn fix_last_block_adapted<B: BitBlock>(bv: &mut BitVec<B>) {
++    let extra_bits = bv.len() % B::bits();
++    if extra_bits > 0 {
++        let mask = (B::one() << extra_bits) - B::one();
++        let storage = unsafe { bv.storage_mut() };
++        let storage_len = storage.len();
++        let last_block = storage[storage_len - 1];
++        storage[storage_len - 1] = last_block & mask;
++    }
++}
++
++/// bit-vec 0.10.1 `is_last_block_fixed` with `last_block_with_mask` inlined
++/// (lib.rs:695, lib.rs:736).
++pub fn is_last_block_fixed_adapted<B: BitBlock>(bv: &BitVec<B>) -> bool {
++    let extra_bits = bv.len() % B::bits();
++    if extra_bits > 0 {
++        let mask = (B::one() << extra_bits) - B::one();
++        let storage = bv.storage();
++        let storage_len = storage.len();
++        let last_block = storage[storage_len - 1];
++        last_block & !mask == B::zero()
++    } else {
++        true
++    }
++}
++
++/// bit-vec 0.10.1 `BitVec::set` (lib.rs:895). The release assertion message
++/// `"index out of bounds: {:?} >= {:?}"` formats `i` and `nbits`; here the
++/// message is a constant string (the panic condition is unchanged), because
++/// the formatting arguments reach the Aeneas library's `Formatter` type axiom.
++/// `ensure_invariant` is a no-op outside `cfg(test)` and is omitted.
++pub fn set_adapted<B: BitBlock>(bv: &mut BitVec<B>, i: usize, x: bool) {
++    assert!(i < bv.len(), "index out of bounds");
++    let w = i / B::bits();
++    let b = i % B::bits();
++    let flag = B::one() << b;
++    let storage = unsafe { bv.storage_mut() };
++    let val = if x { storage[w] | flag } else { storage[w] & !flag };
++    storage[w] = val;
++}
++
++/// bit-vec 0.10.1 `BitVec::grow` (lib.rs:1711). `storage.extend(repeat_n(..))`
++/// becomes a push loop and the range `for` loop a `while` loop.
++pub fn grow_adapted<B: BitBlock>(bv: &mut BitVec<B>, n: usize, value: bool) {
++    let nbits = bv.len();
++    let new_nbits = nbits.checked_add(n).expect("capacity overflow");
++    let new_nblocks = util::blocks_for_bits::<B>(new_nbits);
++    let full_value = if value { !B::zero() } else { B::zero() };
++    let num_cur_blocks = util::blocks_for_bits::<B>(nbits);
++    {
++        let storage = unsafe { bv.storage_mut() };
++        if nbits % B::bits() > 0 {
++            let mask = mask_for_bits_adapted::<B>(nbits);
++            if value {
++                storage[num_cur_blocks - 1] |= !mask;
++            }
++        }
++        let stop_idx = cmp::min(storage.len(), new_nblocks);
++        let mut idx = num_cur_blocks;
++        while idx < stop_idx {
++            storage[idx] = full_value;
++            idx += 1;
++        }
++        if new_nblocks > storage.len() {
++            let to_add = new_nblocks - storage.len();
++            let mut k = 0;
++            while k < to_add {
++                storage.push(full_value);
++                k += 1;
++            }
++        }
++    }
++    unsafe { bv.set_len(new_nbits) };
++    fix_last_block_adapted(bv);
++}
++
++/// bit-vec 0.10.1 `BitVec::fill` (lib.rs:1848).
++pub fn fill_adapted<B: BitBlock>(bv: &mut BitVec<B>, bit: bool) {
++    let block = if bit { !B::zero() } else { B::zero() };
++    {
++        let storage = unsafe { bv.storage_mut() };
++        let mut i = 0;
++        while i < storage.len() {
++            storage[i] = block;
++            i += 1;
++        }
++    }
++    if bit {
++        fix_last_block_adapted(bv);
++    }
++}
++
++/// bit-vec 0.10.1 `BitVec::none` (lib.rs:1503): `blocks().all(|w| w == 0)`.
++pub fn none_adapted<B: BitBlock>(bv: &BitVec<B>) -> bool {
++    let storage = bv.storage();
++    let mut i = 0;
++    while i < storage.len() {
++        if !(storage[i] == B::zero()) {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
++/// bit-vec 0.10.1 `BitVec::truncate` (lib.rs:1604). `Vec::truncate(k)` is
++/// `Vec::resize(k, _)` guarded by `k < len`.
++pub fn truncate_bv_adapted<B: BitBlock>(bv: &mut BitVec<B>, len: usize) {
++    if len < bv.len() {
++        unsafe { bv.set_len(len) };
++        let k = util::blocks_for_bits::<B>(len);
++        let storage = unsafe { bv.storage_mut() };
++        if k < storage.len() {
++            storage.resize(k, B::zero());
++        }
++        fix_last_block_adapted(bv);
++    }
++}
++
++/// bit-vec 0.10.1 `BitVec::remove_all` (lib.rs:1995). `Vec::clear` is
++/// `Vec::resize(0, _)`.
++pub fn remove_all_adapted<B: BitBlock>(bv: &mut BitVec<B>) {
++    unsafe { bv.storage_mut().resize(0, B::zero()) };
++    unsafe { bv.set_len(0) };
++}
++
++/// bit-vec 0.10.1 `util::reverse_bits` (util.rs:1): `REVERSE_TABLE[byte]`,
++/// whose entries are `u8::reverse_bits`.
++pub fn reverse_bits_adapted(byte: u8) -> u8 {
++    let mut r: u8 = 0;
++    let mut i: u32 = 0;
++    while i < 8 {
++        if byte & (1u8 << i) != 0 {
++            r |= 1u8 << (7 - i);
++        }
++        i += 1;
++    }
++    r
++}
++
++/// bit-vec 0.10.1 `BitVec::from_bytes_general` (lib.rs:585). `u8::bits()` is
++/// the constant 8 of bit-vec's `u8` impl; `iter().enumerate()` is an index loop.
++pub fn from_bytes_general_bv_adapted<B: BitBlock>(bytes: &[u8]) -> BitVec<B> {
++    let len = bytes.len().checked_mul(8).expect("capacity overflow");
++    let mut bit_vec = BitVec::<B>::with_capacity_general(len);
++    let complete_words = bytes.len() / B::bytes();
++    let extra_bytes = bytes.len() % B::bytes();
++
++    unsafe { bit_vec.set_len(len) };
++
++    let mut i = 0;
++    while i < complete_words {
++        let mut accumulator = B::zero();
++        let mut idx = 0;
++        while idx < B::bytes() {
++            accumulator |=
++                B::from_byte(reverse_bits_adapted(bytes[i * B::bytes() + idx])) << (idx * 8);
++            idx += 1;
++        }
++        unsafe { bit_vec.storage_mut().push(accumulator) };
++        i += 1;
++    }
++
++    if extra_bytes > 0 {
++        let mut last_word = B::zero();
++        let tail = &bytes[complete_words * B::bytes()..];
++        let mut j = 0;
++        while j < tail.len() {
++            last_word |= B::from_byte(reverse_bits_adapted(tail[j])) << (j * 8);
++            j += 1;
++        }
++        unsafe { bit_vec.storage_mut().push(last_word) };
++    }
++
++    bit_vec
++}
++
++// ---------------------------------------------------------------------------
++// bit-set set.rs
++
++/// set.rs:191 `BitSet::from_bytes_general`.
++pub fn from_bytes_general_adapted<B: BitBlock>(bytes: &[u8]) -> BitSet<B> {
++    BitSet {
++        bit_vec: from_bytes_general_bv_adapted(bytes),
++    }
++}
++
++/// set.rs:605 `BitSet::count`: `blocks().fold(0, |acc, n| acc + n.count_ones())`.
++pub fn count_adapted<B: BitBlock>(s: &BitSet<B>) -> usize {
++    let storage = s.bit_vec.storage();
++    let mut acc = 0;
++    let mut i = 0;
++    while i < storage.len() {
++        acc = acc + storage[i].count_ones();
++        i += 1;
++    }
++    acc
++}
++
++/// set.rs:614 `BitSet::len` (deprecated).
++pub fn len_adapted<B: BitBlock>(s: &BitSet<B>) -> usize {
++    count_adapted(s)
++}
++
++/// set.rs:620 `BitSet::is_empty`.
++pub fn is_empty_adapted<B: BitBlock>(s: &BitSet<B>) -> bool {
++    none_adapted(&s.bit_vec)
++}
++
++/// set.rs:630 `BitSet::make_empty`.
++pub fn make_empty_adapted<B: BitBlock>(s: &mut BitSet<B>) {
++    fill_adapted(&mut s.bit_vec, false);
++}
++
++/// set.rs:640 `BitSet::reset`.
++pub fn reset_adapted<B: BitBlock>(s: &mut BitSet<B>) {
++    remove_all_adapted(&mut s.bit_vec);
++}
++
++/// set.rs:647 `BitSet::clear` (deprecated).
++pub fn clear_adapted<B: BitBlock>(s: &mut BitSet<B>) {
++    make_empty_adapted(s);
++}
++
++/// set.rs:686 `BitSet::insert` (release `contains`, adapted `BitVec::set`).
++pub fn insert_adapted<B: BitBlock>(s: &mut BitSet<B>, value: usize) -> bool {
++    if s.contains(value) {
++        return false;
++    }
++    let len = s.bit_vec.len();
++    if value >= len {
++        grow_adapted(&mut s.bit_vec, value - len + 1, false);
++    }
++    set_adapted(&mut s.bit_vec, value, true);
++    true
++}
++
++/// set.rs:703 `BitSet::remove` (release `contains`, adapted `BitVec::set`).
++pub fn remove_adapted<B: BitBlock>(s: &mut BitSet<B>, value: usize) -> bool {
++    if !s.contains(value) {
++        return false;
++    }
++    set_adapted(&mut s.bit_vec, value, false);
++    true
++}
++
++/// set.rs:714 `BitSet::truncate`.
++pub fn truncate_adapted<B: BitBlock>(s: &mut BitSet<B>, element: usize) {
++    truncate_bv_adapted(&mut s.bit_vec, element);
++}
++
++/// The four closures passed to `other_op` and the four `fn(B, B) -> B`
++/// merge functions of `TwoBitPositions` (set.rs:439/462/494/518, iter.rs:46/77/119/150).
++#[derive(Copy)]
++pub enum OpAdapted {
++    Or,
++    And,
++    AndNot,
++    Xor,
++}
++
++impl Clone for OpAdapted {
++    fn clone(&self) -> Self {
++        match self {
++            OpAdapted::Or => OpAdapted::Or,
++            OpAdapted::And => OpAdapted::And,
++            OpAdapted::AndNot => OpAdapted::AndNot,
++            OpAdapted::Xor => OpAdapted::Xor,
++        }
++    }
++}
++
++pub fn apply_op_adapted<B: BitBlock>(op: OpAdapted, w1: B, w2: B) -> B {
++    match op {
++        OpAdapted::Or => w1 | w2,
++        OpAdapted::And => w1 & w2,
++        OpAdapted::AndNot => w1 & !w2,
++        OpAdapted::Xor => w1 ^ w2,
++    }
++}
++
++/// set.rs:335 `BitSet::other_op`. The second iterator of `util::match_words`
++/// yields `(i, other[i])` for `i < other_blocks` and then `(i, 0)` up to
++/// `self_blocks`, i.e. it covers `0..max(self_blocks, other_blocks)`.
++pub fn other_op_adapted<B: BitBlock>(s: &mut BitSet<B>, other: &BitSet<B>, op: OpAdapted) {
++    let self_bit_vec = &mut s.bit_vec;
++    let other_bit_vec = &other.bit_vec;
++
++    let self_len = self_bit_vec.len();
++    let other_len = other_bit_vec.len();
++
++    if self_len < other_len {
++        grow_adapted(self_bit_vec, other_len - self_len, false);
++    }
++
++    let a_len = self_bit_vec.storage().len();
++    let b_len = other_bit_vec.storage().len();
++    let n = if a_len < b_len { b_len } else { a_len };
++
++    debug_assert!(self_bit_vec.len() >= other_bit_vec.len());
++
++    let mut i = 0;
++    while i < n {
++        let w = if i < b_len {
++            other_bit_vec.storage()[i]
++        } else {
++            B::zero()
++        };
++        let old = self_bit_vec.storage()[i];
++        let new = apply_op_adapted(op, old, w);
++        unsafe {
++            self_bit_vec.storage_mut()[i] = new;
++        }
++        if i == self_bit_vec.storage().len() - 1 && self_bit_vec.len() % B::bits() > 0 {
++            debug_assert!(new >> (self_bit_vec.len() % B::bits()) == B::zero());
++        }
++        i += 1;
++    }
++}
++
++/// set.rs:438 `BitSet::union_with`.
++pub fn union_with_adapted<B: BitBlock>(s: &mut BitSet<B>, other: &BitSet<B>) {
++    other_op_adapted(s, other, OpAdapted::Or);
++}
++
++/// set.rs:461 `BitSet::intersect_with`.
++pub fn intersect_with_adapted<B: BitBlock>(s: &mut BitSet<B>, other: &BitSet<B>) {
++    other_op_adapted(s, other, OpAdapted::And);
++}
++
++/// set.rs:493 `BitSet::difference_with`.
++pub fn difference_with_adapted<B: BitBlock>(s: &mut BitSet<B>, other: &BitSet<B>) {
++    other_op_adapted(s, other, OpAdapted::AndNot);
++}
++
++/// set.rs:517 `BitSet::symmetric_difference_with`.
++pub fn symmetric_difference_with_adapted<B: BitBlock>(s: &mut BitSet<B>, other: &BitSet<B>) {
++    other_op_adapted(s, other, OpAdapted::Xor);
++}
++
++/// First half of set.rs:667 `BitSet::is_subset`:
++/// `self.blocks().zip(other.blocks()).all(|(w1, w2)| w1 & w2 == w1)`.
++pub fn is_subset_zip_adapted<B: BitBlock>(self_storage: &[B], other_storage: &[B]) -> bool {
++    let mut i = 0;
++    while i < self_storage.len() && i < other_storage.len() {
++        let w1 = self_storage[i];
++        let w2 = other_storage[i];
++        if !(w1 & w2 == w1) {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
++/// Second half of set.rs:667 `BitSet::is_subset`:
++/// `self.blocks().skip(other_blocks).all(|w| w == B::zero())`.
++pub fn is_subset_skip_adapted<B: BitBlock>(self_storage: &[B], other_blocks: usize) -> bool {
++    let mut j = other_blocks;
++    while j < self_storage.len() {
++        if !(self_storage[j] == B::zero()) {
++            return false;
++        }
++        j += 1;
++    }
++    true
++}
++
++/// set.rs:667 `BitSet::is_subset` (the two `all` calls, short-circuiting `&&`).
++pub fn is_subset_adapted<B: BitBlock>(s: &BitSet<B>, other: &BitSet<B>) -> bool {
++    let self_storage = s.bit_vec.storage();
++    let other_storage = other.bit_vec.storage();
++    let other_blocks = util::blocks_for_bits::<B>(other.bit_vec.len());
++    is_subset_zip_adapted(self_storage, other_storage)
++        && is_subset_skip_adapted(self_storage, other_blocks)
++}
++
++/// set.rs:680 `BitSet::is_superset`.
++pub fn is_superset_adapted<B: BitBlock>(s: &BitSet<B>, other: &BitSet<B>) -> bool {
++    is_subset_adapted(other, s)
++}
++
++/// set.rs:661 `BitSet::is_disjoint`: `intersection(other).next().is_none()`.
++pub fn is_disjoint_adapted<B: BitBlock>(s: &BitSet<B>, other: &BitSet<B>) -> bool {
++    let mut it = intersection_adapted(s, other);
++    it.next_adapted().is_none()
++}
++
++/// set.rs:394 `BitSet::shrink_to_fit`. `storage().iter().rev().take_while(..).count()`
++/// is a counting loop; `Vec::truncate` is a guarded `Vec::resize`;
++/// the final `BitVec::shrink_to_fit` only changes `Vec` capacity and is omitted.
++pub fn shrink_to_fit_adapted<B: BitBlock>(s: &mut BitSet<B>) {
++    let bit_vec = &mut s.bit_vec;
++    let old_len = bit_vec.storage().len();
++    let mut n = 0;
++    while n < old_len && bit_vec.storage()[old_len - 1 - n] == B::zero() {
++        n += 1;
++    }
++    let trunc_len = old_len - n;
++    unsafe {
++        let storage = bit_vec.storage_mut();
++        if trunc_len < storage.len() {
++            storage.resize(trunc_len, B::zero());
++        }
++        bit_vec.set_len(trunc_len * B::bits());
++    }
++}
++
++/// set.rs:47 `Extend<usize>::extend` for a slice of values.
++pub fn extend_adapted<B: BitBlock>(s: &mut BitSet<B>, xs: &[usize]) {
++    let mut i = 0;
++    while i < xs.len() {
++        insert_adapted(s, xs[i]);
++        i += 1;
++    }
++}
++
++/// set.rs:38 `FromIterator<usize>::from_iter` for a slice of values.
++pub fn from_iter_adapted<B: BitBlock>(xs: &[usize]) -> BitSet<B> {
++    let mut ret = BitSet::<B>::default();
++    extend_adapted(&mut ret, xs);
++    ret
++}
++
++/// set.rs:23 `Clone::clone_from` with bit-vec 0.10.1 `BitVec::clone_from`
++/// (lib.rs:2102): debug assertion, then the copy of `nbits` and `storage`.
++/// `Vec::clone_from` is replaced by assigning a `BitVec::clone`, which gives the
++/// same value (only allocation reuse differs).
++pub fn clone_from_adapted<B: BitBlock>(d: &mut BitSet<B>, s: &BitSet<B>) {
++    debug_assert!(is_last_block_fixed_adapted(&s.bit_vec));
++    d.bit_vec = s.bit_vec.clone();
++}
++
++/// set.rs:70 `PartialEq::eq`: `self.iter().eq(other)`.
++pub fn eq_adapted<B: BitBlock>(a: &BitSet<B>, b: &BitSet<B>) -> bool {
++    let mut x = iter_adapted(a);
++    let mut y = iter_adapted(b);
++    loop {
++        match x.next_adapted() {
++            None => return y.next_adapted().is_none(),
++            Some(v) => match y.next_adapted() {
++                None => return false,
++                Some(u) => {
++                    if v != u {
++                        return false;
++                    }
++                }
++            },
++        }
++    }
++}
++
++/// set.rs:63 `Ord::cmp`: `self.iter().cmp(other)` (lexicographic).
++pub fn cmp_adapted<B: BitBlock>(a: &BitSet<B>, b: &BitSet<B>) -> Ordering {
++    let mut x = iter_adapted(a);
++    let mut y = iter_adapted(b);
++    loop {
++        match x.next_adapted() {
++            None => {
++                return if y.next_adapted().is_none() {
++                    Ordering::Equal
++                } else {
++                    Ordering::Less
++                }
++            }
++            Some(v) => match y.next_adapted() {
++                None => return Ordering::Greater,
++                Some(u) => {
++                    if v < u {
++                        return Ordering::Less;
++                    }
++                    if v > u {
++                        return Ordering::Greater;
++                    }
++                }
++            },
++        }
++    }
++}
++
++/// set.rs:56 `PartialOrd::partial_cmp`.
++pub fn partial_cmp_adapted<B: BitBlock>(a: &BitSet<B>, b: &BitSet<B>) -> Option<Ordering> {
++    Some(cmp_adapted(a, b))
++}
++
++// ---------------------------------------------------------------------------
++// bit-set iter.rs
++
++/// bit-vec 0.10.1 `Blocks` (lib.rs:2355, `Iterator` impl lib.rs:2359): `slice::Iter` over the storage,
++/// `next = iter.next().cloned()`, `size_hint = iter.size_hint()`.
++#[derive(Clone)]
++pub struct BlocksAdapted<'a, B> {
++    pub storage: &'a [B],
++    pub pos: usize,
++}
++
++/// The `Iterator<Item = B>` bound of `BlockIter<T, B>`, restricted to the two
++/// tails the crate instantiates (`Blocks` and `TwoBitPositions`).
++pub trait NextBlockAdapted<B> {
++    fn next_block(&mut self) -> Option<B>;
++    fn size_hint_block(&self) -> (usize, Option<usize>);
++}
++
++impl<'a, B: BitBlock> NextBlockAdapted<B> for BlocksAdapted<'a, B> {
++    fn next_block(&mut self) -> Option<B> {
++        if self.pos < self.storage.len() {
++            let b = self.storage[self.pos];
++            self.pos += 1;
++            Some(b)
++        } else {
++            None
++        }
++    }
++
++    fn size_hint_block(&self) -> (usize, Option<usize>) {
++        let remaining = self.storage.len() - self.pos;
++        (remaining, Some(remaining))
++    }
++}
++
++/// iter.rs:183 `TwoBitPositions` with the merge pointer as an `OpAdapted`.
++#[derive(Clone)]
++pub struct TwoBitPositionsAdapted<'a, B> {
++    pub set: BlocksAdapted<'a, B>,
++    pub other: BlocksAdapted<'a, B>,
++    pub merge: OpAdapted,
++}
++
++impl<'a, B: BitBlock> NextBlockAdapted<B> for TwoBitPositionsAdapted<'a, B> {
++    /// iter.rs:250 `TwoBitPositions::next`.
++    fn next_block(&mut self) -> Option<B> {
++        match (self.set.next_block(), self.other.next_block()) {
++            (Some(a), Some(b)) => Some(apply_op_adapted(self.merge, a, b)),
++            (Some(a), None) => Some(apply_op_adapted(self.merge, a, B::zero())),
++            (None, Some(b)) => Some(apply_op_adapted(self.merge, B::zero(), b)),
++            _ => None,
++        }
++    }
++
++    /// iter.rs:260 `TwoBitPositions::size_hint`.
++    fn size_hint_block(&self) -> (usize, Option<usize>) {
++        let (first_lower_bound, first_upper_bound) = self.set.size_hint_block();
++        let (second_lower_bound, second_upper_bound) = self.other.size_hint_block();
++        let upper_bound = zip_max_adapted(first_upper_bound, second_upper_bound);
++        (cmp::max(first_lower_bound, second_lower_bound), upper_bound)
++    }
++}
++
++/// iter.rs:264-269: `first.zip(second).map(|(a, b)| cmp::max(a, b))`.
++pub fn zip_max_adapted(first: Option<usize>, second: Option<usize>) -> Option<usize> {
++    if let Some(a) = first {
++        if let Some(b) = second {
++            return Some(cmp::max(a, b));
++        }
++    }
++    None
++}
++
++/// iter.rs:4 `BlockIter`.
++#[derive(Clone)]
++pub struct BlockIterAdapted<T, B> {
++    pub head: B,
++    pub head_offset: usize,
++    pub tail: T,
++}
++
++impl<T: NextBlockAdapted<B>, B: BitBlock> BlockIterAdapted<T, B> {
++    /// iter.rs:14 `BlockIter::from_blocks`.
++    pub fn from_blocks_adapted(mut blocks: T) -> Self {
++        let h = blocks.next_block().unwrap_or(B::zero());
++        BlockIterAdapted {
++            tail: blocks,
++            head: h,
++            head_offset: 0,
++        }
++    }
++
++    /// iter.rs:214 `BlockIter::next`.
++    pub fn next_adapted(&mut self) -> Option<usize> {
++        while self.head == B::zero() {
++            match self.tail.next_block() {
++                Some(w) => self.head = w,
++                None => return None,
++            }
++            self.head_offset += B::bits();
++        }
++        let k = (self.head & (!self.head + B::one())) - B::one();
++        self.head = self.head & (self.head - B::one());
++        Some(self.head_offset + B::count_ones(k))
++    }
++
++    /// iter.rs:234 `BlockIter::count`:
++    /// `head.count_ones() + tail.map(|b| b.count_ones()).sum::<usize>()`.
++    pub fn count_adapted(self) -> usize {
++        let h = self.head.count_ones();
++        let mut tail = self.tail;
++        let mut acc = 0;
++        loop {
++            match tail.next_block() {
++                Some(block) => acc = acc + block.count_ones(),
++                None => break,
++            }
++        }
++        h + acc
++    }
++
++    /// iter.rs:239 `BlockIter::size_hint`.
++    pub fn size_hint_adapted(&self) -> (usize, Option<usize>) {
++        match self.tail.size_hint_block() {
++            (_, Some(h)) => (0, Some((1 + h) * B::bits())),
++            _ => (0, None),
++        }
++    }
++}
++
++/// iter.rs:191 `Iter` (and `IntoIterator for &BitSet`).
++pub type IterAdapted<'a, B> = BlockIterAdapted<BlocksAdapted<'a, B>, B>;
++/// iter.rs:193/204/206 `Union`, `Difference`, `SymmetricDifference`.
++pub type TwoIterAdapted<'a, B> = BlockIterAdapted<TwoBitPositionsAdapted<'a, B>, B>;
++
++/// iter.rs:195 `Intersection`.
++#[derive(Clone)]
++pub struct IntersectionAdapted<'a, B> {
++    pub iter: TwoIterAdapted<'a, B>,
++    pub n: usize,
++}
++
++impl<'a, B: BitBlock> IntersectionAdapted<'a, B> {
++    /// iter.rs:312 `Intersection::next`.
++    pub fn next_adapted(&mut self) -> Option<usize> {
++        if self.n != 0 {
++            self.n -= 1;
++            self.iter.next_adapted()
++        } else {
++            None
++        }
++    }
++
++    /// iter.rs:321 `Intersection::size_hint`.
++    pub fn size_hint_adapted(&self) -> (usize, Option<usize>) {
++        (0, Some(self.n))
++    }
++
++    /// iter.rs:330 `Intersection::count`.
++    pub fn count_adapted(self) -> usize {
++        self.iter.count_adapted()
++    }
++}
++
++pub fn blocks_adapted<B: BitBlock>(s: &BitSet<B>) -> BlocksAdapted<'_, B> {
++    BlocksAdapted {
++        storage: s.bit_vec.storage(),
++        pos: 0,
++    }
++}
++
++/// iter.rs:176 `BitSet::iter` (also `IntoIterator::into_iter`, iter.rs:373).
++pub fn iter_adapted<B: BitBlock>(s: &BitSet<B>) -> IterAdapted<'_, B> {
++    BlockIterAdapted::from_blocks_adapted(blocks_adapted(s))
++}
++
++fn two_adapted<'a, B: BitBlock>(
++    s: &'a BitSet<B>,
++    other: &'a BitSet<B>,
++    merge: OpAdapted,
++) -> TwoIterAdapted<'a, B> {
++    BlockIterAdapted::from_blocks_adapted(TwoBitPositionsAdapted {
++        set: blocks_adapted(s),
++        other: blocks_adapted(other),
++        merge,
++    })
++}
++
++/// iter.rs:45 `BitSet::union`.
++pub fn union_adapted<'a, B: BitBlock>(s: &'a BitSet<B>, other: &'a BitSet<B>) -> TwoIterAdapted<'a, B> {
++    two_adapted(s, other, OpAdapted::Or)
++}
++
++/// iter.rs:76 `BitSet::intersection`.
++pub fn intersection_adapted<'a, B: BitBlock>(
++    s: &'a BitSet<B>,
++    other: &'a BitSet<B>,
++) -> IntersectionAdapted<'a, B> {
++    let min = cmp::min(s.bit_vec.len(), other.bit_vec.len());
++    IntersectionAdapted {
++        iter: two_adapted(s, other, OpAdapted::And),
++        n: min,
++    }
++}
++
++/// iter.rs:118 `BitSet::difference`.
++pub fn difference_adapted<'a, B: BitBlock>(
++    s: &'a BitSet<B>,
++    other: &'a BitSet<B>,
++) -> TwoIterAdapted<'a, B> {
++    two_adapted(s, other, OpAdapted::AndNot)
++}
++
++/// iter.rs:149 `BitSet::symmetric_difference`.
++pub fn symmetric_difference_adapted<'a, B: BitBlock>(
++    s: &'a BitSet<B>,
++    other: &'a BitSet<B>,
++) -> TwoIterAdapted<'a, B> {
++    two_adapted(s, other, OpAdapted::Xor)
++}
+--- release/tests/adapted_differential.rs
++++ adapted/tests/adapted_differential.rs
+@@ -0,0 +1,328 @@
++//! Differential check: every adapted body against its release body on
++//! pseudo-random and edge-case inputs, for u8, u32 and u64 blocks. This is a
++//! native test of correspondence, not a proof.
++use bit_set::adapted::*;
++use bit_set::{BitBlock, BitSet};
++use bit_vec::BitVec;
++
++struct Rng(u64);
++impl Rng {
++    fn next(&mut self) -> u64 {
++        self.0 ^= self.0 << 13;
++        self.0 ^= self.0 >> 7;
++        self.0 ^= self.0 << 17;
++        self.0
++    }
++    fn below(&mut self, n: u64) -> u64 {
++        if n == 0 {
++            0
++        } else {
++            self.next() % n
++        }
++    }
++}
++
++fn repr<B: BitBlock>(s: &BitSet<B>) -> (usize, Vec<B>) {
++    (s.get_ref().len(), s.get_ref().storage().to_vec())
++}
++
++fn random_set<B: BitBlock>(rng: &mut Rng) -> BitSet<B> {
++    let mut s = BitSet::<B>::default();
++    let cap = rng.below(200) as usize;
++    let k = rng.below(40);
++    for _ in 0..k {
++        s.insert(rng.below(cap as u64 + 1) as usize);
++    }
++    match rng.below(4) {
++        0 => s.get_mut().grow(rng.below(70) as usize, false),
++        1 => s.truncate(rng.below(cap as u64 + 1) as usize),
++        _ => {}
++    }
++    s
++}
++
++fn collect_adapted<T: NextBlockAdapted<B>, B: BitBlock>(mut it: BlockIterAdapted<T, B>) -> Vec<usize> {
++    let mut v = Vec::new();
++    while let Some(x) = it.next_adapted() {
++        v.push(x);
++    }
++    assert_eq!(it.next_adapted(), None);
++    v
++}
++
++fn check<B: BitBlock + std::fmt::Debug>(seed: u64, rounds: usize) {
++    let mut rng = Rng(seed);
++    for _ in 0..rounds {
++        let a = random_set::<B>(&mut rng);
++        let b = random_set::<B>(&mut rng);
++        let v = rng.below(260) as usize;
++
++        assert_eq!(count_adapted(&a), a.count());
++        #[allow(deprecated)]
++        {
++            assert_eq!(len_adapted(&a), a.len());
++        }
++        assert_eq!(is_empty_adapted(&a), a.is_empty());
++        assert_eq!(is_subset_adapted(&a, &b), a.is_subset(&b));
++        assert_eq!(is_superset_adapted(&a, &b), a.is_superset(&b));
++        assert_eq!(is_disjoint_adapted(&a, &b), a.is_disjoint(&b));
++        assert_eq!(eq_adapted(&a, &b), a == b);
++        assert_eq!(eq_adapted(&a, &a.clone()), true);
++        assert_eq!(cmp_adapted(&a, &b), a.cmp(&b));
++        assert_eq!(partial_cmp_adapted(&a, &b), a.partial_cmp(&b));
++
++        let mut x = a.clone();
++        let mut y = a.clone();
++        assert_eq!(insert_adapted(&mut x, v), y.insert(v));
++        assert_eq!(repr(&x), repr(&y));
++
++        let mut x = a.clone();
++        let mut y = a.clone();
++        assert_eq!(remove_adapted(&mut x, v), y.remove(v));
++        assert_eq!(repr(&x), repr(&y));
++        let w = rng.below(a.get_ref().len() as u64 + 1) as usize;
++        if w < a.get_ref().len() {
++            let bit = rng.below(2) == 1;
++            let mut x = a.get_ref().clone();
++            let mut y = a.get_ref().clone();
++            set_adapted(&mut x, w, bit);
++            y.set(w, bit);
++            assert_eq!((x.len(), x.storage()), (y.len(), y.storage()));
++        } else {
++            let mut x = a.get_ref().clone();
++            assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| set_adapted(&mut x, w, true))).is_err());
++        }
++
++        let mut x = a.clone();
++        let mut y = a.clone();
++        truncate_adapted(&mut x, v);
++        y.truncate(v);
++        assert_eq!(repr(&x), repr(&y));
++
++        let mut x = a.clone();
++        let mut y = a.clone();
++        make_empty_adapted(&mut x);
++        y.make_empty();
++        assert_eq!(repr(&x), repr(&y));
++
++        let mut x = a.clone();
++        let mut y = a.clone();
++        #[allow(deprecated)]
++        {
++            clear_adapted(&mut x);
++            y.clear();
++        }
++        assert_eq!(repr(&x), repr(&y));
++
++        let mut x = a.clone();
++        let mut y = a.clone();
++        reset_adapted(&mut x);
++        y.reset();
++        assert_eq!(repr(&x), repr(&y));
++
++        let mut x = a.clone();
++        let mut y = a.clone();
++        shrink_to_fit_adapted(&mut x);
++        y.shrink_to_fit();
++        assert_eq!(repr(&x), repr(&y));
++
++        let mut x = b.clone();
++        let mut y = b.clone();
++        clone_from_adapted(&mut x, &a);
++        y.clone_from(&a);
++        assert_eq!(repr(&x), repr(&y));
++
++        type Op<B> = (fn(&mut BitSet<B>, &BitSet<B>), fn(&mut BitSet<B>, &BitSet<B>));
++        let ops: [Op<B>; 4] = [
++            (union_with_adapted, BitSet::union_with),
++            (intersect_with_adapted, BitSet::intersect_with),
++            (difference_with_adapted, BitSet::difference_with),
++            (symmetric_difference_with_adapted, BitSet::symmetric_difference_with),
++        ];
++        for (adapted, release) in ops.iter() {
++            let mut x = a.clone();
++            let mut y = a.clone();
++            adapted(&mut x, &b);
++            release(&mut y, &b);
++            assert_eq!(repr(&x), repr(&y));
++        }
++
++        let xs: Vec<usize> = (0..rng.below(20)).map(|_| rng.below(300) as usize).collect();
++        let mut x = a.clone();
++        let mut y = a.clone();
++        extend_adapted(&mut x, &xs);
++        y.extend(xs.iter().cloned());
++        assert_eq!(repr(&x), repr(&y));
++        let x: BitSet<B> = from_iter_adapted(&xs);
++        let y: BitSet<B> = xs.iter().cloned().collect();
++        assert_eq!(repr(&x), repr(&y));
++
++        // Iterators: full sequences, partial-state size_hint and count.
++        let release: Vec<usize> = a.iter().collect();
++        assert_eq!(collect_adapted(iter_adapted(&a)), release);
++        assert_eq!(collect_adapted(union_adapted(&a, &b)), a.union(&b).collect::<Vec<_>>());
++        assert_eq!(collect_adapted(difference_adapted(&a, &b)), a.difference(&b).collect::<Vec<_>>());
++        assert_eq!(
++            collect_adapted(symmetric_difference_adapted(&a, &b)),
++            a.symmetric_difference(&b).collect::<Vec<_>>()
++        );
++        {
++            let mut it = intersection_adapted(&a, &b);
++            let mut got = Vec::new();
++            while let Some(e) = it.next_adapted() {
++                got.push(e);
++            }
++            assert_eq!(it.next_adapted(), None);
++            assert_eq!(got, a.intersection(&b).collect::<Vec<_>>());
++        }
++        let k = rng.below(release.len() as u64 + 2) as usize;
++        let mut it_a = iter_adapted(&a);
++        let mut it_r = a.iter();
++        let mut ia = intersection_adapted(&a, &b);
++        let mut ir = a.intersection(&b);
++        let mut ua = union_adapted(&a, &b);
++        let mut ur = a.union(&b);
++        for _ in 0..k {
++            assert_eq!(it_a.next_adapted(), it_r.next());
++            assert_eq!(ia.next_adapted(), ir.next());
++            assert_eq!(ua.next_adapted(), ur.next());
++        }
++        let mut da = difference_adapted(&a, &b);
++        let mut dr = a.difference(&b);
++        let mut sa = symmetric_difference_adapted(&a, &b);
++        let mut sr = a.symmetric_difference(&b);
++        for _ in 0..k {
++            assert_eq!(da.next_adapted(), dr.next());
++            assert_eq!(sa.next_adapted(), sr.next());
++        }
++        assert_eq!(da.size_hint_adapted(), dr.size_hint());
++        assert_eq!(sa.size_hint_adapted(), sr.size_hint());
++        assert_eq!(da.clone().count_adapted(), dr.clone().count());
++        assert_eq!(sa.clone().count_adapted(), sr.clone().count());
++        // Clones continue with the same remaining sequence as the original.
++        let rest_a: Vec<usize> = collect_adapted(it_a.clone());
++        let rest_r: Vec<usize> = it_r.clone().collect();
++        assert_eq!(rest_a, rest_r);
++        let mut ia2 = ia.clone();
++        let mut ir2 = ir.clone();
++        loop {
++            let (x, y) = (ia2.next_adapted(), ir2.next());
++            assert_eq!(x, y);
++            if x.is_none() {
++                break;
++            }
++        }
++        assert_eq!(collect_adapted(ua.clone()), ur.clone().collect::<Vec<_>>());
++        assert_eq!(it_a.size_hint_adapted(), it_r.size_hint());
++        assert_eq!(ia.size_hint_adapted(), ir.size_hint());
++        assert_eq!(ua.size_hint_adapted(), ur.size_hint());
++        assert_eq!(it_a.clone().count_adapted(), it_r.clone().count());
++        assert_eq!(ia.clone().count_adapted(), ir.clone().count());
++        assert_eq!(ua.clone().count_adapted(), ur.clone().count());
++
++        // from_bytes and its helpers.
++        let bytes: Vec<u8> = (0..rng.below(13)).map(|_| rng.next() as u8).collect();
++        let x: BitSet<B> = from_bytes_general_adapted(&bytes);
++        let y: BitSet<B> = BitSet::from_bytes_general(&bytes);
++        assert_eq!(repr(&x), repr(&y));
++        let bv: BitVec<B> = from_bytes_general_bv_adapted(&bytes);
++        assert_eq!(bv, BitVec::<B>::from_bytes_general(&bytes));
++    }
++}
++
++#[test]
++fn reverse_bits_matches_std() {
++    for b in 0..=255u8 {
++        assert_eq!(reverse_bits_adapted(b), b.reverse_bits());
++    }
++}
++
++#[test]
++fn grow_fill_none_match_bit_vec() {
++    let mut rng = Rng(0x5eed);
++    for _ in 0..2000 {
++        let n = rng.below(150) as usize;
++        let mut bv: BitVec<u32> = BitVec::from_fn(n, |_| rng.below(2) == 1);
++        let mut bw = bv.clone();
++        let g = rng.below(100) as usize;
++        let value = rng.below(2) == 1;
++        grow_adapted(&mut bv, g, value);
++        bw.grow(g, value);
++        assert_eq!(bv, bw);
++        assert_eq!(bv.storage(), bw.storage());
++        assert_eq!(none_adapted(&bv), bw.none());
++        let bit = rng.below(2) == 1;
++        fill_adapted(&mut bv, bit);
++        bw.fill(bit);
++        assert_eq!(bv.storage(), bw.storage());
++        let t = rng.below(300) as usize;
++        truncate_bv_adapted(&mut bv, t);
++        bw.truncate(t);
++        assert_eq!((bv.len(), bv.storage()), (bw.len(), bw.storage()));
++        assert_eq!(none_adapted(&bv), bw.none());
++        assert!(is_last_block_fixed_adapted(&bv));
++    }
++}
++
++#[test]
++fn differential_u32() {
++    check::<u32>(0x1234_5678_9abc_def1, 4000);
++}
++
++#[test]
++fn differential_u8() {
++    check::<u8>(0x0fed_cba9_8765_4321, 2000);
++}
++
++#[test]
++fn differential_u64() {
++    check::<u64>(0x1357_9bdf_2468_ace0, 2000);
++}
++
++#[test]
++fn usize_max_panics_match() {
++    use std::panic::{catch_unwind, AssertUnwindSafe};
++    for start in [&[][..], &[0usize][..], &[3, 40][..]] {
++        let base: BitSet = start.iter().cloned().collect();
++        let mut x = base.clone();
++        let mut y = base.clone();
++        let ra = catch_unwind(AssertUnwindSafe(|| insert_adapted(&mut x, usize::MAX)));
++        let rr = catch_unwind(AssertUnwindSafe(|| y.insert(usize::MAX)));
++        assert!(ra.is_err() && rr.is_err());
++        let xs = [5usize, usize::MAX, 7];
++        let mut x = base.clone();
++        let mut y = base.clone();
++        let ra = catch_unwind(AssertUnwindSafe(|| extend_adapted(&mut x, &xs)));
++        let rr = catch_unwind(AssertUnwindSafe(|| y.extend(xs.iter().cloned())));
++        assert!(ra.is_err() && rr.is_err());
++        let ra = catch_unwind(AssertUnwindSafe(|| from_iter_adapted::<u32>(&xs)));
++        let rr = catch_unwind(AssertUnwindSafe(|| xs.iter().cloned().collect::<BitSet>()));
++        assert!(ra.is_err() && rr.is_err());
++    }
++}
++
++#[test]
++fn edge_cases() {
++    let empty: BitSet = BitSet::new();
++    let zero_bits: BitSet = BitSet::from_bytes(&[0, 0, 0, 0, 0]);
++    let mut big: BitSet = BitSet::new();
++    big.insert(31);
++    big.insert(32);
++    big.insert(63);
++    for (a, b) in [(&empty, &zero_bits), (&zero_bits, &big), (&big, &empty), (&big, &big)] {
++        assert_eq!(eq_adapted(a, b), a == b);
++        assert_eq!(cmp_adapted(a, b), a.cmp(b));
++        assert_eq!(is_subset_adapted(a, b), a.is_subset(b));
++        assert_eq!(is_disjoint_adapted(a, b), a.is_disjoint(b));
++        let mut x = a.clone();
++        let mut y = a.clone();
++        symmetric_difference_with_adapted(&mut x, b);
++        y.symmetric_difference_with(b);
++        assert_eq!(repr(&x), repr(&y));
++        let mut x = a.clone();
++        let mut y = a.clone();
++        shrink_to_fit_adapted(&mut x);
++        y.shrink_to_fit();
++        assert_eq!(repr(&x), repr(&y));
++    }
++}

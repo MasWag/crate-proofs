@@ -1,0 +1,49 @@
+{
+  "checked": [
+    {
+      "name": "bit_vec.Proofs.api_iter",
+      "module": "IterProofs.Iter",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_iter_next",
+      "module": "IterProofs.Iter",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+    },
+    {
+      "name": "bit_vec.Proofs.api_iter_next_back",
+      "module": "IterProofs.Iter",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+    },
+    {
+      "name": "bit_vec.Proofs.get_contract_holds",
+      "module": "IterProofs.Iter",
+      "scope": "helper-restatement",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.len_contract_holds",
+      "module": "IterProofs.Iter",
+      "scope": "helper-restatement",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "BitVec::iter",
+      "theorem": "bit_vec.Proofs.api_iter"
+    },
+    {
+      "api": "<bit_vec::Iter<B> as core::iter::Iterator>::next",
+      "theorem": "bit_vec.Proofs.api_iter_next"
+    },
+    {
+      "api": "<bit_vec::Iter<B> as core::iter::DoubleEndedIterator>::next_back",
+      "theorem": "bit_vec.Proofs.api_iter_next_back"
+    }
+  ],
+  "extracted_but_unproved": []
+}

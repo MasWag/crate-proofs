@@ -1,0 +1,34 @@
+{
+ "entries": [
+  "crate::MatchOptions::new",
+  "{impl core::cmp::PartialEq for crate::MatchOptions}",
+  "{impl core::clone::Clone for crate::MatchOptions}",
+  "{impl core::default::Default for crate::MatchOptions}",
+  "crate::parse_char_specifiers"
+ ],
+ "include": [
+  "crate::MatchOptions",
+  "crate::CharSpecifier",
+  "crate::_::new",
+  "{impl core::cmp::PartialEq<crate::MatchOptions> for crate::MatchOptions}::eq",
+  "{impl core::clone::Clone for crate::MatchOptions}::clone",
+  "{impl core::default::Default for crate::MatchOptions}::default"
+ ],
+ "llbc": "Glob.llbc",
+ "cargo_args": [
+  "--lib",
+  "--locked",
+  "--offline"
+ ],
+ "models": {
+  "Glob.lean": [
+   "parse_char_specifiers_loop.body",
+   "parse_char_specifiers_loop",
+   "parse_char_specifiers",
+   "MatchOptions.Insts.CoreCloneClone.clone",
+   "MatchOptions.Insts.CoreCmpPartialEqMatchOptions.eq",
+   "MatchOptions.Insts.CoreDefaultDefault.default",
+   "MatchOptions.new"
+  ]
+ }
+}

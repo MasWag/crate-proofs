@@ -1,0 +1,49 @@
+# Outer verification manifest for the locked crates.io release of mime 0.3.18.
+# Package metadata, dependencies and targets follow the release Cargo.toml;
+# every target path points into the checksum-checked release tree in .work/source.
+
+[package]
+name = "mime"
+version = "0.3.18"
+authors = ["Sean McArthur <sean@seanmonstar.com>"]
+build = false
+autolib = false
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = "Strongly Typed Mimes"
+documentation = "https://docs.rs/mime"
+readme = ".work/source/README.md"
+keywords = [
+    "mime",
+    "media-extensions",
+    "media-types",
+]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/hyperium/mime"
+
+[lib]
+name = "mime"
+path = ".work/source/src/lib.rs"
+
+[[test]]
+name = "regressions"
+path = ".work/source/tests/regressions.rs"
+
+[[bench]]
+name = "cmp"
+path = ".work/source/benches/cmp.rs"
+
+[[bench]]
+name = "fmt"
+path = ".work/source/benches/fmt.rs"
+
+[[bench]]
+name = "parse"
+path = ".work/source/benches/parse.rs"
+
+[dependencies]
+
+[workspace]
+resolver = "2"

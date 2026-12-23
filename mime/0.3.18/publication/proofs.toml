@@ -1,0 +1,83 @@
+# proofs.rs report configuration for mime 0.3.18 (default profile only).
+#
+# Selected package: this directory's Cargo.toml, which compiles the byte-identical
+# crates.io release tree in release/ (checked against ../source.lock.json).
+# Lean package: proofs/ (managed default-profile sources copied byte-for-byte).
+# Run `python3 check.py` here to check the derivation and mapping invariants.
+
+[report]
+title = "Selected accessor, constructor and derived-trait contracts for mime 0.3.18"
+explanation = '''
+mime parses media types such as `text/plain; charset=utf-8` into `Mime` values, exposes their type, subtype, suffix and parameters, compares them with each other and with strings, iterates over comma-separated lists of media types with `MimeIter`, and defines common constants. The mapped claims in this report cover seven small release methods around that core, proved on their unchanged release bodies. They do not cover parsing, comparison, iteration or the `Mime` accessors; see the limitations.
+
+Every mapped contract states that the method returns successfully with the specified value for every input of its type, with no premise. Within the model, each claim therefore establishes both the exact result and the absence of panics.
+
+`Name`. `Name::as_str` and `<Name as AsRef<str>>::as_ref` return exactly the text the `Name` holds. The derived `Clone` returns an identical `Name`. These claims do not say what that text is for a `Name` obtained from a parsed `Mime`.
+
+`MimeIter`. For every string `s`, including the empty string, `MimeIter::new(s)` returns an iterator positioned at the start of `s`. The derived `Clone` returns an iterator with the same position and the same source string. Neither claim says what `next` yields.
+
+`FromStrError`. `Error::description` returns `"mime parse error"` for every error value, independent of the underlying parse error.
+
+`Mime::params`, at the representation level only. The release stores parameters in one of three private forms: none, a compact form used when the list starts with `; charset=utf-8` (one space, unquoted value, ASCII case-insensitive), or a list of positions in the source text. For each form, `params` returns the corresponding iterator state: empty, compact, or an iterator over exactly the stored list, in order, starting at its first entry and paired with the unchanged source text. The claim does not establish which name and value pairs iteration yields, because `Params::next` is not proved.
+'''
+trusted_assumptions = '''
+The claims rely on the pinned Charon and Aeneas translation of the crate's compiled Rust into Lean, on the Aeneas models of Rust scalars, integer casts, array indexing, `Vec` dereferencing, slice iterator construction, `Clone` for `usize` and shared references, and string literals, and on the Lean kernel. None of these models inspects string contents. The translated code was compiled only for the 64-bit `aarch64-apple-darwin` target, so no other target is claimed.
+
+The model represents `&str` as a byte slice without a UTF-8 invariant. The contracts hold for every byte sequence, so they include every valid Rust string. Shared references are modelled as the values they point to: a claim such as `Name::as_str` establishes the text read through the returned reference, not its address or lifetime.
+'''
+environment = '''
+Lean 4.35.0 on aarch64-apple-darwin with Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with a [publication patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) for compiler-expanded API discovery, feature selection and reuse of pinned Lake dependencies.
+'''
+limitations = '''
+The params result describes the iterator representation. It gives no guarantee about yielded items. Parsing media types is outside scope. Any supplementary proofs about rewritten code are excluded from the API claims.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+# Derived Clone impls are visible to the recorder's API discovery only through
+# compiler macro expansion.
+expand_api = true
+
+[[tool.proofs]]
+api = "Name::as_str"
+module = "Proofs"
+theorem = "MimeDefaultProofs.name_as_str_eq"
+precondition = "For every Name, returns its source string unchanged."
+
+[[tool.proofs]]
+api = "<mime::Name as AsRef<str>>::as_ref"
+module = "Proofs"
+theorem = "MimeDefaultProofs.name_as_ref_eq"
+precondition = "For every Name, returns its source string unchanged."
+
+[[tool.proofs]]
+api = "<mime::Name as core::clone::Clone>::clone"
+module = "Proofs"
+theorem = "MimeDefaultProofs.name_clone_eq"
+precondition = "For every Name, returns an identical Name."
+
+[[tool.proofs]]
+api = "<mime::MimeIter as core::clone::Clone>::clone"
+module = "Proofs"
+theorem = "MimeDefaultProofs.mime_iter_clone_eq"
+precondition = "For every MimeIter, returns an iterator with the same position and source."
+
+[[tool.proofs]]
+api = "MimeIter::new"
+module = "Proofs"
+theorem = "MimeDefaultProofs.mime_iter_new_eq"
+precondition = "For every string, including the empty string, returns an iterator at position 0 over that string."
+
+[[tool.proofs]]
+api = "<mime::FromStrError as std::error::Error>::description"
+module = "Proofs"
+theorem = "MimeDefaultProofs.from_str_error_description_eq"
+precondition = "For every error value, returns the text \"mime parse error\"."
+
+[[tool.proofs]]
+api = "Mime::params"
+module = "Proofs"
+theorem = "MimeDefaultProofs.mime_params_eq"
+precondition = "For every Mime, returns the iterator state for its parameter representation (compact charset=utf-8, a fresh slice iterator over the stored pairs, or empty); this does not state which parameters iteration yields."

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "native": [
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--all-features"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "verification/native/Cargo.toml"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".",
+      "models": {
+        "BitVecRs.lean": "proofs/Generated/@TARGET@/BitVecRs.lean"
+      }
+    }
+  ]
+}

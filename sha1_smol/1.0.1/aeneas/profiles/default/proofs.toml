@@ -1,0 +1,76 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "Sha1::new"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.new_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Sha1 as core::default::Default>::default"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.default_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Sha1::reset"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.reset_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Sha1 as core::clone::Clone>::clone"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.clone_sha1_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Digest::bytes"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.bytes_spec_total"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Digest as core::cmp::PartialEq>::eq"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.digest_eq_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Digest as core::default::Default>::default"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.digest_default_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Digest as core::clone::Clone>::clone"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.digest_clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::DigestParseError as core::cmp::PartialEq>::eq"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.parse_error_eq_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::DigestParseError as core::cmp::Ord>::cmp"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.parse_error_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::DigestParseError as core::cmp::PartialOrd>::partial_cmp"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.parse_error_partial_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::DigestParseError as core::clone::Clone>::clone"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.parse_error_clone_spec"
+precondition = "true"

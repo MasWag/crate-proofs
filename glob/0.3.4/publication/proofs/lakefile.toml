@@ -1,0 +1,17 @@
+name = "glob_publication"
+version = "0.1.0"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+git = { url = "https://github.com/AeneasVerif/aeneas", subDir = "backends/lean" }
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+
+[[lean_lib]]
+name = "Glob"
+
+[[lean_lib]]
+name = "GlobSpec"
+
+[[lean_lib]]
+name = "Proofs"

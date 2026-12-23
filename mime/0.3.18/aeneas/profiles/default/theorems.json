@@ -1,0 +1,95 @@
+{
+  "checked": [
+    {
+      "name": "MimeDefaultProofs.token_map_tchar",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.is_token_eq",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.is_restricted_quoted_char_eq",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.name_as_str_eq",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.name_as_ref_eq",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.name_clone_eq",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.mime_iter_clone_eq",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.mime_iter_new_eq",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.from_str_error_description_eq",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "MimeDefaultProofs.mime_params_eq",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "true"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "Name::as_str",
+      "theorem": "MimeDefaultProofs.name_as_str_eq"
+    },
+    {
+      "api": "Name: AsRef<str>::as_ref",
+      "theorem": "MimeDefaultProofs.name_as_ref_eq"
+    },
+    {
+      "api": "Name: Clone::clone",
+      "theorem": "MimeDefaultProofs.name_clone_eq"
+    },
+    {
+      "api": "MimeIter: Clone::clone",
+      "theorem": "MimeDefaultProofs.mime_iter_clone_eq"
+    },
+    {
+      "api": "MimeIter::new",
+      "theorem": "MimeDefaultProofs.mime_iter_new_eq"
+    },
+    {
+      "api": "FromStrError: Error::description",
+      "theorem": "MimeDefaultProofs.from_str_error_description_eq"
+    },
+    {
+      "api": "Mime::params (representation level)",
+      "theorem": "MimeDefaultProofs.mime_params_eq"
+    }
+  ],
+  "extracted_but_unproved": []
+}

@@ -1,0 +1,21 @@
+{
+ "release": ".work/source (checked by source.lock.json)",
+ "patches": {
+  "cargo-workspace.patch": "3d8a1287844efbd1a415b6a9cbd849c0488007a788cd71b52c17e71bf2bce53c",
+  "adapted-source.patch": "168f527a2d963db4d7d5b96bc81ceb14acd89018a07e6103e3a481a5e7c74054"
+ },
+ "files": {
+  ".cargo_vcs_info.json": "ccd628cbfe516145200dbdf5634f604a0bb5d3d7a5b215ea633f6508887a4340",
+  ".gitignore": "1405b421de32d7744dd83162e9d640982ece71c6ccbd7ce2dc7df3d0b2c2c47d",
+  ".travis.yml": "2e3d3211e52ff52d83a0a2a495a28175dbcf2a30ab680d7c8f20622751b04f78",
+  "CHANGELOG.md": "86f673c2579eacf6bb82331c1feee5269285c2fadcbce8624632b4b979dd5a04",
+  "Cargo.lock": "3628d39fe30181dda7fca5b76fee7930c159c98f4e6081a68042497277aa9d1b",
+  "Cargo.toml": "652fc234cab8ecf23b59825e5da0f47cb1a952f5e4e9f5e1670fb1fe789ce0e3",
+  "Cargo.toml.orig": "50fdb950c6ee5187abcbaea7622aaa016e1f9e53d5b35825cfdf7f880fdd1664",
+  "LICENSE": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+  "README.md": "aaf0fcc62756694c61f26e02c8042a00c19f98c516aa62aa5b4779b5c7956c71",
+  "src/adapted.rs": "1b59738d6b63059d8f746f979518ee88f617ac06d93a05cc9414e0bb1562ee47",
+  "src/lib.rs": "a4091b5d1202b5d643ebf155a610c0c4d0940045285e196e66de242e7ee71f0f"
+ },
+ "kind": "add-only: Cargo.toml gains [workspace]; Cargo.lock added; src/lib.rs gains `pub mod adapted;`; src/adapted.rs added. No release line is changed or removed."
+}

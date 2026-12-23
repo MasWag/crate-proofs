@@ -1,0 +1,20 @@
+diff -ruN a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -119,3 +119,7 @@
+ dependencies = [
+  "windows-link",
+ ]
++
++[[patch.unused]]
++name = "creusot-std"
++version = "0.15.0-dev"
+diff -ruN a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml	2026-12-15 04:57:25
++++ b/Cargo.toml	2026-12-15 04:57:25
+@@ -44,3 +44,5 @@
+ 
+ [dev-dependencies.tempfile]
+ version = "3"
++
++[workspace]

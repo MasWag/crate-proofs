@@ -1,0 +1,18 @@
+{
+ "entries": [
+  "crate::date::is_leap_year"
+ ],
+ "foreign_impl_entries": [
+  "{impl core::cmp::PartialEq for crate::date::Error}::eq",
+  "{impl core::clone::Clone for crate::date::Error}::clone"
+ ],
+ "llbc": "Humantime.llbc",
+ "cargo_args": ["--lib", "--locked", "--offline"],
+ "models": {
+  "Humantime.lean": [
+   "date.is_leap_year",
+   "date.Error.Insts.CoreCmpPartialEqError.eq",
+   "date.Error.Insts.CoreCloneClone.clone"
+  ]
+ }
+}

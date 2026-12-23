@@ -1,0 +1,41 @@
+{
+  "entries": [
+    "crate::Parser::advance_adapted",
+    "crate::Parser::default_adapted",
+    "crate::Parser::eq_adapted",
+    "crate::state::state_change_adapted",
+    "crate::state::definitions::state_try_from_adapted",
+    "crate::state::definitions::action_try_from_adapted",
+    "crate::params_into_iter_adapted",
+    "crate::ascii_add_adapted"
+  ],
+  "llbc": "AnstyleParseAdapted.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "AnstyleParseAdapted.lean": [
+      "Parser.advance_adapted",
+      "Parser.perform_state_change_adapted",
+      "Parser.perform_action_adapted",
+      "Parser.osc_dispatch_adapted",
+      "Parser.osc_slice_adapted",
+      "Parser.process_utf8",
+      "Parser.default_adapted",
+      "Parser.eq_adapted",
+      "state.state_change_adapted",
+      "state.state_change_lookup_adapted",
+      "state.definitions.unpack_adapted",
+      "state.definitions.state_try_from_adapted",
+      "state.definitions.action_try_from_adapted",
+      "params.Params.push",
+      "params.Params.extend",
+      "params.Params.clear",
+      "params_into_iter_adapted",
+      "ascii_add_adapted",
+      "params.Params.iter_adapted"
+    ]
+  }
+}

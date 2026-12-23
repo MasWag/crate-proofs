@@ -1,0 +1,45 @@
+# proofs.rs report configuration for humantime 2.4.0 (default profile claims only).
+#
+# Selected package: this directory's Cargo.toml, which compiles the byte-identical
+# crates.io release tree in release/ (checked against ../source.lock.json).
+# Lean package: proofs/ (managed default-profile sources copied byte for byte).
+# Run `python3 check.py` here to check the derivation and mapping invariants.
+# Not published: publication requires explicit authorization.
+
+[report]
+title = "Two TimestampError trait methods in humantime 2.4.0"
+explanation = '''
+Two methods are proved on their release bodies, for every input:
+
+- `TimestampError`'s derived `PartialEq::eq` returns `true` exactly when both values are the same variant (`OutOfRange`, `InvalidDigit` or `InvalidFormat`).
+- `TimestampError`'s derived `Clone::clone` returns its argument.
+
+Each contract states that the method returns successfully with that value, so it also rules out panics. A third audited theorem, not a claim, shows that the private `is_leap_year` implements the Gregorian rule for every `u64`.
+'''
+trusted_assumptions = '''
+The claims rely on the pinned Charon and Aeneas translation of compiled Rust into Lean, on the Aeneas models of Rust integers, slices and the other standard-library operations used, and on the Lean kernel. Arithmetic overflow is a failure in the model, independent of the build profile.
+'''
+limitations = '''
+Only the two error methods are covered. Parsing and formatting durations and timestamps are outside scope. Any supplementary proofs about rewritten code are excluded from the API claims.
+'''
+environment = '''
+Lean 4.35.0 on aarch64-apple-darwin with Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with a [publication patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) for compiler-expanded API discovery, feature selection and reuse of pinned Lake dependencies.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "<humantime::TimestampError as PartialEq>::eq"
+module = "Proofs"
+theorem = "HumantimeDefaultProofs.timestampErrorEq"
+precondition = "No premise. For every pair of TimestampError values, returns true exactly when they are the same variant."
+
+[[tool.proofs]]
+api = "<humantime::TimestampError as Clone>::clone"
+module = "Proofs"
+theorem = "HumantimeDefaultProofs.timestampErrorClone"
+precondition = "No premise. For every TimestampError value, returns an equal value."

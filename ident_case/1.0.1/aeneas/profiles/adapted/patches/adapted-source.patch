@@ -1,0 +1,348 @@
+--- release/src/lib.rs
++++ adapted/src/lib.rs
+@@ -27,6 +27,9 @@
+ 
+ use self::RenameRule::*;
+ 
++/// Verification adaptation (added; not part of the release).
++pub mod adapted;
++
+ /// A casing rule for renaming Rust identifiers.
+ #[derive(Debug, PartialEq, Eq, Clone, Copy)]
+ pub enum RenameRule {
+--- release/src/adapted.rs
++++ adapted/src/adapted.rs
+@@ -0,0 +1,333 @@
++//! Verification adaptation of the `ident_case` 1.0.1 case-conversion bodies.
++//!
++//! This module is ADDED to the unchanged release source for verification only.
++//! It restates `RenameRule::apply_to_variant`, `RenameRule::apply_to_field` and
++//! `<RenameRule as FromStr>::from_str` over the UTF-8 bytes of the argument,
++//! using only slice indexing, `Vec::push` and explicit loops so that Charon and
++//! Aeneas can translate the bodies unchanged. The release enum `RenameRule` is
++//! reused as is. Release correspondence is checked natively (see the tests at
++//! the end of this file); it is not a formal equivalence proof.
++//!
++//! Byte-level faithfulness rests on these standard-library facts:
++//! * `str::to_ascii_lowercase`/`to_ascii_uppercase`, `char::to_ascii_*`, the
++//!   `'_'` search of `str::replace` and the `str` range-index boundary test
++//!   operate on (or are equivalent to operating on) the UTF-8 bytes;
++//! * a non-ASCII `char` is left unchanged by `to_ascii_*`, and none of its
++//!   UTF-8 bytes is ASCII;
++//! * `char::is_uppercase` (the Unicode `Uppercase` property) is supplied by the
++//!   `UppercaseAt` classifier; its table is outside the extracted model.
++
++use super::RenameRule;
++use super::RenameRule::*;
++
++/// Classifies the `char` that starts at byte offset `i` of the UTF-8 string `s`.
++pub trait UppercaseAt {
++    /// `true` iff the `char` starting at byte offset `i` of `s` has the Unicode
++    /// `Uppercase` property (`char::is_uppercase`). Only called at offsets that
++    /// start a `char`.
++    fn is_uppercase_at(&self, s: &[u8], i: usize) -> bool;
++}
++
++/// The release classifier: `char::is_uppercase` (not extracted; trusted).
++pub struct StdUppercase;
++
++impl UppercaseAt for StdUppercase {
++    fn is_uppercase_at(&self, s: &[u8], i: usize) -> bool {
++        match core::str::from_utf8(&s[i..]) {
++            Ok(rest) => match rest.chars().next() {
++                Some(ch) => ch.is_uppercase(),
++                Option::None => false,
++            },
++            Err(_) => false,
++        }
++    }
++}
++
++/// `u8::to_ascii_lowercase`.
++pub fn ascii_lower(b: u8) -> u8 {
++    if b >= b'A' && b <= b'Z' {
++        b + 32
++    } else {
++        b
++    }
++}
++
++/// `u8::to_ascii_uppercase`.
++pub fn ascii_upper(b: u8) -> u8 {
++    if b >= b'a' && b <= b'z' {
++        b - 32
++    } else {
++        b
++    }
++}
++
++/// `u8::is_utf8_char_boundary`: the byte is not a UTF-8 continuation byte.
++pub fn is_char_start(b: u8) -> bool {
++    b < 0x80 || b >= 0xC0
++}
++
++/// `str::is_char_boundary` on the bytes of the string.
++pub fn is_char_boundary(s: &[u8], index: usize) -> bool {
++    if index == 0 {
++        true
++    } else if index < s.len() {
++        is_char_start(s[index])
++    } else {
++        index == s.len()
++    }
++}
++
++/// `str::to_owned`.
++pub fn copy_bytes(s: &[u8]) -> Vec<u8> {
++    let mut out = Vec::new();
++    let mut i = 0;
++    while i < s.len() {
++        out.push(s[i]);
++        i += 1;
++    }
++    out
++}
++
++/// `str::to_ascii_lowercase`.
++pub fn to_ascii_lowercase(s: &[u8]) -> Vec<u8> {
++    let mut out = Vec::new();
++    let mut i = 0;
++    while i < s.len() {
++        out.push(ascii_lower(s[i]));
++        i += 1;
++    }
++    out
++}
++
++/// `str::to_ascii_uppercase`.
++pub fn to_ascii_uppercase(s: &[u8]) -> Vec<u8> {
++    let mut out = Vec::new();
++    let mut i = 0;
++    while i < s.len() {
++        out.push(ascii_upper(s[i]));
++        i += 1;
++    }
++    out
++}
++
++/// `str::replace('_', "-")`.
++pub fn replace_underscore(s: &[u8]) -> Vec<u8> {
++    let mut out = Vec::new();
++    let mut i = 0;
++    while i < s.len() {
++        if s[i] == b'_' {
++            out.push(b'-');
++        } else {
++            out.push(s[i]);
++        }
++        i += 1;
++    }
++    out
++}
++
++/// `s[..1].to_ascii_lowercase() + &s[1..]`, including the panic of `s[..1]`
++/// when byte offset 1 is not a `char` boundary (empty `s`, or a first `char`
++/// longer than one byte).
++pub fn lower_first(s: &[u8]) -> Vec<u8> {
++    if !is_char_boundary(s, 1) {
++        panic!("byte index 1 is not a char boundary");
++    }
++    let mut out = Vec::new();
++    out.push(ascii_lower(s[0]));
++    let mut i = 1;
++    while i < s.len() {
++        out.push(s[i]);
++        i += 1;
++    }
++    out
++}
++
++/// The `SnakeCase` arm of `apply_to_variant`: the `char_indices` loop, with
++/// `i > 0 && ch.is_uppercase()` evaluated at each `char` start.
++pub fn snake_variant<C: UppercaseAt>(classifier: &C, variant: &[u8]) -> Vec<u8> {
++    let mut snake = Vec::new();
++    let mut i = 0;
++    while i < variant.len() {
++        let b = variant[i];
++        if i > 0 && is_char_start(b) && classifier.is_uppercase_at(variant, i) {
++            snake.push(b'_');
++        }
++        snake.push(ascii_lower(b));
++        i += 1;
++    }
++    snake
++}
++
++/// The `PascalCase` arm of `apply_to_field`: the `chars` loop with the
++/// `capitalize` flag.
++pub fn pascal_field(field: &[u8]) -> Vec<u8> {
++    let mut pascal = Vec::new();
++    let mut capitalize = true;
++    let mut i = 0;
++    while i < field.len() {
++        let ch = field[i];
++        if ch == b'_' {
++            capitalize = true;
++        } else if capitalize {
++            pascal.push(ascii_upper(ch));
++            capitalize = false;
++        } else {
++            pascal.push(ch);
++        }
++        i += 1;
++    }
++    pascal
++}
++
++/// `RenameRule::apply_to_variant` over the bytes of `variant`.
++/// The release's recursive `SnakeCase.apply_to_variant(variant)` calls are
++/// replaced by the body of that arm (`snake_variant`).
++pub fn apply_to_variant_adapted<C: UppercaseAt>(rule: &RenameRule, classifier: &C, variant: &[u8]) -> Vec<u8> {
++    match *rule {
++        None | PascalCase => copy_bytes(variant),
++        LowerCase => to_ascii_lowercase(variant),
++        CamelCase => lower_first(variant),
++        SnakeCase => snake_variant(classifier, variant),
++        ScreamingSnakeCase => to_ascii_uppercase(&snake_variant(classifier, variant)),
++        KebabCase => replace_underscore(&snake_variant(classifier, variant)),
++    }
++}
++
++/// `RenameRule::apply_to_field` over the bytes of `field`.
++/// The release's recursive `PascalCase.apply_to_field(field)` call is replaced
++/// by the body of that arm (`pascal_field`).
++pub fn apply_to_field_adapted(rule: &RenameRule, field: &[u8]) -> Vec<u8> {
++    match *rule {
++        None | LowerCase | SnakeCase => copy_bytes(field),
++        PascalCase => pascal_field(field),
++        CamelCase => lower_first(&pascal_field(field)),
++        ScreamingSnakeCase => to_ascii_uppercase(field),
++        KebabCase => replace_underscore(field),
++    }
++}
++
++/// `<str as PartialEq>::eq` on the bytes of both strings.
++pub fn bytes_eq(a: &[u8], b: &[u8]) -> bool {
++    if a.len() != b.len() {
++        return false;
++    }
++    let mut i = 0;
++    while i < a.len() {
++        if a[i] != b[i] {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
++/// `<RenameRule as FromStr>::from_str` over the bytes of the argument. The
++/// release `match` on string literals compares against the same literals in
++/// the same order.
++pub fn from_str_adapted(rename_all_str: &[u8]) -> Result<RenameRule, ()> {
++    if bytes_eq(rename_all_str, b"lowercase") {
++        Ok(LowerCase)
++    } else if bytes_eq(rename_all_str, b"PascalCase") {
++        Ok(PascalCase)
++    } else if bytes_eq(rename_all_str, b"camelCase") {
++        Ok(CamelCase)
++    } else if bytes_eq(rename_all_str, b"snake_case") {
++        Ok(SnakeCase)
++    } else if bytes_eq(rename_all_str, b"SCREAMING_SNAKE_CASE") {
++        Ok(ScreamingSnakeCase)
++    } else if bytes_eq(rename_all_str, b"kebab-case") {
++        Ok(KebabCase)
++    } else {
++        Err(())
++    }
++}
++
++#[cfg(test)]
++mod correspondence {
++    //! Native differential checks of the adaptation against the release bodies.
++    //! Finite evidence only; not part of the formal proof.
++    use super::*;
++    use std::panic;
++
++    const RULES: [RenameRule; 7] =
++        [None, LowerCase, PascalCase, CamelCase, SnakeCase, ScreamingSnakeCase, KebabCase];
++
++    fn run<F: FnOnce() -> String + panic::UnwindSafe>(f: F) -> Option<String> {
++        panic::catch_unwind(f).ok()
++    }
++
++    fn run_bytes<F: FnOnce() -> Vec<u8> + panic::UnwindSafe>(f: F) -> Option<String> {
++        panic::catch_unwind(f).ok().map(|v| String::from_utf8(v).expect("adapted output is UTF-8"))
++    }
++
++    fn alphabet() -> Vec<&'static str> {
++        vec!["a", "z", "A", "Z", "_", "-", "0", "9", " ", "é", "É", "ß", "Σ", "ǅ", "Ⅷ", "ⓐ", "Ⓐ", "日", "😀", "\u{10400}", "@", "[", "`", "{"]
++    }
++
++    fn inputs() -> Vec<String> {
++        let letters = alphabet();
++        let mut out = vec![String::new()];
++        let mut frontier = vec![String::new()];
++        for _ in 0..3 {
++            let mut next = Vec::new();
++            for prefix in &frontier {
++                for l in &letters {
++                    next.push(format!("{}{}", prefix, l));
++                }
++            }
++            out.extend(next.iter().cloned());
++            frontier = next;
++        }
++        for s in &["Outcome", "VeryTasty", "A", "Z42", "outcome", "very_tasty", "_leading_under",
++                   "double__under", "a", "z42", "HTTPServer", "ÉcoleNormale", "ÄrgerÜber", "_", "__", "_é", "ab_ÿc",
++                   "lowercase", "PascalCase", "camelCase", "snake_case", "SCREAMING_SNAKE_CASE", "kebab-case",
++                   "none", "None", "", "Lowercase", "lowercase ", "kebab_case", "SCREAMING-SNAKE-CASE", "UPPERCASE"] {
++            out.push(s.to_string());
++        }
++        out
++    }
++
++    #[test]
++    fn byte_helpers_match_std() {
++        for b in 0u8..=255 {
++            assert_eq!(ascii_lower(b), b.to_ascii_lowercase());
++            assert_eq!(ascii_upper(b), b.to_ascii_uppercase());
++            assert_eq!(is_char_start(b), (b as i8) >= -0x40);
++        }
++    }
++
++    #[test]
++    fn classifier_matches_char_indices() {
++        for s in inputs() {
++            for (i, ch) in s.char_indices() {
++                assert_eq!(StdUppercase.is_uppercase_at(s.as_bytes(), i), ch.is_uppercase());
++            }
++        }
++    }
++
++    #[test]
++    fn adapted_matches_release() {
++        panic::set_hook(Box::new(|_| {}));
++        let mut checked = 0usize;
++        for s in inputs() {
++            for rule in RULES.iter() {
++                let (r, t) = (*rule, s.clone());
++                let release_v = run(move || r.apply_to_variant(t));
++                let t = s.clone();
++                let adapted_v = run_bytes(move || apply_to_variant_adapted(&r, &StdUppercase, t.as_bytes()));
++                assert_eq!(release_v, adapted_v, "apply_to_variant {:?} {:?}", rule, s);
++                let t = s.clone();
++                let release_f = run(move || r.apply_to_field(t));
++                let t = s.clone();
++                let adapted_f = run_bytes(move || apply_to_field_adapted(&r, t.as_bytes()));
++                assert_eq!(release_f, adapted_f, "apply_to_field {:?} {:?}", rule, s);
++                checked += 1;
++            }
++            {
++                use std::str::FromStr;
++                assert_eq!(RenameRule::from_str(&s), from_str_adapted(s.as_bytes()), "from_str {:?}", s);
++            }
++        }
++        assert!(checked > 100_000);
++    }
++}

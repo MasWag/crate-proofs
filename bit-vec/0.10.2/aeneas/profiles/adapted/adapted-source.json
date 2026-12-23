@@ -1,0 +1,22 @@
+{
+ "release": ".work/source (checked by source.lock.json)",
+ "patches": {
+  "cargo-workspace.patch": "5eb095b8a70dfecfab90c929268179a46b8f6b7404baa745f8b6750b9b71f82f",
+  "adapted-bodies.patch": "981f2fd60a6acaef9865f7a8f3c19dd83116c8f3c1b991d4f5dbc854a60e9b88"
+ },
+ "files": {
+  ".cargo_vcs_info.json": "47b32e5b41a3a7946d5f83adcb773723bd6128b134563c8f24b010941a60b7de",
+  "Cargo.lock": "5cbea66621ca0caa54f4e852ab9e1ee5fddd7b802e90c820ae88fcf1cc941d9d",
+  "Cargo.toml": "6c7558ac857864f66987c7653de739e3029f1973386987b64fe38f36ea7c8840",
+  "Cargo.toml.orig": "6b5d05f6b46cf0c1edf07af8a8eafea15c22ecc4adfb96027297c7fc0c0a9fe3",
+  "LICENSE-APACHE": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+  "LICENSE-MIT": "f51ac2c59a222f7476ce507ca879960e2b64ea64bb2786eefdbeb7b0b538d1b7",
+  "README.md": "44e01df8f46600a8fad6482f75940b89ec063792681a9ebcf224ad9731489e89",
+  "benches/bench.rs": "ed1628e718ed0e064bb868f00b9e7eac6ace519fdc1cb8d7fbc8d0bc95e0d577",
+  "docs/README.md": "d5996ec65449a0d2712bdb75a3eaaeb5e10f913c93f3d2de1294411828ac6bcf",
+  "src/adapted.rs": "11252075c978dc76d639350b3796825db620e8cb39d16bd6e3169d8ccdfe7371",
+  "src/lib.rs": "a45290159f9b53943c9dc44f8b9182929be0a34090b9e4c4b19207c49e6df882",
+  "src/util.rs": "2e4f2fb75c12d8944e213c932164e3764110327a06072cd40443e0c342c02219",
+  "tests/differential.rs": "d1fec3c26a952f75b110d6fc33bd132db916575b2a6032b7bcae3261f11ca158"
+ }
+}

@@ -1,0 +1,22 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "BitVec::iter"
+module = "IterProofs.Iter"
+theorem = "bit_vec.Proofs.api_iter"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+
+[[tool.proofs]]
+api = "<bit_vec::Iter<B> as core::iter::Iterator>::next"
+module = "IterProofs.Iter"
+theorem = "bit_vec.Proofs.api_iter_next"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+
+[[tool.proofs]]
+api = "<bit_vec::Iter<B> as core::iter::DoubleEndedIterator>::next_back"
+module = "IterProofs.Iter"
+theorem = "bit_vec.Proofs.api_iter_next_back"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"

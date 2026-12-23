@@ -1,0 +1,14 @@
+[package]
+name = "mime-adapted-differential"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Finite native comparison of the release APIs with the adapted bodies. Both live
+# in the patched tree .work/adapted (release items are unchanged there).
+# Agreement on the enumerated inputs is evidence, not a proof.
+[dependencies]
+mime = { path = "../../../../.work/adapted" }
+
+[workspace]
+resolver = "2"

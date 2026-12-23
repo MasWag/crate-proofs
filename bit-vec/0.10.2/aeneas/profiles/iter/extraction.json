@@ -1,0 +1,16 @@
+{
+  "entries": [
+    "crate::BitVec::get",
+    "crate::BitVec::len",
+    "crate::BitVec::iter"
+  ],
+  "foreign_impl_entries": [
+    "{impl core::iter::traits::iterator::Iterator for crate::Iter}::next",
+    "{impl core::iter::traits::double_ended::DoubleEndedIterator for crate::Iter}::next_back"
+  ],
+  "llbc": "BitVecIter.llbc",
+  "cargo_args": ["--lib", "--locked", "--offline"],
+  "models": {
+    "BitVecIter.lean": ["BitVec.get", "BitVec.iter"]
+  }
+}

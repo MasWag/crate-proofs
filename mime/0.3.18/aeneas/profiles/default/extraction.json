@@ -1,0 +1,30 @@
+{
+ "entries": [
+  "crate::Mime::params",
+  "crate::MimeIter::new",
+  "crate::Name::as_str",
+  "crate::parse::is_token",
+  "crate::parse::is_restricted_quoted_char"
+ ],
+ "foreign_impl_entries": [
+  "{impl core::convert::AsRef for crate::Name}::as_ref",
+  "{impl core::clone::Clone for crate::Name}::clone",
+  "{impl core::clone::Clone for crate::MimeIter}::clone",
+  "{impl core::error::Error for crate::FromStrError}::description"
+ ],
+ "llbc": "Mime.llbc",
+ "cargo_args": ["--lib", "--locked", "--offline"],
+ "models": {
+  "Mime.lean": [
+   "Mime.impl.params",
+   "parse.MimeIter.new",
+   "Name.as_str",
+   "Name.Insts.CoreConvertAsRefStr.as_ref",
+   "Name.Insts.CoreCloneClone.clone",
+   "MimeIter.Insts.CoreCloneClone.clone",
+   "FromStrError.Insts.CoreErrorError.description",
+   "parse.is_token",
+   "parse.is_restricted_quoted_char"
+  ]
+ }
+}

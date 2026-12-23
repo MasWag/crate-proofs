@@ -1,0 +1,19 @@
+--- release/Cargo.toml
++++ adapted/Cargo.toml
+@@ -51,3 +51,6 @@
+ path = "benches/parse.rs"
+ 
+ [dependencies]
++
++[workspace]
++resolver = "2"
+--- release/Cargo.lock
++++ adapted/Cargo.lock
+@@ -5,3 +5,7 @@
+ [[package]]
+ name = "mime"
+ version = "0.3.18"
++
++[[patch.unused]]
++name = "creusot-std"
++version = "0.15.0-dev"

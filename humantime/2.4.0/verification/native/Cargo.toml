@@ -1,0 +1,10 @@
+[package]
+name = "humantime-2-4-0-native-findings"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+humantime = { version = "=2.4.0", path = "../../.work/source" }
+
+[workspace]

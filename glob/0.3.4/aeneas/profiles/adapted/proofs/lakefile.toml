@@ -1,0 +1,16 @@
+name = "glob_adapted_proofs"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "GlobAdapted"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "GlobSpec"
+
+[[lean_lib]]
+name = "Proofs"

@@ -1,0 +1,459 @@
+{
+ "checked": [
+  {
+   "name": "DataEncodingProofs.encode_len_consts",
+   "module": "Proofs.ApiConsts",
+   "scope": "private-model",
+   "precondition": "len <= usize::MAX/512",
+   "statement": "C-ENC-LEN on adapted encode_len_adapted, 18 constants"
+  },
+  {
+   "name": "DataEncodingProofs.decode_len_consts",
+   "module": "Proofs.ApiConsts",
+   "scope": "private-model",
+   "precondition": "len <= usize::MAX/8",
+   "statement": "C-DEC-LEN on adapted decode_len_adapted, 18 constants"
+  },
+  {
+   "name": "DataEncodingProofs.encode_len_generic",
+   "module": "Proofs.EncodeApi",
+   "scope": "private-model",
+   "precondition": "Facts e P; len <= usize::MAX/512",
+   "statement": "generic C-ENC-LEN"
+  },
+  {
+   "name": "DataEncodingProofs.decode_len_generic",
+   "module": "Proofs.DecodeLen",
+   "scope": "private-model",
+   "precondition": "Facts e P; len <= usize::MAX/8",
+   "statement": "generic C-DEC-LEN"
+  },
+  {
+   "name": "DataEncodingProofs.encode_block_spec",
+   "module": "Proofs.EncodeImpl",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; symbol table periodic; |input| <= encLen b; |output| = ceilDiv(8|input|, b)",
+   "statement": "encode_block_a = SpecModel.encodeBlock"
+  },
+  {
+   "name": "DataEncodingProofs.encode_mut_a_spec",
+   "module": "Proofs.EncodeImpl",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; symbol table periodic; 8*|input|+8 <= usize::MAX; |output| = documented length",
+   "statement": "encode_mut_a = SpecModel.encode (no padding)"
+  },
+  {
+   "name": "DataEncodingProofs.encode_pad_a_spec",
+   "module": "Proofs.EncodeImpl",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; symbol table periodic; 8*|input|+8 <= usize::MAX; |output| = documented length",
+   "statement": "encode_pad_a = SpecModel.encode with padding"
+  },
+  {
+   "name": "DataEncodingProofs.encodeBlock_arith",
+   "module": "EncodeMath",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; bytes < 256; |blk| <= encLen b",
+   "statement": "bit-list block model = base-2^b digits of the accumulated value"
+  },
+  {
+   "name": "DataEncodingProofs.encode_some_eq",
+   "module": "EncodeMath",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; bytes < 256",
+   "statement": "padded encode = unpadded encode ++ padding"
+  },
+  {
+   "name": "DataEncodingProofs.consts_valid",
+   "module": "Proofs.Consts",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "C-CONST-PARAMS for the adapted model's constants"
+  },
+  {
+   "name": "DataEncodingProofs.encode_mut_consts",
+   "module": "Proofs.ApiConsts",
+   "scope": "private-model",
+   "precondition": "constant is unwrapped (16 of 18); len <= usize::MAX/512; output length = encodedLen",
+   "statement": "C-ENC-MUT on adapted encode_mut_adapted (S6 accessor)"
+  },
+  {
+   "name": "DataEncodingProofs.encode_mut_generic",
+   "module": "Proofs.EncodeApi",
+   "scope": "private-model",
+   "precondition": "Facts e P; P.wrap = none; bounds",
+   "statement": "generic C-ENC-MUT"
+  },
+  {
+   "name": "DataEncodingProofs.is_canonical_consts",
+   "module": "Proofs.Canonical",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "C-CANONICAL-FLAG on adapted is_canonical_adapted, 18 constants"
+  },
+  {
+   "name": "DataEncodingProofs.is_canonical_generic",
+   "module": "Proofs.Canonical",
+   "scope": "private-model",
+   "precondition": "Facts e P",
+   "statement": "is_canonical_adapted = canonBool P"
+  },
+  {
+   "name": "DataEncodingProofs.canonical_loop",
+   "module": "Proofs.Canonical",
+   "scope": "private-model",
+   "precondition": "1<=bit<=6",
+   "statement": "canonical_tables_a loop characterization"
+  },
+  {
+   "name": "DataEncodingProofs.canonBool_consts",
+   "module": "Proofs.Canonical",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "table check equals documented canonicity for all 18 constants"
+  },
+  {
+   "name": "DataEncodingProofs.interpret_byte_adapted_consts",
+   "module": "Proofs.Canonical",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "C-INTERPRET on adapted interpret_byte_adapted (S6), 18 constants, every byte"
+  },
+  {
+   "name": "DataEncodingProofs.interpret_byte_adapted_generic",
+   "module": "Proofs.Canonical",
+   "scope": "private-model",
+   "precondition": "Facts e P",
+   "statement": "generic C-INTERPRET"
+  },
+  {
+   "name": "DataEncodingProofs.decode_roundtrip_consts",
+   "module": "Proofs.DecodeApi",
+   "scope": "private-model",
+   "precondition": "constant without padding/wrap/ignore (12 of 18); vals input = P.encode (vals x); output length = |x|; |input| <= usize::MAX/8",
+   "statement": "C-ROUNDTRIP (unpadded part) on adapted decode_mut_adapted"
+  },
+  {
+   "name": "DataEncodingProofs.decode_roundtrip_generic",
+   "module": "Proofs.DecodeApi",
+   "scope": "private-model",
+   "precondition": "Facts e P; plainUnpadded P; symInv P; same premises",
+   "statement": "generic unpadded round trip"
+  },
+  {
+   "name": "DataEncodingProofs.symInv_consts",
+   "module": "Proofs.DecodeApi",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "values table inverts the alphabet for all 18 constants"
+  },
+  {
+   "name": "DataEncodingProofs.decode_wrap_mut_a_roundtrip_nopad",
+   "module": "Proofs.DecodeImpl",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; vt inverts alphabet; input = unpadded encoding of x; |output| = |x|; |input| <= usize::MAX/8",
+   "statement": "decode_wrap_mut_a (no pad, no ignore) returns Ok |x| and x"
+  },
+  {
+   "name": "DataEncodingProofs.decode_base_mut_a_spec",
+   "module": "Proofs.DecodeImpl",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "decode_base_mut_a round trip"
+  },
+  {
+   "name": "DataEncodingProofs.decode_mut_a_spec",
+   "module": "Proofs.DecodeImpl",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; vt inverts alphabet; input = unpadded encoding of x; |output| = |x|",
+   "statement": "decode_mut_a inverts encode_mut_a"
+  },
+  {
+   "name": "DataEncodingProofs.decode_block_spec",
+   "module": "Proofs.DecodeImpl",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; vt inverts alphabet; |blk| <= encLen b",
+   "statement": "decode_block_a inverts encodeBlock"
+  },
+  {
+   "name": "DataEncodingProofs.check_trail_a_spec",
+   "module": "Proofs.DecodeImpl",
+   "scope": "private-model",
+   "precondition": "encoder output",
+   "statement": "trailing bits of encoder output are zero"
+  },
+  {
+   "name": "DataEncodingProofs.decodeBlock_arith",
+   "module": "Proofs.DecodeMath",
+   "scope": "private-model",
+   "precondition": "1<=b<=6",
+   "statement": "digit reconstruction lemma"
+  },
+  {
+   "name": "DataEncodingProofs.encode_wrap_mut_a_some_spec",
+   "module": "Proofs.EncodeWrap",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; sym table matches alphabet; 0<width<256, width multiple of decLen, 0<|sep|<=width; 16|input|+600<=usize::MAX; documented output length",
+   "statement": "encode_wrap_mut_a with wrapping writes wrap(width, sep, encode(input))"
+  },
+  {
+   "name": "DataEncodingProofs.encode_mut_generic_all",
+   "module": "Proofs.EncodeWrapApi",
+   "scope": "private-model",
+   "precondition": "Facts e P; |input|<=usize::MAX/512; |output|=P.encodedLen |input|",
+   "statement": "C-ENC-MUT for any valid table, wrapped or not"
+  },
+  {
+   "name": "DataEncodingProofs.encode_mut_consts_all",
+   "module": "Proofs.EncodeWrapApi",
+   "scope": "private-model",
+   "precondition": "constant (all 18); same",
+   "statement": "C-ENC-MUT on encode_mut_adapted for all 18 constants, incl. BASE64_MIME*"
+  },
+  {
+   "name": "DataEncodingProofs.encode_mut_BASE64_MIME",
+   "module": "Proofs.EncodeWrapApi",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "C-ENC-MUT for BASE64_MIME"
+  },
+  {
+   "name": "DataEncodingProofs.encode_mut_BASE64_MIME_PERMISSIVE",
+   "module": "Proofs.EncodeWrapApi",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "C-ENC-MUT for BASE64_MIME_PERMISSIVE"
+  },
+  {
+   "name": "DataEncodingProofs.decode_wrap_mut_a_ignore_roundtrip",
+   "module": "Proofs.DecodeIgnoreLoop",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; PadDecodeOk and PadDecodeStop for decode_pad_mut_a; separator nonempty, shorter than decLen, all ignored; encoding has no ignored chars; input = wrap(decLen*k, sep, padded encoding of x); output length |input|/dec*enc",
+   "statement": "ignore path (has_ignore) reduces to decode_pad_mut_a: Ok |x|, prefix x"
+  },
+  {
+   "name": "DataEncodingProofs.decode_ignore_roundtrip_generic",
+   "module": "Proofs.DecodeIgnoreApi",
+   "scope": "private-model",
+   "precondition": "Facts e P with padding and wrapping; PadOkFor/PadStopFor; side conditions",
+   "statement": "Encoding-level ignore-path round trip (conditional on PadOkFor/PadStopFor)"
+  },
+  {
+   "name": "DataEncodingProofs.mime_side_conditions",
+   "module": "Proofs.DecodeIgnoreApi",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "separator/symbol classification side conditions for the MIME constants"
+  },
+  {
+   "name": "DataEncodingProofs.decode_pad_mut_a_roundtrip",
+   "module": "Proofs.DecodePadImpl",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; vt inverts alphabet; vt[pad]=PADDING; input = padded encoding of x; |output| = |input|/dec*enc; |input|<=usize::MAX/8",
+   "statement": "decode_pad_mut_a (pad=true) returns Ok |x| and output prefix x"
+  },
+  {
+   "name": "DataEncodingProofs.decode_wrap_mut_a_roundtrip_pad",
+   "module": "Proofs.DecodePadImpl",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "decode_wrap_mut_a (pad, no ignore) returns Ok |x| and prefix x"
+  },
+  {
+   "name": "DataEncodingProofs.decode_base_mut_a_err_spec",
+   "module": "Proofs.DecodePadImpl",
+   "scope": "private-model",
+   "precondition": "input = unpadded encoding of y ++ L (L starting with a non-symbol)",
+   "statement": "decode_base_mut_a stops with read/written at the block boundary and prefix y"
+  },
+  {
+   "name": "DataEncodingProofs.check_pad_a_spec",
+   "module": "Proofs.DecodePadImpl",
+   "scope": "private-model",
+   "precondition": "padded block",
+   "statement": "check_pad_a counts the padding"
+  },
+  {
+   "name": "DataEncodingProofs.padOk_consts",
+   "module": "Proofs.DecodePad",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "pad byte classified as padding for all padded constants"
+  },
+  {
+   "name": "DataEncodingProofs.decode_roundtrip_pad_consts",
+   "module": "Proofs.DecodePad",
+   "scope": "private-model",
+   "precondition": "constant with padding, no wrap/ignore (BASE32, BASE32HEX, BASE64, BASE64URL); input = P.encode x; |output| = decode_len; |input|<=usize::MAX/8",
+   "statement": "decode_mut_adapted of the specification encoding returns Ok |x| and prefix x"
+  },
+  {
+   "name": "DataEncodingProofs.encode_decode_roundtrip_pad_consts",
+   "module": "Proofs.DecodePad",
+   "scope": "private-model",
+   "precondition": "same constants; |x|<=usize::MAX/512; documented buffer lengths",
+   "statement": "C-ROUNDTRIP (padded part): encode_mut_adapted then decode_mut_adapted returns Ok |x| and prefix x"
+  },
+  {
+   "name": "DataEncodingProofs.bytesD_encode",
+   "module": "Proofs.DecodeErrMath",
+   "scope": "private-model",
+   "precondition": "valid digit list with zero trailing bits",
+   "statement": "digits are the encoding of their decoded bytes"
+  },
+  {
+   "name": "DataEncodingProofs.decode_base_mut_a_gen",
+   "module": "Proofs.DecodeErrImpl",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; vt classifies bytes; arbitrary input",
+   "statement": "complete outcome of decode_base_mut_a: Symbol at first bad digit, else Trailing, else Ok with read/written/prefix"
+  },
+  {
+   "name": "DataEncodingProofs.decode_mut_plain_spec",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "Facts e P; plainUnpadded P; P.ctbEff",
+   "statement": "decode_mut_adapted satisfies C-DEC-MUT-OK/ERR/ERR-POS/PARTIAL"
+  },
+  {
+   "name": "DataEncodingProofs.decode_mut_ok_consts",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "12 plainUnpadded constants; |input|<=usize::MAX/8; decodeLen ok m; |output|=m",
+   "statement": "C-DEC-MUT-OK on arbitrary input"
+  },
+  {
+   "name": "DataEncodingProofs.decode_mut_err_consts",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "C-DEC-MUT-ERR (strong form): error kind and position equal the model's; never Length"
+  },
+  {
+   "name": "DataEncodingProofs.decode_mut_err_pos_consts",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "C-DEC-ERR-POS, incl. Err iff model error"
+  },
+  {
+   "name": "DataEncodingProofs.decode_mut_partial_consts",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "C-DEC-PARTIAL"
+  },
+  {
+   "name": "DataEncodingProofs.m_dec_canon",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "1<=b<=6; |symbols| <= 2^b (required by the documented Specification rule of 2^b symbols; holds for the 18 constants by symbols_len_consts); P.canonical",
+   "statement": "M-DEC-CANON: P.decode s = ok x -> P.encode x = s"
+  },
+  {
+   "name": "DataEncodingProofs.decode_mut_canon_consts",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "canonical constants (6); |input|<=usize::MAX/8; decodeLen ok m; |output|=m",
+   "statement": "C-DEC-CANON: Ok n -> model encode of the decoded prefix = input; and, when |input|<=usize::MAX/512, encode_mut_adapted of the output reproduces the input"
+  },
+  {
+   "name": "DataEncodingProofs.de002_refutes_dec_mut_err",
+   "module": "Proofs.DE002",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "DE-002 refutation: BASE64 decode_mut_adapted on \"!===\" reports Padding at 1 while the model gives Symbol at 0; C-DEC-MUT-ERR instance is false"
+  },
+  {
+   "name": "DataEncodingProofs.padOkFor_BASE64_MIME",
+   "module": "Proofs.DecodeMime",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "decode_pad_mut_a success on padded encodings for the BASE64_MIME table"
+  },
+  {
+   "name": "DataEncodingProofs.padOkFor_BASE64_MIME_PERMISSIVE",
+   "module": "Proofs.DecodeMime",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "same for BASE64_MIME_PERMISSIVE"
+  },
+  {
+   "name": "DataEncodingProofs.padStopFor_BASE64_MIME",
+   "module": "Proofs.DecodeMime",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "decode_pad_mut_a stops at the first ignored character with read/written at the block boundary (BASE64_MIME)"
+  },
+  {
+   "name": "DataEncodingProofs.padStopFor_BASE64_MIME_PERMISSIVE",
+   "module": "Proofs.DecodeMime",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "same for BASE64_MIME_PERMISSIVE"
+  },
+  {
+   "name": "DataEncodingProofs.decode_roundtrip_BASE64_MIME",
+   "module": "Proofs.DecodeMime",
+   "scope": "private-model",
+   "precondition": "input = P.encode x (wrapped, padded); |output| = |input|/4*3; |input|<=usize::MAX/8",
+   "statement": "decode_mut_adapted of the specification encoding returns Ok |x| and prefix x (ignored-character path)"
+  },
+  {
+   "name": "DataEncodingProofs.decode_roundtrip_BASE64_MIME_PERMISSIVE",
+   "module": "Proofs.DecodeMime",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "same for BASE64_MIME_PERMISSIVE"
+  },
+  {
+   "name": "DataEncodingProofs.encode_decode_roundtrip_BASE64_MIME",
+   "module": "Proofs.DecodeMime",
+   "scope": "private-model",
+   "precondition": "|x|<=usize::MAX/512; documented buffer lengths",
+   "statement": "C-ROUNDTRIP for BASE64_MIME: encode_mut_adapted then decode_mut_adapted returns Ok |x| and prefix x"
+  },
+  {
+   "name": "DataEncodingProofs.encode_decode_roundtrip_BASE64_MIME_PERMISSIVE",
+   "module": "Proofs.DecodeMime",
+   "scope": "private-model",
+   "precondition": "same",
+   "statement": "C-ROUNDTRIP for BASE64_MIME_PERMISSIVE"
+  },
+  {
+   "name": "DataEncodingProofs.encode_decode_roundtrip_consts",
+   "module": "Proofs.DecodeApi",
+   "scope": "private-model",
+   "precondition": "12 constants without padding/wrap/ignore; |x|<=usize::MAX/512; |out0|=encodedLen |x|; |dout|=|x| (= decode_len)",
+   "statement": "C-ROUNDTRIP (unpadded part): encode_mut_adapted then decode_mut_adapted returns Ok |x| and x"
+  },
+  {
+   "name": "DataEncodingProofs.symbols_len_consts",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "every constant has exactly 2^bit symbols"
+  },
+  {
+   "name": "DataEncodingProofs.ctb_plain_consts",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "the 12 plainUnpadded constants check trailing bits"
+  },
+  {
+   "name": "DataEncodingProofs.canonical_plain",
+   "module": "Proofs.DecodeErr",
+   "scope": "private-model",
+   "precondition": "P.canonical",
+   "statement": "canonical parameters are plainUnpadded"
+  }
+ ],
+ "recorder_mappings": [],
+ "extracted_but_unproved": [
+  "C-DEC-MUT-OK and success/failure classification on arbitrary (non-encoder) input for padded constants and MIME",
+  "C-DEC-ERR-POS and C-DEC-PARTIAL for padded constants and MIME; C-DEC-MUT-ERR strong form refuted for BASE64 (DE-002 witness), native only for BASE32",
+  "C-DEC-MUT-IGNORE 'only if' direction and ignored characters at arbitrary positions (MIME)",
+  "C-RFC, C-RFC-VECTORS, C-PANIC-ENC-MUT, C-PANIC-DEC-MUT"
+ ]
+}

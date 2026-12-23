@@ -1,0 +1,220 @@
+{
+  "checked": [
+    {
+      "name": "AnstyleParseProofs.paramsDefault",
+      "module": "Proofs.Params",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::Params as core::default::Default>::default"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsClone",
+      "module": "Proofs.Params",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::Params as core::clone::Clone>::clone"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsIsEmpty",
+      "module": "Proofs.Params",
+      "scope": "public-model",
+      "precondition": "the Params value was built by the crate (ParamsRepr)",
+      "api": "Params::is_empty"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsEqSound",
+      "module": "Proofs.Params",
+      "scope": "public-model",
+      "precondition": "both values were built by the crate (ParamsRepr); one direction only: a true result implies equal parameter lists",
+      "api": "<anstyle_parse::Params as core::cmp::PartialEq>::eq"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsNext",
+      "module": "Proofs.Params",
+      "scope": "public-model",
+      "precondition": "the iterator comes from Params::iter and was advanced only by next (IterAt)",
+      "api": "<anstyle_parse::ParamsIter as Iterator>::next"
+    },
+    {
+      "name": "AnstyleParseProofs.stateDefault",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::state::State as core::default::Default>::default"
+    },
+    {
+      "name": "AnstyleParseProofs.stateClone",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::state::State as core::clone::Clone>::clone"
+    },
+    {
+      "name": "AnstyleParseProofs.stateEq",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::state::State as core::cmp::PartialEq>::eq"
+    },
+    {
+      "name": "AnstyleParseProofs.actionDefault",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::state::Action as core::default::Default>::default"
+    },
+    {
+      "name": "AnstyleParseProofs.actionClone",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::state::Action as core::clone::Clone>::clone"
+    },
+    {
+      "name": "AnstyleParseProofs.actionEq",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::state::Action as core::cmp::PartialEq>::eq"
+    },
+    {
+      "name": "AnstyleParseProofs.asciiParserDefault",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::AsciiParser as core::default::Default>::default"
+    },
+    {
+      "name": "AnstyleParseProofs.asciiParserClone",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::AsciiParser as core::clone::Clone>::clone"
+    },
+    {
+      "name": "AnstyleParseProofs.asciiParserEq",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "true",
+      "api": "<anstyle_parse::AsciiParser as core::cmp::PartialEq>::eq"
+    },
+    {
+      "name": "AnstyleParseProofs.parserClone",
+      "module": "Proofs.Derives",
+      "scope": "public-model",
+      "precondition": "C::clone returns its argument unchanged",
+      "api": "<anstyle_parse::Parser as core::clone::Clone>::clone"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsLenCountsValues",
+      "module": "Proofs.Params",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "ParamsRepr; Params::len returns the number of stored values (parameters and subparameters), not the number of parameters"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsLen_refuted",
+      "module": "Proofs.Params",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes Params_len_counts_parameters (ANSTYLE-PARSE-001)"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsSizeHint",
+      "module": "Proofs.Params",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "IterAt; size_hint returns the number of remaining values, not remaining parameters"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsSizeHint_refuted",
+      "module": "Proofs.Params",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes ParamsIter_size_hint_spec (ANSTYLE-PARSE-001)"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsEq_storage",
+      "module": "Proofs.Params",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "actual PartialEq for Params: storage-wise equality"
+    },
+    {
+      "name": "AnstyleParseProofs.paramsEq_refuted",
+      "module": "Proofs.Params",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes Params_eq_spec (ANSTYLE-PARSE-002)"
+    },
+    {
+      "name": "AnstyleParseProofs.groups_unique",
+      "module": "Proofs.Groups",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "ParamsRepr determines the parameter groups"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "<anstyle_parse::Params as core::default::Default>::default",
+      "theorem": "AnstyleParseProofs.paramsDefault"
+    },
+    {
+      "api": "<anstyle_parse::Params as core::clone::Clone>::clone",
+      "theorem": "AnstyleParseProofs.paramsClone"
+    },
+    {
+      "api": "Params::is_empty",
+      "theorem": "AnstyleParseProofs.paramsIsEmpty"
+    },
+    {
+      "api": "<anstyle_parse::Params as core::cmp::PartialEq>::eq",
+      "theorem": "AnstyleParseProofs.paramsEqSound"
+    },
+    {
+      "api": "<anstyle_parse::ParamsIter as Iterator>::next",
+      "theorem": "AnstyleParseProofs.paramsNext"
+    },
+    {
+      "api": "<anstyle_parse::state::State as core::default::Default>::default",
+      "theorem": "AnstyleParseProofs.stateDefault"
+    },
+    {
+      "api": "<anstyle_parse::state::State as core::clone::Clone>::clone",
+      "theorem": "AnstyleParseProofs.stateClone"
+    },
+    {
+      "api": "<anstyle_parse::state::State as core::cmp::PartialEq>::eq",
+      "theorem": "AnstyleParseProofs.stateEq"
+    },
+    {
+      "api": "<anstyle_parse::state::Action as core::default::Default>::default",
+      "theorem": "AnstyleParseProofs.actionDefault"
+    },
+    {
+      "api": "<anstyle_parse::state::Action as core::clone::Clone>::clone",
+      "theorem": "AnstyleParseProofs.actionClone"
+    },
+    {
+      "api": "<anstyle_parse::state::Action as core::cmp::PartialEq>::eq",
+      "theorem": "AnstyleParseProofs.actionEq"
+    },
+    {
+      "api": "<anstyle_parse::AsciiParser as core::default::Default>::default",
+      "theorem": "AnstyleParseProofs.asciiParserDefault"
+    },
+    {
+      "api": "<anstyle_parse::AsciiParser as core::clone::Clone>::clone",
+      "theorem": "AnstyleParseProofs.asciiParserClone"
+    },
+    {
+      "api": "<anstyle_parse::AsciiParser as core::cmp::PartialEq>::eq",
+      "theorem": "AnstyleParseProofs.asciiParserEq"
+    },
+    {
+      "api": "<anstyle_parse::Parser as core::clone::Clone>::clone",
+      "theorem": "AnstyleParseProofs.parserClone"
+    }
+  ]
+}

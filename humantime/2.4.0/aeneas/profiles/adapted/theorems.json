@@ -1,0 +1,358 @@
+{
+ "checked": [
+  {
+   "name": "HumantimeProofs.format_ok",
+   "module": "Proofs.Format",
+   "scope": "private-model",
+   "precondition": "secs < 253402300800, nanos < 10^9, prec <= 4",
+   "statement": "F1: format_rfc3339_adapted returns some (buf, off) with buf[..=off] = HumantimeSpec.render (adapted Display for Rfc3339Timestamp body)"
+  },
+  {
+   "name": "HumantimeProofs.format_none",
+   "module": "Proofs.Format",
+   "scope": "private-model",
+   "precondition": "253402300800 <= secs",
+   "statement": "F2: format_rfc3339_adapted returns none (release fmt::Error boundary)"
+  },
+  {
+   "name": "HumantimeProofs.parse_weak_obs",
+   "module": "Proofs.TimestampWeak",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "T4 weak: parse_rfc3339_weak_adapted equals the observed model parseWeakObs on every byte slice"
+  },
+  {
+   "name": "HumantimeProofs.parse_strict_obs",
+   "module": "Proofs.TimestampStrict",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "T4 strict: parse_rfc3339_adapted equals parseStrictObs on every byte slice"
+  },
+  {
+   "name": "HumantimeProofs.weak_out_of_range",
+   "module": "Proofs.TimestampContracts",
+   "scope": "private-model",
+   "precondition": "len >= 19, separators and digit positions valid, fields outside FieldsOK",
+   "statement": "T2 weak: Err(OutOfRange)"
+  },
+  {
+   "name": "HumantimeProofs.strict_out_of_range",
+   "module": "Proofs.TimestampContracts",
+   "scope": "private-model",
+   "precondition": "len >= 20, byte 10 is T, ends in Z or +00:00, separators and digits valid, fields outside FieldsOK",
+   "statement": "T2 strict: Err(OutOfRange)"
+  },
+  {
+   "name": "HumantimeProofs.timestamp_from_str_eq",
+   "module": "Proofs.TimestampStrict",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "T5: timestamp_from_str_adapted = parse_rfc3339_weak_adapted"
+  },
+  {
+   "name": "HumantimeProofs.timestamp_from_str_obs",
+   "module": "Proofs.TimestampStrict",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "T5 with T4: Timestamp::from_str adapted equals parseWeakObs"
+  },
+  {
+   "name": "HumantimeProofs.parse_duration_out",
+   "module": "Proofs.DurationLoop",
+   "scope": "private-model",
+   "precondition": "ValidUtf8 bytes",
+   "statement": "D5 combined: parse_duration_adapted returns the observed model result (RelD) or panics exactly when durationObs = none"
+  },
+  {
+   "name": "HumantimeProofs.parse_duration_obs_some",
+   "module": "Proofs.Duration",
+   "scope": "private-model",
+   "precondition": "ValidUtf8 bytes and durationObs = some v",
+   "statement": "D5: returns ok r with RelD r v"
+  },
+  {
+   "name": "HumantimeProofs.parse_duration_obs_none",
+   "module": "Proofs.Duration",
+   "scope": "private-model",
+   "precondition": "ValidUtf8 bytes and durationObs = none",
+   "statement": "D5: parse_duration_adapted fails with a panic"
+  },
+  {
+   "name": "HumantimeProofs.duration_from_str_eq",
+   "module": "Proofs.Duration",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "D6: duration_from_str_adapted = parse_duration_adapted"
+  },
+  {
+   "name": "HumantimeProofs.is_leap_year_spec",
+   "module": "Proofs.TimestampHelpers",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "is_leap_year (release body, as called by the adapted parser) = isLeap"
+  },
+  {
+   "name": "HumantimeProofs.civilOf_unique",
+   "module": "Proofs.Calendar",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "spec obligation civilOf_unique"
+  },
+  {
+   "name": "HumantimeProofs.daysBeforeYear_closed",
+   "module": "Proofs.Calendar",
+   "scope": "private-model",
+   "precondition": "1970 <= y",
+   "statement": "spec obligation daysBeforeYear_closed"
+  },
+  {
+   "name": "HumantimeProofs.civilOfSecs_spec",
+   "module": "Proofs.FormatSanity",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "spec obligation civilOfSecs_spec"
+  },
+  {
+   "name": "HumantimeProofs.civilOfSecs_year_lt",
+   "module": "Proofs.FormatSanity",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "spec obligation civilOfSecs_year_lt"
+  },
+  {
+   "name": "HumantimeProofs.render_spec",
+   "module": "Proofs.FormatSanity",
+   "scope": "private-model",
+   "precondition": "secs < FMT_LIMIT",
+   "statement": "spec obligation render_spec"
+  },
+  {
+   "name": "HumantimeProofs.render_length",
+   "module": "Proofs.FormatSanity",
+   "scope": "private-model",
+   "precondition": "prec <= 4",
+   "statement": "spec obligation render_length"
+  },
+  {
+   "name": "HumantimeProofs.d2_refuted_H1",
+   "module": "Proofs.Duration",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "D2 refuted: parse_duration_adapted \"18446744073709551615s 1000ms\" panics (HUMANTIME-001)"
+  },
+  {
+   "name": "HumantimeProofs.d2_false",
+   "module": "Proofs.Duration",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "D2 refuted: not every valid UTF-8 input avoids a panic"
+  },
+  {
+   "name": "HumantimeProofs.d1_refuted_H1",
+   "module": "Proofs.Duration",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "D1 refuted on H1: documented NumberOverflow, adapted panics"
+  },
+  {
+   "name": "HumantimeProofs.d1_refuted_H2",
+   "module": "Proofs.Duration",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "D1 refuted on H2 \"1 2s\": documented UnknownUnit, adapted returns 12 s (HUMANTIME-005)"
+  },
+  {
+   "name": "HumantimeProofs.refute_strict_trailing_z",
+   "module": "Proofs.TimestampContracts",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "T3 refuted (HUMANTIME-002)"
+  },
+  {
+   "name": "HumantimeProofs.refute_strict_empty_fraction",
+   "module": "Proofs.TimestampContracts",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "T3 refuted (HUMANTIME-004)"
+  },
+  {
+   "name": "HumantimeProofs.refute_strict_bad_offset",
+   "module": "Proofs.TimestampContracts",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "T3 refuted (HUMANTIME-003)"
+  },
+  {
+   "name": "HumantimeProofs.refute_strict_lowercase",
+   "module": "Proofs.TimestampContracts",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "T3 refuted (HUMANTIME-010)"
+  },
+  {
+   "name": "HumantimeProofs.refute_strict_minus_zero",
+   "module": "Proofs.TimestampContracts",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "T3 refuted (HUMANTIME-010)"
+  },
+  {
+   "name": "HumantimeProofs.refute_weak_offset_ignored",
+   "module": "Proofs.TimestampContracts",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "T3 refuted (HUMANTIME-003)"
+  },
+  {
+   "name": "HumantimeProofs.refute_weak_trailing_z",
+   "module": "Proofs.TimestampContracts",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "T3 refuted (HUMANTIME-002)"
+  },
+  {
+   "name": "HumantimeProofs.parse_weak_complete",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "FieldsOK, FracOK, sep in {T, space}, off in {none, Z, +00:00}, bytes s = tsText ...",
+   "statement": "T1 weak: canonical timestamps parse to tsValue"
+  },
+  {
+   "name": "HumantimeProofs.parse_strict_complete",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "FieldsOK, FracOK, sep T, off in {Z, +00:00}, bytes s = tsText ...",
+   "statement": "T1 strict: canonical timestamps parse to tsValue"
+  },
+  {
+   "name": "HumantimeProofs.parse_duration_sound",
+   "module": "Proofs.Duration",
+   "scope": "private-model",
+   "precondition": "ValidUtf8 bytes, not WsInNumber",
+   "statement": "D3: ok values are the documented exact value; non-overflow errors are the documented errors (docModeNE offsets); panics only where documented NumberOverflow"
+  },
+  {
+   "name": "HumantimeProofs.parseWeakDoc_ok_iff",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.parseStrictDoc_ok_iff",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.parseStrictDoc_ok_weak",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.parseWeakDoc_value_lt",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "true",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.weak_doc_canonical_obs",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "canonical fields",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.weak_err_agree",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "byte 10 is not t",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.parse_render",
+   "module": "Proofs.TimestampSanity",
+   "scope": "private-model",
+   "precondition": "secs < FMT_LIMIT, nanos < 10^9, prec <= 4",
+   "statement": "spec obligation: round trip formatter/strict parser (model level)"
+  },
+  {
+   "name": "HumantimeProofs.obs_ok_sound",
+   "module": "Proofs.DurationSound",
+   "scope": "private-model",
+   "precondition": "ValidUtf8, not WsInNumber",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.obs_err_sound",
+   "module": "Proofs.DurationSound",
+   "scope": "private-model",
+   "precondition": "ValidUtf8, not WsInNumber",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.doc_total",
+   "module": "Proofs.DurationSound",
+   "scope": "private-model",
+   "precondition": "ValidUtf8",
+   "statement": "spec obligation"
+  },
+  {
+   "name": "HumantimeProofs.obs_panic_doc_ws",
+   "module": "Proofs.DurationSound",
+   "scope": "private-model",
+   "precondition": "ValidUtf8, not WsInNumber",
+   "statement": "amended obligation A1 (spec-amendments.md)"
+  },
+  {
+   "name": "HumantimeProofs.obs_panic_doc_refuted",
+   "module": "Proofs.Duration",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "frozen obligation obs_panic_doc refuted (spec-amendments.md A1)"
+  },
+  {
+   "name": "HumantimeProofs.parse_duration_panics_ws",
+   "module": "Proofs.Duration",
+   "scope": "refutation-or-record",
+   "precondition": "true",
+   "statement": "adapted parser panics on \"1 8446744073709551615s 1000ms\""
+  },
+  {
+   "name": "HumantimeProofs.obs_complete_simple",
+   "module": "Proofs.DurationSound",
+   "scope": "private-model",
+   "precondition": "ValidUtf8, not WsInNumber, SimpleSpans",
+   "statement": "A documented success is an observed success with the same value."
+  },
+  {
+   "name": "HumantimeProofs.ne_offset_doc",
+   "module": "Proofs.DurationSound",
+   "scope": "private-model",
+   "precondition": "ValidUtf8",
+   "statement": "In the documented model, NumberExpected points to a non-space, non-digit character."
+  },
+  {
+   "name": "HumantimeProofs.parse_duration_complete_simple",
+   "module": "Proofs.Duration",
+   "scope": "private-model",
+   "precondition": "ValidUtf8, not WsInNumber, SimpleSpans, durationDoc succeeds with v",
+   "statement": "D4: the adapted parser succeeds with seconds v / NS and nanoseconds v % NS."
+  }
+ ],
+ "recorder_mappings": [],
+ "extracted_but_unproved": [
+  "D1 refutations on witnesses H3-H8 (native-only; H1, H2 checked in Lean)"
+ ],
+ "open_spec_obligations": [
+  "format_duration_roundtrip"
+ ],
+ "coverage_ledger": "api-inventory.md",
+ "refuted_spec_obligations": {
+  "obs_panic_doc": "HumantimeProofs.obs_panic_doc_refuted; amended form obs_panic_doc_ws (spec-amendments.md A1)"
+ }
+}

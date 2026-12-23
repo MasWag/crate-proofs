@@ -1,0 +1,84 @@
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -46,6 +46,39 @@
+     Ok(value)
+ }
+ 
++pub fn publication_dependency_cache(project: &Project, tool: &Tool) -> Result<()> {
++    let Some(cache) = std::env::var_os("AENEAS_PUBLICATION_PACKAGE_CACHE") else {
++        return Ok(());
++    };
++    ensure!(
++        tool.is_aeneas() && !tool.has_patches() && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a",
++        "The optional package cache is only for the pinned unmodified Aeneas revision"
++    );
++    let dir = directory(project, tool)?;
++    let manifest: Value = serde_json::from_slice(&fs::read(dir.join("lake-manifest.json"))?)?;
++    let packages = manifest["packages"].as_array().context("Missing Lake packages")?;
++    let destination = dir.join(".lake/packages");
++    fs::create_dir_all(&destination)?;
++    for package in packages {
++        let name = package["name"].as_str().filter(|s| lean_name(s)).context("Invalid package name")?;
++        let rev = package["rev"].as_str().context("Missing package revision")?;
++        let url = package["url"].as_str().context("Missing package Git URL")?;
++        let source = PathBuf::from(&cache).join(name).canonicalize()?;
++        ensure!(
++            package["type"] == "git"
++                && crate::git::run(&source, &["rev-parse", "HEAD"])? == rev
++                && crate::git::run(&source, &["remote", "get-url", "origin"])?.eq_ignore_ascii_case(url)
++                && crate::git::run(&source, &["status", "--porcelain", "--untracked-files=no"])?.is_empty(),
++            "Cached Lake dependency {name} differs from its pinned source"
++        );
++        #[cfg(unix)]
++        std::os::unix::fs::symlink(&source, destination.join(name))?;
++        #[cfg(not(unix))]
++        anyhow::bail!("The optional publication package cache needs symlink support");
++    }
++    Ok(())
++}
++
+ pub fn require_clean_build(dir: &Path) -> Result<()> {
+     let tracked = crate::git::run(dir, &["ls-files", "-z"])?;
+     ensure!(!tracked.split('\0').any(|p| p.split('/').any(|part| part == ".lake")
+--- a/cli/src/scan.rs
++++ b/cli/src/scan.rs
+@@ -1057,7 +1057,7 @@
+                         let syn::Type::Path(owner) = &*i.self_ty else {
+                             continue;
+                         };
+-                        if owner.qself.is_some() || segments(&owner.path).is_err() {
++                        if owner.qself.is_some() || (!self.expanded && segments(&owner.path).is_err()) {
+                             continue;
+                         }
+                         CallableContext::Inherent {
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -124,15 +124,13 @@
+     )?)?)
+ }
+ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+-    ensure!(
+-        args.features.is_empty()
+-            && !args.all_features
+-            && !args.no_default_features
+-            && args.target.is_none(),
+-        "Pass compilation flags after -- as part of the verifier command"
+-    );
+     let project = Project::load(args)?;
+     let config = project.config()?;
++    ensure!(
++        args.features.is_empty() && !args.all_features && args.target.is_none()
++            && (!args.no_default_features || (config.tool.is_aeneas() && config.tool.expand_api)),
++        "Only expanded Aeneas API discovery accepts --no-default-features here"
++    );
+     if config.tool.is_aeneas() {
+         crate::aeneas::validate_command(&command)?;
+         ensure!(
+@@ -370,6 +368,7 @@
+     };
+     if config.tool.is_aeneas() {
+         crate::aeneas::require_clean_build(&source.join(relative_cwd))?;
++        crate::aeneas::publication_dependency_cache(&captured, &captured_config.tool)?;
+     }
+     ensure!(
+         config.tool.is_aeneas() || !discovered.is_empty(),

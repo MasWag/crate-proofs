@@ -1,0 +1,116 @@
+# proofs.rs report configuration for bit-set 0.11.1 (default profile only).
+#
+# Selected package: this directory's Cargo.toml, which compiles the byte-identical
+# crates.io release tree in release/ (checked against ../source.lock.json).
+# Lean package: proofs/ (managed default-profile sources copied byte for byte).
+# Run `python3 check.py` here to check the derivation and mapping invariants.
+# Adapted-profile theorems concern a verification rewrite and are not mapped.
+
+[report]
+title = "Constructor, representation-accessor, contains and clone contracts for bit-set 0.11.1 with u32 blocks"
+explanation = '''
+bit-set provides `BitSet`, a set of `usize` values stored in a `bit_vec::BitVec`: the value `i` is in the set when bit `i` of the bit vector is set. The mapped claims in this report cover the constructors, the methods that expose the underlying bit vector, membership testing and cloning. They were proved on the unchanged release bodies of bit-set 0.11.1, together with the bit-vec 0.10.1 bodies those methods call. They do not cover insertion, removal, the in-place set operations, iteration, counting, the subset and order relations or `shrink_to_fit` on the release code; see the limitations.
+
+Every claim is about `BitSet<u32>`, the default block type. For the generic methods (`new_general`, `with_capacity_general`, `from_bit_vec_general`, `Default`, `Clone`, `contains` and the accessors), this means `B = u32` only. Each claim states that the method returns successfully with the specified value for every input it quantifies over. Within the model, each claim therefore establishes both the exact result and the absence of panics.
+
+Reading a set. A `BitSet<u32>` holds a bit vector of some length `n`, observable as `get_ref().len()`, stored in `u32` blocks. Bit `i` is bit `i mod 32` of block `⌊i/32⌋`, counting from the least significant bit. The set's elements are the positions `i < n` whose bit is set. Below, a bit vector is called well-formed when it has exactly `⌈n/32⌉` blocks and every bit at a position `≥ n` is zero.
+
+Constructors. `BitSet::new`, `<BitSet>::new_general` and `Default::default` return an empty, well-formed set of length 0 with no storage blocks. For every `k: usize`, `<BitSet>::with_capacity_general(k)` returns an empty, well-formed set of length `k` with `⌈k/32⌉` blocks. So `get_ref().len()` is `k` afterwards, unlike `BitVec::with_capacity`, which gives length 0; the documented `capacity() >= k` is not part of the claim. For every bit vector `bv`, `from_bit_vec(bv)` and `from_bit_vec_general(bv)` store `bv` unchanged. When `bv` is well-formed, the resulting set is well-formed, has length `bv.len()` and has exactly the set bits of `bv` as elements.
+
+Representation access. For every set, including one that is not well-formed, `into_bit_vec` returns the stored bit vector and `get_ref` gives access to it unchanged. `get_mut` exposes the stored bit vector, and whatever bit vector is left behind the mutable reference becomes the set's bit vector, without any change by bit-set.
+
+Membership. For every well-formed set `s` and every `v: usize`, including `v ≥ s.get_ref().len()` and `v = usize::MAX`, `s.contains(v)` returns `true` exactly when `v` is an element of `s`.
+
+Cloning. For every set, `clone` returns a set with the same length and the same storage blocks, and therefore the same elements.
+
+Premises. `with_capacity_general`, `contains` and `clone` depend on the trusted premise that bit-vec's `BitBlock` implementation for `u32` behaves like Rust's `u32`; `contains` also requires its set to be well-formed. Both premises are explained in the trusted assumptions. The other claims have no premise.
+'''
+trusted_assumptions = '''
+The claims rely on the pinned Charon and Aeneas translation of the crate's compiled Rust into Lean, on the Aeneas library's models of Rust integers, `Vec` and slice operations, `vec!` construction, `Vec` cloning and `Option`, and on the Lean kernel. The bit-vec 0.10.1 bodies that the claims reach, such as `BitVec::default`, `from_elem_general`, `len`, `get`, indexing and `Clone`, are translated and proved together with bit-set rather than replaced by hand-written models. The one exception is the `u32` block implementation described next.
+
+The u32 block premise. bit-vec's `BitBlock` trait requires `+`, `-`, `%`, shifts by `usize`, `!`, `&`, `|`, `^`, `|=`, equality, `count_ones` and `from_byte`. The pinned Aeneas library has no models for the by-value `core::ops` implementations on `u32` or for `u32::count_ones`, so translating bit-vec's `impl BitBlock for u32` would introduce unproved axioms. Instead, the theorems for `with_capacity_general`, `contains` and `clone` hold for every `BitBlock<u32>` implementation that satisfies these laws: `bits()` is 32, `bytes()` is 4, `zero()` and `one()` are 0 and 1, the operators are the `u32` operations and fail on overflow, underflow, remainder by zero or a shift by 32 or more as a debug build does, `count_ones` is the population count, `from_byte` is zero extension, and cloning returns the same value. That bit-vec's actual implementation satisfies these laws is assumed, not proved. A separate audited theorem shows that some instance satisfies all the laws, so the premise is not vacuous. By our source review, it is the `bit_block_impl!` instance with `bits()` equal to 32, `from_byte` as `u32::from`, `count_ones` forwarding to `u32::count_ones`, literal `one` and `zero`, the trait's default `bytes()` of `bits() / 8`, and core's own `u32` operators. The premise therefore amounts to core's `u32` operations behaving as documented. It is not established for any other `BitBlock` implementation.
+
+The well-formedness premise. `contains` assumes that its set's bit vector is well-formed. This is assumed, not proved, for bit vectors supplied by callers. `BitVec`'s fields are private, bit-vec's source states this property as an invariant of its safe methods, and by our source review its serde, borsh and miniserde deserializers in 0.10.1 reject bit vectors that violate it. Only the `unsafe` methods `BitVec::storage_mut` and `BitVec::set_len` can break it, and a caller can reach them through `get_mut`. The constructor claims above show that `new`, `new_general`, `Default`, `with_capacity_general` and `from_bit_vec` of a well-formed bit vector produce well-formed sets.
+
+Build modes. The model treats every integer overflow and out-of-range shift, in `u32` blocks and in `usize` arithmetic alike, as a failure, which is debug-build behavior. Because every claim requires success, no such operation overflows on the covered inputs. We infer, without a separate proof, that a release build, which wraps or masks instead of panicking, computes the same results for these claims.
+
+Modelling limits. Shared references are modelled as the values they point to, so `get_ref` establishes the value read through the reference, not its address or lifetime. `get_mut` is modelled as the current value together with a function that rebuilds the set from the value written back. The model has no allocation failure and no `Vec` capacity, so `with_capacity_general` and `clone` describe the outcome when allocation succeeds and say nothing about capacity.
+'''
+limitations = '''
+Coverage is limited to u32 blocks. It excludes mutation and set algebra. The membership theorem requires a valid representation. Any supplementary proofs about rewritten code are excluded from the API claims.
+'''
+environment = '''
+Lean 4.35.0 on aarch64-apple-darwin with Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. Default Cargo features were disabled. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with a [publication patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) for compiler-expanded API discovery, feature selection and reuse of pinned Lake dependencies.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitSet::new"
+module = "Proofs.Release"
+theorem = "BitSetProofs.new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::new_general"
+module = "Proofs.Release"
+theorem = "BitSetProofs.new_general"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<bit_set::BitSet as Default>::default"
+module = "Proofs.Release"
+theorem = "BitSetProofs.default"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::with_capacity_general"
+module = "Proofs.Release"
+theorem = "BitSetProofs.with_capacity_general"
+precondition = "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5)"
+
+[[tool.proofs]]
+api = "BitSet::from_bit_vec"
+module = "Proofs.Release"
+theorem = "BitSetProofs.from_bit_vec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::from_bit_vec_general"
+module = "Proofs.Release"
+theorem = "BitSetProofs.from_bit_vec_general"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::into_bit_vec"
+module = "Proofs.Release"
+theorem = "BitSetProofs.into_bit_vec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::get_ref"
+module = "Proofs.Release"
+theorem = "BitSetProofs.get_ref"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::get_mut"
+module = "Proofs.Release"
+theorem = "BitSetProofs.get_mut"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::contains"
+module = "Proofs.Release"
+theorem = "BitSetProofs.contains"
+precondition = "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5); self satisfies the BitVec invariant (T1)"
+
+[[tool.proofs]]
+api = "<bit_set::BitSet as Clone>::clone"
+module = "Proofs.Release"
+theorem = "BitSetProofs.clone"
+precondition = "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5)"

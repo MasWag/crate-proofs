@@ -1,0 +1,58 @@
+{
+ "entries": [
+  "crate::DIGEST_LENGTH",
+  "crate::Sha1::new",
+  "crate::Sha1::reset",
+  "crate::Digest::bytes",
+  "crate::Sha1::update_adapted",
+  "crate::Sha1::digest_adapted",
+  "crate::Sha1::from_adapted",
+  "crate::adapted::sha1_eq_adapted",
+  "crate::adapted::digest_cmp_adapted",
+  "crate::Sha1::from_slice_adapted",
+  "crate::adapted::sha1_cmp_adapted",
+  "crate::adapted::sha1_partial_cmp_adapted",
+  "crate::adapted::digest_partial_cmp_adapted"
+ ],
+ "foreign_impl_entries": [
+  "{impl core::default::Default for crate::Sha1}::default",
+  "{impl core::clone::Clone for crate::Sha1}::clone",
+  "{impl core::cmp::PartialEq for crate::Digest}::eq",
+  "{impl core::clone::Clone for crate::Digest}::clone",
+  "{impl core::default::Default for crate::Digest}::default",
+  "{impl core::cmp::PartialEq for crate::DigestParseError}::eq",
+  "{impl core::cmp::PartialOrd for crate::DigestParseError}::partial_cmp",
+  "{impl core::cmp::Ord for crate::DigestParseError}::cmp",
+  "{impl core::clone::Clone for crate::DigestParseError}::clone"
+ ],
+ "llbc": "Sha1Smol.llbc",
+ "cargo_args": [
+  "--lib",
+  "--locked",
+  "--offline"
+ ],
+ "models": {
+  "Sha1Smol.lean": [
+   "Sha1.new",
+   "Sha1.reset",
+   "Digest.bytes",
+   "adapted.Sha1.update_adapted",
+   "adapted.Sha1.digest_adapted",
+   "adapted.Sha1.from_adapted",
+   "adapted.sha1_eq_adapted",
+   "adapted.blocks_eq_adapted",
+   "adapted.digest_cmp_adapted",
+   "adapted.input_adapted",
+   "adapted.as_block_adapted",
+   "adapted.Sha1State.process_adapted",
+   "sha1_digest_round_x4",
+   "sha1msg1",
+   "sha1msg2",
+   "adapted.Sha1.from_slice_adapted",
+   "adapted.sha1_cmp_adapted",
+   "adapted.sha1_partial_cmp_adapted",
+   "adapted.digest_partial_cmp_adapted",
+   "adapted.blocks_cmp_adapted"
+  ]
+ }
+}

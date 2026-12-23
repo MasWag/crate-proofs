@@ -1,0 +1,352 @@
+{
+  "checked": [
+    {
+      "name": "IdentCaseProofs.variant_none",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "V-None"
+    },
+    {
+      "name": "IdentCaseProofs.variant_lower",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "V-Lower"
+    },
+    {
+      "name": "IdentCaseProofs.variant_pascal",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "V-Pascal"
+    },
+    {
+      "name": "IdentCaseProofs.variant_camel_ok",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "charBoundary1 (bytes s): byte offset 1 is a char boundary",
+      "statement": "A-V-Camel success"
+    },
+    {
+      "name": "IdentCaseProofs.variant_camel_fail",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "not charBoundary1 (bytes s)",
+      "statement": "A-V-Camel failure (release panics)"
+    },
+    {
+      "name": "IdentCaseProofs.variant_snake",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "the classifier instance answers a pure classifier U at every non-initial char-start offset of the input (ClassifierModels); 2 * input length <= usize::MAX",
+      "statement": "V-Snake"
+    },
+    {
+      "name": "IdentCaseProofs.variant_screaming_snake",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "the classifier instance answers a pure classifier U at every non-initial char-start offset of the input (ClassifierModels); 2 * input length <= usize::MAX",
+      "statement": "V-Scream"
+    },
+    {
+      "name": "IdentCaseProofs.variant_kebab",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "the classifier instance answers a pure classifier U at every non-initial char-start offset of the input (ClassifierModels); 2 * input length <= usize::MAX",
+      "statement": "V-Kebab"
+    },
+    {
+      "name": "IdentCaseProofs.variant_exact",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "the classifier instance answers a pure classifier U at every non-initial char-start offset of the input (ClassifierModels); 2 * input length <= usize::MAX for the three snake-based rules",
+      "statement": "combined exact theorem, all seven rules"
+    },
+    {
+      "name": "IdentCaseProofs.field_none",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "F-None"
+    },
+    {
+      "name": "IdentCaseProofs.field_lower",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "F-Lower"
+    },
+    {
+      "name": "IdentCaseProofs.field_pascal",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "F-Pascal"
+    },
+    {
+      "name": "IdentCaseProofs.field_camel_ok",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "charBoundary1 (pascalField (bytes s))",
+      "statement": "A-F-Camel success"
+    },
+    {
+      "name": "IdentCaseProofs.field_camel_fail",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "not charBoundary1 (pascalField (bytes s))",
+      "statement": "A-F-Camel failure (release panics)"
+    },
+    {
+      "name": "IdentCaseProofs.field_snake",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "F-Snake"
+    },
+    {
+      "name": "IdentCaseProofs.field_screaming_snake",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "F-Scream"
+    },
+    {
+      "name": "IdentCaseProofs.field_kebab",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "F-Kebab"
+    },
+    {
+      "name": "IdentCaseProofs.field_exact",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "combined exact theorem, all seven rules"
+    },
+    {
+      "name": "IdentCaseProofs.from_str_exact",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "P1"
+    },
+    {
+      "name": "IdentCaseProofs.from_str_never_none",
+      "module": "Proofs.Contracts",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "P2"
+    },
+    {
+      "name": "IdentCaseProofs.not_intendedVariantCamel",
+      "module": "Proofs.Contracts",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes I-V-Camel"
+    },
+    {
+      "name": "IdentCaseProofs.variant_camel_empty_fails",
+      "module": "Proofs.Contracts",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "I-V-Camel counterexample \"\""
+    },
+    {
+      "name": "IdentCaseProofs.variant_camel_non_ascii_fails",
+      "module": "Proofs.Contracts",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "I-V-Camel counterexample \"É\""
+    },
+    {
+      "name": "IdentCaseProofs.not_intendedFieldCamel",
+      "module": "Proofs.Contracts",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes I-F-Camel"
+    },
+    {
+      "name": "IdentCaseProofs.field_camel_empty_fails",
+      "module": "Proofs.Contracts",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "I-F-Camel counterexample \"\""
+    },
+    {
+      "name": "IdentCaseProofs.field_camel_underscores_fails",
+      "module": "Proofs.Contracts",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "I-F-Camel counterexample \"__\""
+    },
+    {
+      "name": "IdentCaseProofs.field_camel_non_ascii_fails",
+      "module": "Proofs.Contracts",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "I-F-Camel counterexample \"é\""
+    },
+    {
+      "name": "IdentCaseProofs.fromStrExact",
+      "module": "Proofs.Contracts",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "model fact S1"
+    },
+    {
+      "name": "IdentCaseProofs.fromStrNeverNone",
+      "module": "Proofs.Contracts",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "model fact S2"
+    },
+    {
+      "name": "IdentCaseProofs.snakeLengthBound",
+      "module": "Proofs.Model",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "model fact S3"
+    },
+    {
+      "name": "IdentCaseProofs.pfold_pascalField",
+      "module": "Proofs.Model",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "left-to-right Pascal fold equals the splitOn specification"
+    },
+    {
+      "name": "IdentCaseProofs.classifierModels_of_global",
+      "module": "Proofs.Funs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "the specification's global classifier premise implies the local ClassifierModels"
+    },
+    {
+      "name": "IdentCaseProofs.noUnderscoreOutputs",
+      "module": "Proofs.Secondary",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "model fact S4"
+    },
+    {
+      "name": "IdentCaseProofs.idempotence",
+      "module": "Proofs.Secondary",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "model fact S7"
+    },
+    {
+      "name": "IdentCaseProofs.asciiClassifierIndependence",
+      "module": "Proofs.Secondary",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "model fact S8"
+    },
+    {
+      "name": "IdentCaseProofs.snakePascalRoundTrip",
+      "module": "Proofs.RoundTrip",
+      "scope": "private-model",
+      "precondition": "AgreesWithAsciiOnAscii U and isSnakeIdent s",
+      "statement": "model fact S5"
+    },
+    {
+      "name": "IdentCaseProofs.pascalSnakeRoundTrip",
+      "module": "Proofs.RoundTrip",
+      "scope": "private-model",
+      "precondition": "AgreesWithAsciiOnAscii U and isPascalIdent s",
+      "statement": "model fact S6"
+    },
+    {
+      "name": "IdentCaseProofs.utf8Preserved",
+      "module": "Proofs.Utf8",
+      "scope": "private-model",
+      "precondition": "utf8Valid s and a successful variantSpec or fieldSpec result",
+      "statement": "model fact S9"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "adapted::apply_to_variant_adapted [RenameRule::None] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_none"
+    },
+    {
+      "api": "adapted::apply_to_variant_adapted [RenameRule::LowerCase] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_lower"
+    },
+    {
+      "api": "adapted::apply_to_variant_adapted [RenameRule::PascalCase] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_pascal"
+    },
+    {
+      "api": "adapted::apply_to_variant_adapted [RenameRule::CamelCase, success] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_camel_ok"
+    },
+    {
+      "api": "adapted::apply_to_variant_adapted [RenameRule::CamelCase, panic] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_camel_fail"
+    },
+    {
+      "api": "adapted::apply_to_variant_adapted [RenameRule::SnakeCase] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_snake"
+    },
+    {
+      "api": "adapted::apply_to_variant_adapted [RenameRule::ScreamingSnakeCase] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_screaming_snake"
+    },
+    {
+      "api": "adapted::apply_to_variant_adapted [RenameRule::KebabCase] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_kebab"
+    },
+    {
+      "api": "adapted::apply_to_variant_adapted [all rules] (adapted RenameRule::apply_to_variant)",
+      "theorem": "IdentCaseProofs.variant_exact"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [RenameRule::None] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_none"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [RenameRule::LowerCase] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_lower"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [RenameRule::PascalCase] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_pascal"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [RenameRule::CamelCase, success] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_camel_ok"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [RenameRule::CamelCase, panic] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_camel_fail"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [RenameRule::SnakeCase] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_snake"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [RenameRule::ScreamingSnakeCase] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_screaming_snake"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [RenameRule::KebabCase] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_kebab"
+    },
+    {
+      "api": "adapted::apply_to_field_adapted [all rules] (adapted RenameRule::apply_to_field)",
+      "theorem": "IdentCaseProofs.field_exact"
+    },
+    {
+      "api": "adapted::from_str_adapted (adapted <RenameRule as FromStr>::from_str)",
+      "theorem": "IdentCaseProofs.from_str_exact"
+    },
+    {
+      "api": "adapted::from_str_adapted never yields RenameRule::None (adapted <RenameRule as FromStr>::from_str)",
+      "theorem": "IdentCaseProofs.from_str_never_none"
+    }
+  ]
+}

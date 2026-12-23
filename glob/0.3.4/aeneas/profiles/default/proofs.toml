@@ -1,0 +1,28 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "MatchOptions::new"
+module = "Proofs"
+theorem = "GlobDefaultProofs.match_options_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "MatchOptions: Default::default"
+module = "Proofs"
+theorem = "GlobDefaultProofs.match_options_default"
+precondition = "true"
+
+[[tool.proofs]]
+api = "MatchOptions: Clone::clone"
+module = "Proofs"
+theorem = "GlobDefaultProofs.match_options_clone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "MatchOptions: PartialEq::eq"
+module = "Proofs"
+theorem = "GlobDefaultProofs.match_options_eq"
+precondition = "true"

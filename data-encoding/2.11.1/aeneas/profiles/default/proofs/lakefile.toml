@@ -1,0 +1,19 @@
+name = "data_encoding_proofs"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "DataEncoding"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "SpecModel"
+
+[[lean_lib]]
+name = "ConstTables"
+
+[[lean_lib]]
+name = "Proofs"

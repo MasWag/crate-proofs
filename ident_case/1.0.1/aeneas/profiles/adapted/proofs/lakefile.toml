@@ -1,0 +1,17 @@
+name = "ident_case_adapted_proofs"
+defaultTargets = ["IdentCaseSpec", "Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "IdentCaseAdapted"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "IdentCaseSpec"
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs", "Proofs.+"]

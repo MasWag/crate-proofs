@@ -1,0 +1,406 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "86d905081dea99c6fc99c1e073441394ed5b14454b620a2339eb2fbafef646f5",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.contains",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.contains_spec over the unchanged release body BitSet::contains (called by the adapted code)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.remove",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.remove_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.insert_present",
+        "precondition": "B = u32; LawfulU32 (T5); Valid(self) (T1); value in the set",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.insert_present_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.insert_absent",
+        "precondition": "B = u32; LawfulU32 (T5); Valid(self) (T1); value not in the set and value < usize::MAX",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.insert_absent_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.insert_max",
+        "precondition": "B = u32; LawfulU32 (T5); Valid(self) (T1); value = usize::MAX (panic contract)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.insert_max_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.count",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.count_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.len",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.len_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.is_empty",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.is_empty_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.make_empty",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.make_empty_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.clear",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.clear_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.reset",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.reset_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Mutation",
+        "name": "BitSetProofs.truncate",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.truncate_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.union_with",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.union_with_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.intersect_with",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.intersect_with_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.difference_with",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.difference_with_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.symmetric_difference_with",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.symmetric_difference_with_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.is_subset",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.is_subset_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.is_superset",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.is_superset_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.clone_from",
+        "precondition": "B = u32; LawfulU32 (T5); source Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.clone_from_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.extend",
+        "precondition": "B = u32; LawfulU32 (T5); Valid(self) (T1); every value < usize::MAX",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.extend_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.extend_max",
+        "precondition": "B = u32; LawfulU32 (T5); Valid(self) (T1); some value = usize::MAX (panic contract)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.extend_max_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.SetOps",
+        "name": "BitSetProofs.from_iter",
+        "precondition": "B = u32; LawfulU32 (T5); every value < usize::MAX",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.from_iter_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.iter",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.iter_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.union",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.union_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.intersection",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.intersection_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.difference",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.difference_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.symmetric_difference",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.symmetric_difference_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.iter_next",
+        "precondition": "B = u32; LawfulU32 (T5); iterator state represents r (IterR/TwoR/InterR)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.iter_next_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.two_next",
+        "precondition": "B = u32; LawfulU32 (T5); iterator state represents r (IterR/TwoR/InterR)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.two_next_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.intersection_next",
+        "precondition": "B = u32; LawfulU32 (T5); iterator state represents r (IterR/TwoR/InterR)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.intersection_next_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.iter_count",
+        "precondition": "B = u32; LawfulU32 (T5); iterator state represents r (IterR/TwoR/InterR)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.iter_count_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.two_count",
+        "precondition": "B = u32; LawfulU32 (T5); iterator state represents r (IterR/TwoR/InterR)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.two_count_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.intersection_count",
+        "precondition": "B = u32; LawfulU32 (T5); iterator state represents r (IterR/TwoR/InterR)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.intersection_count_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.iter_size_hint",
+        "precondition": "B = u32; LawfulU32 (T5); state represents r; IterSize (state form of P-SIZE)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.iter_size_hint_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.two_size_hint",
+        "precondition": "B = u32; LawfulU32 (T5); state represents r; IterSize (state form of P-SIZE)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.two_size_hint_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.intersection_size_hint",
+        "precondition": "iterator state represents r (InterR)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.intersection_size_hint_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.iter_size_reachable",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1) and P-SIZE; or a represented state with IterSize",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.iter_size_reachable_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.two_size_reachable",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1) and P-SIZE; or a represented state with IterSize",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.two_size_reachable_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.iter_clone",
+        "precondition": "B = u32; LawfulU32 (T5); any iterator state",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.iter_clone_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.two_clone",
+        "precondition": "B = u32; LawfulU32 (T5); any iterator state",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.two_clone_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Iter",
+        "name": "BitSetProofs.intersection_clone",
+        "precondition": "B = u32; LawfulU32 (T5); any iterator state",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.intersection_clone_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Order",
+        "name": "BitSetProofs.eq",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.eq_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Order",
+        "name": "BitSetProofs.cmp",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.cmp_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Order",
+        "name": "BitSetProofs.partial_cmp",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.partial_cmp_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Order",
+        "name": "BitSetProofs.is_disjoint",
+        "precondition": "B = u32; LawfulU32 (T5); inputs Valid (T1)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.is_disjoint_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Order",
+        "name": "BitSetProofs.cmp_laws",
+        "precondition": "none (pure order laws of lex over enum)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.cmp_laws_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Bytes",
+        "name": "BitSetProofs.shrink_to_fit",
+        "precondition": "B = u32; LawfulU32 (T5); Valid(self) (T1); every element m satisfies m + 32 < 2^64 (C10 premise)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.shrink_to_fit_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Bytes",
+        "name": "BitSetProofs.from_bytes_general",
+        "precondition": "B = u32; LawfulU32 (T5); 8 * bytes.len() <= usize::MAX (P-BYTES)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.from_bytes_general_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "Proofs.Bytes",
+        "name": "BitSetProofs.from_bytes_general_overflow",
+        "precondition": "B = u32; LawfulU32 (T5); 8 * bytes.len() > usize::MAX (panic contract)",
+        "scope": "adapted-model",
+        "statement": "BitSetSpecs.from_bytes_general_overflow_spec over the adapted body (src/adapted.rs)"
+      },
+      {
+        "module": "StatementCheck",
+        "name": "BitSetCheck.statements_checked",
+        "precondition": "true",
+        "scope": "statement-check",
+        "statement": "module StatementCheck elaborates `example : BitSetSpecs.<n>_spec := BitSetProofs.<n>` for every inventoried theorem"
+      },
+      {
+        "module": "Satisfiable",
+        "name": "BitSetSat.lawfulU32_satisfiable",
+        "precondition": "true",
+        "scope": "sanity",
+        "statement": "\u2203 I : bit_vec.BitBlock U32, LawfulU32 I (the T5 premise is not vacuous)"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "bfb8080273a23cec05b676eae94d75c05c1a3a216d6ea115110db295fcc939a7"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "bfb8080273a23cec05b676eae94d75c05c1a3a216d6ea115110db295fcc939a7"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "6cc7ccc0d1de7958dde6ed3e472f3210616fe20e1fd6cc337e5149ae3861f685"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "62cc353f482e1885c36d1aa131af73bfcd40f495ae94b1f7924c55e7b3a27fe7"
+  },
+  "profile": "adapted",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

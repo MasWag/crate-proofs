@@ -1,0 +1,16 @@
+name = "humantime_adapted_proofs"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "HumantimeAdapted"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Spec"
+
+[[lean_lib]]
+name = "Proofs"

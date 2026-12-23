@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    ["cargo", "test", "--locked", "--offline"],
+    ["cargo", "test", "--locked", "--offline", "--features", "std"],
+    ["cargo", "test", "--locked", "--offline", "--features", "serde"],
+    ["cargo", "test", "--locked", "--offline", "--all-features"]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".",
+      "models": {
+        "Sha1Smol.lean": "proofs/Generated/@TARGET@/Sha1Smol.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs"
+}

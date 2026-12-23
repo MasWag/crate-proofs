@@ -1,0 +1,25 @@
+{
+ "files": {
+  ".cargo_vcs_info.json": "1f2c8bcc4d84c7af898ba58d26ca0a6a92b59fc8639d977f4c7e1535efd2e340",
+  ".github/dependabot.yml": "8e93631a765d23b8eeabcf3c5da80c850f2cab429c4e5c2c8d81f562f522bb3c",
+  ".github/workflows/publish.yml": "208b5ae6f23c636ef43e1d1a04328377bcd523bd7893a44dad1efe52637b4a0c",
+  ".github/workflows/rust.yml": "e67b8a0e9bf20a6f9bb6e84df542864c443aba0f3461a1ad070117a0ee0042ea",
+  ".gitignore": "c1e953ee360e77de57f7b02f1b7880bd6a3dc22d1a69e953c2ac2c52cc52d247",
+  "CHANGELOG.md": "5e3b6997b7d90ee7777702568a30c4c1681b422eff0e8b756e26c8a9f6a386e2",
+  "Cargo.lock": "97baad2271d37ecaacb73392c0f15405bd05a01a13676e602001d0c040c69881",
+  "Cargo.toml": "0454930f742b1bc7e31c12fa79afb4caad930d6d08c04fa3d671dae512cede17",
+  "Cargo.toml.orig": "a294d123400a6d67a5b80732451ca1d190d7564bf0ed0ca08d2cc1d9041a7d7b",
+  "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+  "LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+  "README.md": "a36013525c4a7d58eeaa8f78496c6f360da29f5eb64c8c1a7648ed12f3d3f7cf",
+  "src/adapted.rs": "99b6ebde97b359918d45e98cbd4bc2ae54d1280ccd4f41fab103c9e85071626f",
+  "src/lib.rs": "47a7e39793fcfbd7249fe9e0baa3e19c8df5a66239c3c12882aae1d6e0aef70e",
+  "tests/glob-std.rs": "21241c6e2ac8385f088bdb2c0b5f813b53e296982fb628657730a5854bcdec50",
+  "triagebot.toml": "a135e10c777cd13459559bdf74fb704c1379af7c9b0f70bc49fa6f5a837daa81"
+ },
+ "patches": {
+  "adapted-module.patch": "d76ad491cb411dd37b5396ea59d940d823261257aac226a40dc25ac4f5fe59d1",
+  "cargo-workspace.patch": "9db575239090c76535b7fe0524f534a72e034e6e6e27758910aa0cb4dd8d5114"
+ },
+ "release": ".work/source (checked by source.lock.json)"
+}

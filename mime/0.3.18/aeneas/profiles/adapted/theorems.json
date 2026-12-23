@@ -1,0 +1,189 @@
+{
+  "checked": [
+    {
+      "name": "MimeProofs.parse_spec",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "A1-B: adapted parse_spec WP form; resObs = relParse (bv s)"
+    },
+    {
+      "name": "MimeProofs.parse_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "A1-B total success: exists r, parse s = ok r and resObs r = relParse (bv s)"
+    },
+    {
+      "name": "MimeProofs.from_str_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "A1-B for Mime::from_str (FromStrError wrapper)"
+    },
+    {
+      "name": "MimeProofs.name_eq_str_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "A3-N1: Name == &str / &str == Name equals nameEqStr"
+    },
+    {
+      "name": "MimeProofs.name_eq_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "A3-N2: derived Name == Name equals nameEq"
+    },
+    {
+      "name": "MimeProofs.name_cmp_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "A3-N2: derived Name::cmp equals nameCmp"
+    },
+    {
+      "name": "MimeProofs.name_partial_cmp_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "A3-N2: derived Name::partial_cmp equals Some nameCmp"
+    },
+    {
+      "name": "MimeProofs.refute_F1_empty_subtype",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F2_empty_value_at_end",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F3_empty_quoted_value",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F3_lone_quote_value",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F4_space_before_semicolon",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F4_space_after_token_value",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F5_htab_ows",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F6_htab_in_quoted",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F7_quoted_pair",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.refute_F11_trailing_space_after_quote",
+      "module": "Proofs",
+      "scope": "refutation",
+      "precondition": "bv s equals the stated input bytes",
+      "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+    },
+    {
+      "name": "MimeProofs.as_ref_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "A2: AsRef<str> for Mime returns obsOf source"
+    },
+    {
+      "name": "MimeProofs.type_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "slash <= source length",
+      "statement": "A2: type_ returns Name {obsOf type_, true}"
+    },
+    {
+      "name": "MimeProofs.essence_str_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "recorded semicolon (if any) <= source length",
+      "statement": "A2: essence_str returns obsOf essence"
+    },
+    {
+      "name": "MimeProofs.parse_valid",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "Every Ok value of parse satisfies ValidM (accessor bounds)"
+    },
+    {
+      "name": "MimeProofs.subtype_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "ValidM m",
+      "statement": "A2: subtype returns Name {obsOf subtype, true}"
+    },
+    {
+      "name": "MimeProofs.suffix_total",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "ValidM m",
+      "statement": "A2: suffix returns obsOf suffix"
+    },
+    {
+      "name": "MimeProofs.parsed_accessors",
+      "module": "Proofs",
+      "scope": "private-model",
+      "precondition": "parse s = ok (Ok m)",
+      "statement": "A2 for parsed values: type_, subtype, suffix, essence_str, as_ref return obsOf fields"
+    }
+  ],
+  "recorder_mappings": [],
+  "extracted_but_unproved": [
+    "parse.adapted.MimeA.impl.params",
+    "parse.adapted.MimeA.get_param_str",
+    "parse.adapted.MimeA.get_param_name",
+    "parse.adapted.params_next",
+    "parse.adapted.params_size_hint",
+    "parse.adapted.params_eq",
+    "parse.adapted.params_cmp",
+    "parse.adapted.mime_eq",
+    "parse.adapted.mime_cmp",
+    "parse.adapted.mime_partial_cmp",
+    "parse.adapted.mime_eq_str",
+    "parse.adapted.mime_iter_new",
+    "parse.adapted.mime_iter_next",
+    "parse.adapted.atom"
+  ]
+}

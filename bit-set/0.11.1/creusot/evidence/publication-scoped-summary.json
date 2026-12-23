@@ -1,0 +1,23 @@
+{
+  "command": "cargo creusot --no-cache --why3session -j 4 <selected Coma paths>",
+  "log_sha256": "5652ef7f4ddbbf0cf49a3bf54919f8267b0e3642ee64f659e549928ccd3efcca",
+  "module_count": 104,
+  "proof_input_sha256": {
+    "Cargo.lock": "cd938d7bbba25835f86ccd1eebde7380cbc92198eceb041297031ef14badc1a3",
+    "Cargo.toml": "1293b25a53ecd2a3732ed55a4a780e83b8f6d3fc7f9ebe5f66335cf291e58dda",
+    "src/bit_vec/mod.rs": "df8a546667ff3941872a6ec893fff603d4dfae7db0781c4246130342f37c75c9",
+    "src/bit_vec/std_models.rs": "925e5964ac3697b294b79e8026faf5c6f601cc6d2a0aacf844f10aa4e4b059fc",
+    "src/bit_vec/util.rs": "1f241d3df63b53cab53913ba2ab7caf6e1d0cedb7939cc7561fb8aefab98ce8c",
+    "src/iter.rs": "9b3836a0fc91c03a551e83da42fd2d6ef46af9a8d230aa23b5ef5768c5e8d1c7",
+    "src/lib.rs": "011c4f60ad3ecd93562f5663ff231474256816770c8f25f4cb2734b17f17cc9d",
+    "src/set.rs": "e707f53fbe3d4d7a0a399aefe02a24ddf44b5b965aa595bf2f5fd01da3fbfecd",
+    "src/util.rs": "d9c885a62afa60ef8534a230ee935f0a1600fe9e00d6d00f7ae691bba13900c0",
+    "why3find.json": "e9a078b50c40b962b4d62d1149684c23bb6237f3b5cc1bdc53aa47effd72a765"
+  },
+  "proof_json_and_why3session_checked": true,
+  "record_script_sha256": "bab99a2ead31fd11ad9e0ba59a1fe5c936f92779358bf21499df9d0531c3c834",
+  "result": "Proved (104 files) \u2714",
+  "root_count": 245,
+  "scope": "Standalone recording-crate proof, without invocation of the recorder. Report prose is separate from proof inputs.",
+  "targets_sha256": "5652dde83a79819cca439803401475798a87a0947ea6ab3d0d4e43ffa6fa0459"
+}

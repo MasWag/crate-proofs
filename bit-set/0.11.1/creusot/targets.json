@@ -1,0 +1,521 @@
+{
+  "closed": {
+    "bit_vec/blocks_for_bits": [
+      "vc_bits_B",
+      "vc_blocks_for_bits_B"
+    ],
+    "bit_vec/bytes_blocks_lemma": [
+      "vc_bytes_blocks_lemma"
+    ],
+    "bit_vec/const_bits_lemma": [
+      "vc_const_bits_lemma"
+    ],
+    "bit_vec/div32_lemma": [
+      "vc_div32_lemma"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/bits": [
+      "vc_bits_u32"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/bits__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/bits_l_range": [
+      "vc_bits_l_range_u32"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/bits_l_range__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/count_ones": [
+      "vc_count_ones",
+      "vc_count_ones_u32"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/count_ones__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/count_zeros": [
+      "vc_count_zeros",
+      "vc_count_zeros_u32"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/from_byte": [
+      "vc_from_byte_u32",
+      "vc_from_u32"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/one": [
+      "vc_one_u32"
+    ],
+    "bit_vec/impl_BitBlock_for_u32/zero": [
+      "vc_zero_u32"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/bits": [
+      "vc_bits_u8"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/bits__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/bits_l_range": [
+      "vc_bits_l_range_u8"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/bits_l_range__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/count_ones": [
+      "vc_count_ones",
+      "vc_count_ones_u8"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/count_ones__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/count_zeros": [
+      "vc_count_zeros",
+      "vc_count_zeros_u8"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/from_byte": [
+      "vc_from_byte_u8",
+      "vc_from_u8"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/one": [
+      "vc_one_u8"
+    ],
+    "bit_vec/impl_BitBlock_for_u8/zero": [
+      "vc_zero_u8"
+    ],
+    "bit_vec/impl_BitVec_u32_0/from_bytes": [
+      "vc_from_bytes",
+      "vc_from_bytes_general"
+    ],
+    "bit_vec/impl_BitVec_u32_0/from_elem": [
+      "vc_from_elem",
+      "vc_from_elem_general"
+    ],
+    "bit_vec/impl_BitVec_u32_1/blocks": [
+      "vc_blocks",
+      "vc_deref_Vec_u32_Global",
+      "vc_iter_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/capacity": [
+      "vc_bits_u32",
+      "vc_capacity",
+      "vc_capacity_u32",
+      "vc_saturating_mul"
+    ],
+    "bit_vec/impl_BitVec_u32_1/ensure_invariant": [
+      "vc_ensure_invariant",
+      "vc_is_last_block_fixed",
+      "vc_storage_len_matches_nbits"
+    ],
+    "bit_vec/impl_BitVec_u32_1/fill": [
+      "vc_elim_Some",
+      "vc_ensure_invariant",
+      "vc_fill",
+      "vc_fix_last_block",
+      "vc_into_iter_refmut_Vec_u32_Global",
+      "vc_next_IterMut_u32",
+      "vc_zero_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/fix_last_block": [
+      "vc_elim_Some",
+      "vc_fix_last_block",
+      "vc_last_block_mut_with_mask"
+    ],
+    "bit_vec/impl_BitVec_u32_1/from_elem_general": [
+      "vc_blocks_for_bits_u32",
+      "vc_fix_last_block",
+      "vc_from_elem_general",
+      "vc_from_elem_u32",
+      "vc_zero_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/get": [
+      "vc_bits_u32",
+      "vc_closure0",
+      "vc_deref_Vec_u32_Global",
+      "vc_ensure_invariant",
+      "vc_get",
+      "vc_get_u32",
+      "vc_map_ref_u32",
+      "vc_one_u32",
+      "vc_zero_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/grow": [
+      "vc_bits_u32",
+      "vc_blocks_for_bits_u32",
+      "vc_checked_add",
+      "vc_elim_Some",
+      "vc_ensure_invariant",
+      "vc_expect_usize",
+      "vc_extend_Vec_u32_Global",
+      "vc_fix_last_block",
+      "vc_grow",
+      "vc_index_mut_Vec_u32_Global",
+      "vc_into_iter_Range_usize",
+      "vc_into_iter_Take_Repeat_u32",
+      "vc_len_u32",
+      "vc_mask_for_bits",
+      "vc_min_usize",
+      "vc_next_Range_usize",
+      "vc_repeat_u32",
+      "vc_take_Repeat_u32",
+      "vc_zero_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/is_last_block_fixed": [
+      "vc_elim_Some",
+      "vc_is_last_block_fixed",
+      "vc_last_block_with_mask",
+      "vc_zero_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/last_block_mut_with_mask": [
+      "vc_bits_u32",
+      "vc_index_mut_Vec_u32_Global",
+      "vc_last_block_mut_with_mask",
+      "vc_len",
+      "vc_len_u32",
+      "vc_one_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/last_block_with_mask": [
+      "vc_bits_u32",
+      "vc_index_Vec_u32_Global",
+      "vc_last_block_with_mask",
+      "vc_len",
+      "vc_len_u32",
+      "vc_one_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/len": [
+      "vc_len"
+    ],
+    "bit_vec/impl_BitVec_u32_1/new_general": [
+      "vc_default_BitVec_u32",
+      "vc_new_general"
+    ],
+    "bit_vec/impl_BitVec_u32_1/remove_all": [
+      "vc_clear_u32",
+      "vc_remove_all"
+    ],
+    "bit_vec/impl_BitVec_u32_1/reserve": [
+      "vc_blocks_for_bits_u32",
+      "vc_capacity",
+      "vc_checked_add",
+      "vc_expect_usize",
+      "vc_len",
+      "vc_len_u32",
+      "vc_reserve",
+      "vc_reserve_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/reserve_exact": [
+      "vc_blocks_for_bits_u32",
+      "vc_capacity",
+      "vc_checked_add",
+      "vc_expect_usize",
+      "vc_len",
+      "vc_len_u32",
+      "vc_reserve_exact",
+      "vc_reserve_exact_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/set": [
+      "vc_bits_u32",
+      "vc_ensure_invariant",
+      "vc_index_Vec_u32_Global",
+      "vc_index_mut_Vec_u32_Global",
+      "vc_one_u32",
+      "vc_set"
+    ],
+    "bit_vec/impl_BitVec_u32_1/set_len": [
+      "vc_set_len"
+    ],
+    "bit_vec/impl_BitVec_u32_1/shrink_to_fit": [
+      "vc_shrink_to_fit",
+      "vc_shrink_to_fit_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/storage": [
+      "vc_deref_Vec_u32_Global",
+      "vc_storage'0"
+    ],
+    "bit_vec/impl_BitVec_u32_1/storage_len_matches_nbits": [
+      "vc_blocks_for_bits_u32",
+      "vc_len_u32",
+      "vc_storage_len_matches_nbits"
+    ],
+    "bit_vec/impl_BitVec_u32_1/storage_mut": [
+      "vc_storage_mut"
+    ],
+    "bit_vec/impl_BitVec_u32_1/truncate": [
+      "vc_blocks_for_bits_u32",
+      "vc_ensure_invariant",
+      "vc_fix_last_block",
+      "vc_len",
+      "vc_truncate",
+      "vc_truncate_u32"
+    ],
+    "bit_vec/impl_BitVec_u32_1/with_capacity_general": [
+      "vc_blocks_for_bits_u32",
+      "vc_with_capacity_general",
+      "vc_with_capacity_u32"
+    ],
+    "bit_vec/impl_Clone_for_BitVec_u32/clone": [
+      "vc_clone_BitVec_u32",
+      "vc_clone_Vec_u32_Global",
+      "vc_clone_u32",
+      "vc_ensure_invariant"
+    ],
+    "bit_vec/impl_Clone_for_BitVec_u32/clone_from": [
+      "vc_clone_Vec_u32_Global",
+      "vc_clone_from_BitVec_u32",
+      "vc_clone_from_Vec_u32_Global",
+      "vc_clone_u32",
+      "vc_is_last_block_fixed"
+    ],
+    "bit_vec/impl_Clone_for_Blocks_B/clone": [
+      "vc_clone_Blocks_B",
+      "vc_clone_Iter_B"
+    ],
+    "bit_vec/impl_Clone_for_Blocks_B/clone__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_Default_for_BitVec_u32/default": [
+      "vc_default_BitVec_u32",
+      "vc_new_u32"
+    ],
+    "bit_vec/impl_Index_for_BitVec_u32/index": [
+      "vc_expect_bool",
+      "vc_get",
+      "vc_index_BitVec_u32"
+    ],
+    "bit_vec/impl_IteratorSpec_for_Blocks_u32/produces_refl": [
+      "vc_produces_refl_Blocks_u32"
+    ],
+    "bit_vec/impl_IteratorSpec_for_Blocks_u32/produces_refl__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_IteratorSpec_for_Blocks_u32/produces_trans": [
+      "vc_produces_trans_Blocks_u32"
+    ],
+    "bit_vec/impl_IteratorSpec_for_Blocks_u32/produces_trans__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_Iterator_for_Blocks_u32/next": [
+      "vc_clone_u32",
+      "vc_cloned_u32",
+      "vc_next_Blocks_u32",
+      "vc_next_Iter_u32"
+    ],
+    "bit_vec/impl_Iterator_for_Blocks_u32/next__refines": [
+      "refines"
+    ],
+    "bit_vec/impl_Iterator_for_Blocks_u32/size_hint": [
+      "vc_size_hint_Blocks_u32",
+      "vc_size_hint_Iter_u32"
+    ],
+    "bit_vec/impl_Iterator_for_Blocks_u32/size_hint__refines": [
+      "refines"
+    ],
+    "bit_vec/mask_for_bits": [
+      "vc_bits_u32",
+      "vc_mask_for_bits",
+      "vc_zero_u32"
+    ],
+    "bit_vec/masked_bit": [
+      "vc_masked_bit"
+    ],
+    "bit_vec/masked_padding": [
+      "vc_masked_padding"
+    ],
+    "bit_vec/padding_lemma": [
+      "vc_padding_lemma"
+    ],
+    "bit_vec/padding_position": [
+      "vc_padding_position"
+    ],
+    "bit_vec/pop_prefix": [
+      "vc_pop_prefix_T"
+    ],
+    "bit_vec/seq_bit_lemma": [
+      "vc_seq_bit_lemma"
+    ],
+    "bit_vec/shl_or_lemma": [
+      "vc_shl_or_lemma"
+    ],
+    "bit_vec/split32_lemma": [
+      "vc_split32_lemma"
+    ],
+    "bit_vec/split4_lemma": [
+      "vc_split4_lemma"
+    ],
+    "bit_vec/split8_lemma": [
+      "vc_split8_lemma"
+    ],
+    "bit_vec/trait_BitBlock/bytes": [
+      "vc_bits_Self",
+      "vc_bytes_Self"
+    ],
+    "bit_vec/trait_BitBlock/count_zeros": [
+      "vc_bits_Self",
+      "vc_count_ones_Self",
+      "vc_count_zeros_Self"
+    ],
+    "bit_vec/unused_last_bit": [
+      "vc_unused_last_bit"
+    ],
+    "bit_vec/util/reverse_bits": [
+      "vc_reverse_bits",
+      "vc_reverse_bits'0"
+    ],
+    "bit_vec/zero_bits_lemma": [
+      "vc_zero_bits_lemma"
+    ],
+    "bit_vec/zero_iff_no_bits": [
+      "vc_zero_iff_no_bits"
+    ],
+    "bit_vec/zext_lemma": [
+      "vc_zext_lemma"
+    ],
+    "set/impl_BitSet_u32_0/from_bit_vec": [
+      "vc_from_bit_vec"
+    ],
+    "set/impl_BitSet_u32_0/from_bytes": [
+      "vc_from_bytes",
+      "vc_from_bytes'0"
+    ],
+    "set/impl_BitSet_u32_0/new": [
+      "vc_default_BitSet_u32",
+      "vc_new"
+    ],
+    "set/impl_BitSet_u32_0/with_capacity": [
+      "vc_from_bit_vec",
+      "vc_from_elem",
+      "vc_with_capacity"
+    ],
+    "set/impl_BitSet_u32_1/capacity": [
+      "vc_capacity",
+      "vc_capacity'0"
+    ],
+    "set/impl_BitSet_u32_1/clear": [
+      "vc_clear",
+      "vc_make_empty"
+    ],
+    "set/impl_BitSet_u32_1/contains": [
+      "vc_contains",
+      "vc_index_BitVec_u32",
+      "vc_len"
+    ],
+    "set/impl_BitSet_u32_1/from_bit_vec_general": [
+      "vc_from_bit_vec_general"
+    ],
+    "set/impl_BitSet_u32_1/from_bytes_general": [
+      "vc_from_bytes_general",
+      "vc_from_bytes_general'0"
+    ],
+    "set/impl_BitSet_u32_1/get_mut": [
+      "vc_get_mut"
+    ],
+    "set/impl_BitSet_u32_1/get_ref": [
+      "vc_get_ref"
+    ],
+    "set/impl_BitSet_u32_1/insert": [
+      "vc_contains",
+      "vc_grow",
+      "vc_insert",
+      "vc_len",
+      "vc_set"
+    ],
+    "set/impl_BitSet_u32_1/into_bit_vec": [
+      "vc_into_bit_vec"
+    ],
+    "set/impl_BitSet_u32_1/make_empty": [
+      "vc_fill",
+      "vc_make_empty"
+    ],
+    "set/impl_BitSet_u32_1/new_general": [
+      "vc_default_BitSet_u32",
+      "vc_new_general"
+    ],
+    "set/impl_BitSet_u32_1/remove": [
+      "vc_contains",
+      "vc_remove",
+      "vc_set"
+    ],
+    "set/impl_BitSet_u32_1/reserve_len": [
+      "vc_len",
+      "vc_reserve",
+      "vc_reserve_len"
+    ],
+    "set/impl_BitSet_u32_1/reserve_len_exact": [
+      "vc_len",
+      "vc_reserve_exact",
+      "vc_reserve_len_exact"
+    ],
+    "set/impl_BitSet_u32_1/reset": [
+      "vc_remove_all",
+      "vc_reset"
+    ],
+    "set/impl_BitSet_u32_1/truncate": [
+      "vc_truncate",
+      "vc_truncate'0"
+    ],
+    "set/impl_BitSet_u32_1/with_capacity_general": [
+      "vc_from_bit_vec_general",
+      "vc_from_elem_general",
+      "vc_with_capacity_general"
+    ],
+    "set/impl_Clone_for_BitSet_u32/clone": [
+      "vc_clone_BitSet_u32",
+      "vc_clone_BitVec_u32"
+    ],
+    "set/impl_Clone_for_BitSet_u32/clone__refines": [
+      "refines"
+    ],
+    "set/impl_Clone_for_BitSet_u32/clone_from": [
+      "vc_clone_from_BitSet_u32",
+      "vc_clone_from_BitVec_u32"
+    ],
+    "set/impl_Default_for_BitSet_u32/default": [
+      "vc_default_BitSet_u32",
+      "vc_default_BitVec_u32"
+    ],
+    "set/impl_Default_for_BitSet_u32/default__refines": [
+      "refines"
+    ],
+    "util/blocks_for_bits": [
+      "vc_bits_B",
+      "vc_blocks_for_bits_B"
+    ]
+  },
+  "open": {
+    "bit_vec/impl_BitVec_u32_1/from_bytes_general": {
+      "reason": "The byte packing loop invariant and conversion postconditions remain open. Callers of from_bytes_general are conditional.",
+      "roots": [
+        "vc_bits_u8",
+        "vc_bytes_u32",
+        "vc_checked_mul",
+        "vc_elim_Some",
+        "vc_elim_Some'0",
+        "vc_enumerate_Iter_u8",
+        "vc_expect_usize",
+        "vc_from_byte_u32",
+        "vc_from_bytes_general",
+        "vc_index_slice_u8",
+        "vc_into_iter_Enumerate_Iter_u8",
+        "vc_into_iter_Range_usize",
+        "vc_iter_u8",
+        "vc_len_u8",
+        "vc_next_Enumerate_Iter_u8",
+        "vc_next_Range_usize",
+        "vc_push_u32",
+        "vc_reverse_bits",
+        "vc_with_capacity_general",
+        "vc_zero_u32"
+      ]
+    },
+    "bit_vec/impl_Clone_for_BitVec_u32/clone_from__refines": {
+      "reason": "Trait refinement of Clone::clone_from: the impl needs `requires source.valid()` (T1; the release body debug-asserts `source.is_last_block_fixed()`), which the creusot-std trait contract (no precondition) does not provide.",
+      "roots": [
+        "refines",
+        "vc_clone_BitVec_u32"
+      ]
+    },
+    "set/impl_Clone_for_BitSet_u32/clone_from__refines": {
+      "reason": "Trait refinement of Clone::clone_from: the impl needs `requires other.valid()` (T1, forwarded to BitVec::clone_from); a BitSet type invariant was tried and makes get_mut unprovable (results.md K9).",
+      "roots": [
+        "refines",
+        "vc_clone_BitSet_u32"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+name = "sha1_smol_adapted_proofs"
+defaultTargets = ["Sha1Spec", "Sha1Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "Sha1Smol"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Sha1Spec"
+
+[[lean_lib]]
+name = "Sha1SpecOrd"
+
+[[lean_lib]]
+name = "Sha1Proofs"

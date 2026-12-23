@@ -1,0 +1,46 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "Pattern::escape (adapted)"
+module = "Proofs.Api"
+theorem = "GlobProofs.escape_api"
+precondition = "cps s = code points of the input and 3 * s.len() < usize::MAX"
+
+[[tool.proofs]]
+api = "Pattern::new (adapted)"
+module = "Proofs.Api"
+theorem = "GlobProofs.new_spec_api"
+precondition = "cps chars = code points of the pattern p and chars.len() + 4 <= usize::MAX"
+
+[[tool.proofs]]
+api = "Pattern: FromStr::from_str (adapted)"
+module = "Proofs.Api"
+theorem = "GlobProofs.from_str_spec_api"
+precondition = "cps chars = code points of the pattern p and chars.len() + 4 <= usize::MAX"
+
+[[tool.proofs]]
+api = "Pattern::matches_with (adapted)"
+module = "Proofs.Api"
+theorem = "GlobProofs.matches_with_api"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Pattern::matches (adapted)"
+module = "Proofs.Api"
+theorem = "GlobProofs.matches_api"
+precondition = "true"
+
+[[tool.proofs]]
+api = "MatchOptions: Ord::cmp (adapted)"
+module = "Proofs.Api"
+theorem = "GlobProofs.match_options_cmp_api"
+precondition = "true"
+
+[[tool.proofs]]
+api = "MatchOptions: PartialOrd::partial_cmp (adapted)"
+module = "Proofs.Api"
+theorem = "GlobProofs.match_options_partial_cmp_api"
+precondition = "true"

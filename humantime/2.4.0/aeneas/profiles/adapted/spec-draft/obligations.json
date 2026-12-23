@@ -1,0 +1,82 @@
+[
+ {
+  "name": "civilOf_unique",
+  "statement": "theorem civilOf_unique (secs : Nat) (c c' : Civil) :\n    CivilOf secs c → CivilOf secs c' → c = c'"
+ },
+ {
+  "name": "civilOfSecs_spec",
+  "statement": "theorem civilOfSecs_spec (secs : Nat) : CivilOf secs (civilOfSecs secs)"
+ },
+ {
+  "name": "civilOfSecs_year_lt",
+  "statement": "theorem civilOfSecs_year_lt (secs : Nat) :\n    secs < FMT_LIMIT ↔ (civilOfSecs secs).year ≤ 9999"
+ },
+ {
+  "name": "daysBeforeYear_closed",
+  "statement": "theorem daysBeforeYear_closed (y : Nat) (h : 1970 ≤ y) :\n    daysBeforeYear y =\n      (y - 1970) * 365 + ((y - 1) / 4 - 492) - ((y - 1) / 100 - 19) + ((y - 1) / 400 - 4)"
+ },
+ {
+  "name": "render_spec",
+  "statement": "theorem render_spec (secs nanos prec : Nat) (h : secs < FMT_LIMIT) :\n    RenderSpec secs nanos prec (render secs nanos prec)"
+ },
+ {
+  "name": "render_length",
+  "statement": "theorem render_length (secs nanos prec : Nat) (hp : prec ≤ 4) :\n    (render secs nanos prec).length =\n      match prec with\n      | 0 => if nanos = 0 then 20 else 30 | 1 => 20 | 2 => 24 | 3 => 27 | _ => 30"
+ },
+ {
+  "name": "parseWeakDoc_ok_iff",
+  "statement": "theorem parseWeakDoc_ok_iff (s : List Nat) (v : Nat × Nat) :\n    parseWeakDoc s = .ok v ↔ TsDenotes true s v"
+ },
+ {
+  "name": "parseStrictDoc_ok_iff",
+  "statement": "theorem parseStrictDoc_ok_iff (s : List Nat) (v : Nat × Nat) :\n    parseStrictDoc s = .ok v ↔ TsDenotes false s v"
+ },
+ {
+  "name": "parseStrictDoc_ok_weak",
+  "statement": "theorem parseStrictDoc_ok_weak (s : List Nat) (v : Nat × Nat) :\n    parseStrictDoc s = .ok v → parseWeakDoc s = .ok v"
+ },
+ {
+  "name": "parse_render",
+  "statement": "theorem parse_render (secs nanos prec : Nat) (hs : secs < FMT_LIMIT) (hn : nanos < NS)\n    (hp : prec ≤ 4) :\n    parseStrictDoc (render secs nanos prec) =\n      .ok (secs, match prec with\n                 | 0 => nanos | 1 => 0 | 2 => nanos / 1000000 * 1000000\n                 | 3 => nanos / 1000 * 1000 | _ => nanos)"
+ },
+ {
+  "name": "parseWeakDoc_value_lt",
+  "statement": "theorem parseWeakDoc_value_lt (s : List Nat) (a b : Nat) :\n    parseWeakDoc s = .ok (a, b) → a < FMT_LIMIT ∧ b < NS"
+ },
+ {
+  "name": "weak_doc_canonical_obs",
+  "statement": "theorem weak_doc_canonical_obs (sep y mo d h mi se : Nat) (frac : Option (List Nat))\n    (off : List Nat) (hsep : sep ∈ [84, 32]) (hoff : off ∈ [[], bs \"Z\", bs \"+00:00\"])\n    (hf : FieldsOK y mo d h mi se) (hfr : FracOK frac) :\n    parseWeakObs (tsText sep y mo d h mi se frac off) = parseWeakDoc (tsText sep y mo d h mi se frac off)"
+ },
+ {
+  "name": "weak_err_agree",
+  "statement": "theorem weak_err_agree (s : List Nat) (e e' : TErr) (ht : at_ s 10 ≠ 116) :\n    parseWeakObs s = .err e → parseWeakDoc s = .err e' → e = e'"
+ },
+ {
+  "name": "obs_ok_sound",
+  "statement": "theorem obs_ok_sound (s : List Nat) (v : Nat) (hu : ValidUtf8 s) (hw : ¬ WsInNumber s) :\n    durationObs s = some (.ok v) → durationDoc s = some (.ok v)"
+ },
+ {
+  "name": "obs_err_sound",
+  "statement": "theorem obs_err_sound (s : List Nat) (e : DErr) (hu : ValidUtf8 s) (hw : ¬ WsInNumber s) :\n    durationObs s = some (.err e) → e ≠ .numberOverflow → durationModel docModeNE s = some (.err e)"
+ },
+ {
+  "name": "obs_panic_doc",
+  "statement": "theorem obs_panic_doc (s : List Nat) (hu : ValidUtf8 s) :\n    durationObs s = none → durationDoc s = some (.err .numberOverflow)"
+ },
+ {
+  "name": "obs_complete_simple",
+  "statement": "theorem obs_complete_simple (s : List Nat) (v : Nat) (hu : ValidUtf8 s) (hw : ¬ WsInNumber s)\n    (hs : SimpleSpans s) : durationDoc s = some (.ok v) → durationObs s = some (.ok v)"
+ },
+ {
+  "name": "doc_total",
+  "statement": "theorem doc_total (s : List Nat) (hu : ValidUtf8 s) :\n    ∃ r, durationDoc s = some r ∧ ∀ v, r = .ok v → v ≤ DURMAX"
+ },
+ {
+  "name": "ne_offset_doc",
+  "statement": "theorem ne_offset_doc (s : List Nat) (o : Nat) (hu : ValidUtf8 s) :\n    durationDoc s = some (.err (.numberExpected o)) →\n    ∃ c, (c, o) ∈ (decodeAt s 0).getD [] ∧ isWS c = false ∧ isDigitC c = false"
+ },
+ {
+  "name": "format_duration_roundtrip",
+  "statement": "theorem format_duration_roundtrip (mu : Bool) (v : Nat) (hv : v ≤ DURMAX) :\n    durationDoc (formatDurationModel mu v) = some (.ok v) ∧\n    durationObs (formatDurationModel mu v) = some (.ok v)"
+ }
+]

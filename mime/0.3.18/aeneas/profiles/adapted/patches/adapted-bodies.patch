@@ -1,0 +1,990 @@
+--- release/src/lib.rs
++++ adapted/src/lib.rs
+@@ -37,6 +37,9 @@
+ 
+ mod parse;
+ 
++#[doc(hidden)]
++pub use parse::adapted;
++
+ /// A parsed mime or media type.
+ #[derive(Clone)]
+ pub struct Mime {
+--- release/src/parse.rs
++++ adapted/src/parse.rs
+@@ -6,6 +6,10 @@
+ use std::str::Bytes;
+ 
+ use super::{Indexed, Mime, MimeIter, ParamSource, Source, CHARSET, UTF_8};
++
++#[doc(hidden)]
++#[allow(missing_docs)]
++pub mod adapted;
+ 
+ #[derive(Debug)]
+ pub enum ParseError {
+--- release/src/parse/adapted.rs
++++ adapted/src/parse/adapted.rs
+@@ -0,0 +1,962 @@
++//! Byte-level adapted bodies for the Aeneas `adapted` verification profile.
++//!
++//! NOT release API. This module is added (add-only) to the locked mime 0.3.18
++//! release by a recorded patch. Every item names the release body it rewrites
++//! and the substitutions it makes. Release items are not modified.
++//!
++//! Substitutions used throughout (the verifier has no model for `str`/`String`
++//! operations, nor for returns from nested loops or `continue` to outer loops):
++//! - `&str` becomes `&[u8]` (its UTF-8 bytes) and `String` becomes `Vec<u8>`;
++//!   `str` indexing by byte ranges becomes slice indexing by the same ranges.
++//! - `str == str` becomes [`bytes_eq`], `str::cmp` becomes [`bytes_cmp`],
++//!   `eq_ignore_ascii_case` becomes [`eq_ignore_ascii_case`],
++//!   `to_ascii_lowercase` / `make_ascii_lowercase` become [`to_ascii_lowercase`] /
++//!   [`make_ascii_lowercase`].
++//! - The `s.bytes().enumerate()` iterator of `parse::parse` becomes an explicit
++//!   byte index; each `loop` over it becomes a helper with a single `while` loop
++//!   whose early returns are the release's `break`/`return` exits.
++//! - `slice::Iter` inside `Params` becomes `(slice, position)`, with the same
++//!   `next` and `size_hint` results.
++//! - Combinator/closure calls (`unwrap_or_else`, `Option::map`, `Iterator::find`,
++//!   `Iterator::eq`, `Iterator::cmp`, `vec![..]`, `?`) become the equivalent
++//!   explicit `match`/loop code following the core library's definitions.
++#![allow(missing_docs, missing_debug_implementations, dead_code, private_interfaces)]
++#![allow(clippy::all)]
++
++use std::cmp::Ordering;
++use std::vec::Vec;
++
++use super::{is_restricted_quoted_char, is_token, ParseError};
++use {FromStrError, Indexed};
++
++/* ------------------------------------------------------------------------ *
++ *  Byte helpers standing for standard-library `str` / `[u8]` / `u8` methods *
++ * ------------------------------------------------------------------------ */
++
++/// `str == str` (`<[u8] as PartialEq>::eq`): equal lengths and equal bytes.
++pub fn bytes_eq(a: &[u8], b: &[u8]) -> bool {
++    if a.len() != b.len() {
++        return false;
++    }
++    let mut i = 0;
++    while i < a.len() {
++        if a[i] != b[i] {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
++/// `u8::cmp`.
++pub fn u8_cmp(a: u8, b: u8) -> Ordering {
++    if a < b {
++        Ordering::Less
++    } else if a == b {
++        Ordering::Equal
++    } else {
++        Ordering::Greater
++    }
++}
++
++/// `usize::cmp`.
++pub fn usize_cmp(a: usize, b: usize) -> Ordering {
++    if a < b {
++        Ordering::Less
++    } else if a == b {
++        Ordering::Equal
++    } else {
++        Ordering::Greater
++    }
++}
++
++/// `bool::cmp` (`false < true`).
++pub fn bool_cmp(a: bool, b: bool) -> Ordering {
++    if a == b {
++        Ordering::Equal
++    } else if b {
++        Ordering::Less
++    } else {
++        Ordering::Greater
++    }
++}
++
++/// `<str as Ord>::cmp` (`<[u8] as Ord>::cmp`): the first differing byte of the
++/// common prefix decides; otherwise the lengths.
++pub fn bytes_cmp(a: &[u8], b: &[u8]) -> Ordering {
++    let l = if a.len() < b.len() { a.len() } else { b.len() };
++    let mut i = 0;
++    while i < l {
++        match u8_cmp(a[i], b[i]) {
++            Ordering::Equal => {}
++            non_eq => return non_eq,
++        }
++        i += 1;
++    }
++    usize_cmp(a.len(), b.len())
++}
++
++/// `u8::to_ascii_lowercase`.
++pub fn ascii_lower(c: u8) -> u8 {
++    if c >= b'A' && c <= b'Z' {
++        c + 32
++    } else {
++        c
++    }
++}
++
++/// `str::eq_ignore_ascii_case` (`<[u8]>::eq_ignore_ascii_case`): equal lengths
++/// and bytewise equality after `u8::to_ascii_lowercase`.
++pub fn eq_ignore_ascii_case(a: &[u8], b: &[u8]) -> bool {
++    if a.len() != b.len() {
++        return false;
++    }
++    let mut i = 0;
++    while i < a.len() {
++        if ascii_lower(a[i]) != ascii_lower(b[i]) {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
++/// `str::to_ascii_lowercase` (a new `String` with every byte lowered).
++pub fn to_ascii_lowercase(s: &[u8]) -> Vec<u8> {
++    let mut out = Vec::new();
++    let mut i = 0;
++    while i < s.len() {
++        out.push(ascii_lower(s[i]));
++        i += 1;
++    }
++    out
++}
++
++/// `str::make_ascii_lowercase` (in place).
++pub fn make_ascii_lowercase(s: &mut [u8]) {
++    let mut i = 0;
++    while i < s.len() {
++        s[i] = ascii_lower(s[i]);
++        i += 1;
++    }
++}
++
++/// `char::len_utf8` of the character that starts with the UTF-8 lead byte `b`
++/// (the release computes `s[i..].chars().next().unwrap().len_utf8()` on a
++/// `&str`, whose bytes are valid UTF-8 and `i` a character boundary).
++pub fn utf8_char_len(b: u8) -> usize {
++    if b < 0x80 {
++        1
++    } else if b < 0xE0 {
++        2
++    } else if b < 0xF0 {
++        3
++    } else {
++        4
++    }
++}
++
++/* ------------------------------------------------------------------------ *
++ *  Types: release `Source`, `ParamSource`, `Mime`, `Name`, `Params`,        *
++ *  `MimeIter` with `&str`/`String` replaced by `&[u8]`/`Vec<u8>`.           *
++ * ------------------------------------------------------------------------ */
++
++/// `lib.rs` `enum Source { Atom(u8, &'static str), Dynamic(String) }`.
++/// The atom's `&'static str` becomes an owned copy of its bytes (the verifier
++/// cannot copy a `'static` reference out of a borrowed enum).
++#[derive(Clone)]
++pub enum SourceA {
++    Atom(u8, Vec<u8>),
++    Dynamic(Vec<u8>),
++}
++
++/// `lib.rs` `enum ParamSource`.
++#[derive(Clone)]
++pub enum ParamSourceA {
++    Utf8(usize),
++    Custom(usize, Vec<(Indexed, Indexed)>),
++    None,
++}
++
++/// `lib.rs` `struct Mime`.
++#[derive(Clone)]
++pub struct MimeA {
++    pub source: SourceA,
++    pub slash: usize,
++    pub plus: Option<usize>,
++    pub params: ParamSourceA,
++}
++
++/// `lib.rs` `struct Name<'a>`.
++#[derive(Clone, Copy)]
++pub struct NameA<'a> {
++    pub source: &'a [u8],
++    pub insensitive: bool,
++}
++
++/// `lib.rs` `enum ParamsInner<'a>` (`Params<'a>` is its newtype);
++/// `slice::Iter` is `(params, pos)`. The iterator state is passed by value
++/// (`next(&mut self)` becomes `params_next(self) -> (item, self')`).
++#[derive(Clone, Copy)]
++pub enum ParamsA<'a> {
++    Utf8,
++    Custom {
++        source: &'a [u8],
++        params: &'a [(Indexed, Indexed)],
++        pos: usize,
++    },
++    None,
++}
++
++/// `lib.rs` `struct MimeIter<'a>`.
++#[derive(Clone, Copy)]
++pub struct MimeIterA<'a> {
++    pub pos: usize,
++    pub source: &'a [u8],
++}
++
++/// `CHARSET.source` (`"charset"`).
++pub const CHARSET_BYTES: &[u8] = b"charset";
++/// `UTF_8.source` (`"utf-8"`).
++pub const UTF_8_BYTES: &[u8] = b"utf-8";
++/// `STAR_STAR`'s source string (`"*/*"`).
++pub const STAR_STAR_BYTES: &[u8] = b"*/*";
++/// `lib.rs` `CHARSET`.
++pub const CHARSET_A: NameA<'static> = NameA {
++    source: CHARSET_BYTES,
++    insensitive: true,
++};
++/// `lib.rs` `UTF_8`.
++pub const UTF_8_A: NameA<'static> = NameA {
++    source: UTF_8_BYTES,
++    insensitive: true,
++};
++
++/// A `mime_constant!` value: `Source::Atom(id, src)`, `slash`, `plus`, and
++/// `ParamSource::Utf8(semicolon)` when `utf8` is `Some(semicolon)`, else `None`.
++pub fn atom(id: u8, src: &[u8], slash: usize, plus: Option<usize>, utf8: Option<usize>) -> MimeA {
++    MimeA {
++        source: SourceA::Atom(id, src.to_vec()),
++        slash: slash,
++        plus: plus,
++        params: match utf8 {
++            Some(i) => ParamSourceA::Utf8(i),
++            None => ParamSourceA::None,
++        },
++    }
++}
++
++/// `lib.rs` `STAR_STAR` (atom 1, `"*/*"`, slash 1).
++pub fn star_star() -> MimeA {
++    atom(1, STAR_STAR_BYTES, 1, None, None)
++}
++
++/* ------------------------------------------------------------------------ *
++ *  lib.rs: Source / Mime accessors                                         *
++ * ------------------------------------------------------------------------ */
++
++/// `Source::as_ref` (`lib.rs:109`).
++pub fn source_as_ref(s: &SourceA) -> &[u8] {
++    match *s {
++        SourceA::Atom(_, ref v) => v,
++        SourceA::Dynamic(ref v) => v,
++    }
++}
++
++impl MimeA {
++    /// `Mime::type_` (`lib.rs:138`).
++    pub fn type_(&self) -> NameA<'_> {
++        let src = source_as_ref(&self.source);
++        NameA {
++            source: &src[..self.slash],
++            insensitive: true,
++        }
++    }
++
++    /// `Mime::subtype` (`lib.rs:155`); `plus.unwrap_or_else(|| semicolon().unwrap_or(len))`.
++    pub fn subtype(&self) -> NameA<'_> {
++        let src = source_as_ref(&self.source);
++        let end = match self.plus {
++            Some(p) => p,
++            None => match self.semicolon() {
++                Some(i) => i,
++                None => src.len(),
++            },
++        };
++        NameA {
++            source: &src[self.slash + 1..end],
++            insensitive: true,
++        }
++    }
++
++    /// `Mime::suffix` (`lib.rs:178`); `plus.map(|idx| ..)`.
++    pub fn suffix(&self) -> Option<NameA<'_>> {
++        let src = source_as_ref(&self.source);
++        let end = match self.semicolon() {
++            Some(i) => i,
++            None => src.len(),
++        };
++        match self.plus {
++            Some(idx) => Some(NameA {
++                source: &src[idx + 1..end],
++                insensitive: true,
++            }),
++            None => None,
++        }
++    }
++
++    /// `Mime::params` (`lib.rs:208`).
++    pub fn params(&self) -> ParamsA<'_> {
++        match self.params {
++            ParamSourceA::Utf8(_) => ParamsA::Utf8,
++            ParamSourceA::Custom(_, ref params) => ParamsA::Custom {
++                source: source_as_ref(&self.source),
++                params: params,
++                pos: 0,
++            },
++            ParamSourceA::None => ParamsA::None,
++        }
++    }
++
++    /// `Mime::essence_str` (`lib.rs:224`).
++    pub fn essence_str(&self) -> &[u8] {
++        let src = source_as_ref(&self.source);
++        let end = match self.semicolon() {
++            Some(i) => i,
++            None => src.len(),
++        };
++        &src[..end]
++    }
++
++    /// `Mime::semicolon` (`lib.rs:239`).
++    pub fn semicolon(&self) -> Option<usize> {
++        match self.params {
++            ParamSourceA::Utf8(i) => Some(i),
++            ParamSourceA::Custom(i, _) => Some(i),
++            ParamSourceA::None => None,
++        }
++    }
++
++    /// `Mime::atom` (`lib.rs:246`).
++    pub fn atom(&self) -> u8 {
++        match self.source {
++            SourceA::Atom(a, _) => a,
++            _ => 0,
++        }
++    }
++
++    /// `<Mime as AsRef<str>>::as_ref` (`lib.rs:330`).
++    pub fn as_ref(&self) -> &[u8] {
++        source_as_ref(&self.source)
++    }
++
++    /// `Mime::get_param` (`lib.rs:200`) with `N = &str`:
++    /// `self.params().find(|e| attr == e.0).map(|e| e.1)`, where `&str == Name`
++    /// is `name_eq_str(e.0, attr)`.
++    pub fn get_param_str<'a>(&'a self, attr: &[u8]) -> Option<NameA<'a>> {
++        find_param_str(self.params(), attr)
++    }
++
++    /// `Mime::get_param` (`lib.rs:200`) with `N = Name`: the derived
++    /// `Name == Name` decides.
++    pub fn get_param_name<'a>(&'a self, attr: NameA<'_>) -> Option<NameA<'a>> {
++        find_param_name(self.params(), attr)
++    }
++}
++
++/// `Iterator::find(|e| attr == e.0)` followed by `.map(|e| e.1)`, with
++/// `attr: &str`. (Loops become recursion over the iterator state.)
++pub fn find_param_str<'a>(it: ParamsA<'a>, attr: &[u8]) -> Option<NameA<'a>> {
++    let (item, rest) = params_next(it);
++    match item {
++        None => None,
++        Some((n, v)) => {
++            if name_eq_str(&n, attr) {
++                Some(v)
++            } else {
++                find_param_str(rest, attr)
++            }
++        }
++    }
++}
++
++/// `Iterator::find(|e| attr == e.0)` followed by `.map(|e| e.1)`, with
++/// `attr: Name`.
++pub fn find_param_name<'a>(it: ParamsA<'a>, attr: NameA<'_>) -> Option<NameA<'a>> {
++    let (item, rest) = params_next(it);
++    match item {
++        None => None,
++        Some((n, v)) => {
++            if name_eq(&attr, &n) {
++                Some(v)
++            } else {
++                find_param_name(rest, attr)
++            }
++        }
++    }
++}
++
++/* ------------------------------------------------------------------------ *
++ *  lib.rs: Params iterator                                                 *
++ * ------------------------------------------------------------------------ */
++
++/// `<Params as Iterator>::next` (`lib.rs:446`), state passed by value. The
++/// `Custom` arm reads `source.as_ref()` (here already the byte view).
++pub fn params_next<'a>(it: ParamsA<'a>) -> (Option<(NameA<'a>, NameA<'a>)>, ParamsA<'a>) {
++    match it {
++        ParamsA::Utf8 => {
++            // `(CHARSET, UTF_8)`, built in place.
++            let charset = NameA {
++                source: CHARSET_BYTES,
++                insensitive: true,
++            };
++            let utf8 = NameA {
++                source: UTF_8_BYTES,
++                insensitive: true,
++            };
++            (Some((charset, utf8)), ParamsA::None)
++        }
++        ParamsA::Custom {
++            source,
++            params,
++            pos,
++        } => {
++            if pos < params.len() {
++                let (name, value) = params[pos];
++                let name = NameA {
++                    source: &source[name.0..name.1],
++                    insensitive: true,
++                };
++                let charset = NameA {
++                    source: CHARSET_BYTES,
++                    insensitive: true,
++                };
++                let value = NameA {
++                    source: &source[value.0..value.1],
++                    insensitive: name_eq(&name, &charset),
++                };
++                (
++                    Some((name, value)),
++                    ParamsA::Custom {
++                        source: source,
++                        params: params,
++                        pos: pos + 1,
++                    },
++                )
++            } else {
++                (None, it)
++            }
++        }
++        ParamsA::None => (None, ParamsA::None),
++    }
++}
++
++/// `<Params as Iterator>::size_hint` (`lib.rs:478`); for `slice::Iter` it is
++/// `(remaining, Some(remaining))`.
++pub fn params_size_hint(it: ParamsA<'_>) -> (usize, Option<usize>) {
++    match it {
++        ParamsA::Utf8 => (1, Some(1)),
++        ParamsA::Custom { params, pos, .. } => {
++            let n = params.len() - pos;
++            (n, Some(n))
++        }
++        ParamsA::None => (0, Some(0)),
++    }
++}
++
++/// `Iterator::eq` on two `Params` (core `iter_compare` with `==`): advance
++/// both; equal exactly when both end together and all pairs are equal.
++pub fn params_eq(a: ParamsA<'_>, b: ParamsA<'_>) -> bool {
++    let (x, a2) = params_next(a);
++    let (y, b2) = params_next(b);
++    match x {
++        None => match y {
++            None => true,
++            Some(_) => false,
++        },
++        Some(x) => match y {
++            None => false,
++            Some(y) => {
++                if name_eq(&x.0, &y.0) && name_eq(&x.1, &y.1) {
++                    params_eq(a2, b2)
++                } else {
++                    false
++                }
++            }
++        },
++    }
++}
++
++/// `Iterator::cmp` on two `Params` (core `iter_compare` with `Ord::cmp` of
++/// `(Name, Name)`, i.e. lexicographic).
++pub fn params_cmp(a: ParamsA<'_>, b: ParamsA<'_>) -> Ordering {
++    let (x, a2) = params_next(a);
++    let (y, b2) = params_next(b);
++    match x {
++        None => match y {
++            None => Ordering::Equal,
++            Some(_) => Ordering::Less,
++        },
++        Some(x) => match y {
++            None => Ordering::Greater,
++            Some(y) => match name_cmp(&x.0, &y.0) {
++                Ordering::Equal => match name_cmp(&x.1, &y.1) {
++                    Ordering::Equal => params_cmp(a2, b2),
++                    non_eq => non_eq,
++                },
++                non_eq => non_eq,
++            },
++        },
++    }
++}
++
++/* ------------------------------------------------------------------------ *
++ *  lib.rs: equality and ordering                                           *
++ * ------------------------------------------------------------------------ */
++
++/// `<Mime as PartialEq>::eq` (`lib.rs:285`).
++pub fn mime_eq(a: &MimeA, b: &MimeA) -> bool {
++    let x = a.atom();
++    let y = b.atom();
++    if x == 0 || y == 0 {
++        bytes_eq(a.essence_str(), b.essence_str()) && params_eq(a.params(), b.params())
++    } else {
++        x == y
++    }
++}
++
++/// `<Mime as Ord>::cmp` (`lib.rs:304`).
++pub fn mime_cmp(a: &MimeA, b: &MimeA) -> Ordering {
++    match bytes_cmp(a.essence_str(), b.essence_str()) {
++        Ordering::Equal => params_cmp(a.params(), b.params()),
++        ordering => ordering,
++    }
++}
++
++/// `<Mime as PartialOrd>::partial_cmp` (`lib.rs:298`).
++pub fn mime_partial_cmp(a: &MimeA, b: &MimeA) -> Option<Ordering> {
++    Some(mime_cmp(a, b))
++}
++
++/// `mime_eq_str` (`lib.rs:265`), shared by `Mime == &str` and `&str == Mime`.
++pub fn mime_eq_str(mime: &MimeA, s: &[u8]) -> bool {
++    if bytes_eq(mime.as_ref(), s) {
++        return true;
++    }
++    match mime.semicolon() {
++        None => eq_ignore_ascii_case(mime.as_ref(), s),
++        Some(_) => match from_str(s) {
++            Ok(other) => mime_eq(mime, &other),
++            Err(_) => false,
++        },
++    }
++}
++
++/// `name_eq_str` (`lib.rs:367`), shared by `Name == &str` and `&str == Name`.
++pub fn name_eq_str(name: &NameA<'_>, s: &[u8]) -> bool {
++    if name.insensitive {
++        eq_ignore_ascii_case(name.source, s)
++    } else {
++        bytes_eq(name.source, s)
++    }
++}
++
++/// Derived `<Name as PartialEq>::eq` (fields in order).
++pub fn name_eq(a: &NameA<'_>, b: &NameA<'_>) -> bool {
++    bytes_eq(a.source, b.source) && a.insensitive == b.insensitive
++}
++
++/// Derived `<Name as Ord>::cmp` (fields in order).
++pub fn name_cmp(a: &NameA<'_>, b: &NameA<'_>) -> Ordering {
++    match bytes_cmp(a.source, b.source) {
++        Ordering::Equal => bool_cmp(a.insensitive, b.insensitive),
++        non_eq => non_eq,
++    }
++}
++
++/// Derived `<Name as PartialOrd>::partial_cmp`.
++pub fn name_partial_cmp(a: &NameA<'_>, b: &NameA<'_>) -> Option<Ordering> {
++    match bytes_cmp(a.source, b.source) {
++        Ordering::Equal => Some(bool_cmp(a.insensitive, b.insensitive)),
++        non_eq => Some(non_eq),
++    }
++}
++
++/// `<Mime as FromStr>::from_str` (`lib.rs:322`): `parse(s).map_err(..)`.
++pub fn from_str(s: &[u8]) -> Result<MimeA, FromStrError> {
++    match parse(s) {
++        Ok(m) => Ok(m),
++        Err(e) => Err(FromStrError { inner: e }),
++    }
++}
++
++/* ------------------------------------------------------------------------ *
++ *  parse.rs: the parser                                                    *
++ * ------------------------------------------------------------------------ */
++
++// The release helpers `parse::is_token` and `parse::is_restricted_quoted_char`
++// are called directly (unchanged bodies).
++
++/// The `// toplevel` loop of `parse` (`parse.rs:112-130`). Iterator position
++/// `i` starts at 0. Returns the slash index (`start` is then `slash + 1`).
++pub fn parse_type(s: &[u8]) -> Result<usize, ParseError> {
++    let mut i = 0;
++    while i < s.len() {
++        let c = s[i];
++        if is_token(c) {
++            i += 1;
++        } else if c == b'/' && i > 0 {
++            return Ok(i);
++        } else {
++            return Err(ParseError::InvalidToken { pos: i, byte: c });
++        }
++    }
++    Err(ParseError::MissingSlash)
++}
++
++/// The `// sublevel` loop of `parse` (`parse.rs:133-159`), entered with the
++/// iterator at `start = slash + 1`. Returns `(plus, Some(semicolon))` at the
++/// `break`, or `(plus, None)` at the end of input (the early `return Ok`).
++pub fn parse_subtype(s: &[u8], start: usize) -> Result<(Option<usize>, Option<usize>), ParseError> {
++    let mut plus = None;
++    let mut i = start;
++    while i < s.len() {
++        let c = s[i];
++        if c == b'+' && i > start {
++            plus = Some(i);
++            i += 1;
++        } else if c == b';' && i > start {
++            return Ok((plus, Some(i)));
++        } else if is_token(c) {
++            i += 1;
++        } else {
++            return Err(ParseError::InvalidToken { pos: i, byte: c });
++        }
++    }
++    Ok((plus, None))
++}
++
++/// Outcome of the `'name` loop of `params_from_str`.
++pub enum NameScan {
++    /// `continue 'params` after a space at `start`; the new `start`.
++    Skip(usize),
++    /// `break 'name` at `=`; the index of `=`.
++    Eq(usize),
++}
++
++/// The `'name` loop of `params_from_str` (`parse.rs:194-213`), entered with
++/// the iterator at `start`.
++pub fn scan_name(s: &[u8], start: usize) -> Result<NameScan, ParseError> {
++    let mut i = start;
++    while i < s.len() {
++        let c = s[i];
++        if c == b' ' && i == start {
++            return Ok(NameScan::Skip(i + 1));
++        } else if is_token(c) {
++            i += 1;
++        } else if c == b'=' && i > start {
++            return Ok(NameScan::Eq(i));
++        } else {
++            return Err(ParseError::InvalidToken { pos: i, byte: c });
++        }
++    }
++    Err(ParseError::MissingEqual)
++}
++
++/// Result of the `'value` loop: the value range, the new `start`, whether
++/// the value was quoted, and the iterator position after the loop.
++pub struct ValueScan {
++    pub value: Indexed,
++    pub start: usize,
++    pub is_quoted: bool,
++    pub pos: usize,
++}
++
++/// The `'value` loop of `params_from_str` (`parse.rs:219-260`), entered with
++/// the iterator and `start` just after `=`.
++pub fn scan_value(s: &[u8], start0: usize) -> Result<ValueScan, ParseError> {
++    let mut start = start0;
++    let mut i = start0;
++    let mut is_quoted = false;
++    while i < s.len() {
++        let c = s[i];
++        if is_quoted {
++            if c == b'"' && i > start {
++                return Ok(ValueScan {
++                    value: Indexed(start, i),
++                    start: start,
++                    is_quoted: true,
++                    pos: i + 1,
++                });
++            } else if is_restricted_quoted_char(c) {
++                i += 1;
++            } else {
++                return Err(ParseError::InvalidToken { pos: i, byte: c });
++            }
++        } else {
++            if c == b'"' && i == start {
++                is_quoted = true;
++                start = i + 1;
++                i += 1;
++            } else if is_token(c) {
++                i += 1;
++            } else if c == b';' && i > start {
++                return Ok(ValueScan {
++                    value: Indexed(start, i),
++                    start: i + 1,
++                    is_quoted: false,
++                    pos: i + 1,
++                });
++            } else {
++                return Err(ParseError::InvalidToken { pos: i, byte: c });
++            }
++        }
++    }
++    if is_quoted {
++        Err(ParseError::MissingQuote)
++    } else {
++        Ok(ValueScan {
++            value: Indexed(start, s.len()),
++            start: s.len(),
++            is_quoted: false,
++            pos: s.len(),
++        })
++    }
++}
++
++/// The `'ws` loop of `params_from_str` (`parse.rs:262-285`), run after a
++/// quoted value with the iterator at `i0`. Returns the new `start`.
++pub fn scan_ws(s: &[u8], i0: usize) -> Result<usize, ParseError> {
++    let mut i = i0;
++    while i < s.len() {
++        let c = s[i];
++        if c == b';' {
++            return Ok(i + 1);
++        } else if c == b' ' {
++            i += 1;
++        } else {
++            return Err(ParseError::InvalidToken { pos: i, byte: c });
++        }
++    }
++    Ok(s.len())
++}
++
++/// The final `match params` of one `'params` iteration (`parse.rs:288-310`).
++/// Returns the updated parameter source.
++pub fn push_param(
++    s: &[u8],
++    semicolon: usize,
++    params: ParamSourceA,
++    name: Indexed,
++    value: Indexed,
++    is_quoted: bool,
++) -> ParamSourceA {
++    match params {
++        ParamSourceA::Utf8(i) => {
++            let i = i + 2;
++            let charset = Indexed(i, 7 + i); // "charset".len() == 7
++            let utf8 = Indexed(charset.1 + 1, charset.1 + 5 + 1); // "utf-8".len() == 5
++            let mut v = Vec::new();
++            v.push((charset, utf8));
++            v.push((name, value));
++            ParamSourceA::Custom(semicolon, v)
++        }
++        ParamSourceA::Custom(semi, mut vec) => {
++            vec.push((name, value));
++            ParamSourceA::Custom(semi, vec)
++        }
++        ParamSourceA::None => {
++            // `CHARSET == &s[..]` and `UTF_8 == &s[..]` are `name_eq_str` with an
++            // insensitive name, i.e. `eq_ignore_ascii_case`.
++            if semicolon + 2 == name.0
++                && eq_ignore_ascii_case(CHARSET_BYTES, &s[name.0..name.1])
++                && !is_quoted
++                && eq_ignore_ascii_case(UTF_8_BYTES, &s[value.0..value.1])
++            {
++                ParamSourceA::Utf8(semicolon)
++            } else {
++                let mut v = Vec::new();
++                v.push((name, value));
++                ParamSourceA::Custom(semicolon, v)
++            }
++        }
++    }
++}
++
++/// One iteration of the `'params` loop of `params_from_str`
++/// (`parse.rs:191-311`), entered with the iterator at `start`.
++/// Returns the new `start` and parameter source.
++pub fn param_step(
++    s: &[u8],
++    semicolon: usize,
++    start: usize,
++    params: ParamSourceA,
++) -> Result<(usize, ParamSourceA), ParseError> {
++    match scan_name(s, start) {
++        Err(e) => Err(e),
++        Ok(NameScan::Skip(next)) => Ok((next, params)),
++        Ok(NameScan::Eq(eq)) => {
++            let name = Indexed(start, eq);
++            match scan_value(s, eq + 1) {
++                Err(e) => Err(e),
++                Ok(v) => {
++                    let next = if v.is_quoted {
++                        match scan_ws(s, v.pos) {
++                            Ok(n) => n,
++                            Err(e) => return Err(e),
++                        }
++                    } else {
++                        v.start
++                    };
++                    Ok((next, push_param(s, semicolon, params, name, v.value, v.is_quoted)))
++                }
++            }
++        }
++    }
++}
++
++/// `parse::params_from_str` (`parse.rs:182`), entered with the iterator just
++/// after the `;` at `semicolon`.
++pub fn params_from_str(s: &[u8], semicolon: usize) -> Result<ParamSourceA, ParseError> {
++    let mut start = semicolon + 1;
++    let mut params = ParamSourceA::None;
++    while start < s.len() {
++        match param_step(s, semicolon, start, params) {
++            Ok((next, p)) => {
++                start = next;
++                params = p;
++            }
++            Err(e) => return Err(e),
++        }
++    }
++    Ok(params)
++}
++
++/// One iteration of the `for` loop of `lower_ascii_with_params` (`parse.rs:319-327`).
++pub fn lower_param(owned: &mut Vec<u8>, name: Indexed, value: Indexed) {
++    make_ascii_lowercase(&mut owned[name.0..name.1]);
++    if bytes_eq(&owned[name.0..name.1], CHARSET_BYTES) {
++        make_ascii_lowercase(&mut owned[value.0..value.1]);
++    }
++}
++
++/// `parse::lower_ascii_with_params` (`parse.rs:315`).
++pub fn lower_ascii_with_params(s: &[u8], semi: usize, params: &[(Indexed, Indexed)]) -> Vec<u8> {
++    let mut owned = s.to_vec();
++    make_ascii_lowercase(&mut owned[..semi]);
++    let mut k = 0;
++    while k < params.len() {
++        let (name, value) = params[k];
++        lower_param(&mut owned, name, value);
++        k += 1;
++    }
++    owned
++}
++
++/// `parse::parse` (`parse.rs:104`).
++pub fn parse(s: &[u8]) -> Result<MimeA, ParseError> {
++    // `s == "*/*"`
++    if bytes_eq(s, STAR_STAR_BYTES) {
++        return Ok(star_star());
++    }
++    let slash = match parse_type(s) {
++        Ok(i) => i,
++        Err(e) => return Err(e),
++    };
++    let (plus, semi) = match parse_subtype(s, slash + 1) {
++        Ok(r) => r,
++        Err(e) => return Err(e),
++    };
++    let start = match semi {
++        None => {
++            return Ok(MimeA {
++                source: SourceA::Dynamic(to_ascii_lowercase(s)),
++                slash: slash,
++                plus: plus,
++                params: ParamSourceA::None,
++            });
++        }
++        Some(i) => i,
++    };
++    let params = match params_from_str(s, start) {
++        Ok(p) => p,
++        Err(e) => return Err(e),
++    };
++    let src = match params {
++        ParamSourceA::Utf8(_) => to_ascii_lowercase(s),
++        ParamSourceA::Custom(semicolon, ref indices) => lower_ascii_with_params(s, semicolon, indices),
++        ParamSourceA::None => to_ascii_lowercase(&s[..start]),
++    };
++    Ok(MimeA {
++        source: SourceA::Dynamic(src),
++        slash: slash,
++        plus: plus,
++        params: params,
++    })
++}
++
++/* ------------------------------------------------------------------------ *
++ *  parse.rs: MimeIter                                                      *
++ * ------------------------------------------------------------------------ */
++
++/// `MimeIter::new` (`parse.rs:51`).
++pub fn mime_iter_new(s: &[u8]) -> MimeIterA<'_> {
++    MimeIterA { pos: 0, source: s }
++}
++
++/// Exit of the `loop` of `<MimeIter as Iterator>::next`.
++pub enum IterStep {
++    /// `return None` with the cursor at the given position.
++    End(usize),
++    /// `return Some(Ok(value))` after `self.pos = len`.
++    Parsed(MimeA, usize),
++    /// The `InvalidToken { pos > 0 }` arm: `(start, invalid, next)`.
++    Invalid(usize, usize, usize),
++}
++
++/// The `loop` of `<MimeIter as Iterator>::next` (`parse.rs:60-100`) up to the
++/// point where it returns or reaches the `pos > 0` invalid-token arm. Only the
++/// cursor is threaded through the loop.
++pub fn mime_iter_scan(source: &[u8], pos0: usize) -> IterStep {
++    let mut pos = pos0;
++    loop {
++        let start = pos;
++        let len = source.len();
++        if start >= len {
++            return IterStep::End(pos);
++        }
++        match parse(&source[start..]) {
++            Ok(value) => {
++                return IterStep::Parsed(value, len);
++            }
++            Err(ParseError::InvalidToken { pos: p, .. }) => {
++                let invalid = start + p;
++                let next = invalid + utf8_char_len(source[invalid]);
++                if p == 0 {
++                    pos = next;
++                    continue;
++                }
++                return IterStep::Invalid(start, invalid, next);
++            }
++            Err(_) => {
++                return IterStep::End(len);
++            }
++        }
++    }
++}
++
++/// `<MimeIter as Iterator>::next` (`parse.rs:59`), state passed by value.
++pub fn mime_iter_next<'a>(it: MimeIterA<'a>) -> (Option<Result<MimeA, &'a [u8]>>, MimeIterA<'a>) {
++    let source = it.source;
++    match mime_iter_scan(source, it.pos) {
++        IterStep::End(p) => (None, MimeIterA { pos: p, source: source }),
++        IterStep::Parsed(value, p) => (Some(Ok(value)), MimeIterA { pos: p, source: source }),
++        IterStep::Invalid(start, invalid, next) => {
++            let slice = &source[start..invalid];
++            match parse(slice) {
++                Ok(mime) => (Some(Ok(mime)), MimeIterA { pos: next, source: source }),
++                Err(_) => (Some(Err(slice)), MimeIterA { pos: invalid, source: source }),
++            }
++        }
++    }
++}

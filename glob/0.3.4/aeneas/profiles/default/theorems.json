@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "checked": [
+    {
+      "name": "GlobDefaultProofs.match_options_new",
+      "module": "Proofs",
+      "scope": "public-release-body",
+      "precondition": "true"
+    },
+    {
+      "name": "GlobDefaultProofs.match_options_default",
+      "module": "Proofs",
+      "scope": "public-release-body",
+      "precondition": "true"
+    },
+    {
+      "name": "GlobDefaultProofs.match_options_clone",
+      "module": "Proofs",
+      "scope": "public-release-body",
+      "precondition": "true"
+    },
+    {
+      "name": "GlobDefaultProofs.match_options_eq",
+      "module": "Proofs",
+      "scope": "public-release-body",
+      "precondition": "true"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "MatchOptions::new",
+      "theorem": "GlobDefaultProofs.match_options_new"
+    },
+    {
+      "api": "MatchOptions: Default::default",
+      "theorem": "GlobDefaultProofs.match_options_default"
+    },
+    {
+      "api": "MatchOptions: Clone::clone",
+      "theorem": "GlobDefaultProofs.match_options_clone"
+    },
+    {
+      "api": "MatchOptions: PartialEq::eq",
+      "theorem": "GlobDefaultProofs.match_options_eq"
+    }
+  ]
+}

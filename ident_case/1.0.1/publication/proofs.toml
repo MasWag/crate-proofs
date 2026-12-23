@@ -1,0 +1,49 @@
+# proofs.rs report configuration for ident_case 1.0.1.
+#
+# Selected package: this directory's Cargo.toml, which compiles the byte-identical
+# crates.io release tree in release/ (checked against ../source.lock.json).
+# Lean package: proofs/ (managed default- and adapted-profile sources copied byte for
+# byte). Only the three release-body theorems of the default profile are mapped to APIs;
+# the adapted-profile theorems are built with the package but are not API claims.
+# Run `python3 check.py` here to check the derivation and mapping invariants.
+
+[report]
+title = "Default, equality and cloning for RenameRule in ident_case 1.0.1"
+explanation = '''
+**Three release methods.** The proofs cover the translation of the unmodified `RenameRule` trait methods. For every rule, cloning returns the same variant. Equality returns true exactly when the two variants are the same. The default is `RenameRule::None`. These operations always return and need no input restrictions.
+'''
+trusted_assumptions = '''
+The proofs rely on the Charon and Aeneas translation of optimized Rust MIR, the Aeneas models of scalars, slices, vectors and arithmetic, and the Lean kernel. The audit of 41 named theorems found only `propext`, `Classical.choice` and `Quot.sound` among their transitive axioms.
+'''
+limitations = '''
+The claims exclude applying a rule to a field or variant name. Any supplementary proofs about rewritten code are excluded from the API claims.
+'''
+environment = '''
+Lean 4.35.0 on aarch64-apple-darwin with Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with a [publication patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) for compiler-expanded API discovery, feature selection and reuse of pinned Lake dependencies.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+# Derived Clone/PartialEq impls are visible to the official recorder's API discovery
+# only through compiler macro expansion.
+expand_api = true
+
+[[tool.proofs]]
+api = "<ident_case::RenameRule as Default>::default"
+module = "ReleaseProofs"
+theorem = "IdentCaseProofs.default_is_none"
+precondition = "No premise. Returns RenameRule::None."
+
+[[tool.proofs]]
+api = "<ident_case::RenameRule as core::cmp::PartialEq>::eq"
+module = "ReleaseProofs"
+theorem = "IdentCaseProofs.eq_iff"
+precondition = "No premise. For every pair of rules, returns true exactly when they are the same variant."
+
+[[tool.proofs]]
+api = "<ident_case::RenameRule as core::clone::Clone>::clone"
+module = "ReleaseProofs"
+theorem = "IdentCaseProofs.clone_id"
+precondition = "No premise. Returns the same rule."

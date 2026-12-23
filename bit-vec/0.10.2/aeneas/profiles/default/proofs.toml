@@ -1,0 +1,88 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "BitVec::new_general"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_new_general"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "<bit_vec::BitVec<B> as core::default::Default>::default"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_default"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::with_capacity_general"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_with_capacity_general"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::from_elem_general"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_from_elem_general"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::blocks"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_blocks"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::storage"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_storage"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::get"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_get"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+
+[[tool.proofs]]
+api = "BitVec::len"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_len"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::is_empty"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_is_empty"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "<bit_vec::BitVec<B> as core::ops::Index<usize>>::index"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_index"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+
+[[tool.proofs]]
+api = "<bit_vec::BitVec<B> as core::clone::Clone>::clone"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_clone"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "<bit_vec::BitVec<B> as core::iter::IntoIterator>::into_iter"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_into_iter"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+
+[[tool.proofs]]
+api = "<bit_vec::IntoIter<B> as core::iter::Iterator>::next"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_into_iter_next"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+
+[[tool.proofs]]
+api = "<bit_vec::IntoIter<B> as core::iter::DoubleEndedIterator>::next_back"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_into_iter_next_back"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"

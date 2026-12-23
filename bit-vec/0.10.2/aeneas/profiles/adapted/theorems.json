@@ -1,0 +1,415 @@
+{
+  "checked": [
+    {
+      "name": "bit_vec.Proofs.api_set_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid) (success when i < len; fails when i >= len)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_push_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid); len + 1 <= usize::MAX (panics when len == usize::MAX)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_from_fn_general_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); result follows the sequential FnMut call outcomes f(0..len)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_truncate_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_remove_all_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_clear_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_fill_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_set_all_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_negate_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_pop_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_none_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_any_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_eq_vec_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid) (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_or_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_union_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_and_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_intersect_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_difference_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_xor_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_nand_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_nor_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_xnor_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid (fails when lengths differ)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_clone_from_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); source Valid"
+    },
+    {
+      "name": "bit_vec.Proofs.api_eq_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid"
+    },
+    {
+      "name": "bit_vec.Proofs.api_cmp_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid"
+    },
+    {
+      "name": "bit_vec.Proofs.api_partial_cmp_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid"
+    },
+    {
+      "name": "bit_vec.Proofs.api_blocks_next_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_iter_nth_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+    },
+    {
+      "name": "bit_vec.Proofs.api_iter_size_hint_adapted",
+      "module": "Proofs.Contracts",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+    },
+    {
+      "name": "bit_vec.Proofs.api_count_ones_adapted",
+      "module": "Proofs.Extra",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_iter_clone_adapted",
+      "module": "Proofs.Extra",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_all_adapted",
+      "module": "Proofs.Extra2",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_count_zeros_adapted",
+      "module": "Proofs.Extra2",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid); len + w <= 2^64 (spec change: u64 sum over whole blocks)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_to_bytes_adapted",
+      "module": "Proofs.Extra2",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid); len + 7 <= usize::MAX (spec change: bit offset arithmetic)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_from_bytes_general_adapted",
+      "module": "Proofs.Extra2",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}) (fails when 8 * bytes.len() overflows usize)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_grow_adapted",
+      "module": "Proofs.Extra2",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid); len + n <= usize::MAX (fails on overflow)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_insert_adapted",
+      "module": "Proofs.Extra3",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid); at <= len; len + 1 <= usize::MAX (fails when at > len, and when at <= len = usize::MAX)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_remove_adapted",
+      "module": "Proofs.Extra3",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid); at < len (fails when at >= len)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_append_adapted",
+      "module": "Proofs.Extra3",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self and other Valid; len + other.len <= usize::MAX (fails on overflow)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_split_off_adapted",
+      "module": "Proofs.Extra3",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid); at <= len (fails when at > len)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_reverse_bits_adapted",
+      "module": "Proofs.Extra2",
+      "scope": "helper-restatement",
+      "precondition": "true (private helper util::reverse_bits, adapted loop; used by to_bytes/from_bytes_general)"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "BitVec::set (adapted body without formatted panic message)",
+      "theorem": "bit_vec.Proofs.api_set_adapted"
+    },
+    {
+      "api": "BitVec::push (adapted)",
+      "theorem": "bit_vec.Proofs.api_push_adapted"
+    },
+    {
+      "api": "BitVec::from_fn_general (adapted)",
+      "theorem": "bit_vec.Proofs.api_from_fn_general_adapted"
+    },
+    {
+      "api": "BitVec::truncate (adapted)",
+      "theorem": "bit_vec.Proofs.api_truncate_adapted"
+    },
+    {
+      "api": "BitVec::remove_all (adapted)",
+      "theorem": "bit_vec.Proofs.api_remove_all_adapted"
+    },
+    {
+      "api": "BitVec::clear (adapted)",
+      "theorem": "bit_vec.Proofs.api_clear_adapted"
+    },
+    {
+      "api": "BitVec::fill (adapted)",
+      "theorem": "bit_vec.Proofs.api_fill_adapted"
+    },
+    {
+      "api": "BitVec::set_all (adapted)",
+      "theorem": "bit_vec.Proofs.api_set_all_adapted"
+    },
+    {
+      "api": "BitVec::negate (adapted)",
+      "theorem": "bit_vec.Proofs.api_negate_adapted"
+    },
+    {
+      "api": "BitVec::pop (adapted)",
+      "theorem": "bit_vec.Proofs.api_pop_adapted"
+    },
+    {
+      "api": "BitVec::none (adapted)",
+      "theorem": "bit_vec.Proofs.api_none_adapted"
+    },
+    {
+      "api": "BitVec::any (adapted)",
+      "theorem": "bit_vec.Proofs.api_any_adapted"
+    },
+    {
+      "api": "BitVec::eq_vec (adapted)",
+      "theorem": "bit_vec.Proofs.api_eq_vec_adapted"
+    },
+    {
+      "api": "BitVec::or (adapted)",
+      "theorem": "bit_vec.Proofs.api_or_adapted"
+    },
+    {
+      "api": "BitVec::union (adapted)",
+      "theorem": "bit_vec.Proofs.api_union_adapted"
+    },
+    {
+      "api": "BitVec::and (adapted)",
+      "theorem": "bit_vec.Proofs.api_and_adapted"
+    },
+    {
+      "api": "BitVec::intersect (adapted)",
+      "theorem": "bit_vec.Proofs.api_intersect_adapted"
+    },
+    {
+      "api": "BitVec::difference (adapted)",
+      "theorem": "bit_vec.Proofs.api_difference_adapted"
+    },
+    {
+      "api": "BitVec::xor (adapted)",
+      "theorem": "bit_vec.Proofs.api_xor_adapted"
+    },
+    {
+      "api": "BitVec::nand (adapted)",
+      "theorem": "bit_vec.Proofs.api_nand_adapted"
+    },
+    {
+      "api": "BitVec::nor (adapted)",
+      "theorem": "bit_vec.Proofs.api_nor_adapted"
+    },
+    {
+      "api": "BitVec::xnor (adapted)",
+      "theorem": "bit_vec.Proofs.api_xnor_adapted"
+    },
+    {
+      "api": "BitVec: Clone::clone_from (adapted)",
+      "theorem": "bit_vec.Proofs.api_clone_from_adapted"
+    },
+    {
+      "api": "BitVec: PartialEq::eq (adapted)",
+      "theorem": "bit_vec.Proofs.api_eq_adapted"
+    },
+    {
+      "api": "BitVec: Ord::cmp (adapted)",
+      "theorem": "bit_vec.Proofs.api_cmp_adapted"
+    },
+    {
+      "api": "BitVec: PartialOrd::partial_cmp (adapted)",
+      "theorem": "bit_vec.Proofs.api_partial_cmp_adapted"
+    },
+    {
+      "api": "Blocks: Iterator::next (adapted)",
+      "theorem": "bit_vec.Proofs.api_blocks_next_adapted"
+    },
+    {
+      "api": "Iter: Iterator::nth (adapted)",
+      "theorem": "bit_vec.Proofs.api_iter_nth_adapted"
+    },
+    {
+      "api": "Iter: Iterator::size_hint (adapted)",
+      "theorem": "bit_vec.Proofs.api_iter_size_hint_adapted"
+    },
+    {
+      "api": "BitVec::count_ones (adapted)",
+      "theorem": "bit_vec.Proofs.api_count_ones_adapted"
+    },
+    {
+      "api": "Iter: Clone::clone (adapted, derived impl)",
+      "theorem": "bit_vec.Proofs.api_iter_clone_adapted"
+    },
+    {
+      "api": "BitVec::all (adapted)",
+      "theorem": "bit_vec.Proofs.api_all_adapted"
+    },
+    {
+      "api": "BitVec::count_zeros (adapted)",
+      "theorem": "bit_vec.Proofs.api_count_zeros_adapted"
+    },
+    {
+      "api": "BitVec::to_bytes (adapted)",
+      "theorem": "bit_vec.Proofs.api_to_bytes_adapted"
+    },
+    {
+      "api": "BitVec::from_bytes_general (adapted)",
+      "theorem": "bit_vec.Proofs.api_from_bytes_general_adapted"
+    },
+    {
+      "api": "BitVec::grow (adapted)",
+      "theorem": "bit_vec.Proofs.api_grow_adapted"
+    },
+    {
+      "api": "BitVec::insert (adapted)",
+      "theorem": "bit_vec.Proofs.api_insert_adapted"
+    },
+    {
+      "api": "BitVec::remove (adapted)",
+      "theorem": "bit_vec.Proofs.api_remove_adapted"
+    },
+    {
+      "api": "BitVec::append (adapted)",
+      "theorem": "bit_vec.Proofs.api_append_adapted"
+    },
+    {
+      "api": "BitVec::split_off (adapted)",
+      "theorem": "bit_vec.Proofs.api_split_off_adapted"
+    }
+  ],
+  "extracted_but_unproved": [
+    "Blocks: next_back / size_hint / Clone (no adapted body possible: the Aeneas library has no slice::Iter next_back, size_hint, clone or as_slice model)"
+  ]
+}

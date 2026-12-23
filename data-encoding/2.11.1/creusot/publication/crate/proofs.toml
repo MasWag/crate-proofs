@@ -1,0 +1,25 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Default settings, cloning and bit order in data-encoding 2.11.1"
+explanation = '''
+A `Specification` describes how to encode and decode data. In the verified copy, `Specification::new()` and `Specification::default()` terminate and give the same starting point. The alphabet is empty, the most significant bit comes first, and the decoder checks trailing bits. Padding is absent. No characters are ignored or translated. The wrap width is zero and the separator is empty.
+
+Cloning a `Specification` preserves the alphabet, bit order, trailing-bit check, ignored characters, wrapping and translation settings. For padding, the proof distinguishes `None` from `Some`. It leaves the character inside `Some` unspecified because the verifier's contract for cloning a `char` places no condition on the result.
+
+Cloning `Wrap` preserves the width and separator. Cloning `Translate` preserves both character sequences. Cloning a `SpecificationError` preserves its error kind and any byte it carries. For `BitOrder`, cloning preserves the variant and equality returns true exactly when both variants are the same.
+'''
+trusted_assumptions = '''
+The proof uses Creusot's translation, the creusot-std contracts, Why3, Z3 and Alt-Ergo. Two additional contracts model the standard library. They assume that `String::new` terminates with empty text and that `String::clone` terminates with the same character sequence as the original. These are the text properties needed for the default and clone guarantees. The model leaves capacity, storage addresses and allocation failure outside the proof.
+'''
+limitations = '''
+The verification crate copies selected release items into a standard-library build. It keeps the handwritten constructor bodies and uses Creusot derives for cloning and bit-order comparison. For the two error types, the verified derive clones fields while the release derive can copy the whole value. Native tests compare both builds on default settings, bit order and a populated specification. The error test compares display text only on the release. These tests do not prove equivalence of the derives.
+
+The contracts do not determine whether a specification is valid or how its encoder or decoder behaves. They exclude `Specification::encoding`, `Encoding::specification`, encoding, decoding, streaming and debug formatting.
+'''
+environment = '''
+The source is the crates.io release of data-encoding 2.11.1. The verification run on 2026-12-23 used Creusot and creusot-std 0.14.0, Rust `nightly-2026-08-03`, Why3 1.8.2+git and why3find 1.3.0+dev on `aarch64-apple-darwin` with the prover cache disabled. Separate native comparisons used Rust 1.94.1 in debug and release builds.
+'''

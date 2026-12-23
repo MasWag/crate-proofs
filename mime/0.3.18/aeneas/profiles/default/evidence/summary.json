@@ -1,0 +1,109 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "7482c5956a75c17045bdb9db7968a4d3223e65c31ca93de07f94996da17fdfd1",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.token_map_tchar",
+        "precondition": "true",
+        "scope": "private-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.is_token_eq",
+        "precondition": "true",
+        "scope": "private-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.is_restricted_quoted_char_eq",
+        "precondition": "true",
+        "scope": "private-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.name_as_str_eq",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.name_as_ref_eq",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.name_clone_eq",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.mime_iter_clone_eq",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.mime_iter_new_eq",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.from_str_error_description_eq",
+        "precondition": "true",
+        "scope": "public-model"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeDefaultProofs.mime_params_eq",
+        "precondition": "true",
+        "scope": "public-model"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "ee08a5d037793b489a9fada9b65e0b29b5139781155a098e72c21490f6adda90"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "ee08a5d037793b489a9fada9b65e0b29b5139781155a098e72c21490f6adda90"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "017adabe89877ca5a7849f6284126ccbcd6a98eeda8c28f211c3147bc59ed11e"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "fc30c9d81f53882b139586b5c2a4961c2207c65384dae0b11886e84b7d18bdd4"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

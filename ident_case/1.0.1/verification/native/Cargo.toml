@@ -1,0 +1,10 @@
+[package]
+name = "ident-case-1-0-1-native-findings"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+ident_case = { version = "=1.0.1", path = "../../.work/source" }
+
+[workspace]

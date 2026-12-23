@@ -1,0 +1,40 @@
+{
+ "source": ".work/adapted",
+ "llbc": "BitSetAdapted.llbc",
+ "cargo_args": [
+  "--lib",
+  "--locked",
+  "--offline",
+  "--no-default-features"
+ ],
+ "entries": [
+  "crate::adapted"
+ ],
+ "include": [
+  "crate::adapted",
+  "crate::set::BitSet",
+  "crate::set::_::contains",
+  "crate::util::blocks_for_bits",
+  "{impl core::default::Default for crate::set::BitSet<_>}",
+  "{impl core::default::Default for crate::set::BitSet<_>}::default",
+  "bit_vec"
+ ],
+ "models": {
+  "BitSetAdapted.lean": [
+   "adapted.set_adapted",
+   "adapted.remove_adapted",
+   "adapted.insert_adapted",
+   "adapted.grow_adapted",
+   "adapted.other_op_adapted",
+   "adapted.count_adapted",
+   "adapted.is_subset_adapted",
+   "adapted.BlockIterAdapted.next_adapted",
+   "adapted.IntersectionAdapted.next_adapted",
+   "adapted.shrink_to_fit_adapted",
+   "adapted.from_bytes_general_bv_adapted",
+   "adapted.eq_adapted",
+   "adapted.cmp_adapted",
+   "set.BitSet.contains"
+  ]
+ }
+}

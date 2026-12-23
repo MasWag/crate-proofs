@@ -1,0 +1,17 @@
+[package]
+name = "humantime-adapted-differential"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Finite native comparison of release APIs with the adapted bodies. Both live in
+# the patched tree .work/adapted (the release items are unchanged there).
+# This is evidence of agreement on the enumerated inputs, not a proof.
+[dependencies]
+humantime = { path = "../../../../.work/adapted" }
+
+[features]
+mu = ["humantime/mu"]
+
+[workspace]
+resolver = "2"

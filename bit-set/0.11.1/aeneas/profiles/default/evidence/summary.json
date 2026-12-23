@@ -1,0 +1,140 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "4142c580937a12b9c949431b68f75af0fe88693419980603ebfc85abbef39b5e",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.new",
+        "precondition": "true",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.new_spec (C1: empty set, nbits 0, no storage)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.new_general",
+        "precondition": "true",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.new_general_spec (C1 for B = u32)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.default",
+        "precondition": "true",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.default_spec (C1 for B = u32)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.with_capacity_general",
+        "precondition": "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5)",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.with_capacity_general_spec (C2: empty, nbits = k, ceil(k/32) blocks)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.from_bit_vec",
+        "precondition": "true",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.from_bit_vec_spec (C3: representation taken unchanged; elems/Valid follow from Inv(bv))"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.from_bit_vec_general",
+        "precondition": "true",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.from_bit_vec_general_spec (C3 for B = u32)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.into_bit_vec",
+        "precondition": "true",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.into_bit_vec_spec (C5)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.get_ref",
+        "precondition": "true",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.get_ref_spec (C6)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.get_mut",
+        "precondition": "true",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.get_mut_spec (C7: forward value and backward function)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.contains",
+        "precondition": "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5); self satisfies the BitVec invariant (T1)",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.contains_spec (C19 for every usize)"
+      },
+      {
+        "module": "Proofs.Release",
+        "name": "BitSetProofs.clone",
+        "precondition": "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5)",
+        "scope": "public-model",
+        "statement": "unchanged release body; BitSetSpecs.clone_spec (C31: exact representation)"
+      },
+      {
+        "module": "StatementCheck",
+        "name": "BitSetCheck.statements_checked",
+        "precondition": "true",
+        "scope": "statement-check",
+        "statement": "module StatementCheck elaborates `example : BitSetSpecs.<n>_spec := BitSetProofs.<n>` for every inventoried theorem"
+      },
+      {
+        "module": "Satisfiable",
+        "name": "BitSetSat.lawfulU32_satisfiable",
+        "precondition": "true",
+        "scope": "sanity",
+        "statement": "\u2203 I : bit_vec.BitBlock U32, LawfulU32 I (the T5 premise is not vacuous)"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "8757e0706dba2b489c7c26bb3f67c2feb3d62803df6af549d7511b8e776f6a30"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "8757e0706dba2b489c7c26bb3f67c2feb3d62803df6af549d7511b8e776f6a30"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "b91a7ad038731802f4db44a22de2489ce3a924c60f462b957b4a2a7adab8ed1c"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "c2a43a9e1fdecb67e9e12ea6da300a0e3b7fbb1996688809394a0dd2dabaef00"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

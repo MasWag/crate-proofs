@@ -1,0 +1,124 @@
+# proofs.rs report configuration for bit-vec 0.10.2 (default profile only).
+#
+# Selected package: this directory's Cargo.toml, which compiles the byte-identical
+# crates.io release tree in release/ (checked against ../source.lock.json).
+# Lean package: proofs/ (managed default-profile sources copied byte-for-byte).
+# Run `python3 check.py` here to check the derivation and mapping invariants.
+
+[report]
+title = "Generic constructor, access, clone and owning-iterator contracts for bit-vec 0.10.2"
+explanation = '''
+bit-vec provides `BitVec<B>`, a growable vector of bits packed into blocks of an unsigned integer type `B: BitBlock` (default `u32`). The mapped claims cover fourteen release methods and trait implementations, proved on their unchanged release bodies for every block type that satisfies the premise described under trusted assumptions. Each claim states the result through an abstract model: the sequence of `len()` booleans in which bit `i` is bit `i mod w` of block `i / w`, least significant first.
+
+Most claims also assume that the input satisfies the crate's representation invariant (`Valid`): the storage has exactly `ceil(len / w)` blocks and every storage bit at or beyond `len` is zero. The safe API maintains this invariant, and the serde, borsh and miniserde deserializers check it; only the unsafe `storage_mut` and `set_len` can break it. Every constructor claim proves that its result satisfies `Valid`, so the claims compose. Each claim states that the call returns successfully with the specified value, or fails exactly where the crate documents a panic; allocation failure is outside the model (see trusted assumptions).
+
+Constructors. `new_general`, `Default::default` and `with_capacity_general(n)` return an empty valid vector for every `n`; capacity is not observed. `from_elem_general(len, bit)` returns a valid vector of `len` copies of `bit`, for every `len`.
+
+Access. `get(i)` returns `Some` of bit `i` when `i < len` and `None` otherwise. `Index::index(i)` returns bit `i` and panics when `i >= len`. `len` returns the number of bits and `is_empty` returns whether it is zero. `storage` returns the raw block slice and `blocks` returns an iterator positioned at its start.
+
+Clone. `Clone::clone` returns a value equal to its input.
+
+Owning iteration. `IntoIterator::into_iter` returns an `IntoIter` whose remaining bits are the whole vector. Draining it with `len + 1` calls of `next` yields exactly the vector's bits, followed by `None`. For any `IntoIter` over a valid vector whose range end is at most its length, `next` returns the first remaining bit (or `None`) and removes it, and `next_back` does the same at the back.
+'''
+trusted_assumptions = '''
+The claims rely on the pinned Charon and Aeneas translation of the crate's compiled Rust into Lean, on the Aeneas models of `Vec`, slices, ranges, `Option` and `usize` arithmetic, and on the Lean kernel. The model has debug-build semantics: arithmetic overflow and failed assertions are failures, whereas a release build would wrap; none of the claimed methods performs unchecked arithmetic on a reachable path. `debug_assert!` checks are part of the model and always pass on valid inputs. The Aeneas `Vec` model never fails to allocate, so claims such as `with_capacity_general(n)` or `from_elem_general(len, bit)` succeeding "for every" size do not cover allocation failure: a real request for about 2^61 bytes aborts. Capacity is not observed by any claim.
+
+`BitVec<B>` is generic over `B: BitBlock`. The crate's `u8`, `u16`, `u32`, `u64` and `usize` implementations of `BitBlock` cannot be translated without generated axioms, because Aeneas has no model of the primitive operator trait impls. Every claim is therefore stated for an arbitrary `BitBlock` instance that satisfies a premise called `LawfulBlock`. The premise says the instance's `bits`, `bytes`, `zero`, `one`, `!`, `&`, `|`, `^`, `|=`, `==`, `!=`, `clone`, `from_byte`, `count_ones` and `count_zeros` behave as on `w`-bit unsigned integers with `w` in {8, 16, 32, 64}. It constrains shifts only by amounts less than `w`, and subtraction only without underflow. That the crate's primitive impls satisfy this premise is assumed, not proved. An audited Lean theorem (`lawfulBlock_satisfiable`) shows the premise is consistent: a model instance on 8-bit values built from bit-vector operations satisfies it, so the claims are not vacuous.
+'''
+limitations = '''
+The iterator claims cover individual steps under the stated range assumptions. They exclude size hints and ExactSizeIterator::len. Mutation and growth are outside scope. Any supplementary proofs about rewritten code are excluded from the API claims.
+'''
+environment = '''
+Lean 4.35.0 on aarch64-apple-darwin with Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with a [publication patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) for compiler-expanded API discovery, feature selection and reuse of pinned Lake dependencies.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitVec::new_general"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_new_general"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "<bit_vec::BitVec as Default>::default"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_default"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::with_capacity_general"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_with_capacity_general"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::from_elem_general"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_from_elem_general"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::blocks"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_blocks"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::storage"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_storage"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::get"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_get"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+
+[[tool.proofs]]
+api = "BitVec::len"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_len"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "BitVec::is_empty"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_is_empty"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "<bit_vec::BitVec as Index<usize>>::index"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_index"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+
+[[tool.proofs]]
+api = "<bit_vec::BitVec as Clone>::clone"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_clone"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+
+[[tool.proofs]]
+api = "<bit_vec::BitVec as IntoIterator>::into_iter"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_into_iter"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+
+[[tool.proofs]]
+api = "<bit_vec::IntoIter as Iterator>::next"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_into_iter_next"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+
+[[tool.proofs]]
+api = "<bit_vec::IntoIter as DoubleEndedIterator>::next_back"
+module = "Proofs.Api"
+theorem = "bit_vec.Proofs.api_into_iter_next_back"
+precondition = "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+

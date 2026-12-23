@@ -1,0 +1,33 @@
+{
+ "checked": [
+  {
+   "name": "HumantimeDefaultProofs.isLeapYear",
+   "module": "Proofs",
+   "scope": "private-model",
+   "precondition": "true"
+  },
+  {
+   "name": "HumantimeDefaultProofs.timestampErrorEq",
+   "module": "Proofs",
+   "scope": "public-model",
+   "precondition": "true"
+  },
+  {
+   "name": "HumantimeDefaultProofs.timestampErrorClone",
+   "module": "Proofs",
+   "scope": "public-model",
+   "precondition": "true"
+  }
+ ],
+ "recorder_mappings": [
+  {
+   "api": "TimestampError: PartialEq::eq",
+   "theorem": "HumantimeDefaultProofs.timestampErrorEq"
+  },
+  {
+   "api": "TimestampError: Clone::clone",
+   "theorem": "HumantimeDefaultProofs.timestampErrorClone"
+  }
+ ],
+ "extracted_but_unproved": []
+}

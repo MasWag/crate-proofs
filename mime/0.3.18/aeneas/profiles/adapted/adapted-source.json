@@ -1,0 +1,27 @@
+{
+ "files": {
+  ".cargo_vcs_info.json": "b40e3d9f65618909a7db7063b7348576e0acf6b50bdb853ef7f964c67b53926c",
+  ".github/workflows/ci.yml": "e953f4cfa4e5b5469a8d39b49dd4c85a9d9ec2b936d479eb6434155f53f68043",
+  ".gitignore": "c1e953ee360e77de57f7b02f1b7880bd6a3dc22d1a69e953c2ac2c52cc52d247",
+  "CONTRIBUTING.md": "7a8f1d12eb98bd09c290d31f25b03c71ff78027d9fc468e8782efa7dd3e69f1c",
+  "Cargo.lock": "cba0fd2420c65179ac8ef769933e61d9e5248104f057dac21f45569b3a5fcb89",
+  "Cargo.toml": "2b72cbcdc124d13a5c56dca57c76382d7eff1de401e477bd7048a8bf01ae9691",
+  "Cargo.toml.orig": "1906b92c69c544b6a58cad42cb4f1322227af176dd0419a54df5fa92348240e7",
+  "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+  "LICENSE-MIT": "df9cfd06d8a44d9a671eadd39ffd97f166481da015a30f45dfd27886209c5922",
+  "README.md": "4ac32f1d6d7e1ac9f89f0a6d7d0cbc26f20ef9defdc7b206ef3a77616f493bbf",
+  "benches/cmp.rs": "ac467db35f755dc1a8b2169d03c0a96c2f62b77d210deafd5d1fee2088f7ffaa",
+  "benches/fmt.rs": "941f9a271b3b90f99078499aadca1a8714a7f677d17b643520575b0fcd5626d7",
+  "benches/parse.rs": "62d65487f171c870ec6e0107fbbae4aa25e46b2a84a09cd961b69d73da7746db",
+  "src/lib.rs": "b53f60705cb1b120ade5780591979aa6cfdfbe4a3c04e088101de1ea1d94c101",
+  "src/parse.rs": "bbd307428078aa8eceec8665482333cebd752486e9f2af32d6a2c1d5a6ea576e",
+  "src/parse/adapted.rs": "b5cbeaaaa6d4b1889813da631331a76aba1ac555909f3a4df52d148d6087aa6b",
+  "tests/regressions.rs": "4fb509cf0464ebd4fc54aaae1c90471e07fb16926ce67c080fa96cdaf5b21871"
+ },
+ "note": "Add-only: the patches add a Cargo [workspace] table and an unused-patch lock entry, two re-export/module lines, and src/parse/adapted.rs. No release item is modified.",
+ "patches": {
+  "adapted-bodies.patch": "59322111be896e1c3b7e12ea0f1a7e30cc6b467aff8b10ef3a8ebde4c0e82488",
+  "cargo-workspace.patch": "abf67f504debbf8432e4a0dbdb3be1dfebd6d86e74e56e535099c86ed133ae8d"
+ },
+ "release": ".work/source (checked by source.lock.json)"
+}

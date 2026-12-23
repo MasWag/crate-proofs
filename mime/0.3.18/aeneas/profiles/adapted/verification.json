@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py"
+    ],
+    {
+      "cwd": ".work/adapted",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline"
+      ]
+    },
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/differential.py"
+    ]
+  ],
+  "additional_checks": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py",
+      "--check"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".work/adapted",
+      "models": {
+        "MimeAdapted.lean": "proofs/Generated/@TARGET@/MimeAdapted.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "post_checks": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py",
+      "--check"
+    ]
+  ]
+}

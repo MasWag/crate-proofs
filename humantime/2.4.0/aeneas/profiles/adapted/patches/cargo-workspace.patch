@@ -1,0 +1,19 @@
+--- release/Cargo.toml
++++ adapted/Cargo.toml
+@@ -64,3 +64,6 @@
+ [dev-dependencies.time]
+ version = "0.3"
+ features = ["formatting"]
++
++[workspace]
++resolver = "2"
+--- release/Cargo.lock
++++ adapted/Cargo.lock
+@@ -487,3 +487,7 @@
+  "quote",
+  "syn",
+ ]
++
++[[patch.unused]]
++name = "creusot-std"
++version = "0.15.0-dev"

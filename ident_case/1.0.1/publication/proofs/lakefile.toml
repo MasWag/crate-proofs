@@ -1,0 +1,24 @@
+name = "ident_case_publication"
+version = "0.1.0"
+defaultTargets = ["ReleaseProofs", "IdentCaseSpec", "Proofs"]
+
+[[require]]
+name = "aeneas"
+git = { url = "https://github.com/AeneasVerif/aeneas", subDir = "backends/lean" }
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+
+[[lean_lib]]
+name = "IdentCase"
+
+[[lean_lib]]
+name = "ReleaseProofs"
+
+[[lean_lib]]
+name = "IdentCaseAdapted"
+
+[[lean_lib]]
+name = "IdentCaseSpec"
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs", "Proofs.+"]

@@ -1,0 +1,11 @@
+[package]
+name = "sha1_smol_native_findings"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+sha1_smol = { path = "../../.work/source", features = ["serde"] }
+serde_json = "1.0"
+
+[workspace]

@@ -1,0 +1,859 @@
+diff -ruN a/src/adapted.rs b/src/adapted.rs
+--- a/src/adapted.rs	1970-01-01 09:00:00
++++ b/src/adapted.rs	2026-12-15 04:57:25
+@@ -0,0 +1,843 @@
++//! Verification-only adapted copies of the glob 0.3.4 pattern core.
++//!
++//! This module is ADDED to the release crate (plus one `mod adapted;` line in
++//! `lib.rs`); no release item is changed. Each `*_adapted` function re-states
++//! one release body with the following disclosed rewrites, needed because the
++//! pinned Aeneas cannot translate `match` on `char`, `char` ordering, `char as
++//! u32`, `std::str::Chars`, iterator adaptors, `continue`/early `return`
++//! inside loops of recursive functions, or `&'static str` constants:
++//!
++//! - a `char` is represented by its Unicode scalar value `c as u32`; `&str`
++//!   inputs are passed as the decoded code points of `s.chars()` and the
++//!   `Chars` cursor of `matches_from` is an index into that slice. Equality and
++//!   ordering of `char` are those of `c as u32` (this is `char`'s `Ord`);
++//! - `PatternToken`/`CharSpecifier` are mirrored by `PatternTokenAdapted`/
++//!   `CharSpecifierAdapted` with `u32` payloads;
++//! - `match` on `char` literals becomes `==` on code points;
++//! - `char::is_ascii`, `to_ascii_lowercase`, `eq_ignore_ascii_case` and, for
++//!   ASCII inputs, `to_uppercase().next().unwrap()` are inlined on code points
++//!   following their `core` definitions;
++//! - `std::path::is_separator(c)` is `c == '/'` (Unix targets);
++//! - `iter().position` / `for` loops become explicit index loops; the release
++//!   `for` loop over `self.tokens[i..]` in `matches_from` becomes a tail call on
++//!   `i + 1`, and its inner `while let Some(c) = file.next()` loop becomes the
++//!   mutually recursive `star_scan_adapted`;
++//! - comparisons with the derived `PartialEq` against fieldless variants become
++//!   `match` tests;
++//! - the `&'static str` error messages are returned as `ErrorKindAdapted`
++//!   (one variant per release message constant);
++//! - `debug_assert!` in `matches_from` is omitted (release-profile semantics);
++//! - some arms are factored into helper functions (`range_hit_adapted`,
++//!   `specifier_hit_adapted`, `star_action_adapted`, `double_star_next_adapted`,
++//!   `recursive_action_adapted`, `bracket_adapted`,
++//!   `token_accepts_adapted`) with the same control flow.
++
++#![allow(dead_code)]
++
++use super::MatchOptions;
++use super::MatchResult::{self, EntirePatternDoesntMatch, Match, SubPatternDoesntMatch};
++
++const SEP: u32 = 0x2F; // '/'
++const DOT: u32 = 0x2E; // '.'
++const QUESTION: u32 = 0x3F; // '?'
++const STAR: u32 = 0x2A; // '*'
++const LBRACKET: u32 = 0x5B; // '['
++const RBRACKET: u32 = 0x5D; // ']'
++const BANG: u32 = 0x21; // '!'
++const DASH: u32 = 0x2D; // '-'
++
++/// `CharSpecifier` with code-point payloads.
++pub(crate) enum CharSpecifierAdapted {
++    SingleChar(u32),
++    CharRange(u32, u32),
++}
++
++/// `PatternToken` with code-point payloads.
++pub(crate) enum PatternTokenAdapted {
++    Char(u32),
++    AnyChar,
++    AnySequence,
++    AnyRecursiveSequence,
++    AnyWithin(Vec<CharSpecifierAdapted>),
++    AnyExcept(Vec<CharSpecifierAdapted>),
++}
++
++use CharSpecifierAdapted::{CharRange, SingleChar};
++use PatternTokenAdapted::{AnyChar, AnyExcept, AnyRecursiveSequence, AnySequence, AnyWithin, Char};
++
++/// Which release message constant a `PatternError` carries.
++pub(crate) enum ErrorKindAdapted {
++    /// `ERROR_WILDCARDS`
++    Wildcards,
++    /// `ERROR_RECURSIVE_WILDCARDS`
++    RecursiveWildcards,
++    /// `ERROR_INVALID_RANGE`
++    InvalidRange,
++}
++
++/// `PatternError { pos, msg }` with `msg` represented by its kind.
++pub(crate) struct ErrorAdapted {
++    pub(crate) pos: usize,
++    pub(crate) kind: ErrorKindAdapted,
++}
++
++/// The fields of `Pattern` other than `original`.
++pub(crate) struct ParsedAdapted {
++    pub(crate) tokens: Vec<PatternTokenAdapted>,
++    pub(crate) is_recursive: bool,
++    pub(crate) has_metachars: bool,
++}
++
++/// `std::path::is_separator` on Unix.
++pub(crate) fn is_separator_adapted(c: u32) -> bool {
++    c == SEP
++}
++
++/// `char::is_ascii`: `*self as u32 <= 0x7F`.
++pub(crate) fn is_ascii_adapted(c: u32) -> bool {
++    c <= 0x7F
++}
++
++/// `char::to_ascii_lowercase`.
++pub(crate) fn to_ascii_lowercase_adapted(c: u32) -> u32 {
++    if c >= 0x41 && c <= 0x5A {
++        c + 0x20
++    } else {
++        c
++    }
++}
++
++/// `char::to_ascii_uppercase`, which equals `to_uppercase().next().unwrap()`
++/// on ASCII inputs.
++pub(crate) fn to_ascii_uppercase_adapted(c: u32) -> u32 {
++    if c >= 0x61 && c <= 0x7A {
++        c - 0x20
++    } else {
++        c
++    }
++}
++
++/// `char::eq_ignore_ascii_case`.
++pub(crate) fn eq_ignore_ascii_case_adapted(a: u32, b: u32) -> bool {
++    to_ascii_lowercase_adapted(a) == to_ascii_lowercase_adapted(b)
++}
++
++/// Release `chars_eq` (with `cfg!(windows)` false).
++pub(crate) fn chars_eq_adapted(a: u32, b: u32, case_sensitive: bool) -> bool {
++    if !case_sensitive && is_ascii_adapted(a) && is_ascii_adapted(b) {
++        // FIXME: work with non-ascii chars properly (issue #9084)
++        eq_ignore_ascii_case_adapted(a, b)
++    } else {
++        a == b
++    }
++}
++
++/// The `CharRange(start, end)` arm of the release `in_char_specifiers`: whether
++/// the range makes the function return `true` for `c`.
++pub(crate) fn range_hit_adapted(start: u32, end: u32, c: u32, case_sensitive: bool) -> bool {
++    // FIXME: work with non-ascii chars properly (issue #1347)
++    if !case_sensitive && is_ascii_adapted(c) && is_ascii_adapted(start) && is_ascii_adapted(end) {
++        let start_l = to_ascii_lowercase_adapted(start);
++        let end_l = to_ascii_lowercase_adapted(end);
++
++        let start_up = to_ascii_uppercase_adapted(start_l);
++        let end_up = to_ascii_uppercase_adapted(end_l);
++
++        // only allow case insensitive matching when
++        // both start and end are within a-z or A-Z
++        if start_l != start_up && end_l != end_up {
++            let c_l = to_ascii_lowercase_adapted(c);
++            if c_l >= start_l && c_l <= end_l {
++                return true;
++            }
++        }
++    }
++
++    c >= start && c <= end
++}
++
++/// One iteration of the release `in_char_specifiers` loop: whether `specifier`
++/// makes the function return `true` for `c`.
++pub(crate) fn specifier_hit_adapted(specifier: &CharSpecifierAdapted, c: u32, options: MatchOptions) -> bool {
++    match specifier {
++        SingleChar(sc) => chars_eq_adapted(c, *sc, options.case_sensitive),
++        CharRange(start, end) => range_hit_adapted(*start, *end, c, options.case_sensitive),
++    }
++}
++
++/// Release `in_char_specifiers`.
++pub(crate) fn in_char_specifiers_adapted(
++    specifiers: &[CharSpecifierAdapted],
++    c: u32,
++    options: MatchOptions,
++) -> bool {
++    let mut k = 0;
++    while k < specifiers.len() {
++        if specifier_hit_adapted(&specifiers[k], c, options) {
++            return true;
++        }
++        k += 1;
++    }
++    false
++}
++
++/// Release `parse_char_specifiers`.
++pub(crate) fn parse_char_specifiers_adapted(s: &[u32]) -> Vec<CharSpecifierAdapted> {
++    let mut cs = Vec::new();
++    let mut i = 0;
++    while i < s.len() {
++        if i + 3 <= s.len() && s[i + 1] == DASH {
++            cs.push(CharRange(s[i], s[i + 2]));
++            i += 3;
++        } else {
++            cs.push(SingleChar(s[i]));
++            i += 1;
++        }
++    }
++    cs
++}
++
++/// `chars[from..].iter().position(|x| *x == ']')`.
++pub(crate) fn position_close_adapted(chars: &[u32], from: usize) -> Option<usize> {
++    let mut k = from;
++    while k < chars.len() {
++        if chars[k] == RBRACKET {
++            return Some(k - from);
++        }
++        k += 1;
++    }
++    None
++}
++
++/// `*token == AnyRecursiveSequence`.
++pub(crate) fn is_any_recursive_sequence_adapted(token: &PatternTokenAdapted) -> bool {
++    match token {
++        AnyRecursiveSequence => true,
++        _ => false,
++    }
++}
++
++/// What the `'*'` arm of the release `Pattern::new` loop does at index `i`.
++pub(crate) enum StarActionAdapted {
++    /// `return Err(..)`
++    Error(ErrorAdapted),
++    /// `tokens.push(AnySequence)` and continue at the given index.
++    PushSequence(usize),
++    /// `is_recursive = true; tokens.push(AnyRecursiveSequence)` and continue.
++    PushRecursive(usize),
++    /// Collapsed `**`: continue at the given index without pushing.
++    SkipRecursive(usize),
++}
++
++/// The `**` validity test of the release `Pattern::new` loop: `old` is the
++/// index of the first `*`, `i` the index after the run and `count == 2`.
++/// Returns the index to continue at, or the error.
++pub(crate) fn double_star_next_adapted(
++    chars: &[u32],
++    old: usize,
++    i: usize,
++    count: usize,
++) -> Result<usize, ErrorAdapted> {
++    // ** can only be an entire path component
++    // i.e. a/**/b is valid, but a**/b or a/**b is not
++    // invalid matches are treated literally
++    if i == 2 || is_separator_adapted(chars[i - count - 1]) {
++        // it ends in a '/'
++        if i < chars.len() && is_separator_adapted(chars[i]) {
++            Ok(i + 1)
++        // or the pattern ends here
++        // this enables the existing globbing mechanism
++        } else if i == chars.len() {
++            Ok(i)
++        // `**` ends in non-separator
++        } else {
++            Err(ErrorAdapted {
++                pos: i,
++                kind: ErrorKindAdapted::RecursiveWildcards,
++            })
++        }
++    // `**` begins with non-separator
++    } else {
++        Err(ErrorAdapted {
++            pos: old - 1,
++            kind: ErrorKindAdapted::RecursiveWildcards,
++        })
++    }
++}
++
++/// The collapsing test of the release `Pattern::new` loop for a valid `**`.
++pub(crate) fn recursive_action_adapted(tokens: &[PatternTokenAdapted], next: usize) -> StarActionAdapted {
++    // collapse consecutive AnyRecursiveSequence to a
++    // single one
++    let tokens_len = tokens.len();
++
++    if !(tokens_len > 1 && is_any_recursive_sequence_adapted(&tokens[tokens_len - 1])) {
++        StarActionAdapted::PushRecursive(next)
++    } else {
++        StarActionAdapted::SkipRecursive(next)
++    }
++}
++
++/// The `'*'` arm of the release `Pattern::new` loop (`chars[i] == '*'`).
++pub(crate) fn star_action_adapted(
++    chars: &[u32],
++    i: usize,
++    tokens: &[PatternTokenAdapted],
++) -> StarActionAdapted {
++    let old = i;
++    let mut i = i;
++
++    while i < chars.len() && chars[i] == STAR {
++        i += 1;
++    }
++
++    let count = i - old;
++
++    if count > 2 {
++        StarActionAdapted::Error(ErrorAdapted {
++            pos: old + 2,
++            kind: ErrorKindAdapted::Wildcards,
++        })
++    } else if count == 2 {
++        match double_star_next_adapted(chars, old, i, count) {
++            Err(e) => StarActionAdapted::Error(e),
++            Ok(next) => recursive_action_adapted(tokens, next),
++        }
++    } else {
++        StarActionAdapted::PushSequence(i)
++    }
++}
++
++/// What the `'['` arm of the release `Pattern::new` loop recognises at `i`:
++/// the bracket body `chars[start..end]` and the index after the closing `]`.
++pub(crate) enum BracketAdapted {
++    /// `if we get here then this is not a valid range pattern`
++    Invalid,
++    /// `[!...]`
++    Except(usize, usize, usize),
++    /// `[...]`
++    Within(usize, usize, usize),
++}
++
++/// The `'['` arm of the release `Pattern::new` loop (`chars[i] == '['`).
++pub(crate) fn bracket_adapted(chars: &[u32], i: usize) -> BracketAdapted {
++    if i + 4 <= chars.len() && chars[i + 1] == BANG {
++        match position_close_adapted(chars, i + 3) {
++            None => (),
++            Some(j) => return BracketAdapted::Except(i + 2, i + 3 + j, i + j + 4),
++        }
++    } else if i + 3 <= chars.len() && chars[i + 1] != BANG {
++        match position_close_adapted(chars, i + 2) {
++            None => (),
++            Some(j) => return BracketAdapted::Within(i + 1, i + 2 + j, i + j + 3),
++        }
++    }
++    BracketAdapted::Invalid
++}
++
++/// Release `Pattern::new` without the `original` field, over `pattern.chars()`.
++pub(crate) fn new_adapted(chars: &[u32]) -> Result<ParsedAdapted, ErrorAdapted> {
++    let mut tokens = Vec::new();
++    let mut is_recursive = false;
++    let mut has_metachars = false;
++    let mut i = 0;
++
++    while i < chars.len() {
++        let ch = chars[i];
++        if ch == QUESTION {
++            has_metachars = true;
++            tokens.push(AnyChar);
++            i += 1;
++        } else if ch == STAR {
++            has_metachars = true;
++            match star_action_adapted(chars, i, &tokens) {
++                StarActionAdapted::Error(e) => return Err(e),
++                StarActionAdapted::PushSequence(j) => {
++                    tokens.push(AnySequence);
++                    i = j;
++                }
++                StarActionAdapted::PushRecursive(j) => {
++                    is_recursive = true;
++                    tokens.push(AnyRecursiveSequence);
++                    i = j;
++                }
++                StarActionAdapted::SkipRecursive(j) => {
++                    i = j;
++                }
++            }
++        } else if ch == LBRACKET {
++            has_metachars = true;
++            match bracket_adapted(chars, i) {
++                BracketAdapted::Except(start, end, next) => {
++                    let cs = parse_char_specifiers_adapted(&chars[start..end]);
++                    tokens.push(AnyExcept(cs));
++                    i = next;
++                }
++                BracketAdapted::Within(start, end, next) => {
++                    let cs = parse_char_specifiers_adapted(&chars[start..end]);
++                    tokens.push(AnyWithin(cs));
++                    i = next;
++                }
++                BracketAdapted::Invalid => {
++                    // if we get here then this is not a valid range pattern
++                    return Err(ErrorAdapted {
++                        pos: i,
++                        kind: ErrorKindAdapted::InvalidRange,
++                    });
++                }
++            }
++        } else {
++            tokens.push(Char(ch));
++            i += 1;
++        }
++    }
++
++    Ok(ParsedAdapted {
++        tokens,
++        is_recursive,
++        has_metachars,
++    })
++}
++
++/// Release `FromStr::from_str` (`Self::new(s)`).
++pub(crate) fn from_str_adapted(chars: &[u32]) -> Result<ParsedAdapted, ErrorAdapted> {
++    new_adapted(chars)
++}
++
++/// Release `Pattern::escape`, over `s.chars()`.
++pub(crate) fn escape_adapted(s: &[u32]) -> Vec<u32> {
++    let mut escaped = Vec::new();
++    let mut k = 0;
++    while k < s.len() {
++        let c = s[k];
++        // note that ! does not need escaping because it is only special
++        // inside brackets
++        if c == QUESTION || c == STAR || c == LBRACKET || c == RBRACKET {
++            escaped.push(LBRACKET);
++            escaped.push(c);
++            escaped.push(RBRACKET);
++        } else {
++            escaped.push(c);
++        }
++        k += 1;
++    }
++    escaped
++}
++
++/// Release `Pattern::matches_from`; `file[fi..]` is the remaining `Chars`.
++///
++/// The release `for` loop over `self.tokens[i..]` carries `(follows_separator,
++/// file)` from one token to the next; here the step to token `i + 1` is a tail
++/// call with the same state, and the loop exit is the `i >= tokens.len()` case.
++pub(crate) fn matches_from_adapted(
++    tokens: &[PatternTokenAdapted],
++    follows_separator: bool,
++    file: &[u32],
++    fi: usize,
++    i: usize,
++    options: MatchOptions,
++) -> MatchResult {
++    if i >= tokens.len() {
++        // Iter is fused.
++        return if fi >= file.len() {
++            Match
++        } else {
++            SubPatternDoesntMatch
++        };
++    }
++    if is_star_adapted(&tokens[i]) {
++        // Empty match
++        let m = matches_from_adapted(tokens, follows_separator, file, fi, i + 1, options);
++        if is_sub_pattern_doesnt_match_adapted(&m) {
++            // keep trying
++            star_scan_adapted(tokens, follows_separator, file, fi, i, options)
++        } else {
++            m
++        }
++    } else if fi >= file.len() {
++        EntirePatternDoesntMatch
++    } else {
++        let c = file[fi];
++        let is_sep = is_separator_adapted(c);
++        if token_accepts_adapted(&tokens[i], c, follows_separator, options) {
++            matches_from_adapted(tokens, is_sep, file, fi + 1, i + 1, options)
++        } else {
++            SubPatternDoesntMatch
++        }
++    }
++}
++
++/// `matches!(*token, AnySequence | AnyRecursiveSequence)`.
++pub(crate) fn is_star_adapted(token: &PatternTokenAdapted) -> bool {
++    match token {
++        AnySequence | AnyRecursiveSequence => true,
++        _ => false,
++    }
++}
++
++/// `m == SubPatternDoesntMatch`.
++pub(crate) fn is_sub_pattern_doesnt_match_adapted(m: &MatchResult) -> bool {
++    match m {
++        SubPatternDoesntMatch => true,
++        _ => false,
++    }
++}
++
++/// The `if !match *token { ... }` test of the release non-wildcard branch for
++/// the next character `c`.
++pub(crate) fn token_accepts_adapted(
++    token: &PatternTokenAdapted,
++    c: u32,
++    follows_separator: bool,
++    options: MatchOptions,
++) -> bool {
++    let is_sep = is_separator_adapted(c);
++    let blocked = (options.require_literal_separator && is_sep)
++        || (follows_separator && options.require_literal_leading_dot && c == DOT);
++    match token {
++        AnyChar => !blocked,
++        AnyWithin(specifiers) => !blocked && in_char_specifiers_adapted(specifiers, c, options),
++        AnyExcept(specifiers) => !blocked && !in_char_specifiers_adapted(specifiers, c, options),
++        Char(c2) => chars_eq_adapted(c, *c2, options.case_sensitive),
++        AnySequence | AnyRecursiveSequence => unreachable!(),
++    }
++}
++
++/// The release `while let Some(c) = file.next()` loop of a `*`/`**` token at
++/// index `i`, from cursor `fi`; on exhaustion the release `for` loop moves on
++/// to token `i + 1` with the current state.
++pub(crate) fn star_scan_adapted(
++    tokens: &[PatternTokenAdapted],
++    follows_separator: bool,
++    file: &[u32],
++    fi: usize,
++    i: usize,
++    options: MatchOptions,
++) -> MatchResult {
++    if fi >= file.len() {
++        return matches_from_adapted(tokens, follows_separator, file, fi, i + 1, options);
++    }
++    let c = file[fi];
++    if follows_separator && options.require_literal_leading_dot && c == DOT {
++        return SubPatternDoesntMatch;
++    }
++    let follows_separator = is_separator_adapted(c);
++    let is_rec = is_any_recursive_sequence_adapted(&tokens[i]);
++    if !(is_rec && !follows_separator) {
++        if !is_rec && options.require_literal_separator && follows_separator {
++            return SubPatternDoesntMatch;
++        }
++        let m = matches_from_adapted(tokens, follows_separator, file, fi + 1, i + 1, options);
++        if !is_sub_pattern_doesnt_match_adapted(&m) {
++            return m;
++        }
++        // keep trying
++    }
++    star_scan_adapted(tokens, follows_separator, file, fi + 1, i, options)
++}
++
++/// Release `Pattern::matches_with` over `str.chars()`.
++pub(crate) fn matches_with_adapted(
++    tokens: &[PatternTokenAdapted],
++    file: &[u32],
++    options: MatchOptions,
++) -> bool {
++    match matches_from_adapted(tokens, true, file, 0, 0, options) {
++        Match => true,
++        _ => false,
++    }
++}
++
++/// Release `Pattern::matches` over `str.chars()`.
++pub(crate) fn matches_adapted(tokens: &[PatternTokenAdapted], file: &[u32]) -> bool {
++    matches_with_adapted(tokens, file, MatchOptions::new())
++}
++
++/// Derived `Ord` for `bool` (`false < true`).
++pub(crate) fn bool_cmp_adapted(a: bool, b: bool) -> core::cmp::Ordering {
++    if a == b {
++        core::cmp::Ordering::Equal
++    } else if !a {
++        core::cmp::Ordering::Less
++    } else {
++        core::cmp::Ordering::Greater
++    }
++}
++
++/// Derived `Ord::cmp` for `MatchOptions` (lexicographic in field order).
++pub(crate) fn match_options_cmp_adapted(a: &MatchOptions, b: &MatchOptions) -> core::cmp::Ordering {
++    match bool_cmp_adapted(a.case_sensitive, b.case_sensitive) {
++        core::cmp::Ordering::Equal => {
++            match bool_cmp_adapted(a.require_literal_separator, b.require_literal_separator) {
++                core::cmp::Ordering::Equal => {
++                    bool_cmp_adapted(a.require_literal_leading_dot, b.require_literal_leading_dot)
++                }
++                o => o,
++            }
++        }
++        o => o,
++    }
++}
++
++/// Derived `PartialOrd::partial_cmp` for `MatchOptions`.
++pub(crate) fn match_options_partial_cmp_adapted(
++    a: &MatchOptions,
++    b: &MatchOptions,
++) -> Option<core::cmp::Ordering> {
++    Some(match_options_cmp_adapted(a, b))
++}
++
++/// Native differential checks between the release items and the adapted copies.
++/// They are tests on finite input families, not proofs.
++#[cfg(test)]
++mod differential {
++    use super::*;
++    use crate::{CharSpecifier, Pattern, PatternError, PatternToken};
++
++    fn to_char(c: u32) -> char {
++        char::from_u32(c).unwrap()
++    }
++
++    fn spec_to_release(s: &CharSpecifierAdapted) -> CharSpecifier {
++        match s {
++            SingleChar(c) => CharSpecifier::SingleChar(to_char(*c)),
++            CharRange(a, b) => CharSpecifier::CharRange(to_char(*a), to_char(*b)),
++        }
++    }
++
++    fn token_to_release(t: &PatternTokenAdapted) -> PatternToken {
++        match t {
++            Char(c) => PatternToken::Char(to_char(*c)),
++            AnyChar => PatternToken::AnyChar,
++            AnySequence => PatternToken::AnySequence,
++            AnyRecursiveSequence => PatternToken::AnyRecursiveSequence,
++            AnyWithin(v) => PatternToken::AnyWithin(v.iter().map(spec_to_release).collect()),
++            AnyExcept(v) => PatternToken::AnyExcept(v.iter().map(spec_to_release).collect()),
++        }
++    }
++
++    fn token_from_release(t: &PatternToken) -> PatternTokenAdapted {
++        let conv = |s: &CharSpecifier| match *s {
++            CharSpecifier::SingleChar(c) => SingleChar(c as u32),
++            CharSpecifier::CharRange(a, b) => CharRange(a as u32, b as u32),
++        };
++        match t {
++            PatternToken::Char(c) => Char(*c as u32),
++            PatternToken::AnyChar => AnyChar,
++            PatternToken::AnySequence => AnySequence,
++            PatternToken::AnyRecursiveSequence => AnyRecursiveSequence,
++            PatternToken::AnyWithin(v) => AnyWithin(v.iter().map(conv).collect()),
++            PatternToken::AnyExcept(v) => AnyExcept(v.iter().map(conv).collect()),
++        }
++    }
++
++    fn msg(kind: &ErrorKindAdapted) -> &'static str {
++        match kind {
++            ErrorKindAdapted::Wildcards => crate::ERROR_WILDCARDS,
++            ErrorKindAdapted::RecursiveWildcards => crate::ERROR_RECURSIVE_WILDCARDS,
++            ErrorKindAdapted::InvalidRange => crate::ERROR_INVALID_RANGE,
++        }
++    }
++
++    /// Release `Pattern::new` reconstructed from the adapted body.
++    fn new_via_adapted(s: &str) -> Result<Pattern, PatternError> {
++        let cps: Vec<u32> = s.chars().map(|c| c as u32).collect();
++        match new_adapted(&cps) {
++            Ok(p) => Ok(Pattern {
++                original: s.to_string(),
++                tokens: p.tokens.iter().map(token_to_release).collect(),
++                is_recursive: p.is_recursive,
++                has_metachars: p.has_metachars,
++            }),
++            Err(e) => Err(PatternError { pos: e.pos, msg: msg(&e.kind) }),
++        }
++    }
++
++    fn cps(s: &str) -> Vec<u32> {
++        s.chars().map(|c| c as u32).collect()
++    }
++
++    fn strings(alphabet: &[char], max_len: usize) -> Vec<String> {
++        let mut out = vec![String::new()];
++        let mut layer = vec![String::new()];
++        for _ in 0..max_len {
++            let mut next = Vec::new();
++            for s in &layer {
++                for &c in alphabet {
++                    let mut t = s.clone();
++                    t.push(c);
++                    next.push(t);
++                }
++            }
++            out.extend(next.iter().cloned());
++            layer = next;
++        }
++        out
++    }
++
++    fn all_options() -> Vec<MatchOptions> {
++        let mut v = Vec::new();
++        for bits in 0..8u8 {
++            v.push(MatchOptions {
++                case_sensitive: bits & 1 != 0,
++                require_literal_separator: bits & 2 != 0,
++                require_literal_leading_dot: bits & 4 != 0,
++            });
++        }
++        v
++    }
++
++    struct Lcg(u64);
++    impl Lcg {
++        fn next(&mut self) -> u64 {
++            self.0 = self.0.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
++            self.0 >> 33
++        }
++        fn string(&mut self, alphabet: &[char], max_len: usize) -> String {
++            let len = (self.next() as usize) % (max_len + 1);
++            (0..len).map(|_| alphabet[(self.next() as usize) % alphabet.len()]).collect()
++        }
++    }
++
++    const PATTERN_ALPHABET: &[char] = &['a', 'B', '.', '/', '*', '?', '[', ']', '!', '-', 'z', '\u{e9}'];
++    const TEXT_ALPHABET: &[char] = &['a', 'A', 'b', 'B', '.', '/', ']', '-', 'z', 'Z', '_', '\u{e9}'];
++
++    fn check_new(s: &str) {
++        let release = Pattern::new(s);
++        let adapted = new_via_adapted(s);
++        match (&release, &adapted) {
++            (Ok(r), Ok(a)) => assert!(r == a, "Pattern::new({:?}) differs", s),
++            (Err(r), Err(a)) => assert!(r.pos == a.pos && r.msg == a.msg, "error of {:?} differs", s),
++            _ => panic!("Pattern::new({:?}) success differs", s),
++        }
++        // FromStr is Pattern::new
++        let parsed: Result<Pattern, PatternError> = s.parse();
++        match (&parsed, &adapted, from_str_adapted(&cps(s))) {
++            (Ok(r), Ok(a), Ok(_)) => assert!(r == a),
++            (Err(r), Err(a), Err(_)) => assert!(r.pos == a.pos && r.msg == a.msg),
++            _ => panic!("FromStr {:?} differs", s),
++        }
++    }
++
++    #[test]
++    fn new_exhaustive_short_patterns() {
++        for s in strings(PATTERN_ALPHABET, 5) {
++            check_new(&s);
++        }
++    }
++
++    #[test]
++    fn new_random_longer_patterns() {
++        let mut rng = Lcg(0x5eed_0001);
++        for _ in 0..200_000 {
++            check_new(&rng.string(PATTERN_ALPHABET, 14));
++        }
++    }
++
++    #[test]
++    fn escape_agrees() {
++        let mut rng = Lcg(0x5eed_0002);
++        for s in strings(PATTERN_ALPHABET, 4) {
++            assert_eq!(cps(&Pattern::escape(&s)), escape_adapted(&cps(&s)));
++        }
++        for _ in 0..50_000 {
++            let s = rng.string(PATTERN_ALPHABET, 20);
++            assert_eq!(cps(&Pattern::escape(&s)), escape_adapted(&cps(&s)));
++        }
++    }
++
++    fn check_match(p: &Pattern, t: &str, options: MatchOptions) {
++        let tokens: Vec<PatternTokenAdapted> = p.tokens.iter().map(token_from_release).collect();
++        let r = p.matches_with(t, options);
++        assert_eq!(r, matches_with_adapted(&tokens, &cps(t), options), "{:?} on {:?} with {:?}", p.as_str(), t, options);
++        if options == MatchOptions::new() {
++            assert_eq!(p.matches(t), matches_adapted(&tokens, &cps(t)));
++        }
++    }
++
++    #[test]
++    fn matches_exhaustive_small() {
++        let patterns: Vec<Pattern> = strings(PATTERN_ALPHABET, 3).iter().filter_map(|s| Pattern::new(s).ok()).collect();
++        let texts = strings(&['a', 'A', '.', '/', '-', ']', '\u{e9}'], 3);
++        for p in &patterns {
++            for t in &texts {
++                for o in all_options() {
++                    check_match(p, t, o);
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn matches_random() {
++        let mut rng = Lcg(0x5eed_0003);
++        let options = all_options();
++        let mut done = 0;
++        while done < 400_000 {
++            let s = rng.string(PATTERN_ALPHABET, 10);
++            if let Ok(p) = Pattern::new(&s) {
++                for _ in 0..4 {
++                    let t = rng.string(TEXT_ALPHABET, 10);
++                    check_match(&p, &t, options[(rng.next() as usize) % 8]);
++                    done += 1;
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn match_options_order_agrees() {
++        for a in all_options() {
++            for b in all_options() {
++                assert_eq!(a.cmp(&b), match_options_cmp_adapted(&a, &b));
++                assert_eq!(a.partial_cmp(&b), match_options_partial_cmp_adapted(&a, &b));
++            }
++        }
++    }
++}
++
++/// Native reproducers of the verification findings (release items only).
++/// See verification/findings/GLOB-00N.md.
++#[cfg(test)]
++mod findings {
++    use crate::{glob, MatchOptions, Pattern};
++
++    fn ci() -> MatchOptions {
++        MatchOptions {
++            case_sensitive: false,
++            require_literal_separator: false,
++            require_literal_leading_dot: false,
++        }
++    }
++
++    /// GLOB-001: case-insensitive ranges only fold case when both endpoints
++    /// are ASCII letters, and then compare lower-cased endpoints.
++    #[test]
++    fn glob_001_case_insensitive_ranges() {
++        let p = Pattern::new("[0-Z]").unwrap();
++        assert!(p.matches_with("A", ci()));
++        assert!(!p.matches_with("a", ci())); // 'a' is the case variant of 'A'
++        let q = Pattern::new("[a-C]").unwrap();
++        assert!(!q.matches("b")); // reversed range is empty when case-sensitive
++        assert!(q.matches_with("b", ci())); // but matches 'b' case-insensitively
++        assert!(q.matches_with("B", ci())); // and 'B'
++    }
++
++    /// GLOB-002: a trailing `**/` does not require the trailing separator.
++    #[test]
++    fn glob_002_trailing_recursive_dir() {
++        assert!(Pattern::new("**/").unwrap().matches("abc"));
++        assert!(Pattern::new("a/**/").unwrap().matches("a/b"));
++        assert!(Pattern::new("a/**/").unwrap().matches("a/b/c.txt"));
++    }
++
++    /// GLOB-003: `glob` rejects patterns accepted by `Pattern::new` when a
++    /// bracket expression contains `/`, and reports a component-relative pos.
++    #[test]
++    fn glob_003_glob_rejects_bracket_with_separator() {
++        assert!(Pattern::new("a/[b/]").is_ok());
++        let e = glob("a/[b/]").unwrap_err();
++        assert_eq!(e.pos, 0);
++        assert_eq!(e.msg, "invalid range pattern");
++    }
++}
+diff -ruN a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1108,6 +1108,8 @@
+     }
+ }
+ 
++mod adapted;
++
+ #[cfg(test)]
+ mod test {
+     use super::{glob, MatchOptions, Pattern};

@@ -1,0 +1,24 @@
+# Local managed mappings for the default profile: unchanged release bodies.
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "<RenameRule as Default>::default"
+module = "ReleaseProofs"
+theorem = "IdentCaseProofs.default_is_none"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<RenameRule as PartialEq>::eq"
+module = "ReleaseProofs"
+theorem = "IdentCaseProofs.eq_iff"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<RenameRule as Clone>::clone"
+module = "ReleaseProofs"
+theorem = "IdentCaseProofs.clone_id"
+precondition = "true"

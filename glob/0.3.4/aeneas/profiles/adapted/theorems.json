@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "checked": [
+    {
+      "name": "GlobProofs.escape_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "cps s = code points of the input and 3 * s.len() < usize::MAX"
+    },
+    {
+      "name": "GlobProofs.new_spec_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "cps chars = code points of the pattern p and chars.len() + 4 <= usize::MAX"
+    },
+    {
+      "name": "GlobProofs.from_str_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "chars.len() + 4 <= usize::MAX"
+    },
+    {
+      "name": "GlobProofs.matches_with_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "true"
+    },
+    {
+      "name": "GlobProofs.matches_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "true"
+    },
+    {
+      "name": "GlobProofs.match_options_cmp_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "true"
+    },
+    {
+      "name": "GlobProofs.match_options_partial_cmp_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "true"
+    },
+    {
+      "name": "GlobProofs.new_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "chars.len() + 4 <= usize::MAX"
+    },
+    {
+      "name": "GlobProofs.escape_roundtrip_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "cps s = code points of p, 3 * s.len() + 4 <= usize::MAX, case_sensitive = true, either setting of each literal flag"
+    },
+    {
+      "name": "GlobProofs.escape_loop_spec",
+      "module": "Proofs.Basic",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.escapeM_cpOf",
+      "module": "Proofs.ParseSpec",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.new_spec",
+      "module": "Proofs.Parse",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.star_action_spec",
+      "module": "Proofs.Parse",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.double_star_spec",
+      "module": "Proofs.Parse",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.recursive_action_spec",
+      "module": "Proofs.Parse",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.bracket_spec",
+      "module": "Proofs.Parse",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.position_close_spec",
+      "module": "Proofs.Parse",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.parse_char_specifiers_spec",
+      "module": "Proofs.Parse",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.pspecsM_cpOf",
+      "module": "Proofs.ParseSpec",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.firstClose_splitClose",
+      "module": "Proofs.ParseSpec",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.pmodel_spec",
+      "module": "Proofs.ParseSpec",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.in_char_specifiers_spec",
+      "module": "Proofs.Model",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.range_hit_spec",
+      "module": "Proofs.Model",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.chars_eq_spec",
+      "module": "Proofs.Model",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.token_accepts_spec",
+      "module": "Proofs.Match",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.try_spec",
+      "module": "Proofs.Match",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.matches_refine",
+      "module": "Proofs.Match",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.matches_with_refine",
+      "module": "Proofs.Match",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.parse_escape",
+      "module": "Proofs.Escape",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.matches_escToks",
+      "module": "Proofs.Escape",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.escape_guarantee_doc",
+      "module": "Proofs.Escape",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.escape_guarantee_cs",
+      "module": "Proofs.Escape",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.compile_escToks",
+      "module": "Proofs.Escape",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.mfM_escMToks",
+      "module": "Proofs.Escape",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.from_str_spec_api",
+      "module": "Proofs.Api",
+      "scope": "public-adapted-body",
+      "precondition": "cps chars = code points of the pattern p and chars.len() + 4 <= usize::MAX"
+    },
+    {
+      "name": "GlobProofs.matches_with_restricted_api",
+      "module": "Proofs.Restricted",
+      "scope": "public-adapted-body",
+      "precondition": "cps chars = code points of p, chars.len() + 4 <= usize::MAX, GlobSpec.parse p = Ok S with S free of *, **/ and trailing **, cps F = code points of t, case_sensitive = true"
+    },
+    {
+      "name": "GlobProofs.mfM_starFree",
+      "module": "Proofs.Restricted",
+      "scope": "private-helper-or-spec",
+      "precondition": "see theorem statement"
+    },
+    {
+      "name": "GlobProofs.glob_001_refutation",
+      "module": "Proofs.Refute",
+      "scope": "refutation",
+      "precondition": "pattern \"[0-Z]\", input \"a\", all three option flags false; cps chars/cps F = code points of pattern/input, chars.len() + 4 <= usize::MAX"
+    },
+    {
+      "name": "GlobProofs.glob_002_refutation",
+      "module": "Proofs.Refute",
+      "scope": "refutation",
+      "precondition": "pattern \"**/\", input \"abc\", MatchOptions::new(); cps chars/cps F = code points of pattern/input, chars.len() + 4 <= usize::MAX"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "Pattern::escape (adapted)",
+      "theorem": "GlobProofs.escape_api"
+    },
+    {
+      "api": "Pattern::new (adapted)",
+      "theorem": "GlobProofs.new_spec_api"
+    },
+    {
+      "api": "Pattern: FromStr::from_str (adapted)",
+      "theorem": "GlobProofs.from_str_spec_api"
+    },
+    {
+      "api": "Pattern::matches_with (adapted)",
+      "theorem": "GlobProofs.matches_with_api"
+    },
+    {
+      "api": "Pattern::matches (adapted)",
+      "theorem": "GlobProofs.matches_api"
+    },
+    {
+      "api": "MatchOptions: Ord::cmp (adapted)",
+      "theorem": "GlobProofs.match_options_cmp_api"
+    },
+    {
+      "api": "MatchOptions: PartialOrd::partial_cmp (adapted)",
+      "theorem": "GlobProofs.match_options_partial_cmp_api"
+    }
+  ]
+}

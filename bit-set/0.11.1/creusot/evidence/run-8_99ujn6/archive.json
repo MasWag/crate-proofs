@@ -1,0 +1,15 @@
+{
+  "archive": "7b4f15f09f4fc44252c2024000c67420b1f5e18dfcd62d018c4b5b8e0e53c961.tar.gz",
+  "availability": "local-only",
+  "compressed_bytes": 422836,
+  "files": 416,
+  "kind": "local-evidence-archive",
+  "local_path": "/Users/mwaga/crate-proofs/bit-set/0.11.1/creusot/.work/evidence-archives/7b4f15f09f4fc44252c2024000c67420b1f5e18dfcd62d018c4b5b8e0e53c961.tar.gz",
+  "manifest_sha256": "89ad9163c22041e65e6010bbb24b1c89889350d441bfef9f0927a0b17abdcaba",
+  "member_root": "payload/",
+  "public_url": null,
+  "schema_version": 1,
+  "scope": "Original execution records of the run; not a new verification result.",
+  "sha256": "7b4f15f09f4fc44252c2024000c67420b1f5e18dfcd62d018c4b5b8e0e53c961",
+  "uncompressed_bytes": 2132254
+}

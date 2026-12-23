@@ -1,0 +1,39 @@
+{
+  "checked": [
+    {
+      "name": "IdentCaseProofs.default_is_none",
+      "module": "ReleaseProofs",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "unchanged release body; contract D1"
+    },
+    {
+      "name": "IdentCaseProofs.eq_iff",
+      "module": "ReleaseProofs",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "unchanged release body; contract D2"
+    },
+    {
+      "name": "IdentCaseProofs.clone_id",
+      "module": "ReleaseProofs",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "unchanged release body; contract D3"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "<RenameRule as Default>::default",
+      "theorem": "IdentCaseProofs.default_is_none"
+    },
+    {
+      "api": "<RenameRule as PartialEq>::eq",
+      "theorem": "IdentCaseProofs.eq_iff"
+    },
+    {
+      "api": "<RenameRule as Clone>::clone",
+      "theorem": "IdentCaseProofs.clone_id"
+    }
+  ]
+}

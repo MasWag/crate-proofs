@@ -1,0 +1,33 @@
+{
+ "entries": [
+  "crate::adapted::new_adapted",
+  "crate::adapted::from_str_adapted",
+  "crate::adapted::escape_adapted",
+  "crate::adapted::matches_with_adapted",
+  "crate::adapted::matches_adapted",
+  "crate::adapted::match_options_cmp_adapted",
+  "crate::adapted::match_options_partial_cmp_adapted"
+ ],
+ "include": [
+  "crate::adapted",
+  "crate::MatchResult",
+  "crate::MatchOptions",
+  "crate::_::new"
+ ],
+ "llbc": "GlobAdapted.llbc",
+ "cargo_args": ["--lib", "--locked", "--offline"],
+ "models": {
+  "GlobAdapted.lean": [
+   "adapted.new_adapted",
+   "adapted.from_str_adapted",
+   "adapted.escape_adapted",
+   "adapted.matches_from_adapted",
+   "adapted.star_scan_adapted",
+   "adapted.matches_with_adapted",
+   "adapted.matches_adapted",
+   "adapted.match_options_cmp_adapted",
+   "adapted.match_options_partial_cmp_adapted",
+   "MatchOptions.new"
+  ]
+ }
+}

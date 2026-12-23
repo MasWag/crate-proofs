@@ -1,0 +1,217 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "84fe87f2db7708dc85ff8b4dfd88e6b03334a1c4d4f4e56c604e860d0eecb9b5",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.parse_spec",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "A1-B: adapted parse_spec WP form; resObs = relParse (bv s)"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.parse_total",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "A1-B total success: exists r, parse s = ok r and resObs r = relParse (bv s)"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.from_str_total",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "A1-B for Mime::from_str (FromStrError wrapper)"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.name_eq_str_total",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "A3-N1: Name == &str / &str == Name equals nameEqStr"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.name_eq_total",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "A3-N2: derived Name == Name equals nameEq"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.name_cmp_total",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "A3-N2: derived Name::cmp equals nameCmp"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.name_partial_cmp_total",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "A3-N2: derived Name::partial_cmp equals Some nameCmp"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F1_empty_subtype",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F2_empty_value_at_end",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F3_empty_quoted_value",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F3_lone_quote_value",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F4_space_before_semicolon",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F4_space_after_token_value",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F5_htab_ows",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F6_htab_in_quoted",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F7_quoted_pair",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.refute_F11_trailing_space_after_quote",
+        "precondition": "bv s equals the stated input bytes",
+        "scope": "refutation",
+        "statement": "Refutes A1-I (specParse) for the adapted parser on one concrete input"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.as_ref_total",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "A2: AsRef<str> for Mime returns obsOf source"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.type_total",
+        "precondition": "slash <= source length",
+        "scope": "private-model",
+        "statement": "A2: type_ returns Name {obsOf type_, true}"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.essence_str_total",
+        "precondition": "recorded semicolon (if any) <= source length",
+        "scope": "private-model",
+        "statement": "A2: essence_str returns obsOf essence"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.parse_valid",
+        "precondition": "true",
+        "scope": "private-model",
+        "statement": "Every Ok value of parse satisfies ValidM (accessor bounds)"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.subtype_total",
+        "precondition": "ValidM m",
+        "scope": "private-model",
+        "statement": "A2: subtype returns Name {obsOf subtype, true}"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.suffix_total",
+        "precondition": "ValidM m",
+        "scope": "private-model",
+        "statement": "A2: suffix returns obsOf suffix"
+      },
+      {
+        "module": "Proofs",
+        "name": "MimeProofs.parsed_accessors",
+        "precondition": "parse s = ok (Ok m)",
+        "scope": "private-model",
+        "statement": "A2 for parsed values: type_, subtype, suffix, essence_str, as_ref return obsOf fields"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "937718f7a4cb32c39b0bdf0db70d9945f1791fb5a586d0837fde3eaac3a554c7"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "937718f7a4cb32c39b0bdf0db70d9945f1791fb5a586d0837fde3eaac3a554c7"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "3e33770deb9c3fefe58b78f749a8d5f173634a1d6898a947674d029bbd3f2dd9"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "55c19574224d7932b794b5e24c4a26fddf8ed5d94a75a2efbf09b69e7e0805ec"
+  },
+  "profile": "adapted",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

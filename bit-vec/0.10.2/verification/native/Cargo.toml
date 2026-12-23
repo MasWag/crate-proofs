@@ -1,0 +1,10 @@
+[package]
+name = "bit-vec-0-10-2-native-findings"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+bit-vec = { version = "=0.10.2", path = "../../.work/source" }
+
+[workspace]

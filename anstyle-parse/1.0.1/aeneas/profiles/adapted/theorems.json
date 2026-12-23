@@ -1,0 +1,117 @@
+{
+  "checked": [
+    {
+      "name": "AnstyleParseAdaptedProofs.stateChange",
+      "module": "Proofs.Table",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "adapted state::state_change: StateChange_spec (all 16 states x 256 bytes equal specTransition from the generate_state_changes! input)"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.stateTryFrom",
+      "module": "Proofs.Small",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "adapted TryFrom<u8> for State: State_try_from_spec"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.actionTryFrom",
+      "module": "Proofs.Small",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "adapted TryFrom<u8> for Action: Action_try_from_spec"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.paramsIter",
+      "module": "Proofs.Small",
+      "scope": "private-model",
+      "precondition": "ParamsRepr p gs",
+      "statement": "adapted Params::iter: Params_iter_spec"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.paramsIntoIter",
+      "module": "Proofs.Small",
+      "scope": "private-model",
+      "precondition": "ParamsRepr p gs",
+      "statement": "adapted IntoIterator for &Params: Params_into_iter_spec"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.performDefaults",
+      "module": "Proofs.Small",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "Perform default methods (release trait bodies): Perform_default_methods_spec"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.parserDefault",
+      "module": "Proofs.Small",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "adapted Default for Parser<C>: Parser_default_spec"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.parserEqSound",
+      "module": "Proofs.ParserEq",
+      "scope": "private-model",
+      "precondition": "EqDecides for C; Abs for both parsers",
+      "statement": "adapted PartialEq for Parser: Parser_eq_sound"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.csi_sequence_spec",
+      "module": "Proofs.Sequences.Csi",
+      "scope": "private-model",
+      "precondition": "Abs p m; m.state = Ground; parameter bytes in 0x30..=0x3b; final byte in 0x40..=0x7e",
+      "statement": "adapted Parser::advance over ESC [ params final: Csi_sequence_spec"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.osc_sequence_spec",
+      "module": "Proofs.Sequences.Osc",
+      "scope": "private-model",
+      "precondition": "Abs p m; m.state = Ground; content bytes >= 0x20; content length <= usize::MAX; terminator 0x07 or 0x1b",
+      "statement": "adapted Parser::advance over ESC ] content BEL|ESC: Osc_sequence_spec"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.parser_advance_spec_no_lead_completion",
+      "module": "Proofs.Advance",
+      "scope": "private-model",
+      "precondition": "ByteCharIsCast; Abs p m; osc_raw length < usize::MAX; a BeginUtf8 call of C::add in this step returns no character",
+      "statement": "adapted Parser::advance: Parser_advance_spec_no_lead_completion"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.parser_advance_actual",
+      "module": "Proofs.Advance",
+      "scope": "refutation-or-record",
+      "precondition": "ByteCharIsCast; Abs p m; osc_raw length < usize::MAX",
+      "statement": "record of actual adapted step behaviour against specPureRelease (statement Parser_advance_actual defined in Proofs/Advance.lean, not in Specs)"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.parser_advance_spec_false",
+      "module": "Proofs.Advance",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes Parser_advance_spec (ANSTYLE-PARSE-005)"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.parser_ascii_advance_total_false",
+      "module": "Proofs.Advance",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes Parser_ascii_advance_total (ANSTYLE-PARSE-003)"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.asciiParserAdd_refuted",
+      "module": "Proofs.Small",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes AsciiParser_add_spec on the unchanged release body (ANSTYLE-PARSE-003)"
+    },
+    {
+      "name": "AnstyleParseAdaptedProofs.parserEq_refuted",
+      "module": "Proofs.Small",
+      "scope": "refutation-or-record",
+      "precondition": "true",
+      "statement": "refutes Parser_eq_spec (ANSTYLE-PARSE-002)"
+    }
+  ],
+  "recorder_mappings": []
+}

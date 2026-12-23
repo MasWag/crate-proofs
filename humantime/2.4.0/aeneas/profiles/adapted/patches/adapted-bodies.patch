@@ -1,0 +1,1074 @@
+--- release/src/date.rs
++++ adapted/src/date.rs
+@@ -379,6 +379,317 @@
+     }
+ }
+ 
++// ---------------------------------------------------------------------------
++// Adapted bodies for the Aeneas `adapted` verification profile (not release API).
++//
++// Add-only byte-slice rewrites of release bodies in this file. Substitutions:
++// `&str` by its UTF-8 bytes; `(b as char).to_digit(10)` by
++// `to_digit_adapted`; `str::ends_with("+00:00")`, `b.last()`, `b.get(19)`
++// and `&b[19..] != b"+00:00"` by explicit length and byte tests; the `for`
++// range loop by a `while` loop; `SystemTime` by its duration since
++// `UNIX_EPOCH` (`DurationAdapted`) and `Duration::new` by
++// `duration_new_adapted`; the `Precision` field by a code (0 Smart,
++// 1 Seconds, 2 Millis, 3 Micros, 4 Nanos); `Formatter::write_str` by
++// returning the buffer and the index of its last written byte.
++// ---------------------------------------------------------------------------
++
++use crate::duration::{bytes_eq_adapted, duration_new_adapted, DurationAdapted};
++
++/// `(b as char).to_digit(10)`.
++#[doc(hidden)]
++pub fn to_digit_adapted(b: u8) -> Option<u32> {
++    if b'0' <= b && b <= b'9' {
++        Some((b - b'0') as u32)
++    } else {
++        None
++    }
++}
++
++/// Adapted `two_digits` (release line 66).
++#[doc(hidden)]
++pub fn two_digits_adapted(b1: u8, b2: u8) -> Result<u64, Error> {
++    match to_digit_adapted(b1) {
++        None => Err(Error::InvalidDigit),
++        Some(a) => match to_digit_adapted(b2) {
++            None => Err(Error::InvalidDigit),
++            Some(b) => Ok((a * 10 + b) as u64),
++        },
++    }
++}
++
++/// Adapted `parse_rfc3339` (release line 84). The result is the duration of
++/// the parsed `SystemTime` since `UNIX_EPOCH`.
++#[doc(hidden)]
++pub fn parse_rfc3339_adapted(s: &[u8]) -> Result<DurationAdapted, Error> {
++    if s.len() < 20 {
++        return Err(Error::InvalidFormat);
++    }
++    let b = s;
++    let ends_with_offset = bytes_eq_adapted(&s[s.len() - 6..], b"+00:00");
++    if b[10] != b'T' || (b[b.len() - 1] != b'Z' && !ends_with_offset) {
++        return Err(Error::InvalidFormat);
++    }
++    parse_rfc3339_weak_adapted(s)
++}
++
++/// The fractional-seconds loop of `parse_rfc3339_weak` (release lines
++/// 167-186) for input with `b[19] == b'.'`: digits from index 20 up to a
++/// final `Z` or a `+` six bytes before the end. Every loop exit returns.
++#[doc(hidden)]
++pub fn fraction_nanos_adapted(b: &[u8]) -> Result<u32, Error> {
++    let mut nanos: u32 = 0;
++    let mut mult: u32 = 100_000_000;
++    let mut idx = 20;
++    loop {
++        if idx >= b.len() {
++            return Ok(nanos);
++        }
++        if b[idx] == b'Z' {
++            if idx == b.len() - 1 {
++                return Ok(nanos);
++            }
++            return Err(Error::InvalidDigit);
++        } else if b[idx] == b'+' {
++            if idx == b.len() - 6 {
++                return Ok(nanos);
++            }
++            return Err(Error::InvalidDigit);
++        }
++        match to_digit_adapted(b[idx]) {
++            None => return Err(Error::InvalidDigit),
++            Some(d) => nanos += mult * d,
++        }
++        mult /= 10;
++        idx += 1;
++    }
++}
++
++/// The part of `parse_rfc3339_weak` after the seconds field (release lines
++/// 167-189): the fractional nanoseconds, or the check of the suffix.
++#[doc(hidden)]
++pub fn suffix_nanos_adapted(b: &[u8]) -> Result<u32, Error> {
++    if b.len() > 19 && b[19] == b'.' {
++        fraction_nanos_adapted(b)
++    } else if b.len() != 19 && (b.len() > 25 || (b[19] != b'Z' && !bytes_eq_adapted(&b[19..], b"+00:00"))) {
++        Err(Error::InvalidFormat)
++    } else {
++        Ok(0)
++    }
++}
++
++/// The calendar part of `parse_rfc3339_weak` (release lines 136-163) for
++/// `year >= 1970`: the month table, the day-of-month check and the day count
++/// since 1970-01-01.
++#[doc(hidden)]
++pub fn civil_days_adapted(year: u64, month: u64, day: u64) -> Result<u64, Error> {
++    let leap = is_leap_year(year);
++    let (mut ydays, mdays): (u64, u64) = if month == 1 {
++        (0, 31)
++    } else if month == 2 && leap {
++        (31, 29)
++    } else if month == 2 {
++        (31, 28)
++    } else if month == 3 {
++        (59, 31)
++    } else if month == 4 {
++        (90, 30)
++    } else if month == 5 {
++        (120, 31)
++    } else if month == 6 {
++        (151, 30)
++    } else if month == 7 {
++        (181, 31)
++    } else if month == 8 {
++        (212, 31)
++    } else if month == 9 {
++        (243, 30)
++    } else if month == 10 {
++        (273, 31)
++    } else if month == 11 {
++        (304, 30)
++    } else if month == 12 {
++        (334, 31)
++    } else {
++        return Err(Error::OutOfRange);
++    };
++    if day > mdays || day == 0 {
++        return Err(Error::OutOfRange);
++    }
++    ydays += day - 1;
++    if leap && month > 2 {
++        ydays += 1;
++    }
++
++    let leap_years = ((year - 1) - 1968) / 4 - ((year - 1) - 1900) / 100 + ((year - 1) - 1600) / 400;
++    Ok((year - 1970) * 365 + leap_years + ydays)
++}
++
++/// Adapted `parse_rfc3339_weak` (release line 108). The result is the
++/// duration of the parsed `SystemTime` since `UNIX_EPOCH`.
++#[doc(hidden)]
++pub fn parse_rfc3339_weak_adapted(s: &[u8]) -> Result<DurationAdapted, Error> {
++    if s.len() < 19 {
++        return Err(Error::InvalidFormat);
++    }
++    let b = s;
++    if b[4] != b'-' || b[7] != b'-' || (b[10] != b'T' && b[10] != b' ') || b[13] != b':' || b[16] != b':' {
++        return Err(Error::InvalidFormat);
++    }
++    let year = two_digits_adapted(b[0], b[1])? * 100 + two_digits_adapted(b[2], b[3])?;
++    let month = two_digits_adapted(b[5], b[6])?;
++    let day = two_digits_adapted(b[8], b[9])?;
++    let hour = two_digits_adapted(b[11], b[12])?;
++    let minute = two_digits_adapted(b[14], b[15])?;
++    let mut second = two_digits_adapted(b[17], b[18])?;
++
++    if year < 1970 || hour > 23 || minute > 59 || second > 60 {
++        return Err(Error::OutOfRange);
++    }
++    if second == 60 {
++        second = 59;
++    }
++
++    let days = civil_days_adapted(year, month, day)?;
++
++    let time = second + minute * 60 + hour * 3600;
++
++    let nanos = suffix_nanos_adapted(b)?;
++
++    let total_seconds = time + days * 86400;
++    if total_seconds > max::SECONDS {
++        return Err(Error::OutOfRange);
++    }
++
++    Ok(duration_new_adapted(total_seconds, nanos))
++}
++
++/// Adapted `<wrapper::Timestamp as FromStr>::from_str` (wrapper line 126):
++/// `parse_rfc3339_weak(s).map(Timestamp)`; the wrapper is a transparent newtype.
++#[doc(hidden)]
++pub fn timestamp_from_str_adapted(s: &[u8]) -> Result<DurationAdapted, Error> {
++    parse_rfc3339_weak_adapted(s)
++}
++
++/// Adapted body of `<Rfc3339Timestamp as Display>::fmt` (release line 258)
++/// after `duration_since(UNIX_EPOCH)`: the seconds-to-civil-date computation
++/// and the digit buffer. Returns `None` where the release returns
++/// `Err(fmt::Error)`, otherwise the buffer and the index of its last byte;
++/// the release writes `buf[..=offset]`.
++#[doc(hidden)]
++pub fn format_rfc3339_adapted(secs_since_epoch: u64, nanos: u32, precision: u8) -> Option<([u8; 30], usize)> {
++    if secs_since_epoch >= 253_402_300_800 {
++        return None;
++    }
++
++    const LEAPOCH: i64 = 11017;
++    const DAYS_PER_400Y: i64 = 365 * 400 + 97;
++    const DAYS_PER_100Y: i64 = 365 * 100 + 24;
++    const DAYS_PER_4Y: i64 = 365 * 4 + 1;
++
++    let days = (secs_since_epoch / 86400) as i64 - LEAPOCH;
++    let secs_of_day = secs_since_epoch % 86400;
++
++    let mut qc_cycles = days / DAYS_PER_400Y;
++    let mut remdays = days % DAYS_PER_400Y;
++
++    if remdays < 0 {
++        remdays += DAYS_PER_400Y;
++        qc_cycles -= 1;
++    }
++
++    let mut c_cycles = remdays / DAYS_PER_100Y;
++    if c_cycles == 4 {
++        c_cycles -= 1;
++    }
++    remdays -= c_cycles * DAYS_PER_100Y;
++
++    let mut q_cycles = remdays / DAYS_PER_4Y;
++    if q_cycles == 25 {
++        q_cycles -= 1;
++    }
++    remdays -= q_cycles * DAYS_PER_4Y;
++
++    let mut remyears = remdays / 365;
++    if remyears == 4 {
++        remyears -= 1;
++    }
++    remdays -= remyears * 365;
++
++    let mut year = 2000 + remyears + 4 * q_cycles + 100 * c_cycles + 400 * qc_cycles;
++
++    let months: [i64; 12] = [31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 29];
++    let mut mon: i32 = 0;
++    let mut i = 0;
++    while i < 12 {
++        let mon_len = months[i];
++        mon += 1;
++        if remdays < mon_len {
++            break;
++        }
++        remdays -= mon_len;
++        i += 1;
++    }
++    let mday = remdays + 1;
++    let mon = if mon + 2 > 12 {
++        year += 1;
++        mon - 10
++    } else {
++        mon + 2
++    };
++
++    const BUF_INIT: [u8; 30] = *b"0000-00-00T00:00:00.000000000Z";
++
++    let mut buf: [u8; 30] = BUF_INIT;
++    buf[0] = b'0' + (year / 1000) as u8;
++    buf[1] = b'0' + (year / 100 % 10) as u8;
++    buf[2] = b'0' + (year / 10 % 10) as u8;
++    buf[3] = b'0' + (year % 10) as u8;
++    buf[5] = b'0' + (mon / 10) as u8;
++    buf[6] = b'0' + (mon % 10) as u8;
++    buf[8] = b'0' + (mday / 10) as u8;
++    buf[9] = b'0' + (mday % 10) as u8;
++    buf[11] = b'0' + (secs_of_day / 3600 / 10) as u8;
++    buf[12] = b'0' + (secs_of_day / 3600 % 10) as u8;
++    buf[14] = b'0' + (secs_of_day / 60 / 10 % 6) as u8;
++    buf[15] = b'0' + (secs_of_day / 60 % 10) as u8;
++    buf[17] = b'0' + (secs_of_day / 10 % 6) as u8;
++    buf[18] = b'0' + (secs_of_day % 10) as u8;
++
++    let offset = if precision == 1 || nanos == 0 && precision == 0 {
++        buf[19] = b'Z';
++        19
++    } else if precision == 2 {
++        buf[20] = b'0' + (nanos / 100_000_000) as u8;
++        buf[21] = b'0' + (nanos / 10_000_000 % 10) as u8;
++        buf[22] = b'0' + (nanos / 1_000_000 % 10) as u8;
++        buf[23] = b'Z';
++        23
++    } else if precision == 3 {
++        buf[20] = b'0' + (nanos / 100_000_000) as u8;
++        buf[21] = b'0' + (nanos / 10_000_000 % 10) as u8;
++        buf[22] = b'0' + (nanos / 1_000_000 % 10) as u8;
++        buf[23] = b'0' + (nanos / 100_000 % 10) as u8;
++        buf[24] = b'0' + (nanos / 10_000 % 10) as u8;
++        buf[25] = b'0' + (nanos / 1_000 % 10) as u8;
++        buf[26] = b'Z';
++        26
++    } else {
++        buf[20] = b'0' + (nanos / 100_000_000) as u8;
++        buf[21] = b'0' + (nanos / 10_000_000 % 10) as u8;
++        buf[22] = b'0' + (nanos / 1_000_000 % 10) as u8;
++        buf[23] = b'0' + (nanos / 100_000 % 10) as u8;
++        buf[24] = b'0' + (nanos / 10_000 % 10) as u8;
++        buf[25] = b'0' + (nanos / 1_000 % 10) as u8;
++        buf[26] = b'0' + (nanos / 100 % 10) as u8;
++        buf[27] = b'0' + (nanos / 10 % 10) as u8;
++        buf[28] = b'0' + (nanos % 10) as u8;
++        // 29th is 'Z'
++        29
++    };
++
++    Some((buf, offset))
++}
++
+ #[cfg(test)]
+ mod test {
+     use std::str::from_utf8;
+--- release/src/duration.rs
++++ adapted/src/duration.rs
+@@ -465,6 +465,724 @@
+     }
+ }
+ 
++// ---------------------------------------------------------------------------
++// Adapted bodies for the Aeneas `adapted` verification profile (not release API).
++//
++// Each item below is an add-only, byte-slice rewrite of a release body in this
++// file. Substitutions: `&str` by its UTF-8 bytes (`&[u8]`, the caller passes
++// `s.as_bytes()`); the `Chars` iterator by an explicit byte position and
++// `next_char_adapted`; `char::is_whitespace` by the explicit Unicode
++// White_Space table in `is_whitespace_adapted`; `std::time::Duration` by
++// `DurationAdapted` and `Duration::new` by `duration_new_adapted`; the
++// labelled `'outer` loop by separate scanning functions; `Unit::from_str` by
++// byte comparisons; the `String` payload of `UnknownUnit` by a byte vector.
++// ---------------------------------------------------------------------------
++
++/// Model of `std::time::Duration`: whole seconds and the sub-second
++/// nanoseconds (`nanos < 1_000_000_000` for values built by
++/// `duration_new_adapted`).
++#[doc(hidden)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct DurationAdapted {
++    /// `Duration::as_secs`
++    pub secs: u64,
++    /// `Duration::subsec_nanos`
++    pub nanos: u32,
++}
++
++/// Model of `core::time::Duration::new` (core `time.rs`): nanoseconds of at
++/// least one second carry into the seconds, and a carry that overflows `u64`
++/// panics with "overflow in Duration::new".
++#[doc(hidden)]
++pub fn duration_new_adapted(secs: u64, nanos: u32) -> DurationAdapted {
++    if nanos < 1_000_000_000 {
++        DurationAdapted { secs, nanos }
++    } else {
++        let extra = (nanos / 1_000_000_000) as u64;
++        let secs = match secs.checked_add(extra) {
++            Some(s) => s,
++            None => panic!("overflow in Duration::new"),
++        };
++        DurationAdapted {
++            secs,
++            nanos: nanos % 1_000_000_000,
++        }
++    }
++}
++
++/// `Error` with the `String` unit of `UnknownUnit` replaced by its UTF-8 bytes.
++#[doc(hidden)]
++#[derive(Debug, PartialEq, Clone)]
++pub enum ErrorAdapted {
++    /// `Error::InvalidCharacter`
++    InvalidCharacter(usize),
++    /// `Error::NumberExpected`
++    NumberExpected(usize),
++    /// `Error::UnknownUnit`
++    UnknownUnit {
++        /// start
++        start: usize,
++        /// end
++        end: usize,
++        /// the unit bytes `src[start..end]`
++        unit: Vec<u8>,
++        /// value
++        value: u64,
++    },
++    /// `Error::NumberOverflow`
++    NumberOverflow,
++    /// `Error::Empty`
++    Empty,
++}
++
++/// Decoding step of `Chars::next` on valid UTF-8: the scalar value that
++/// starts at byte `pos` and the position after it, or `None` at the end.
++#[doc(hidden)]
++pub fn next_char_adapted(s: &[u8], pos: usize) -> Option<(u32, usize)> {
++    if pos >= s.len() {
++        return None;
++    }
++    let b0 = s[pos] as u32;
++    if b0 < 0x80 {
++        Some((b0, pos + 1))
++    } else if b0 < 0xE0 {
++        let b1 = s[pos + 1] as u32;
++        Some((((b0 & 0x1F) << 6) | (b1 & 0x3F), pos + 2))
++    } else if b0 < 0xF0 {
++        let b1 = s[pos + 1] as u32;
++        let b2 = s[pos + 2] as u32;
++        Some((((b0 & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F), pos + 3))
++    } else {
++        let b1 = s[pos + 1] as u32;
++        let b2 = s[pos + 2] as u32;
++        let b3 = s[pos + 3] as u32;
++        Some((
++            ((b0 & 0x07) << 18) | ((b1 & 0x3F) << 12) | ((b2 & 0x3F) << 6) | (b3 & 0x3F),
++            pos + 4,
++        ))
++    }
++}
++
++/// `char::is_whitespace`: ASCII space and U+0009..=U+000D, plus the
++/// non-ASCII Unicode `White_Space` code points.
++#[doc(hidden)]
++pub fn is_whitespace_adapted(c: u32) -> bool {
++    c == 0x20
++        || (0x09 <= c && c <= 0x0D)
++        || c == 0x85
++        || c == 0xA0
++        || c == 0x1680
++        || (0x2000 <= c && c <= 0x200A)
++        || c == 0x2028
++        || c == 0x2029
++        || c == 0x202F
++        || c == 0x205F
++        || c == 0x3000
++}
++
++/// The pattern `'0'..='9'`.
++#[doc(hidden)]
++pub fn is_digit_adapted(c: u32) -> bool {
++    0x30 <= c && c <= 0x39
++}
++
++/// The pattern `'a'..='z' | 'A'..='Z' | 'µ'`.
++#[doc(hidden)]
++pub fn is_unit_char_adapted(c: u32) -> bool {
++    (0x61 <= c && c <= 0x7A) || (0x41 <= c && c <= 0x5A) || c == 0xB5
++}
++
++/// Adapted `Parser::parse_first_char` (release line 173). Returns the
++/// optional first digit and the iterator position after the scan.
++#[doc(hidden)]
++pub fn parse_first_char_adapted(s: &[u8], pos: usize) -> Result<(Option<u64>, usize), ErrorAdapted> {
++    let off = pos;
++    let mut pos = pos;
++    loop {
++        match next_char_adapted(s, pos) {
++            None => return Ok((None, pos)),
++            Some((c, next)) => {
++                pos = next;
++                if is_digit_adapted(c) {
++                    return Ok((Some((c - 0x30) as u64), pos));
++                } else if is_whitespace_adapted(c) {
++                    continue;
++                } else {
++                    return Err(ErrorAdapted::NumberExpected(off));
++                }
++            }
++        }
++    }
++}
++
++/// `Fraction` as a plain pair: numerator and denominator.
++#[doc(hidden)]
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct FractionAdapted {
++    /// numerator
++    pub numerator: u64,
++    /// denominator
++    pub denominator: u64,
++}
++
++/// Adapted `Parser::parse_fractional_part` (release line 189). Takes the
++/// position after the `.` and the caller's `off`; returns the fraction, the
++/// updated `off` and the iterator position.
++#[doc(hidden)]
++pub fn parse_fractional_part_adapted(
++    s: &[u8],
++    pos: usize,
++    off: usize,
++) -> Result<(FractionAdapted, usize, usize), ErrorAdapted> {
++    let mut pos = pos;
++    let mut off = off;
++    let mut numerator = 0u64;
++    let mut denominator = 1u64;
++    let mut zeros = true;
++    loop {
++        match next_char_adapted(s, pos) {
++            None => break,
++            Some((c, next)) => {
++                pos = next;
++                if c == 0x30 {
++                    denominator = match denominator.checked_mul(10) {
++                        Some(d) => d,
++                        None => return Err(ErrorAdapted::NumberOverflow),
++                    };
++                    if !zeros {
++                        numerator = match numerator.checked_mul(10) {
++                            Some(m) => m,
++                            None => return Err(ErrorAdapted::NumberOverflow),
++                        };
++                    }
++                } else if 0x31 <= c && c <= 0x39 {
++                    zeros = false;
++                    denominator = match denominator.checked_mul(10) {
++                        Some(d) => d,
++                        None => return Err(ErrorAdapted::NumberOverflow),
++                    };
++                    numerator = match numerator.checked_mul(10) {
++                        Some(m) => match m.checked_add((c - 0x30) as u64) {
++                            Some(a) => a,
++                            None => return Err(ErrorAdapted::NumberOverflow),
++                        },
++                        None => return Err(ErrorAdapted::NumberOverflow),
++                    };
++                } else if is_whitespace_adapted(c) {
++                } else if is_unit_char_adapted(c) {
++                    break;
++                } else {
++                    return Err(ErrorAdapted::InvalidCharacter(off));
++                }
++                off = pos;
++            }
++        }
++    }
++    if denominator == 1 {
++        return Err(ErrorAdapted::InvalidCharacter(off));
++    }
++    Ok((
++        FractionAdapted {
++            numerator,
++            denominator,
++        },
++        off,
++        pos,
++    ))
++}
++
++/// The first inner loop of `Parser::parse` (release lines 122-147): the
++/// integer part, an optional fraction, and the unit start offset. Returns
++/// `(n, frac, start, pos)`.
++#[doc(hidden)]
++pub fn scan_number_adapted(
++    s: &[u8],
++    pos: usize,
++    n: u64,
++) -> Result<(u64, Option<FractionAdapted>, usize, usize), ErrorAdapted> {
++    let mut n = n;
++    let mut pos = pos;
++    let mut off = pos;
++    let mut frac = None;
++    loop {
++        match next_char_adapted(s, pos) {
++            None => break,
++            Some((c, next)) => {
++                pos = next;
++                if is_digit_adapted(c) {
++                    n = match n.checked_mul(10) {
++                        Some(m) => match m.checked_add((c - 0x30) as u64) {
++                            Some(a) => a,
++                            None => return Err(ErrorAdapted::NumberOverflow),
++                        },
++                        None => return Err(ErrorAdapted::NumberOverflow),
++                    };
++                } else if is_whitespace_adapted(c) {
++                } else if is_unit_char_adapted(c) {
++                    break;
++                } else if c == 0x2E {
++                    let (f, o, p) = parse_fractional_part_adapted(s, pos, off)?;
++                    frac = Some(f);
++                    off = o;
++                    pos = p;
++                    break;
++                } else {
++                    return Err(ErrorAdapted::InvalidCharacter(off));
++                }
++                off = pos;
++            }
++        }
++    }
++    Ok((n, frac, off, pos))
++}
++
++/// The second inner loop of `Parser::parse` (release lines 148-163): the
++/// unit letters. Returns `(end, pos, digit)`, where `digit` is the digit that
++/// began the next span directly after the unit (`continue 'outer`).
++#[doc(hidden)]
++pub fn scan_unit_adapted(s: &[u8], pos: usize) -> Result<(usize, usize, Option<u64>), ErrorAdapted> {
++    let mut pos = pos;
++    let mut off = pos;
++    loop {
++        match next_char_adapted(s, pos) {
++            None => return Ok((off, pos, None)),
++            Some((c, next)) => {
++                pos = next;
++                if is_digit_adapted(c) {
++                    return Ok((off, pos, Some((c - 0x30) as u64)));
++                } else if is_whitespace_adapted(c) {
++                    return Ok((off, pos, None));
++                } else if is_unit_char_adapted(c) {
++                } else {
++                    return Err(ErrorAdapted::InvalidCharacter(off));
++                }
++                off = pos;
++            }
++        }
++    }
++}
++
++/// Byte equality of two slices.
++#[doc(hidden)]
++pub fn bytes_eq_adapted(a: &[u8], b: &[u8]) -> bool {
++    if a.len() != b.len() {
++        return false;
++    }
++    let mut i = 0;
++    while i < a.len() {
++        if a[i] != b[i] {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
++/// One arm of `Unit::from_str`: "nanos" | "nsec" | "ns".
++#[doc(hidden)]
++pub fn unit_is_ns_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"nanos")
++        || bytes_eq_adapted(u, b"nsec")
++        || bytes_eq_adapted(u, b"ns")
++}
++
++/// One arm of `Unit::from_str`: "usec" | "us" | "µs".
++#[doc(hidden)]
++pub fn unit_is_us_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"usec")
++        || bytes_eq_adapted(u, b"us")
++        || bytes_eq_adapted(u, b"\xC2\xB5s")
++}
++
++/// One arm of `Unit::from_str`: "millis" | "msec" | "ms".
++#[doc(hidden)]
++pub fn unit_is_ms_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"millis")
++        || bytes_eq_adapted(u, b"msec")
++        || bytes_eq_adapted(u, b"ms")
++}
++
++/// One arm of `Unit::from_str`: "seconds" | "second" | "secs" | "sec" | "s".
++#[doc(hidden)]
++pub fn unit_is_sec_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"seconds")
++        || bytes_eq_adapted(u, b"second")
++        || bytes_eq_adapted(u, b"secs")
++        || bytes_eq_adapted(u, b"sec")
++        || bytes_eq_adapted(u, b"s")
++}
++
++/// One arm of `Unit::from_str`: "minutes" | "minute" | "min" | "mins" | "m".
++#[doc(hidden)]
++pub fn unit_is_min_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"minutes")
++        || bytes_eq_adapted(u, b"minute")
++        || bytes_eq_adapted(u, b"min")
++        || bytes_eq_adapted(u, b"mins")
++        || bytes_eq_adapted(u, b"m")
++}
++
++/// One arm of `Unit::from_str`: "hours" | "hour" | "hr" | "hrs" | "h".
++#[doc(hidden)]
++pub fn unit_is_hour_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"hours")
++        || bytes_eq_adapted(u, b"hour")
++        || bytes_eq_adapted(u, b"hr")
++        || bytes_eq_adapted(u, b"hrs")
++        || bytes_eq_adapted(u, b"h")
++}
++
++/// One arm of `Unit::from_str`: "days" | "day" | "d".
++#[doc(hidden)]
++pub fn unit_is_day_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"days")
++        || bytes_eq_adapted(u, b"day")
++        || bytes_eq_adapted(u, b"d")
++}
++
++/// One arm of `Unit::from_str`: "weeks" | "week" | "wk" | "wks" | "w".
++#[doc(hidden)]
++pub fn unit_is_week_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"weeks")
++        || bytes_eq_adapted(u, b"week")
++        || bytes_eq_adapted(u, b"wk")
++        || bytes_eq_adapted(u, b"wks")
++        || bytes_eq_adapted(u, b"w")
++}
++
++/// One arm of `Unit::from_str`: "months" | "month" | "M".
++#[doc(hidden)]
++pub fn unit_is_month_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"months")
++        || bytes_eq_adapted(u, b"month")
++        || bytes_eq_adapted(u, b"M")
++}
++
++/// One arm of `Unit::from_str`: "years" | "year" | "yr" | "yrs" | "y".
++#[doc(hidden)]
++pub fn unit_is_year_adapted(u: &[u8]) -> bool {
++    bytes_eq_adapted(u, b"years")
++        || bytes_eq_adapted(u, b"year")
++        || bytes_eq_adapted(u, b"yr")
++        || bytes_eq_adapted(u, b"yrs")
++        || bytes_eq_adapted(u, b"y")
++}
++
++/// Adapted `<Unit as FromStr>::from_str` (release line 321): unit index
++/// 0 = ns, 1 = us, 2 = ms, 3 = s, 4 = min, 5 = h, 6 = d, 7 = w, 8 = month,
++/// 9 = year. The arms are tested in the release order.
++#[doc(hidden)]
++pub fn unit_from_bytes_adapted(u: &[u8]) -> Option<u8> {
++    if unit_is_ns_adapted(u) {
++        Some(0)
++    } else if unit_is_us_adapted(u) {
++        Some(1)
++    } else if unit_is_ms_adapted(u) {
++        Some(2)
++    } else if unit_is_sec_adapted(u) {
++        Some(3)
++    } else if unit_is_min_adapted(u) {
++        Some(4)
++    } else if unit_is_hour_adapted(u) {
++        Some(5)
++    } else if unit_is_day_adapted(u) {
++        Some(6)
++    } else if unit_is_week_adapted(u) {
++        Some(7)
++    } else if unit_is_month_adapted(u) {
++        Some(8)
++    } else if unit_is_year_adapted(u) {
++        Some(9)
++    } else {
++        None
++    }
++}
++
++/// `OverflowOp::mul` for `u64`.
++#[doc(hidden)]
++pub fn mul_adapted(a: u64, b: u64) -> Result<u64, ErrorAdapted> {
++    match a.checked_mul(b) {
++        Some(x) => Ok(x),
++        None => Err(ErrorAdapted::NumberOverflow),
++    }
++}
++
++/// `OverflowOp::add` for `u64`.
++#[doc(hidden)]
++pub fn add_adapted(a: u64, b: u64) -> Result<u64, ErrorAdapted> {
++    match a.checked_add(b) {
++        Some(x) => Ok(x),
++        None => Err(ErrorAdapted::NumberOverflow),
++    }
++}
++
++/// `OverflowOp::div` for `u64`.
++#[doc(hidden)]
++pub fn div_adapted(a: u64, b: u64) -> Result<u64, ErrorAdapted> {
++    if a % b == 0 {
++        Ok(a / b)
++    } else {
++        Err(ErrorAdapted::NumberOverflow)
++    }
++}
++
++/// Adapted `add_current` (release line 294).
++#[doc(hidden)]
++pub fn add_current_adapted(sec: u64, nsec: u64, out: DurationAdapted) -> Result<DurationAdapted, ErrorAdapted> {
++    let mut sec = sec;
++    let mut nsec = add_adapted(out.nanos as u64, nsec)?;
++    if nsec > 1_000_000_000 {
++        sec = add_adapted(sec, nsec / 1_000_000_000)?;
++        nsec %= 1_000_000_000;
++    }
++    sec = add_adapted(out.secs, sec)?;
++    Ok(duration_new_adapted(sec, nsec as u32))
++}
++
++/// The integer-part `match unit` of `Parser::parse_unit` (release lines
++/// 255-266): `(sec, nsec)` for `n` units.
++#[doc(hidden)]
++pub fn int_part_adapted(unit: u8, n: u64) -> Result<(u64, u64), ErrorAdapted> {
++    if unit == 0 {
++        Ok((0u64, n))
++    } else if unit == 1 {
++        Ok((0u64, mul_adapted(n, 1000)?))
++    } else if unit == 2 {
++        Ok((0u64, mul_adapted(n, 1_000_000)?))
++    } else if unit == 3 {
++        Ok((n, 0))
++    } else if unit == 4 {
++        Ok((mul_adapted(n, 60)?, 0))
++    } else if unit == 5 {
++        Ok((mul_adapted(n, 3600)?, 0))
++    } else if unit == 6 {
++        Ok((mul_adapted(n, 86400)?, 0))
++    } else if unit == 7 {
++        Ok((mul_adapted(n, 86400 * 7)?, 0))
++    } else if unit == 8 {
++        Ok((mul_adapted(n, 2_630_016)?, 0))
++    } else {
++        Ok((mul_adapted(n, 31_557_600)?, 0))
++    }
++}
++
++/// The fractional-part `match unit` of `Parser::parse_unit` (release lines
++/// 275-286): `(sec, nsec)` for `n / d` units.
++#[doc(hidden)]
++pub fn frac_part_adapted(unit: u8, n: u64, d: u64) -> Result<(u64, u64), ErrorAdapted> {
++    if unit == 0 {
++        Err(ErrorAdapted::NumberOverflow)
++    } else if unit == 1 {
++        Ok((0, div_adapted(mul_adapted(n, 1000)?, d)?))
++    } else if unit == 2 {
++        Ok((0, div_adapted(mul_adapted(n, 1_000_000)?, d)?))
++    } else if unit == 3 {
++        Ok((0, div_adapted(mul_adapted(n, 1_000_000_000)?, d)?))
++    } else if unit == 4 {
++        Ok((0, div_adapted(mul_adapted(n, 60_000_000_000)?, d)?))
++    } else if unit == 5 {
++        Ok((div_adapted(mul_adapted(n, 3600)?, d)?, 0))
++    } else if unit == 6 {
++        Ok((div_adapted(mul_adapted(n, 86400)?, d)?, 0))
++    } else if unit == 7 {
++        Ok((div_adapted(mul_adapted(n, 86400 * 7)?, d)?, 0))
++    } else if unit == 8 {
++        Ok((div_adapted(mul_adapted(n, 2_630_016)?, d)?, 0))
++    } else {
++        Ok((div_adapted(mul_adapted(n, 31_557_600)?, d)?, 0))
++    }
++}
++
++/// Adapted `Parser::parse_unit` (release line 234).
++#[doc(hidden)]
++pub fn parse_unit_adapted(
++    s: &[u8],
++    n: u64,
++    frac: Option<FractionAdapted>,
++    start: usize,
++    end: usize,
++    out: DurationAdapted,
++) -> Result<DurationAdapted, ErrorAdapted> {
++    let unit = match unit_from_bytes_adapted(&s[start..end]) {
++        Some(u) => u,
++        None => {
++            return Err(ErrorAdapted::UnknownUnit {
++                start,
++                end,
++                unit: s[start..end].to_vec(),
++                value: n,
++            });
++        }
++    };
++    let (sec, nsec) = int_part_adapted(unit, n)?;
++    let out = add_current_adapted(sec, nsec, out)?;
++    match frac {
++        None => Ok(out),
++        Some(f) => {
++            let (sec, nsec) = frac_part_adapted(unit, f.numerator, f.denominator)?;
++            add_current_adapted(sec, nsec, out)
++        }
++    }
++}
++
++/// Adapted `Parser::parse` (release line 118).
++#[doc(hidden)]
++pub fn parse_adapted(s: &[u8]) -> Result<DurationAdapted, ErrorAdapted> {
++    let (first, pos) = parse_first_char_adapted(s, 0)?;
++    let mut n = match first {
++        Some(n) => n,
++        None => return Err(ErrorAdapted::Empty),
++    };
++    let mut pos = pos;
++    let mut out = DurationAdapted { secs: 0, nanos: 0 };
++    loop {
++        let (n1, frac, start, pos1) = scan_number_adapted(s, pos, n)?;
++        let (end, pos2, digit) = scan_unit_adapted(s, pos1)?;
++        out = parse_unit_adapted(s, n1, frac, start, end, out)?;
++        match digit {
++            Some(d) => {
++                n = d;
++                pos = pos2;
++            }
++            None => {
++                let (first, pos3) = parse_first_char_adapted(s, pos2)?;
++                match first {
++                    Some(d) => {
++                        n = d;
++                        pos = pos3;
++                    }
++                    None => return Ok(out),
++                }
++            }
++        }
++    }
++}
++
++/// Adapted `parse_duration` (release line 364), on the UTF-8 bytes of the
++/// argument.
++#[doc(hidden)]
++pub fn parse_duration_adapted(s: &[u8]) -> Result<DurationAdapted, ErrorAdapted> {
++    if s.len() == 1 && s[0] == b'0' {
++        return Ok(DurationAdapted { secs: 0, nanos: 0 });
++    }
++    parse_adapted(s)
++}
++
++/// Decimal digits of `value` appended to `out` (the `{}` formatting of an
++/// unsigned integer in `write!(f, "{}{}", value, name)`).
++#[doc(hidden)]
++pub fn push_decimal_adapted(out: Vec<u8>, value: u64) -> Vec<u8> {
++    let mut p: u64 = 1;
++    while value / p >= 10 {
++        p *= 10;
++    }
++    let mut out = out;
++    while p > 0 {
++        out.push(b'0' + (value / p % 10) as u8);
++        p /= 10;
++    }
++    out
++}
++
++/// Adapted `item_plural` (release line 396), writing into a byte vector.
++#[doc(hidden)]
++pub fn item_plural_adapted(out: Vec<u8>, started: bool, name: &[u8], value: u64) -> (Vec<u8>, bool) {
++    if value > 0 {
++        let mut out = out;
++        if started {
++            out.push(b' ');
++        }
++        out = push_decimal_adapted(out, value);
++        out.extend_from_slice(name);
++        if value > 1 {
++            out.push(b's');
++        }
++        (out, true)
++    } else {
++        (out, started)
++    }
++}
++
++/// Adapted `item` (release line 409), writing into a byte vector.
++#[doc(hidden)]
++pub fn item_adapted(out: Vec<u8>, started: bool, name: &[u8], value: u32) -> (Vec<u8>, bool) {
++    if value > 0 {
++        let mut out = out;
++        if started {
++            out.push(b' ');
++        }
++        out = push_decimal_adapted(out, value as u64);
++        out.extend_from_slice(name);
++        (out, true)
++    } else {
++        (out, started)
++    }
++}
++
++/// The microseconds item of `<FormattedDuration as Display>::fmt` (release
++/// lines 459-462): `µs` with the `mu` feature, `us` otherwise.
++#[doc(hidden)]
++pub fn item_micros_adapted(out: Vec<u8>, started: bool, mu: bool, micros: u32) -> (Vec<u8>, bool) {
++    if mu {
++        item_adapted(out, started, b"\xC2\xB5s", micros)
++    } else {
++        item_adapted(out, started, b"us", micros)
++    }
++}
++
++/// The values passed to `item_plural`/`item` by `<FormattedDuration as
++/// Display>::fmt` (release lines 437-449): years, months, days, hours,
++/// minutes, seconds, millis, micros, nanos.
++#[doc(hidden)]
++pub fn format_duration_parts_adapted(secs: u64, nanos: u32) -> (u64, u64, u64, u32, u32, u32, u32, u32, u32) {
++    let years = secs / 31_557_600; // 365.25d
++    let ydays = secs % 31_557_600;
++    let months = ydays / 2_630_016; // 30.44d
++    let mdays = ydays % 2_630_016;
++    let days = mdays / 86400;
++    let day_secs = mdays % 86400;
++    let hours = day_secs / 3600;
++    let minutes = day_secs % 3600 / 60;
++    let seconds = day_secs % 60;
++
++    let millis = nanos / 1_000_000;
++    let micros = nanos / 1000 % 1000;
++    let nanosec = nanos % 1000;
++    (years, months, days, hours as u32, minutes as u32, seconds as u32, millis, micros, nanosec)
++}
++
++/// Adapted `<FormattedDuration as Display>::fmt` (release line 428): the
++/// text it writes, as bytes. `mu` selects the `mu` feature's `µs`; the
++/// `Formatter` is replaced by a byte vector, which cannot fail.
++#[doc(hidden)]
++pub fn format_duration_adapted(secs: u64, nanos: u32, mu: bool) -> Vec<u8> {
++    let out: Vec<u8> = Vec::new();
++    if secs == 0 && nanos == 0 {
++        let mut out = out;
++        out.extend_from_slice(b"0s");
++        return out;
++    }
++    let (years, months, days, hours, minutes, seconds, millis, micros, nanosec) =
++        format_duration_parts_adapted(secs, nanos);
++    let (out, started) = item_plural_adapted(out, false, b"year", years);
++    let (out, started) = item_plural_adapted(out, started, b"month", months);
++    let (out, started) = item_plural_adapted(out, started, b"day", days);
++    let (out, started) = item_adapted(out, started, b"h", hours);
++    let (out, started) = item_adapted(out, started, b"m", minutes);
++    let (out, started) = item_adapted(out, started, b"s", seconds);
++    let (out, started) = item_adapted(out, started, b"ms", millis);
++    let (out, started) = item_micros_adapted(out, started, mu, micros);
++    let (out, _) = item_adapted(out, started, b"ns", nanosec);
++    out
++}
++
++/// Adapted `<wrapper::Duration as FromStr>::from_str` (wrapper line 88):
++/// `parse_duration(s).map(Duration)`; the wrapper is a transparent newtype.
++#[doc(hidden)]
++pub fn duration_from_str_adapted(s: &[u8]) -> Result<DurationAdapted, ErrorAdapted> {
++    parse_duration_adapted(s)
++}
++
+ #[cfg(test)]
+ mod test {
+     use std::time::Duration;
+--- release/src/lib.rs
++++ adapted/src/lib.rs
+@@ -31,3 +31,24 @@
+ pub use self::duration::{format_duration, FormattedDuration};
+ pub use self::duration::{parse_duration, Error as DurationError};
+ pub use self::wrapper::{Duration, Timestamp};
++
++/// Adapted byte-slice bodies for the Aeneas `adapted` verification profile.
++/// Not release API.
++#[doc(hidden)]
++pub mod adapted {
++    pub use crate::date::{
++        civil_days_adapted, format_rfc3339_adapted, fraction_nanos_adapted, suffix_nanos_adapted, parse_rfc3339_adapted, parse_rfc3339_weak_adapted,
++        timestamp_from_str_adapted, to_digit_adapted, two_digits_adapted,
++    };
++    pub use crate::duration::{
++        add_adapted, add_current_adapted, bytes_eq_adapted, div_adapted, duration_from_str_adapted,
++        duration_new_adapted, format_duration_adapted, format_duration_parts_adapted, frac_part_adapted, item_adapted, item_micros_adapted, item_plural_adapted, push_decimal_adapted, int_part_adapted, is_digit_adapted,
++        is_unit_char_adapted, is_whitespace_adapted, mul_adapted, next_char_adapted, parse_adapted,
++        parse_duration_adapted, parse_first_char_adapted, parse_fractional_part_adapted,
++        parse_unit_adapted, scan_number_adapted, scan_unit_adapted, unit_from_bytes_adapted,
++        unit_is_day_adapted, unit_is_hour_adapted, unit_is_min_adapted, unit_is_month_adapted,
++        unit_is_ms_adapted, unit_is_ns_adapted, unit_is_sec_adapted, unit_is_us_adapted,
++        unit_is_week_adapted, unit_is_year_adapted,
++        DurationAdapted, ErrorAdapted, FractionAdapted,
++    };
++}

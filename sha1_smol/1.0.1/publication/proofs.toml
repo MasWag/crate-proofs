@@ -1,0 +1,126 @@
+# proofs.rs report configuration for sha1_smol 1.0.1 (default profile only).
+#
+# Selected package: this directory's Cargo.toml, which compiles the byte-identical
+# crates.io release tree in release/ (checked against ../source.lock.json).
+# Lean package: proofs/ (managed default-profile sources copied byte-for-byte).
+# Run `python3 check.py` here to check the derivation and mapping invariants.
+
+[report]
+title = "Selected constructor, reset, digest-byte and derived-trait contracts for sha1_smol 1.0.1"
+explanation = '''
+sha1_smol computes SHA-1 digests. A `Sha1` hasher absorbs bytes through `update`, `digest` returns a `Digest` holding five 32-bit words, and `Digest::bytes` serializes those words to 20 bytes. The contracts are stated against an independent Lean model of FIPS 180-4, the Secure Hash Standard.
+
+The twelve mapped claims are proved on the unchanged release bodies. They cover the starting states of a hasher and the representation of a digest, not the hash computation: `update`, `digest`, `from` and the block compression are not proved on the release bodies (see the limitations). Every mapped claim has no premise and states that the method returns successfully, for every argument, with a result that has the stated property. Within the model, each claim therefore describes the result and rules out panics.
+
+**Hasher state.** A `Sha1` value *represents* a message `m` when all of the following hold:
+
+- its five chaining words equal the FIPS 180-4 hash value obtained by compressing the complete 64-byte blocks at the start of `m`, beginning from the standard initial hash value H(0);
+- its count of compressed bytes is the length of those blocks, a multiple of 64;
+- the remaining bytes of `m`, fewer than 64, are at the start of its 64-byte buffer.
+
+Buffer bytes after that point are unconstrained. For the empty message this means the chaining words are H(0) = `67452301 efcdab89 98badcfe 10325476 c3d2e1f0`, with nothing compressed and nothing buffered.
+
+- `Sha1::new()` returns a hasher that represents the empty message.
+- `<Sha1 as Default>::default()` is the same computation as `Sha1::new()` and also represents the empty message.
+- `Sha1::reset`, applied to any hasher value at all, returns a hasher that represents the empty message. It keeps the 64 buffer bytes unchanged; they are not part of the represented message (see SHA1-004).
+- `<Sha1 as Clone>::clone` returns a value identical in every field, including the buffer, so the clone represents the same message as the original.
+
+**Digest.** The words of a `Digest` are its five `u32` values in order.
+
+- `Digest::bytes` returns the 20 bytes formed by writing each word most significant byte first, word by word. This is the FIPS 180-4 serialization of a final hash value.
+- `<Digest as PartialEq>::eq` returns `true` exactly when the two digests have the same five words.
+- `<Digest as Default>::default()` has five zero words, so by the `bytes` claim it serializes to twenty zero bytes.
+- `<Digest as Clone>::clone` returns an identical value.
+
+**DigestParseError.** The type has a single value. `eq` always returns `true`, `cmp` always returns `Ordering::Equal`, `partial_cmp` always returns `Some(Ordering::Equal)`, and `clone` returns an identical value.
+'''
+trusted_assumptions = '''
+The claims rely on the pinned Charon and Aeneas translation of the crate's compiled Rust into Lean, on the Aeneas models of the Rust operations the code uses (wrapping and checked integer arithmetic, `rotate_left`, shifts, bitwise operations, `as` casts, and array indexing), and on the Lean kernel. The translated code was compiled only for the 64-bit `aarch64-apple-darwin` target, where `usize` is 64 bits wide; no other target is claimed. The model treats every arithmetic overflow and failed check as a failure, independent of the build profile. A claim that requires success therefore excludes overflow in both debug and release builds. Methods taking `&self` are modelled on the referenced value, so claims describe returned values, not addresses.
+
+The SHA-1 model itself is trusted. It was written from FIPS 180-4 and the crate's documentation before any proof existed, and it follows the standard one round at a time rather than the crate's four-round SIMD-emulating structure. As evidence that it matches the standard, the Lean kernel evaluates it on the FIPS/NIST example messages `""`, `"abc"` and the 56-byte two-block message, and on the crate's documented `"Hello World!"` example, and checks the expected digests. These checks are evidence, not a proof that the model is adequate.
+'''
+limitations = '''
+The claims exclude compression, streaming updates, finalization and any cryptographic security property. Any supplementary proofs about rewritten code are excluded from the API claims.
+'''
+environment = '''
+Lean 4.35.0 on aarch64-apple-darwin with Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with a [publication patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) for compiler-expanded API discovery, feature selection and reuse of pinned Lake dependencies.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+# Derived Clone/PartialEq/PartialOrd/Ord/Default impls are visible to the recorder only through macro expansion.
+expand_api = true
+
+[[tool.proofs]]
+api = "Sha1::new"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.new_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Sha1 as Default>::default"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.default_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Sha1::reset"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.reset_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Sha1 as core::clone::Clone>::clone"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.clone_sha1_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Digest::bytes"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.bytes_spec_total"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Digest as core::cmp::PartialEq>::eq"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.digest_eq_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Digest as core::default::Default>::default"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.digest_default_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::Digest as core::clone::Clone>::clone"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.digest_clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::DigestParseError as core::cmp::PartialEq>::eq"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.parse_error_eq_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::DigestParseError as core::cmp::Ord>::cmp"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.parse_error_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::DigestParseError as core::cmp::PartialOrd>::partial_cmp"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.parse_error_partial_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<sha1_smol::DigestParseError as core::clone::Clone>::clone"
+module = "Sha1Proofs.Api"
+theorem = "Sha1Proofs.parse_error_clone_spec"
+precondition = "true"

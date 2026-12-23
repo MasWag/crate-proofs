@@ -1,0 +1,270 @@
+{
+  "checked": [
+    {
+      "name": "Sha1Proofs.digest_length_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.new_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.default_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.reset_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.clone_sha1_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.bytes_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "support",
+      "precondition": "stateWords d.data = H.toList (H names the five words of d)"
+    },
+    {
+      "name": "Sha1Proofs.bytes_spec_total",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_eq_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_default_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_clone_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.parse_error_eq_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.parse_error_cmp_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.parse_error_partial_cmp_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.parse_error_clone_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.rotate_left_bv",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.wrapping_add_bv",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.u32x4_add_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.u32x4_bitxor_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_first_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_first_add_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_first_half_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1msg1_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1msg2_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1rnds4c_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1rnds4p_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1rnds4m_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_digest_round_x4_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_digest_round_x4_fail",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.schedule_lt16",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.schedule_rec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.msgQ_schedule_step",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.msg_schedule_step",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.round4_e",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.round_x4_fips",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.round_x4_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "Sha1::new",
+      "theorem": "Sha1Proofs.new_spec"
+    },
+    {
+      "api": "<sha1_smol::Sha1 as core::default::Default>::default",
+      "theorem": "Sha1Proofs.default_spec"
+    },
+    {
+      "api": "Sha1::reset",
+      "theorem": "Sha1Proofs.reset_spec"
+    },
+    {
+      "api": "<sha1_smol::Sha1 as core::clone::Clone>::clone",
+      "theorem": "Sha1Proofs.clone_sha1_spec"
+    },
+    {
+      "api": "Digest::bytes",
+      "theorem": "Sha1Proofs.bytes_spec_total"
+    },
+    {
+      "api": "<sha1_smol::Digest as core::cmp::PartialEq>::eq",
+      "theorem": "Sha1Proofs.digest_eq_spec"
+    },
+    {
+      "api": "<sha1_smol::Digest as core::default::Default>::default",
+      "theorem": "Sha1Proofs.digest_default_spec"
+    },
+    {
+      "api": "<sha1_smol::Digest as core::clone::Clone>::clone",
+      "theorem": "Sha1Proofs.digest_clone_spec"
+    },
+    {
+      "api": "<sha1_smol::DigestParseError as core::cmp::PartialEq>::eq",
+      "theorem": "Sha1Proofs.parse_error_eq_spec"
+    },
+    {
+      "api": "<sha1_smol::DigestParseError as core::cmp::Ord>::cmp",
+      "theorem": "Sha1Proofs.parse_error_cmp_spec"
+    },
+    {
+      "api": "<sha1_smol::DigestParseError as core::cmp::PartialOrd>::partial_cmp",
+      "theorem": "Sha1Proofs.parse_error_partial_cmp_spec"
+    },
+    {
+      "api": "<sha1_smol::DigestParseError as core::clone::Clone>::clone",
+      "theorem": "Sha1Proofs.parse_error_clone_spec"
+    }
+  ],
+  "extracted_but_unproved": [
+    "Sha1::update, Sha1::digest, Sha1::from: release bodies not translatable (closure capturing &mut fields, as_block raw-pointer cast, no model for chunks/clone_from_slice); see the adapted profile",
+    "Sha1State::process: release body extracted but its generated Lean (iter_mut().enumerate() loop) does not type-check against the pinned backend",
+    "PartialEq/PartialOrd/Ord for Sha1, PartialOrd/Ord for Digest: no backend model for tuple/array/slice comparison",
+    "FromStr for Digest: no backend model for str::len, str range slicing, u32::from_str_radix (refuted natively: SHA1-002, SHA1-003)"
+  ]
+}

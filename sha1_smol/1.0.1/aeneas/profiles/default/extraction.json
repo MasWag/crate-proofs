@@ -1,0 +1,45 @@
+{
+ "entries": [
+  "crate::DIGEST_LENGTH",
+  "crate::Sha1::new",
+  "crate::Sha1::reset",
+  "crate::Digest::bytes",
+  "crate::sha1_digest_round_x4",
+  "crate::sha1msg1",
+  "crate::sha1msg2",
+  "crate::sha1_first_half",
+  "crate::sha1_first"
+ ],
+ "foreign_impl_entries": [
+  "{impl core::default::Default for crate::Sha1}::default",
+  "{impl core::clone::Clone for crate::Sha1}::clone",
+  "{impl core::cmp::PartialEq for crate::Digest}::eq",
+  "{impl core::clone::Clone for crate::Digest}::clone",
+  "{impl core::default::Default for crate::Digest}::default",
+  "{impl core::cmp::PartialEq for crate::DigestParseError}::eq",
+  "{impl core::cmp::PartialOrd for crate::DigestParseError}::partial_cmp",
+  "{impl core::cmp::Ord for crate::DigestParseError}::cmp",
+  "{impl core::clone::Clone for crate::DigestParseError}::clone"
+ ],
+ "llbc": "Sha1Smol.llbc",
+ "cargo_args": [
+  "--lib",
+  "--locked",
+  "--offline"
+ ],
+ "models": {
+  "Sha1Smol.lean": [
+   "Sha1.new",
+   "Sha1.reset",
+   "Digest.bytes",
+   "sha1_digest_round_x4",
+   "sha1msg1",
+   "sha1msg2",
+   "sha1_first_half",
+   "sha1_first_add",
+   "sha1rnds4c",
+   "sha1rnds4p",
+   "sha1rnds4m"
+  ]
+ }
+}

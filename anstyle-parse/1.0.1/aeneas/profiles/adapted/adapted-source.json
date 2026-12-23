@@ -1,0 +1,57 @@
+{
+ "release": ".work/source (checked by source.lock.json)",
+ "patches": {
+  "cargo-workspace.patch": "b11ab2354e6b71a297275e700839dca047a60270242bc52c72261eacf98e0538",
+  "adapted-additions.patch": "0197935212f5b14f59318777340e5a1e4538da2ec1cab707a287016b25dd385d"
+ },
+ "files": {
+  ".cargo_vcs_info.json": "7f72e5f9f975ded7c3ab5d0940ed89e686bd9a437237c4f31c69ed9f72f38312",
+  "Cargo.lock": "981e8d80145fc06c2818cf8110f2006b995b023edd7b7edb60d990498d71a57a",
+  "Cargo.toml": "ef73f7e5074328700d3a559b115de45772e1ecd9489e92f460cd2ba1a2ddc916",
+  "Cargo.toml.orig": "d1606d9cd757b3d249eb6796b6d2bc76eb68fb63f2de7ba5245485b0a0976a7b",
+  "LICENSE-APACHE": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+  "LICENSE-MIT": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6",
+  "README.md": "8398fc33b7f0440145bc5eaef2a8133d8657e17401ea84c2e7261f545dbae737",
+  "examples/parselog.rs": "83bb99aec7704e6aa5524dd6090f1f4837c37935e53d6ff5d17b723b0c55d029",
+  "src/lib.rs": "7b3bfe7ab987a68bb4ed316112334e902d1cc19ce6b41be778c3e5fc4a69a59a",
+  "src/params.rs": "56e589a509c1df7bb1b17712098fd79edf79b7643ee4f93dd6e90aaf7a528165",
+  "src/state/codegen.rs": "0820bb4e54d9b3f1e0e80c1935ca57466cfe60e98f556c31f19e5e1b6ed31787",
+  "src/state/definitions.rs": "66a5ff8d03c808d1d088189422fca0e019564f0eaaf121f207f41ba75bf819f4",
+  "src/state/mod.rs": "265b861c884f49fce89cfec03cc46a0297d5890f6135e71fb5b58753a9b96f52",
+  "src/state/table.rs": "673b7e9242c5248efc076086cc6923578ec2f059c0c26da21363528e20e4285c"
+ },
+ "add_only": true,
+ "correspondence": {
+  "state::definitions::unpack_adapted": [
+   "src/state/definitions.rs:114-124 (unpack: transmute replaced by STATES/ACTIONS indexing)"
+  ],
+  "state::definitions::{state,action}_try_from_adapted": [
+   "src/state/definitions.rs:28-35 and 79-86 (TryFrom<u8>: get/ok_or/copied replaced by an explicit bounds check)"
+  ],
+  "Parser::advance_adapted (+perform_state_change_adapted, perform_action_adapted, osc_dispatch_adapted, osc_slice_adapted)": [
+   "src/lib.rs:98-319 (advance, perform_state_change, osc_dispatch, perform_action; local `state` renamed to `next_state`)"
+  ],
+  "Parser::default_adapted": [
+   "src/lib.rs:61 (derived Default for Parser)"
+  ],
+  "Parser::eq_adapted (+osc_params_eq_adapted)": [
+   "src/lib.rs:61 (derived PartialEq for Parser)"
+  ],
+  "ascii_add_adapted": [
+   "src/lib.rs:341-345 (calls the unchanged release AsciiParser::add)"
+  ],
+  "ByteCharAdapted / CastByteChar": [
+   "src/lib.rs:193 (`byte as char` in perform_action; the cast itself is outside the Lean model)"
+  ],
+  "note": "Release functions called by the adapted copies (Params::{is_full,push,extend,clear}, Parser::{process_utf8,params,intermediates}, state::table::STATE_CHANGES) are extracted from unchanged release text. Variables named `state`/`params` are renamed in the copies because Aeneas emits them inside Lean namespaces of the same name, which they shadow (the release ParamsIter::new and state_change_ do not elaborate for this reason). Equivalence of each adapted copy to its release body is checked natively (adapted_differential tests), not formally.",
+  "Params::iter_adapted": [
+   "src/params.rs:42-44 and 94-96 (Params::iter with ParamsIter::new inlined)"
+  ],
+  "params_into_iter_adapted": [
+   "src/params.rs:78-85 (IntoIterator for &Params: self.iter(), here iter_adapted)"
+  ],
+  "state::state_change_adapted (+state_change_lookup_adapted)": [
+   "src/state/mod.rs:24-43 (state_change and state_change_; unpack_adapted; argument `state` renamed to `current`)"
+  ]
+ }
+}

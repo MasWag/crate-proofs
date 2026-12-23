@@ -1,0 +1,13 @@
+{
+ "files": {
+  ".cargo_vcs_info.json": "52d240c4ef5876e1acd40182ff0195a662247e172de124d83f2cc81ee6d57b41",
+  "Cargo.lock": "aba4a79d978d983029e0471d31f818f7c0c646c37dd61b487b22cb81524a49a0",
+  "Cargo.toml": "accb48c3b3678b0f00e8ccc6b5432a04b2b41b84417bae0b3b508a38ef25f436",
+  "Cargo.toml.orig": "0b1e7e2298a345bd38c7b75f73793ce70b1458979e6e436582ac3defbc0c6401",
+  "LICENSE": "b68ad1a3367b825447089e1f8d6829b97f47a89eb78d2f4ebaef4672f5606186",
+  "README.md": "0f4a8b503e1f90b594840f55ffb38d33e8fa5b52184f4b72033248ee8a2232b8",
+  "src/adapted.rs": "9703383579237451ed1ac2c91a864f8decf18877c237bd1dc92a52c4121a0418",
+  "src/lib.rs": "33345675b6040efe1301b29a89fccce0f0c0b56720db0bee34c374ba6ef9c8ef"
+ },
+ "release": ".work/source (checked by source.lock.json)"
+}

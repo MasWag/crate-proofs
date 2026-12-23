@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "native": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py"
+    ],
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--test",
+        "differential"
+      ],
+      "cwd": ".work/adapted"
+    }
+  ],
+  "additional_checks": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py",
+      "--check"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".work/adapted",
+      "models": {
+        "BitVecAdapted.lean": "proofs/Generated/@TARGET@/BitVecAdapted.lean"
+      }
+    }
+  ],
+  "post_checks": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py",
+      "--check"
+    ]
+  ]
+}

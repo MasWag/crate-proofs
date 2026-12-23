@@ -1,0 +1,19 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -204,3 +204,6 @@
+ [lints.rust.rust_2018_idioms]
+ level = "warn"
+ priority = -1
++
++[workspace]
++resolver = "2"
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -782,3 +782,7 @@
+  "quote",
+  "syn",
+ ]
++
++[[patch.unused]]
++name = "creusot-std"
++version = "0.15.0-dev"

@@ -1,0 +1,32 @@
+{
+ "entries": [
+  "{impl core::default::Default for crate::RenameRule}",
+  "{impl core::cmp::PartialEq for crate::RenameRule}",
+  "{impl core::clone::Clone for crate::RenameRule}"
+ ],
+ "llbc": "IdentCase.llbc",
+ "cargo_args": [
+  "--lib",
+  "--locked",
+  "--offline"
+ ],
+ "local_scope": {
+  "opaque_crate": true,
+  "include": [
+   "crate::RenameRule",
+   "{impl core::default::Default for crate::RenameRule}",
+   "{impl core::cmp::PartialEq for crate::RenameRule}",
+   "{impl core::clone::Clone for crate::RenameRule}",
+   "{impl core::default::Default for crate::RenameRule}::default",
+   "{impl core::cmp::PartialEq<crate::RenameRule> for crate::RenameRule}::eq",
+   "{impl core::clone::Clone for crate::RenameRule}::clone"
+  ]
+ },
+ "models": {
+  "IdentCase.lean": [
+   "RenameRule.Insts.CoreDefaultDefault.default",
+   "RenameRule.Insts.CoreCmpPartialEqRenameRule.eq",
+   "RenameRule.Insts.CoreCloneClone.clone"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Accessor contracts on the release bodies of mime 0.3.18 (Creusot)"
+explanation = '''
+mime parses media types such as `text/plain; charset=utf-8` into `Mime` values. This report covers eight small public methods on their release bodies: `Mime::type_`, `subtype`, `suffix` and `essence_str`, `AsRef<str>` for `Mime`, `From<Name> for &str`, `Name::as_str` and `MimeIter::new`.
+
+`type_`, `subtype`, `suffix` and `essence_str` return the run of characters between the stored byte offsets: before the slash; from after the slash to the `+`, the `;` or the end; after the `+` to the `;` or the end; and before the `;` or the end. Each returned name is marked case-insensitive. `suffix` is `None` when no `+` is stored. These contracts require the stored offsets to be ordered, to fall on character boundaries of the text, and not to overflow when incremented by one; under those conditions the release bodies do not panic. `AsRef<str>` returns the stored text, `From<Name> for &str` and `Name::as_str` return the name's text, and `MimeIter::new(s)` starts at position 0 over `s`.
+'''
+trusted_assumptions = '''
+The proof uses Creusot 0.14.0 and its standard-library models, Why3 and the selected solvers, together with one trusted model added for this crate: standard-library `str` range indexing succeeds exactly for ordered offsets on character boundaries and returns the characters between them. The verification copy also marks the parser, `MimeIter::next`, `is_token` and the constants as trusted without contracts. To make the crate type-check it gives `Name` and `Mime` a deep model that is only their text, so the trait-level equality and ordering specifications of the comparison impls are false; those impls are not claimed, and no claimed goal references these specifications, the trusted functions or the iterator models.
+'''
+limitations = '''
+The checked workspace is a copy of the release with verification annotations, edition 2021 paths, a `const` instead of a `static` lookup table, and contract-free trusted wrappers around three standard-library iterator calls; the claimed function bodies are unchanged. A finite native comparison of the copy with the release supports correspondence; it is not an equivalence proof.
+
+Parsing, `MimeIter::next`, `get_param`, `Params` iteration, `Clone` and the comparison traits are not covered. Creusot 0.14.0 fails with an internal error on the parser's loops. It also specifies `PartialEq` and `Ord` as equality and order of a common deep model, which mime's case-insensitive and parameter-aware comparisons are not. That parsed values satisfy the character-boundary premise is not shown here.
+'''
+environment = '''
+On 2026-12-15, a Creusot 0.14.0 run on aarch64-apple-darwin run `run-yq966cjw`, closed 38 of 38 root goals in 11 claimed modules (eight public methods, one trait refinement and two private helpers), with the prover cache disabled; root goals are not API counts. Translation used creusot-rustc on Rust 1.99.0-nightly (2026-08-02); proofs used Why3 with why3find, Z3 and Alt-Ergo from the pinned Creusot installation. The same run compared the release and the verification copy natively in debug and optimized builds on 271,462 inputs per build, and all observables agreed.
+'''

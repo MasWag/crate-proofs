@@ -1,0 +1,36 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Membership, updates and storage in bit-set 0.11.1 with u32 blocks"
+explanation = '''
+`BitSet` represents a set of `usize` values by storing a bit for each position. The checks cover the default `u32` block type. A valid set has exactly enough blocks for its bit length, with all unused bits zero. The bit length can exceed the number of elements.
+
+For a valid input set, the following operations avoid panics under the stated models and satisfy these guarantees when they return.
+
+- `contains(v)` tests membership for every `usize`.
+- For `v < usize::MAX`, `insert(v)` returns whether the value was absent and adds exactly that value. The new bit length is the larger of the old bit length and `v + 1`. Inserting an existing member leaves the set unchanged.
+- `remove(v)` returns whether the value was present and removes only that value. It preserves the bit length and block count. Removing an absent member leaves the set unchanged.
+- `truncate(e)` keeps exactly the members below `e` and reduces the bit length to the smaller of its previous value and `e`.
+- `make_empty` and `clear` remove all members while preserving the bit length and block count. `reset` leaves zero bits and zero blocks.
+- `capacity()` is at least the bit length. For every requested length, `reserve_len` and `reserve_len_exact` preserve the bit length and stored block values.
+
+The proof also checks empty construction by `new`, `new_general` and `Default::default`. Both `with_capacity` variants return an empty set with the requested bit length. Both `from_bit_vec` variants store their input unchanged. `into_bit_vec`, `get_ref` and `get_mut` expose that vector directly. `Clone::clone` preserves bit length and block values.
+'''
+trusted_assumptions = '''
+These results rely on Creusot's Rust translation, Why3, Z3 and Alt-Ergo, and the creusot-std contracts for vectors, slices, iterators and arithmetic. In particular, the vector model bounds capacity below by length and preserves contents across reservation.
+
+The verification crate adds trusted standard-library contracts for counting one and zero bits in `u8` and `u32`, reversing bits in a byte and truncating a vector. The truncation contract says the vector retains its initial prefix up to the smaller of the requested and original lengths. No application function is marked trusted.
+
+Input validity is an explicit condition. In particular, callers who modify the underlying vector must ensure the block count and zero padding are correct before relying on the membership and update results.
+'''
+limitations = '''
+The verification copy specializes generic implementations to `u32` and includes the relevant bit-vec 0.10.1 code. The block implementations retained are `u8` and `u32`. The copy names the population-count trait explicitly where specialization would otherwise change method resolution. In the excluded byte constructor, the table lookup is replaced by the same bit reversal used to construct that table. Some iterator derives and formatting and hashing implementations are excluded. In the growth path used by insertion, `repeat(value).take(n)` replaces `repeat_n(value, n)` because the latter lacks an iterator model. Both supply `n` copies of the same block. Source checks and differential tests support correspondence to the release. No formal equivalence proof covers the adaptations.
+
+The proofs leave termination, allocation failures and physical capacity growth open. They exclude insertion of `usize::MAX`, byte construction, `clone_from`, set iteration, set algebra, cardinality, comparisons and optional serialization features. The byte construction proof has unresolved loop obligations. The validity requirement on `clone_from` exceeds what the trait supplies.
+'''
+environment = '''
+Creusot 0.14.0 and Rust nightly-2026-08-03 on `aarch64-apple-darwin` with 64-bit `usize`, using a no-std verification crate. The local profile under `bit-set/0.11.1/creusot` documents the source adaptations, assumptions and proof selection. The recorder maps a subset of the checked methods to public API entries.
+'''

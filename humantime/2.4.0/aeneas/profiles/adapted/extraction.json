@@ -1,0 +1,44 @@
+{
+ "entries": [
+  "crate::duration::parse_duration_adapted",
+  "crate::duration::duration_from_str_adapted",
+  "crate::duration::duration_new_adapted",
+  "crate::date::parse_rfc3339_adapted",
+  "crate::date::parse_rfc3339_weak_adapted",
+  "crate::date::timestamp_from_str_adapted",
+  "crate::date::format_rfc3339_adapted",
+  "crate::date::is_leap_year",
+  "crate::duration::format_duration_adapted"
+ ],
+ "llbc": "HumantimeAdapted.llbc",
+ "cargo_args": [
+  "--lib",
+  "--locked",
+  "--offline"
+ ],
+ "models": {
+  "HumantimeAdapted.lean": [
+   "duration.parse_duration_adapted",
+   "duration.duration_from_str_adapted",
+   "duration.duration_new_adapted",
+   "duration.parse_adapted",
+   "duration.parse_unit_adapted",
+   "duration.add_current_adapted",
+   "duration.next_char_adapted",
+   "duration.is_whitespace_adapted",
+   "date.parse_rfc3339_adapted",
+   "date.parse_rfc3339_weak_adapted",
+   "date.timestamp_from_str_adapted",
+   "date.civil_days_adapted",
+   "date.suffix_nanos_adapted",
+   "date.fraction_nanos_adapted",
+   "date.format_rfc3339_adapted",
+   "date.is_leap_year",
+   "duration.format_duration_adapted",
+   "duration.format_duration_parts_adapted",
+   "duration.push_decimal_adapted",
+   "duration.item_adapted",
+   "duration.item_plural_adapted"
+  ]
+ }
+}

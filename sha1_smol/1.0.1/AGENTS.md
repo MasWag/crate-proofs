@@ -1,0 +1,10 @@
+# sha1_smol 1.0.1 Aeneas verification
+
+- Follow the repository Aeneas and Lean verification skill and the managed layout. Keep the Aeneas, Charon and proofs-rs checkouts at the pinned revisions in each profile's `toolchain.lock.json`; do not patch Aeneas or Charon.
+- The release source is the checksum-pinned crates.io archive restored to ignored `.work/source` (see `source.lock.json`). Never edit it. The extraction target is `aarch64-apple-darwin` with no optional features; native tests run with no features, `std`, `serde` and all features.
+- Profile `default` extracts unchanged release bodies. Profile `adapted` extracts `.work/adapted`, derived by `aeneas/profiles/adapted/scripts/derive.py` from the release plus the add-only module `aeneas/profiles/adapted/adaptation/adapted.rs`. Disclose every substitution there; theorems about `*_adapted` functions are not proofs of release APIs.
+- The core obligations are block compression (`Sha1State::process`), streaming `update`, finalization/padding in `digest`, `from`, and multi-call update against the independent FIPS 180-4 model in `proofs/Sha1Spec.lean`. Track them separately from constructors, accessors and derived traits in the coverage ledger (`api-inventory.md`).
+- `specification.md` and `Sha1Spec.lean` are owned by the specification role and were frozen before proof work. Proof implementers must not weaken them; record any change with its reason. The primary reviews contracts, commands, evidence and coverage claims; an independent reviewer checks statements and findings.
+- Never hand-edit generated Lean. No `sorry`, custom axioms, `native_decide` or `bv_decide`; the audit allows only `propext`, `Classical.choice` and `Quot.sound`.
+- Run `bash scripts/setup.sh` and `bash scripts/verify.sh --offline` (add `--profile adapted` for the adapted profile) with Python 3.11+, `/opt/homebrew/opt/rustup/bin` first on `PATH` and `RUSTUP_AUTO_INSTALL=0`. Keep runs, restored sources and scratch work under ignored `.work/`.
+- Findings live in `verification/findings/` with reproducers in `verification/native/`. Do not file upstream issues, push or publish without explicit authorization.

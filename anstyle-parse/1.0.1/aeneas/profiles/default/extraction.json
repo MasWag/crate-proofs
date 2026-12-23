@@ -1,0 +1,50 @@
+{
+  "entries": [
+    "crate::params::Params::len",
+    "crate::params::Params::is_empty"
+  ],
+  "foreign_impl_entries": [
+    "{impl core::iter::traits::iterator::Iterator for crate::params::ParamsIter}::next",
+    "{impl core::iter::traits::iterator::Iterator for crate::params::ParamsIter}::size_hint",
+    "{impl core::default::Default for crate::params::Params}::default",
+    "{impl core::clone::Clone for crate::params::Params}::clone",
+    "{impl core::cmp::PartialEq for crate::params::Params}::eq",
+    "{impl core::default::Default for crate::state::definitions::State}::default",
+    "{impl core::clone::Clone for crate::state::definitions::State}::clone",
+    "{impl core::cmp::PartialEq for crate::state::definitions::State}::eq",
+    "{impl core::default::Default for crate::state::definitions::Action}::default",
+    "{impl core::clone::Clone for crate::state::definitions::Action}::clone",
+    "{impl core::cmp::PartialEq for crate::state::definitions::Action}::eq",
+    "{impl core::default::Default for crate::AsciiParser}::default",
+    "{impl core::clone::Clone for crate::AsciiParser}::clone",
+    "{impl core::cmp::PartialEq for crate::AsciiParser}::eq",
+    "{impl core::clone::Clone for crate::Parser}::clone"
+  ],
+  "llbc": "AnstyleParse.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "AnstyleParse.lean": [
+      "params.Params.impl.len",
+      "params.Params.is_empty",
+      "params.ParamsIter.Insts.CoreIterTraitsIteratorIteratorSharedASliceU16.next",
+      "params.ParamsIter.Insts.CoreIterTraitsIteratorIteratorSharedASliceU16.size_hint",
+      "params.Params.Insts.CoreDefaultDefault.default",
+      "params.Params.Insts.CoreCloneClone.clone",
+      "params.Params.Insts.CoreCmpPartialEqParams.eq",
+      "state.definitions.State.Insts.CoreDefaultDefault.default",
+      "state.definitions.State.Insts.CoreCloneClone.clone",
+      "state.definitions.State.Insts.CoreCmpPartialEqState.eq",
+      "state.definitions.Action.Insts.CoreDefaultDefault.default",
+      "state.definitions.Action.Insts.CoreCloneClone.clone",
+      "state.definitions.Action.Insts.CoreCmpPartialEqAction.eq",
+      "AsciiParser.Insts.CoreDefaultDefault.default",
+      "AsciiParser.Insts.CoreCloneClone.clone",
+      "AsciiParser.Insts.CoreCmpPartialEqAsciiParser.eq",
+      "Parser.Insts.CoreCloneClone.clone"
+    ]
+  }
+}

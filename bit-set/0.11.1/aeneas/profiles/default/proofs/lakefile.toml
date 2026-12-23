@@ -1,0 +1,25 @@
+name = "bitset_proofs"
+defaultTargets = ["Proofs", "StatementCheck", "Satisfiable"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "BitSet"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "Specs"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "StatementCheck"
+
+[[lean_lib]]
+name = "Satisfiable"

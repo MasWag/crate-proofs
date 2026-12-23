@@ -1,0 +1,156 @@
+{
+  "checked": [
+    {
+      "name": "bit_vec.Proofs.api_new_general",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_default",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_with_capacity_general",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_from_elem_general",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_blocks",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_storage",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_get",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_len",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_is_empty",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_index",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_clone",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64})"
+    },
+    {
+      "name": "bit_vec.Proofs.api_into_iter",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); self satisfies the BitVec representation invariant (Valid)"
+    },
+    {
+      "name": "bit_vec.Proofs.api_into_iter_next",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+    },
+    {
+      "name": "bit_vec.Proofs.api_into_iter_next_back",
+      "module": "Proofs.Api",
+      "scope": "public-api",
+      "precondition": "B: BitBlock satisfies LawfulBlock (its operations behave as w-bit unsigned integers, w in {8,16,32,64}); iterator over a Valid vector with range end <= len"
+    },
+    {
+      "name": "bit_vec.Proofs.lawfulBlock_satisfiable",
+      "module": "Proofs.Witness",
+      "scope": "non-vacuity-witness",
+      "precondition": "true (a model U8 instance satisfies LawfulBlock; non-vacuity check, not an API claim)"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "BitVec::new_general",
+      "theorem": "bit_vec.Proofs.api_new_general"
+    },
+    {
+      "api": "<bit_vec::BitVec<B> as core::default::Default>::default",
+      "theorem": "bit_vec.Proofs.api_default"
+    },
+    {
+      "api": "BitVec::with_capacity_general",
+      "theorem": "bit_vec.Proofs.api_with_capacity_general"
+    },
+    {
+      "api": "BitVec::from_elem_general",
+      "theorem": "bit_vec.Proofs.api_from_elem_general"
+    },
+    {
+      "api": "BitVec::blocks",
+      "theorem": "bit_vec.Proofs.api_blocks"
+    },
+    {
+      "api": "BitVec::storage",
+      "theorem": "bit_vec.Proofs.api_storage"
+    },
+    {
+      "api": "BitVec::get",
+      "theorem": "bit_vec.Proofs.api_get"
+    },
+    {
+      "api": "BitVec::len",
+      "theorem": "bit_vec.Proofs.api_len"
+    },
+    {
+      "api": "BitVec::is_empty",
+      "theorem": "bit_vec.Proofs.api_is_empty"
+    },
+    {
+      "api": "<bit_vec::BitVec<B> as core::ops::Index<usize>>::index",
+      "theorem": "bit_vec.Proofs.api_index"
+    },
+    {
+      "api": "<bit_vec::BitVec<B> as core::clone::Clone>::clone",
+      "theorem": "bit_vec.Proofs.api_clone"
+    },
+    {
+      "api": "<bit_vec::BitVec<B> as core::iter::IntoIterator>::into_iter",
+      "theorem": "bit_vec.Proofs.api_into_iter"
+    },
+    {
+      "api": "<bit_vec::IntoIter<B> as core::iter::Iterator>::next",
+      "theorem": "bit_vec.Proofs.api_into_iter_next"
+    },
+    {
+      "api": "<bit_vec::IntoIter<B> as core::iter::DoubleEndedIterator>::next_back",
+      "theorem": "bit_vec.Proofs.api_into_iter_next_back"
+    }
+  ],
+  "extracted_but_unproved": [
+    "BitVec::get_unchecked (extracted; the Aeneas library models slice get_unchecked only by an axiom)",
+    "BitVec::set, BitVec::push, BitVec::from_fn_general (release-body proofs compile, but the formatted panic message reaches the backend axiom core.fmt.Formatter; proved as message-free copies in the adapted profile)"
+  ]
+}

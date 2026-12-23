@@ -1,0 +1,12 @@
+[package]
+name = "sha1_smol_alloc_probe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# SHA1-001: select only the `alloc` feature of the unchanged release.
+# Building this crate is expected to fail inside sha1_smol.
+[dependencies]
+sha1_smol = { path = "../../../.work/source", default-features = false, features = ["alloc"] }
+
+[workspace]

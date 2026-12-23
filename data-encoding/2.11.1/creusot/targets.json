@@ -1,0 +1,77 @@
+{
+  "impl_Clone_for_BitOrder/clone": [
+    "vc_clone_BitOrder"
+  ],
+  "impl_Clone_for_Specification/clone": [
+    "vc_clone_BitOrder",
+    "vc_clone_Option_char",
+    "vc_clone_Specification",
+    "vc_clone_String",
+    "vc_clone_Translate",
+    "vc_clone_Wrap",
+    "vc_clone_bool",
+    "vc_clone_char",
+    "vc_clone_usize"
+  ],
+  "impl_Clone_for_Specification/clone__refines": [
+    "refines",
+    "vc_clone_BitOrder",
+    "vc_clone_Option_char",
+    "vc_clone_String",
+    "vc_clone_Translate",
+    "vc_clone_Wrap",
+    "vc_clone_bool",
+    "vc_clone_char",
+    "vc_clone_usize"
+  ],
+  "impl_Clone_for_SpecificationError/clone": [
+    "vc_clone_SpecificationError",
+    "vc_clone_SpecificationErrorImpl",
+    "vc_clone_u8"
+  ],
+  "impl_Clone_for_SpecificationErrorImpl/clone": [
+    "vc_clone_SpecificationErrorImpl",
+    "vc_clone_u8",
+    "vc_elim_Duplicate",
+    "vc_elim_Undefined",
+    "vc_elim_WrapWidth"
+  ],
+  "impl_Clone_for_Translate/clone": [
+    "vc_clone_String",
+    "vc_clone_Translate"
+  ],
+  "impl_Clone_for_Translate/clone__refines": [
+    "refines",
+    "vc_clone_String"
+  ],
+  "impl_Clone_for_Wrap/clone": [
+    "vc_clone_String",
+    "vc_clone_Wrap",
+    "vc_clone_usize"
+  ],
+  "impl_Clone_for_Wrap/clone__refines": [
+    "refines",
+    "vc_clone_String",
+    "vc_clone_usize"
+  ],
+  "impl_Default_for_Specification/default": [
+    "vc_default_Specification",
+    "vc_new"
+  ],
+  "impl_Default_for_Specification/default__refines": [
+    "refines"
+  ],
+  "impl_Eq_for_BitOrder/assert_fields_are_eq": [
+    "vc_assert_fields_are_eq_BitOrder"
+  ],
+  "impl_PartialEq_for_BitOrder/eq": [
+    "vc_eq_BitOrder"
+  ],
+  "impl_PartialEq_for_BitOrder/eq__refines": [
+    "refines"
+  ],
+  "impl_Specification/new": [
+    "vc_new",
+    "vc_new'0"
+  ]
+}

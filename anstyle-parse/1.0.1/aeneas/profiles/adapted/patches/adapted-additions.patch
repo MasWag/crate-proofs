@@ -1,0 +1,628 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -440,3 +440,525 @@
+ #[doc = include_str!("../README.md")]
+ #[cfg(doctest)]
+ pub struct ReadmeDoctests;
++
++// ---------------------------------------------------------------------------
++// Verification-only additions (anstyle-parse 1.0.1 `adapted` Aeneas profile).
++// Nothing above this line is changed. The copies below differ from the release
++// bodies only where Aeneas cannot translate a construct:
++// * `byte as char` is routed through `ByteCharAdapted` (`CastByteChar` is the cast);
++// * `osc_dispatch` builds `[&[u8]; MAX_OSC_PARAMS]` directly instead of via
++//   `MaybeUninit` and a raw-pointer cast;
++// * `u16::saturating_mul(10)` is written as an explicit saturating comparison;
++// * `Vec::clear` on `osc_raw` is written as assignment of `Vec::new()`;
++// * `state_change` calls `state::state_change_adapted` (no `transmute`);
++// * Rust variables named `state` are renamed (`next_state`, `current`): Aeneas
++//   emits them inside the Lean namespace `state`, which they would shadow;
++// * `Default` is written field by field (no tuple/`Vec` `Default` models).
++// ---------------------------------------------------------------------------
++
++/// Verification-only boundary for the `u8 as char` cast.
++pub(crate) trait ByteCharAdapted {
++    fn byte_char(byte: u8) -> char;
++}
++
++/// The release conversion: `byte as char`.
++pub(crate) struct CastByteChar;
++
++impl ByteCharAdapted for CastByteChar {
++    #[inline(always)]
++    fn byte_char(byte: u8) -> char {
++        byte as char
++    }
++}
++
++impl<C> Parser<C>
++where
++    C: CharAccumulator,
++{
++    /// Adapted copy of the derived `Default::default`.
++    pub(crate) fn default_adapted() -> Self {
++        Parser {
++            state: State::default(),
++            intermediates: [0; MAX_INTERMEDIATES],
++            intermediate_idx: 0,
++            params: Params::default(),
++            param: 0,
++            #[cfg(feature = "core")]
++            osc_raw: ArrayVec::new(),
++            #[cfg(not(feature = "core"))]
++            osc_raw: alloc::vec::Vec::new(),
++            osc_params: [(0, 0); MAX_OSC_PARAMS],
++            osc_num_params: 0,
++            ignoring: false,
++            utf8_parser: C::default(),
++        }
++    }
++
++    /// Adapted copy of [`Parser::advance`].
++    #[inline]
++    pub(crate) fn advance_adapted<P: Perform, K: ByteCharAdapted>(
++        &mut self,
++        performer: &mut P,
++        byte: u8,
++    ) {
++        // Utf8 characters are handled out-of-band.
++        if let State::Utf8 = self.state {
++            self.process_utf8(performer, byte);
++            return;
++        }
++
++        let (next_state, action) = state::state_change_adapted(self.state, byte);
++        self.perform_state_change_adapted::<P, K>(performer, next_state, action, byte);
++    }
++
++    #[inline]
++    fn perform_state_change_adapted<P, K>(
++        &mut self,
++        performer: &mut P,
++        next_state: State,
++        action: Action,
++        byte: u8,
++    ) where
++        P: Perform,
++        K: ByteCharAdapted,
++    {
++        match next_state {
++            State::Anywhere => {
++                // Just run the action
++                self.perform_action_adapted::<P, K>(performer, action, byte);
++            }
++            next_state => {
++                match self.state {
++                    State::DcsPassthrough => {
++                        self.perform_action_adapted::<P, K>(performer, Action::Unhook, byte);
++                    }
++                    State::OscString => {
++                        self.perform_action_adapted::<P, K>(performer, Action::OscEnd, byte);
++                    }
++                    _ => (),
++                }
++
++                match action {
++                    Action::Nop => (),
++                    action => {
++                        self.perform_action_adapted::<P, K>(performer, action, byte);
++                    }
++                }
++
++                match next_state {
++                    State::CsiEntry | State::DcsEntry | State::Escape => {
++                        self.perform_action_adapted::<P, K>(performer, Action::Clear, byte);
++                    }
++                    State::DcsPassthrough => {
++                        self.perform_action_adapted::<P, K>(performer, Action::Hook, byte);
++                    }
++                    State::OscString => {
++                        self.perform_action_adapted::<P, K>(performer, Action::OscStart, byte);
++                    }
++                    _ => (),
++                }
++
++                // Assume the new state
++                self.state = next_state;
++            }
++        }
++    }
++
++    /// The `i`-th OSC parameter slice as built by `osc_dispatch` (empty when `i` is not
++    /// below `osc_num_params`; such entries are never passed to the performer).
++    #[inline]
++    fn osc_slice_adapted(&self, i: usize) -> &[u8] {
++        if i < self.osc_num_params {
++            let indices = self.osc_params[i];
++            &self.osc_raw[indices.0..indices.1]
++        } else {
++            &[]
++        }
++    }
++
++    /// Adapted copy of `osc_dispatch` without `MaybeUninit` or raw pointers: the
++    /// array is built in a single expression instead of by in-place writes.
++    #[inline]
++    fn osc_dispatch_adapted<P: Perform>(&self, performer: &mut P, byte: u8) {
++        let slices: [&[u8]; MAX_OSC_PARAMS] = [
++            self.osc_slice_adapted(0),
++            self.osc_slice_adapted(1),
++            self.osc_slice_adapted(2),
++            self.osc_slice_adapted(3),
++            self.osc_slice_adapted(4),
++            self.osc_slice_adapted(5),
++            self.osc_slice_adapted(6),
++            self.osc_slice_adapted(7),
++            self.osc_slice_adapted(8),
++            self.osc_slice_adapted(9),
++            self.osc_slice_adapted(10),
++            self.osc_slice_adapted(11),
++            self.osc_slice_adapted(12),
++            self.osc_slice_adapted(13),
++            self.osc_slice_adapted(14),
++            self.osc_slice_adapted(15),
++        ];
++
++        let num_params = self.osc_num_params;
++        performer.osc_dispatch(&slices[..num_params], byte == 0x07);
++    }
++
++    #[inline]
++    fn perform_action_adapted<P: Perform, K: ByteCharAdapted>(
++        &mut self,
++        performer: &mut P,
++        action: Action,
++        byte: u8,
++    ) {
++        match action {
++            Action::Print => performer.print(K::byte_char(byte)),
++            Action::Execute => performer.execute(byte),
++            Action::Hook => {
++                if self.params.is_full() {
++                    self.ignoring = true;
++                } else {
++                    self.params.push(self.param);
++                }
++
++                performer.hook(self.params(), self.intermediates(), self.ignoring, byte);
++            }
++            Action::Put => performer.put(byte),
++            Action::OscStart => {
++                #[cfg(feature = "core")]
++                self.osc_raw.clear();
++                #[cfg(not(feature = "core"))]
++                {
++                    self.osc_raw = alloc::vec::Vec::new();
++                }
++                self.osc_num_params = 0;
++            }
++            Action::OscPut => {
++                #[cfg(feature = "core")]
++                {
++                    if self.osc_raw.is_full() {
++                        return;
++                    }
++                }
++
++                let idx = self.osc_raw.len();
++
++                // Param separator
++                if byte == b';' {
++                    let param_idx = self.osc_num_params;
++                    match param_idx {
++                        // Only process up to MAX_OSC_PARAMS
++                        MAX_OSC_PARAMS => return,
++
++                        // First param is special - 0 to current byte index
++                        0 => {
++                            self.osc_params[param_idx] = (0, idx);
++                        }
++
++                        // All other params depend on previous indexing
++                        _ => {
++                            let prev = self.osc_params[param_idx - 1];
++                            let begin = prev.1;
++                            self.osc_params[param_idx] = (begin, idx);
++                        }
++                    }
++
++                    self.osc_num_params += 1;
++                } else {
++                    self.osc_raw.push(byte);
++                }
++            }
++            Action::OscEnd => {
++                let param_idx = self.osc_num_params;
++                let idx = self.osc_raw.len();
++
++                match param_idx {
++                    // Finish last parameter if not already maxed
++                    MAX_OSC_PARAMS => (),
++
++                    // First param is special - 0 to current byte index
++                    0 => {
++                        self.osc_params[param_idx] = (0, idx);
++                        self.osc_num_params += 1;
++                    }
++
++                    // All other params depend on previous indexing
++                    _ => {
++                        let prev = self.osc_params[param_idx - 1];
++                        let begin = prev.1;
++                        self.osc_params[param_idx] = (begin, idx);
++                        self.osc_num_params += 1;
++                    }
++                }
++                self.osc_dispatch_adapted(performer, byte);
++            }
++            Action::Unhook => performer.unhook(),
++            Action::CsiDispatch => {
++                if self.params.is_full() {
++                    self.ignoring = true;
++                } else {
++                    self.params.push(self.param);
++                }
++
++                performer.csi_dispatch(self.params(), self.intermediates(), self.ignoring, byte);
++            }
++            Action::EscDispatch => {
++                performer.esc_dispatch(self.intermediates(), self.ignoring, byte);
++            }
++            Action::Collect => {
++                if self.intermediate_idx == MAX_INTERMEDIATES {
++                    self.ignoring = true;
++                } else {
++                    self.intermediates[self.intermediate_idx] = byte;
++                    self.intermediate_idx += 1;
++                }
++            }
++            Action::Param => {
++                if self.params.is_full() {
++                    self.ignoring = true;
++                    return;
++                }
++
++                if byte == b';' {
++                    self.params.push(self.param);
++                    self.param = 0;
++                } else if byte == b':' {
++                    self.params.extend(self.param);
++                    self.param = 0;
++                } else {
++                    // Continue collecting bytes into param
++                    self.param = if self.param > u16::MAX / 10 {
++                        u16::MAX
++                    } else {
++                        self.param * 10
++                    };
++                    self.param = self.param.saturating_add((byte - b'0') as u16);
++                }
++            }
++            Action::Clear => {
++                // Reset everything on ESC/CSI/DCS entry
++                self.intermediate_idx = 0;
++                self.ignoring = false;
++                self.param = 0;
++
++                self.params.clear();
++            }
++            Action::BeginUtf8 => self.process_utf8(performer, byte),
++            Action::Ignore => (),
++            Action::Nop => (),
++        }
++    }
++}
++
++impl<C> Parser<C>
++where
++    C: CharAccumulator + PartialEq,
++{
++    /// Adapted copy of the derived `PartialEq::eq` (the `[(usize, usize); _]` field is
++    /// compared element by element; Aeneas has no tuple `PartialEq` model).
++    pub(crate) fn eq_adapted(&self, other: &Self) -> bool {
++        self.state == other.state
++            && self.intermediates == other.intermediates
++            && self.intermediate_idx == other.intermediate_idx
++            && self.params == other.params
++            && self.param == other.param
++            && self.osc_raw == other.osc_raw
++            && osc_params_eq_adapted(&self.osc_params, &other.osc_params)
++            && self.osc_num_params == other.osc_num_params
++            && self.ignoring == other.ignoring
++            && self.utf8_parser == other.utf8_parser
++    }
++}
++
++/// Element-wise equality of the OSC parameter index table.
++fn osc_params_eq_adapted(
++    a: &[(usize, usize); MAX_OSC_PARAMS],
++    b: &[(usize, usize); MAX_OSC_PARAMS],
++) -> bool {
++    let mut i = 0;
++    while i < MAX_OSC_PARAMS {
++        if a[i].0 != b[i].0 || a[i].1 != b[i].1 {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
++/// Adapted copy of `<&Params as IntoIterator>::into_iter` (`self.iter()`), calling
++/// `Params::iter_adapted`.
++pub(crate) fn params_into_iter_adapted(p: &Params) -> ParamsIter<'_> {
++    p.iter_adapted()
++}
++
++/// Calls the release `<AsciiParser as CharAccumulator>::add` so that its body is extracted.
++pub(crate) fn ascii_add_adapted(parser: &mut AsciiParser, byte: u8) -> Option<char> {
++    parser.add(byte)
++}
++
++/// Native differential checks between the release bodies and the adapted copies.
++/// These are tests, not proofs.
++#[cfg(test)]
++mod adapted_differential {
++    extern crate std;
++    use super::*;
++    use proptest::prelude::*;
++    use std::vec::Vec;
++
++    #[derive(Debug, Clone, PartialEq, Eq)]
++    enum Event {
++        Print(char),
++        Execute(u8),
++        Hook(Vec<Vec<u16>>, Vec<u8>, bool, u8),
++        Put(u8),
++        Unhook,
++        Osc(Vec<Vec<u8>>, bool),
++        Csi(Vec<Vec<u16>>, Vec<u8>, bool, u8),
++        Esc(Vec<u8>, bool, u8),
++    }
++
++    #[derive(Default)]
++    struct Recorder(Vec<Event>);
++
++    fn groups(params: &Params) -> Vec<Vec<u16>> {
++        params.iter().map(|p| p.to_vec()).collect()
++    }
++
++    impl Perform for Recorder {
++        fn print(&mut self, c: char) {
++            self.0.push(Event::Print(c));
++        }
++        fn execute(&mut self, byte: u8) {
++            self.0.push(Event::Execute(byte));
++        }
++        fn hook(&mut self, params: &Params, intermediates: &[u8], ignore: bool, action: u8) {
++            self.0.push(Event::Hook(groups(params), intermediates.to_vec(), ignore, action));
++        }
++        fn put(&mut self, byte: u8) {
++            self.0.push(Event::Put(byte));
++        }
++        fn unhook(&mut self) {
++            self.0.push(Event::Unhook);
++        }
++        fn osc_dispatch(&mut self, params: &[&[u8]], bell_terminated: bool) {
++            self.0.push(Event::Osc(params.iter().map(|p| p.to_vec()).collect(), bell_terminated));
++        }
++        fn csi_dispatch(&mut self, params: &Params, intermediates: &[u8], ignore: bool, action: u8) {
++            self.0.push(Event::Csi(groups(params), intermediates.to_vec(), ignore, action));
++        }
++        fn esc_dispatch(&mut self, intermediates: &[u8], ignore: bool, byte: u8) {
++            self.0.push(Event::Esc(intermediates.to_vec(), ignore, byte));
++        }
++    }
++
++    fn run_both(bytes: &[u8]) {
++        let mut release: Parser = Parser::<DefaultCharAccumulator>::new();
++        let mut adapted: Parser = Parser::default_adapted();
++        assert_eq!(release, adapted);
++        let mut r = Recorder::default();
++        let mut a = Recorder::default();
++        for &b in bytes {
++            release.advance(&mut r, b);
++            adapted.advance_adapted::<_, CastByteChar>(&mut a, b);
++            assert_eq!(r.0, a.0);
++            assert_eq!(release, adapted);
++            assert!(release.eq_adapted(&adapted));
++        }
++    }
++
++    #[test]
++    fn unpack_and_state_change_exhaustive() {
++        for delta in 0..=u8::MAX {
++            assert_eq!(state::unpack(delta), state::unpack_adapted(delta));
++            assert_eq!(State::try_from(delta), state::state_try_from_adapted(delta));
++            assert_eq!(Action::try_from(delta), state::action_try_from_adapted(delta));
++        }
++        for raw in 0..16u8 {
++            let s = State::try_from(raw).unwrap();
++            for byte in 0..=u8::MAX {
++                assert_eq!(state::state_change(s, byte), state::state_change_adapted(s, byte));
++            }
++        }
++    }
++
++    #[test]
++    fn saturating_rewrite_exhaustive() {
++        for x in 0..=u16::MAX {
++            let adapted = if x > u16::MAX / 10 { u16::MAX } else { x * 10 };
++            assert_eq!(x.saturating_mul(10), adapted);
++        }
++    }
++
++    #[test]
++    fn cast_boundary_exhaustive() {
++        for byte in 0..=u8::MAX {
++            assert_eq!(CastByteChar::byte_char(byte) as u32, byte as u32);
++        }
++    }
++
++    #[test]
++    fn ascii_add_panics() {
++        let r = std::panic::catch_unwind(|| ascii_add_adapted(&mut AsciiParser, 0xc3));
++        assert!(r.is_err());
++    }
++
++    #[test]
++    fn into_iter_matches_iter() {
++        let mut p = Params::default();
++        p.push(1);
++        p.extend(2);
++        p.push(3);
++        let a: Vec<&[u16]> = params_into_iter_adapted(&p).collect();
++        let b: Vec<&[u16]> = (&p).into_iter().collect();
++        let c: Vec<&[u16]> = p.iter_adapted().collect();
++        let d: Vec<&[u16]> = p.iter().collect();
++        assert_eq!(a, b);
++        assert_eq!(c, d);
++        assert_eq!(a, d);
++    }
++
++    #[test]
++    fn directed_sequences() {
++        let cases: &[&[u8]] = &[
++            b"\x1b[1;2:3;4m",
++            b"\x1b]0;title\x07\x1b]8;;http://x\x1b\\",
++            b"\x1bP1;2|abc\x1b\\",
++            b"\x1b[?25h\x1b(B\x1b#8",
++            b"\x1b[99999999999m",
++            "caf\u{e9} \u{1F600}\x1b[0m".as_bytes(),
++            b"\xe2\x1b[31m",
++            b"\x1b]1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18\x07",
++        ];
++        for case in cases {
++            run_both(case);
++        }
++        let mut long = Vec::from(&b"\x1b["[..]);
++        for _ in 0..40 {
++            long.extend_from_slice(b"1:2;");
++        }
++        long.push(b'm');
++        run_both(&long);
++    }
++
++    fn escape_heavy() -> impl Strategy<Value = Vec<u8>> {
++        let byte = prop_oneof![
++            4 => any::<u8>(),
++            3 => Just(0x1bu8),
++            3 => prop::sample::select(&b"[]P;:0123456789?m\\\x07 !#(X^_"[..]),
++            1 => prop::sample::select(&[0x18u8, 0x1a, 0x9c, 0x90, 0x9b, 0x9d, 0xc3, 0xe2, 0xf0, 0x80, 0xbf][..]),
++        ];
++        prop::collection::vec(byte, 0..400)
++    }
++
++    proptest! {
++        #![proptest_config(ProptestConfig::with_cases(4000))]
++        #[test]
++        fn advance_matches_release(bytes in escape_heavy()) {
++            run_both(&bytes);
++        }
++
++        #[test]
++        fn advance_matches_release_uniform(bytes in prop::collection::vec(any::<u8>(), 0..400)) {
++            run_both(&bytes);
++        }
++    }
++}
+--- a/src/params.rs
++++ b/src/params.rs
+@@ -141,3 +141,21 @@
+         write!(f, "]")
+     }
+ }
++
++// ---------------------------------------------------------------------------
++// Verification-only addition (anstyle-parse 1.0.1 `adapted` Aeneas profile).
++// The release `ParamsIter::new(params: &Params)` names its argument `params`,
++// which Aeneas emits inside the Lean namespace `params`; the generated Lean then
++// reads `params.ParamsIter` as a field projection and fails to elaborate.
++// ---------------------------------------------------------------------------
++
++impl Params {
++    /// Adapted copy of [`Params::iter`] with `ParamsIter::new` inlined.
++    #[inline]
++    pub(crate) fn iter_adapted(&self) -> ParamsIter<'_> {
++        ParamsIter {
++            params: self,
++            index: 0,
++        }
++    }
++}
+--- a/src/state/definitions.rs
++++ b/src/state/definitions.rs
+@@ -169,3 +169,36 @@
+         }
+     }
+ }
++
++// ---------------------------------------------------------------------------
++// Verification-only additions (anstyle-parse 1.0.1 `adapted` Aeneas profile).
++// Nothing above this line is changed. Aeneas cannot translate `mem::transmute`
++// or `Result::<&T, E>::copied`; these copies use the same `STATES`/`ACTIONS`
++// tables with plain indexing.
++// ---------------------------------------------------------------------------
++
++/// Adapted copy of [`unpack`]: index the discriminant tables instead of transmuting.
++#[inline(always)]
++pub(crate) const fn unpack_adapted(delta: u8) -> (State, Action) {
++    (STATES[(delta & 0x0f) as usize], ACTIONS[(delta >> 4) as usize])
++}
++
++/// Adapted copy of `<State as TryFrom<u8>>::try_from`.
++#[inline(always)]
++pub(crate) fn state_try_from_adapted(raw: u8) -> Result<State, u8> {
++    if (raw as usize) < STATES.len() {
++        Ok(STATES[raw as usize])
++    } else {
++        Err(raw)
++    }
++}
++
++/// Adapted copy of `<Action as TryFrom<u8>>::try_from`.
++#[inline(always)]
++pub(crate) fn action_try_from_adapted(raw: u8) -> Result<Action, u8> {
++    if (raw as usize) < ACTIONS.len() {
++        Ok(ACTIONS[raw as usize])
++    } else {
++        Err(raw)
++    }
++}
+--- a/src/state/mod.rs
++++ b/src/state/mod.rs
+@@ -41,3 +41,34 @@
+ 
+     table::STATE_CHANGES[state_idx][byte_idx]
+ }
++
++// ---------------------------------------------------------------------------
++// Verification-only additions (anstyle-parse 1.0.1 `adapted` Aeneas profile).
++// ---------------------------------------------------------------------------
++
++pub(crate) use definitions::{action_try_from_adapted, state_try_from_adapted, unpack_adapted};
++
++// Aeneas emits these functions inside the Lean namespace `state`; a Rust variable
++// named `state` then shadows that namespace in the generated Lean, so the copies
++// below name it `current`.
++
++/// Adapted copy of [`state_change`]: calls [`unpack_adapted`] and
++/// [`state_change_lookup_adapted`]; the argument is renamed to `current`.
++#[inline]
++pub(crate) const fn state_change_adapted(current: State, byte: u8) -> (State, Action) {
++    let mut change = state_change_lookup_adapted(State::Anywhere, byte);
++    if change == 0 {
++        change = state_change_lookup_adapted(current, byte);
++    }
++
++    unpack_adapted(change)
++}
++
++/// Adapted copy of `state_change_` with the argument renamed to `current`.
++#[inline]
++const fn state_change_lookup_adapted(current: State, byte: u8) -> u8 {
++    let state_idx = current as usize;
++    let byte_idx = byte as usize;
++
++    table::STATE_CHANGES[state_idx][byte_idx]
++}

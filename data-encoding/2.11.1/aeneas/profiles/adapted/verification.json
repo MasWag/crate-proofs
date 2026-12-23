@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py"
+    ],
+    [
+      "cargo",
+      "run",
+      "--locked",
+      "--offline",
+      "--release",
+      "--manifest-path",
+      "aeneas/profiles/adapted/differential/Cargo.toml"
+    ]
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "additional_checks": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py",
+      "--check"
+    ],
+    [
+      "python3",
+      "scripts/check-extraction.py",
+      "adapted"
+    ]
+  ],
+  "post_checks": [
+    [
+      "python3",
+      "aeneas/profiles/adapted/scripts/prepare-source.py",
+      "--check"
+    ]
+  ]
+}

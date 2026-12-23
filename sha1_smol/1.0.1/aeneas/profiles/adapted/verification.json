@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    ["python3", "aeneas/profiles/adapted/scripts/derive.py"],
+    {"argv": ["cargo", "test", "--locked", "--offline"], "cwd": ".work/adapted"},
+    {"argv": ["cargo", "test", "--release", "--locked", "--offline", "adapted::differential"], "cwd": ".work/adapted"}
+  ],
+  "additional_checks": [
+    ["python3", "aeneas/profiles/adapted/scripts/derive.py", "--check"]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".work/adapted",
+      "models": {
+        "Sha1Smol.lean": "proofs/Generated/@TARGET@/Sha1Smol.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "post_checks": [
+    ["python3", "aeneas/profiles/adapted/scripts/derive.py", "--check"]
+  ]
+}

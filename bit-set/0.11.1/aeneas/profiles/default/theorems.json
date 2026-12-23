@@ -1,0 +1,157 @@
+{
+ "checked": [
+  {
+   "name": "BitSetProofs.new",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "unchanged release body; BitSetSpecs.new_spec (C1: empty set, nbits 0, no storage)"
+  },
+  {
+   "name": "BitSetProofs.new_general",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "unchanged release body; BitSetSpecs.new_general_spec (C1 for B = u32)"
+  },
+  {
+   "name": "BitSetProofs.default",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "unchanged release body; BitSetSpecs.default_spec (C1 for B = u32)"
+  },
+  {
+   "name": "BitSetProofs.with_capacity_general",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5)",
+   "statement": "unchanged release body; BitSetSpecs.with_capacity_general_spec (C2: empty, nbits = k, ceil(k/32) blocks)"
+  },
+  {
+   "name": "BitSetProofs.from_bit_vec",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "unchanged release body; BitSetSpecs.from_bit_vec_spec (C3: representation taken unchanged; elems/Valid follow from Inv(bv))"
+  },
+  {
+   "name": "BitSetProofs.from_bit_vec_general",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "unchanged release body; BitSetSpecs.from_bit_vec_general_spec (C3 for B = u32)"
+  },
+  {
+   "name": "BitSetProofs.into_bit_vec",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "unchanged release body; BitSetSpecs.into_bit_vec_spec (C5)"
+  },
+  {
+   "name": "BitSetProofs.get_ref",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "unchanged release body; BitSetSpecs.get_ref_spec (C6)"
+  },
+  {
+   "name": "BitSetProofs.get_mut",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "true",
+   "statement": "unchanged release body; BitSetSpecs.get_mut_spec (C7: forward value and backward function)"
+  },
+  {
+   "name": "BitSetProofs.contains",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5); self satisfies the BitVec invariant (T1)",
+   "statement": "unchanged release body; BitSetSpecs.contains_spec (C19 for every usize)"
+  },
+  {
+   "name": "BitSetProofs.clone",
+   "module": "Proofs.Release",
+   "scope": "public-model",
+   "precondition": "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5)",
+   "statement": "unchanged release body; BitSetSpecs.clone_spec (C31: exact representation)"
+  },
+  {
+   "name": "BitSetCheck.statements_checked",
+   "module": "StatementCheck",
+   "scope": "statement-check",
+   "precondition": "true",
+   "statement": "module StatementCheck elaborates `example : BitSetSpecs.<n>_spec := BitSetProofs.<n>` for every inventoried theorem"
+  },
+  {
+   "name": "BitSetSat.lawfulU32_satisfiable",
+   "module": "Satisfiable",
+   "scope": "sanity",
+   "precondition": "true",
+   "statement": "\u2203 I : bit_vec.BitBlock U32, LawfulU32 I (the T5 premise is not vacuous)"
+  }
+ ],
+ "recorder_mappings": [
+  {
+   "api": "BitSet::new",
+   "theorem": "BitSetProofs.new"
+  },
+  {
+   "api": "BitSet::new_general",
+   "theorem": "BitSetProofs.new_general"
+  },
+  {
+   "api": "BitSet: Default::default",
+   "theorem": "BitSetProofs.default"
+  },
+  {
+   "api": "BitSet::with_capacity_general",
+   "theorem": "BitSetProofs.with_capacity_general"
+  },
+  {
+   "api": "BitSet::from_bit_vec",
+   "theorem": "BitSetProofs.from_bit_vec"
+  },
+  {
+   "api": "BitSet::from_bit_vec_general",
+   "theorem": "BitSetProofs.from_bit_vec_general"
+  },
+  {
+   "api": "BitSet::into_bit_vec",
+   "theorem": "BitSetProofs.into_bit_vec"
+  },
+  {
+   "api": "BitSet::get_ref",
+   "theorem": "BitSetProofs.get_ref"
+  },
+  {
+   "api": "BitSet::get_mut",
+   "theorem": "BitSetProofs.get_mut"
+  },
+  {
+   "api": "BitSet::contains",
+   "theorem": "BitSetProofs.contains"
+  },
+  {
+   "api": "BitSet: Clone::clone",
+   "theorem": "BitSetProofs.clone"
+  }
+ ],
+ "extracted_but_unproved": [
+  {
+   "api": "BitSet::remove",
+   "reason": "BitSetProofs.remove (Proofs.Release) proves BitSetSpecs.remove_spec on the release body, but its transitive axioms include the Aeneas library type axiom core.fmt.Formatter, reached through the formatted assert! message of bit-vec BitVec::set; not inventoried, not claimed. The adapted profile proves C24 for remove_adapted."
+  }
+ ],
+ "extraction_blockers": [
+  "BitSet::{with_capacity, from_bytes} (u32 impl): the bodies call bit-vec u32 constructors whose BitBlock<u32> instance needs by-value core::ops impls for u32 and u32::count_ones, absent from the pinned Aeneas library (extraction emits axioms).",
+  "Release bodies using std iterator adaptors (Blocks Iterator impl with size_hint, Iterator::all/fold/zip/skip/cmp/eq, repeat_n + Vec::extend, Chain/Enumerate/Repeat/Take/Skip, rev/take_while/count) generate Lean that does not type-check against the pinned library; TwoBitPositions stores fn(B, B) -> B pointers (unsupported). See the adapted profile."
+ ],
+ "coverage_ledger": [
+  {
+   "status": "see api-inventory.md",
+   "reason": "Every public API with its status is listed in api-inventory.md."
+  }
+ ]
+}

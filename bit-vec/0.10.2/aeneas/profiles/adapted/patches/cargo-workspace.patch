@@ -1,0 +1,23 @@
+--- release/Cargo.toml
++++ adapted/Cargo.toml
+@@ -87,3 +87,10 @@
+ 
+ [dev-dependencies.serde_json]
+ version = "1.0"
++
++[[test]]
++name = "differential"
++path = "tests/differential.rs"
++
++[workspace]
++resolver = "2"
+--- release/Cargo.lock
++++ adapted/Cargo.lock
+@@ -342,3 +342,7 @@
+ version = "1.0.23"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
++
++[[patch.unused]]
++name = "creusot-std"
++version = "0.15.0-dev"

@@ -1,0 +1,944 @@
+--- release/src/adapted.rs
++++ adapted/src/adapted.rs
+@@ -0,0 +1,775 @@
++//! Verification-only adapted bodies (add-only; not part of the bit-vec release).
++//!
++//! Each `*_adapted` function repeats the release body named in its comment with
++//! only the listed substitutions, because the replaced standard-library calls
++//! have no model in the pinned Aeneas Lean library:
++//!
++//! * `Vec::pop` / `Vec::truncate` / `Vec::clear` -> `Vec::resize` to the shorter
++//!   length (same elements kept; only the unobservable capacity may differ);
++//! * `for x in &mut v` / `iter_mut().rev()` / `.iter()` / `.drain(..)` /
++//!   `split_at_mut` + `zip` / `blocks().all|map|sum` -> index `while` loops
++//!   visiting the same elements in the same order;
++//! * `Option::cloned` / `Option::and_then` / `bool::cmp` / `Range::nth` /
++//!   `Range::size_hint` -> the equivalent `match` / comparison;
++//! * `Vec::reserve` (capacity only) is omitted;
++//! * `util::reverse_bits` (a 256-entry table built with `u8::reverse_bits`) ->
++//!   `reverse_bits_adapted`, checked against the table for all 256 inputs by the
++//!   differential tests;
++//! * `<u8 as BitBlock>::bits()` -> the literal `8` from the `bit_block_impl!`
++//!   expansion (avoids extracting the `u8` instance);
++//! * formatted panic messages (`assert!(cond, "... {:?}", x)`) -> the same
++//!   assertion without the formatted message, because the backend models
++//!   `core::fmt::Formatter` by an axiom.  The panic condition is unchanged;
++//!   only the message text differs.  `set`, `push` and `from_fn_general` are
++//!   repeated for this reason only (`set_adapted`, `push_adapted`,
++//!   `from_fn_general_adapted`).
++//!
++//! Correspondence with the release bodies is argued here and tested natively by
++//! `tests/differential.rs`; it is not a formal equivalence proof.
++
++use crate::{blocks_for_bits, mask_for_bits, BitBlock, BitVec, Blocks, Iter};
++use core::cmp::Ordering;
++#[cfg(not(feature = "std"))]
++use alloc::vec::Vec;
++#[cfg(feature = "std")]
++use std::vec::Vec;
++
++/// Release `Vec::pop` on block storage whose result is discarded.
++fn vec_pop_adapted<B: BitBlock>(v: &mut Vec<B>) {
++    let n = v.len();
++    if n > 0 {
++        v.resize(n - 1, B::zero());
++    }
++}
++
++/// Release `Vec::truncate`.
++fn vec_truncate_adapted<B: BitBlock>(v: &mut Vec<B>, len: usize) {
++    if len < v.len() {
++        v.resize(len, B::zero());
++    }
++}
++
++/// Release `util::reverse_bits` (`REVERSE_TABLE[byte]`, i.e. `u8::reverse_bits`).
++#[doc(hidden)]
++pub fn reverse_bits_adapted(byte: u8) -> u8 {
++    let mut result = 0u8;
++    let mut i = 0;
++    while i < 8 {
++        if byte & (1u8 << i) != 0 {
++            result |= 1u8 << (7 - i);
++        }
++        i += 1;
++    }
++    result
++}
++
++impl<B: BitBlock> BitVec<B> {
++    /// Release `set` (lib.rs:889) without the formatted panic message.
++    #[doc(hidden)]
++    pub fn set_adapted(&mut self, i: usize, x: bool) {
++        self.ensure_invariant();
++        assert!(i < self.nbits);
++        let w = i / B::bits();
++        let b = i % B::bits();
++        let flag = B::one() << b;
++        let val = if x {
++            self.storage[w] | flag
++        } else {
++            self.storage[w] & !flag
++        };
++        self.storage[w] = val;
++    }
++
++    /// Release `push` (lib.rs:1796) calling `set_adapted`.
++    #[doc(hidden)]
++    pub fn push_adapted(&mut self, elem: bool) {
++        if self.nbits % B::bits() == 0 {
++            self.storage.push(B::zero());
++        }
++        let insert_pos = self.nbits;
++        self.nbits = self.nbits.checked_add(1).expect("Capacity overflow");
++        self.set_adapted(insert_pos, elem);
++    }
++
++    /// Release `from_fn_general` (lib.rs:626) calling `set_adapted`.
++    #[doc(hidden)]
++    pub fn from_fn_general_adapted<F>(len: usize, mut f: F) -> Self
++    where
++        F: FnMut(usize) -> bool,
++    {
++        let mut bit_vec = BitVec::from_elem_general(len, false);
++        for i in 0..len {
++            bit_vec.set_adapted(i, f(i));
++        }
++        bit_vec
++    }
++
++    /// Release `process` (lib.rs:641): `split_at_mut`/`zip` -> index loops.
++    fn process_adapted<F>(&mut self, that: &BitVec<B>, mut op: F, tail: bool) -> bool
++    where
++        F: FnMut(B, B) -> B,
++    {
++        assert_eq!(self.len(), that.len());
++        debug_assert_eq!(self.storage.len(), that.storage.len());
++        let mut changed_bits = B::zero();
++        let extra_bits = self.nbits % B::bits();
++        let desired_tail_len = if tail && extra_bits != 0 { 1 } else { 0 };
++        let full_blocks = self.storage.len().saturating_sub(desired_tail_len);
++        // `split_at_mut(full_blocks)` / `split_at(full_blocks)` panic when
++        // `full_blocks` exceeds a length; `full_blocks <= self.storage.len()`
++        // always holds, and the release panics for `that` shorter than it.
++        assert!(full_blocks <= that.storage.len());
++        // `a_head.iter_mut().zip(b_head.iter())`: both heads have `full_blocks` items.
++        let mut i = 0;
++        while i < full_blocks {
++            let a = self.storage[i];
++            let w = op(a, that.storage[i]);
++            changed_bits |= a ^ w;
++            self.storage[i] = w;
++            i += 1;
++        }
++        // `a_tail.len() == 1`
++        if self.storage.len() - full_blocks == 1 {
++            let mask = (B::one() << extra_bits) - B::one();
++            let a = self.storage[full_blocks];
++            let w = op(a, that.storage[full_blocks]) & mask;
++            changed_bits |= a ^ w;
++            self.storage[full_blocks] = w;
++        }
++        changed_bits != B::zero()
++    }
++
++    /// Release `union` (lib.rs:982).
++    #[doc(hidden)]
++    pub fn union_adapted(&mut self, other: &Self) -> bool {
++        self.or_adapted(other)
++    }
++
++    /// Release `intersect` (lib.rs:1013).
++    #[doc(hidden)]
++    pub fn intersect_adapted(&mut self, other: &Self) -> bool {
++        self.and_adapted(other)
++    }
++
++    /// Release `or` (lib.rs:1042).
++    #[doc(hidden)]
++    pub fn or_adapted(&mut self, other: &Self) -> bool {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++        let result = self.process_adapted(other, |w1, w2| w1 | w2, false);
++        debug_assert!(self.is_last_block_fixed());
++        result
++    }
++
++    /// Release `and` (lib.rs:1075).
++    #[doc(hidden)]
++    pub fn and_adapted(&mut self, other: &Self) -> bool {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++        self.process_adapted(other, |w1, w2| w1 & w2, false)
++    }
++
++    /// Release `difference` (lib.rs:1114).
++    #[doc(hidden)]
++    pub fn difference_adapted(&mut self, other: &Self) -> bool {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++        self.process_adapted(other, |w1, w2| w1 & !w2, false)
++    }
++
++    /// Release `xor` (lib.rs:1145).
++    #[doc(hidden)]
++    pub fn xor_adapted(&mut self, other: &Self) -> bool {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++        let result = self.process_adapted(other, |w1, w2| w1 ^ w2, false);
++        debug_assert!(self.is_last_block_fixed());
++        result
++    }
++
++    /// Release `nand` (lib.rs:1178).
++    #[doc(hidden)]
++    pub fn nand_adapted(&mut self, other: &Self) -> bool {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++        let result = self.process_adapted(other, |w1, w2| !(w1 & w2), true);
++        debug_assert!(self.is_last_block_fixed());
++        result
++    }
++
++    /// Release `nor` (lib.rs:1211).
++    #[doc(hidden)]
++    pub fn nor_adapted(&mut self, other: &Self) -> bool {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++        let result = self.process_adapted(other, |w1, w2| !(w1 | w2), true);
++        debug_assert!(self.is_last_block_fixed());
++        result
++    }
++
++    /// Release `xnor` (lib.rs:1244).
++    #[doc(hidden)]
++    pub fn xnor_adapted(&mut self, other: &Self) -> bool {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++        let result = self.process_adapted(other, |w1, w2| !(w1 ^ w2), true);
++        debug_assert!(self.is_last_block_fixed());
++        result
++    }
++
++    /// Release `set_all` (lib.rs:924): `for w in &mut self.storage` -> index loop.
++    #[doc(hidden)]
++    pub fn set_all_adapted(&mut self) {
++        self.ensure_invariant();
++        let mut i = 0;
++        while i < self.storage.len() {
++            self.storage[i] = !B::zero();
++            i += 1;
++        }
++        self.fix_last_block();
++    }
++
++    /// Release `negate` (lib.rs:947): `for w in &mut self.storage` -> index loop.
++    #[doc(hidden)]
++    pub fn negate_adapted(&mut self) {
++        self.ensure_invariant();
++        let mut i = 0;
++        while i < self.storage.len() {
++            self.storage[i] = !self.storage[i];
++            i += 1;
++        }
++        self.fix_last_block();
++    }
++
++    /// Release `all` (lib.rs:1266): `blocks().all(closure)` -> index loop that
++    /// stops at the first non-final block that is not all ones.
++    #[doc(hidden)]
++    pub fn all_adapted(&self) -> bool {
++        self.ensure_invariant();
++        let mut last_word = !B::zero();
++        let mut i = 0;
++        while i < self.storage.len() {
++            let elem = self.storage[i];
++            let tmp = last_word;
++            last_word = elem;
++            if tmp != !B::zero() {
++                return false;
++            }
++            i += 1;
++        }
++        last_word == mask_for_bits(self.nbits)
++    }
++
++    /// Release `count_ones` (lib.rs:1295): `blocks().map(..).sum()` -> index loop.
++    #[doc(hidden)]
++    pub fn count_ones_adapted(&self) -> u64 {
++        self.ensure_invariant();
++        let mut sum: u64 = 0;
++        let mut i = 0;
++        while i < self.storage.len() {
++            sum += self.storage[i].count_ones() as u64;
++            i += 1;
++        }
++        sum
++    }
++
++    /// Release `count_zeros` (lib.rs:1318): `blocks().map(..).sum()` -> index loop.
++    #[doc(hidden)]
++    pub fn count_zeros_adapted(&self) -> u64 {
++        self.ensure_invariant();
++        let extra_zeros = (B::bits() - (self.len() % B::bits())) % B::bits();
++        let mut sum: u64 = 0;
++        let mut i = 0;
++        while i < self.storage.len() {
++            sum += self.storage[i].count_zeros() as u64;
++            i += 1;
++        }
++        sum - extra_zeros as u64
++    }
++
++    /// Release `append` (lib.rs:1389): `Vec::append`, `reserve`, `drain(..)` and
++    /// `last_mut().unwrap()` -> index loops, indexing and `resize`.
++    #[doc(hidden)]
++    pub fn append_adapted(&mut self, other: &mut Self) {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++
++        let b = self.len() % B::bits();
++        let o = other.len() % B::bits();
++        let will_overflow = (b + o > B::bits()) || (o == 0 && b != 0);
++
++        self.nbits += other.len();
++        other.nbits = 0;
++
++        if b == 0 {
++            // `self.storage.append(&mut other.storage)`
++            let mut i = 0;
++            while i < other.storage.len() {
++                self.storage.push(other.storage[i]);
++                i += 1;
++            }
++            other.storage.resize(0, B::zero());
++        } else {
++            let mut i = 0;
++            while i < other.storage.len() {
++                let block = other.storage[i];
++                {
++                    let n = self.storage.len();
++                    // `last_mut().unwrap()` panics on empty storage; so does `n - 1`.
++                    self.storage[n - 1] |= block << b;
++                }
++                self.storage.push(block >> (B::bits() - b));
++                i += 1;
++            }
++            other.storage.resize(0, B::zero());
++
++            // Remove additional block if the last shift did not overflow
++            if !will_overflow {
++                vec_pop_adapted(&mut self.storage);
++            }
++        }
++    }
++
++    /// Release `split_off` (lib.rs:1444): `Vec::split_off`, `reserve`,
++    /// `storage[w..].iter()` and `truncate` -> index loops and `resize`.
++    #[doc(hidden)]
++    pub fn split_off_adapted(&mut self, at: usize) -> Self {
++        self.ensure_invariant();
++        assert!(at <= self.len(), "`at` out of bounds");
++
++        let mut other = BitVec::<B>::default();
++
++        if at == 0 {
++            core::mem::swap(self, &mut other);
++            return other;
++        } else if at == self.len() {
++            return other;
++        }
++
++        let w = at / B::bits();
++        let b = at % B::bits();
++        other.nbits = self.nbits - at;
++        self.nbits = at;
++        if b == 0 {
++            // `other.storage = self.storage.split_off(w)` (panics if w > len)
++            assert!(w <= self.storage.len());
++            let mut i = w;
++            while i < self.storage.len() {
++                other.storage.push(self.storage[i]);
++                i += 1;
++            }
++            self.storage.resize(w, B::zero());
++        } else {
++            let original_storage_len = self.storage.len();
++            {
++                // `self.storage[w..].iter()`, then `*iter.next().unwrap()`
++                let mut last = self.storage[w];
++                let mut i = w + 1;
++                while i < original_storage_len {
++                    let cur = self.storage[i];
++                    other.storage.push((last >> b) | (cur << (B::bits() - b)));
++                    last = cur;
++                    i += 1;
++                }
++                if original_storage_len - w <= blocks_for_bits::<B>(other.nbits) {
++                    other.storage.push(last >> b);
++                }
++            }
++
++            vec_truncate_adapted(&mut self.storage, w + 1);
++            self.fix_last_block();
++        }
++
++        other
++    }
++
++    /// Release `none` (lib.rs:1502): `blocks().all(|w| w == 0)` -> index loop.
++    #[doc(hidden)]
++    pub fn none_adapted(&self) -> bool {
++        let mut i = 0;
++        while i < self.storage.len() {
++            if self.storage[i] != B::zero() {
++                return false;
++            }
++            i += 1;
++        }
++        true
++    }
++
++    /// Release `any` (lib.rs:1520).
++    #[doc(hidden)]
++    pub fn any_adapted(&self) -> bool {
++        !self.none_adapted()
++    }
++
++    /// Release `to_bytes` (lib.rs:1545): `util::reverse_bits` -> `reverse_bits_adapted`;
++    /// `for` range loops -> `while` loops.
++    #[doc(hidden)]
++    pub fn to_bytes_adapted(&self) -> Vec<u8> {
++        self.ensure_invariant();
++
++        let len = self.nbits / 8 + if self.nbits % 8 == 0 { 0 } else { 1 };
++        let mut result = Vec::with_capacity(len);
++
++        let mut byte_idx = 0;
++        while byte_idx < len {
++            let mut byte = 0u8;
++            let mut bit_idx = 0;
++            while bit_idx < 8 {
++                let offset = byte_idx * 8 + bit_idx;
++                if offset < self.nbits && self[offset] {
++                    byte |= 1 << bit_idx;
++                }
++                bit_idx += 1;
++            }
++            result.push(reverse_bits_adapted(byte));
++            byte_idx += 1;
++        }
++
++        result
++    }
++
++    /// Release `eq_vec` (lib.rs:1583): `iter().zip(..).all(..)` -> index loop.
++    #[doc(hidden)]
++    pub fn eq_vec_adapted(&self, v: &[bool]) -> bool {
++        assert_eq!(self.nbits, v.len());
++        let mut i = 0;
++        while i < self.nbits {
++            if self.get(i).unwrap() != v[i] {
++                return false;
++            }
++            i += 1;
++        }
++        true
++    }
++
++    /// Release `truncate` (lib.rs:1603): `Vec::truncate` -> `vec_truncate_adapted`.
++    #[doc(hidden)]
++    pub fn truncate_adapted(&mut self, len: usize) {
++        self.ensure_invariant();
++        if len < self.len() {
++            self.nbits = len;
++            vec_truncate_adapted(&mut self.storage, blocks_for_bits::<B>(len));
++            self.fix_last_block();
++        }
++    }
++
++    /// Release `grow` (lib.rs:1710): `extend(repeat_n(..))` -> push loop.
++    #[doc(hidden)]
++    pub fn grow_adapted(&mut self, n: usize, value: bool) {
++        self.ensure_invariant();
++
++        let new_nbits = self.nbits.checked_add(n).expect("capacity overflow");
++        let new_nblocks = blocks_for_bits::<B>(new_nbits);
++        let full_value = if value { !B::zero() } else { B::zero() };
++
++        let num_cur_blocks = blocks_for_bits::<B>(self.nbits);
++        if self.nbits % B::bits() > 0 {
++            let mask = mask_for_bits::<B>(self.nbits);
++            if value {
++                let block = &mut self.storage[num_cur_blocks - 1];
++                *block |= !mask;
++            }
++        }
++
++        let stop_idx = core::cmp::min(self.storage.len(), new_nblocks);
++        let mut idx = num_cur_blocks;
++        while idx < stop_idx {
++            self.storage[idx] = full_value;
++            idx += 1;
++        }
++
++        if new_nblocks > self.storage.len() {
++            let to_add = new_nblocks - self.storage.len();
++            let mut k = 0;
++            while k < to_add {
++                self.storage.push(full_value);
++                k += 1;
++            }
++        }
++
++        self.nbits = new_nbits;
++
++        self.fix_last_block();
++    }
++
++    /// Release `pop` (lib.rs:1764): `Vec::pop` -> `vec_pop_adapted`; `set` -> `set_adapted`.
++    #[doc(hidden)]
++    pub fn pop_adapted(&mut self) -> Option<bool> {
++        self.ensure_invariant();
++
++        if self.is_empty() {
++            None
++        } else {
++            let i = self.nbits - 1;
++            let ret = self[i];
++            self.set_adapted(i, false);
++            self.nbits = i;
++            if self.nbits % B::bits() == 0 {
++                vec_pop_adapted(&mut self.storage);
++            }
++            Some(ret)
++        }
++    }
++
++    /// Release `clear` (lib.rs:1830): `for w in &mut self.storage` -> index loop.
++    #[doc(hidden)]
++    pub fn clear_adapted(&mut self) {
++        self.ensure_invariant();
++        let mut i = 0;
++        while i < self.storage.len() {
++            self.storage[i] = B::zero();
++            i += 1;
++        }
++    }
++
++    /// Release `fill` (lib.rs:1847): `for w in &mut self.storage` -> index loop.
++    #[doc(hidden)]
++    pub fn fill_adapted(&mut self, bit: bool) {
++        self.ensure_invariant();
++        let block = if bit { !B::zero() } else { B::zero() };
++        let mut i = 0;
++        while i < self.storage.len() {
++            self.storage[i] = block;
++            i += 1;
++        }
++        if bit {
++            self.fix_last_block();
++        }
++    }
++
++    /// Release `insert` (lib.rs:1892): `for block_ref in &mut self.storage[block_at + 1..]`
++    /// -> index loop (the range start panics when `block_at + 1 > len`; the loop
++    /// is then skipped, see the assertion).
++    #[doc(hidden)]
++    pub fn insert_adapted(&mut self, at: usize, bit: bool) {
++        assert!(at <= self.nbits);
++        self.ensure_invariant();
++
++        let last_block_bits = self.nbits % B::bits();
++        let block_at = at / B::bits();
++        let bit_at = at % B::bits();
++
++        if last_block_bits == 0 {
++            self.storage.push(B::zero());
++        }
++
++        self.nbits += 1;
++
++        let mut carry = self.storage[block_at] >> (B::bits() - 1);
++        let lsbits_mask = (B::one() << bit_at) - B::one();
++        let set_bit = if bit { B::one() } else { B::zero() } << bit_at;
++        self.storage[block_at] = (self.storage[block_at] & lsbits_mask)
++            | ((self.storage[block_at] & !lsbits_mask) << 1)
++            | set_bit;
++
++        assert!(block_at < self.storage.len());
++        let mut i = block_at + 1;
++        while i < self.storage.len() {
++            let curr_carry = self.storage[i] >> (B::bits() - 1);
++            self.storage[i] = self.storage[i] << 1 | carry;
++            carry = curr_carry;
++            i += 1;
++        }
++    }
++
++    /// Release `remove` (lib.rs:1950): `storage[block_at + 1..].iter_mut().rev()`
++    /// -> descending index loop; `Vec::pop` -> `vec_pop_adapted`.
++    #[doc(hidden)]
++    pub fn remove_adapted(&mut self, at: usize) -> bool {
++        assert!(at < self.nbits);
++        self.ensure_invariant();
++
++        self.nbits -= 1;
++
++        let last_block_bits = self.nbits % B::bits();
++        let block_at = at / B::bits();
++        let bit_at = at % B::bits();
++
++        let lsbits_mask = (B::one() << bit_at) - B::one();
++
++        let mut carry = B::zero();
++
++        assert!(block_at < self.storage.len());
++        let mut i = self.storage.len();
++        while i > block_at + 1 {
++            i -= 1;
++            let curr_carry = self.storage[i] & B::one();
++            self.storage[i] = self.storage[i] >> 1 | (carry << (B::bits() - 1));
++            carry = curr_carry;
++        }
++
++        let result = (self.storage[block_at] >> bit_at) & B::one() == B::one();
++
++        self.storage[block_at] = (self.storage[block_at] & lsbits_mask)
++            | ((self.storage[block_at] & (!lsbits_mask << 1)) >> 1)
++            | carry << (B::bits() - 1);
++
++        if last_block_bits == 0 {
++            vec_pop_adapted(&mut self.storage);
++        }
++
++        result
++    }
++
++    /// Release `remove_all` (lib.rs:1994): `Vec::clear` -> `resize(0, _)`.
++    #[doc(hidden)]
++    pub fn remove_all_adapted(&mut self) {
++        self.storage.resize(0, B::zero());
++        self.nbits = 0;
++    }
++
++    /// Release `Clone::clone_from` (lib.rs:2099): `Vec::clone_from` -> `clone`.
++    #[doc(hidden)]
++    pub fn clone_from_adapted(&mut self, source: &Self) {
++        debug_assert!(source.is_last_block_fixed());
++        self.nbits = source.nbits;
++        self.storage = source.storage.clone();
++    }
++
++    /// Release `PartialEq::eq` (lib.rs:2176): `blocks().zip(..).all(..)` -> index loop
++    /// over the common prefix of the two block sequences.
++    #[doc(hidden)]
++    pub fn eq_adapted(&self, other: &Self) -> bool {
++        if self.nbits != other.nbits {
++            self.ensure_invariant();
++            other.ensure_invariant();
++            return false;
++        }
++        let mut i = 0;
++        while i < self.storage.len() && i < other.storage.len() {
++            if self.storage[i] != other.storage[i] {
++                return false;
++            }
++            i += 1;
++        }
++        true
++    }
++
++    /// Release `Ord::cmp` (lib.rs:2117): two `Iter`s -> index loop over `get`;
++    /// `bool::cmp` -> explicit comparison (`false < true`).
++    #[doc(hidden)]
++    pub fn cmp_adapted(&self, other: &Self) -> Ordering {
++        self.ensure_invariant();
++        debug_assert!(other.is_last_block_fixed());
++        let mut i = 0;
++        loop {
++            let x = if i < self.nbits { Some(self.get(i).unwrap()) } else { None };
++            let y = if i < other.nbits { Some(other.get(i).unwrap()) } else { None };
++            match (x, y) {
++                (Some(x), Some(y)) => {
++                    if x != y {
++                        return if y { Ordering::Less } else { Ordering::Greater };
++                    }
++                }
++                (None, None) => return Ordering::Equal,
++                (None, _) => return Ordering::Less,
++                (_, None) => return Ordering::Greater,
++            }
++            i += 1;
++        }
++    }
++
++    /// Release `PartialOrd::partial_cmp` (lib.rs:2110).
++    #[doc(hidden)]
++    pub fn partial_cmp_adapted(&self, other: &Self) -> Option<Ordering> {
++        Some(self.cmp_adapted(other))
++    }
++
++    /// Release `from_bytes_general` (lib.rs:583): `u8::bits()` -> `8`;
++    /// `util::reverse_bits` -> `reverse_bits_adapted`; range/enumerate loops ->
++    /// `while` loops.
++    #[doc(hidden)]
++    pub fn from_bytes_general_adapted(bytes: &[u8]) -> Self {
++        let len = bytes.len().checked_mul(8).expect("capacity overflow");
++        let mut bit_vec = BitVec::with_capacity_general(len);
++        let complete_words = bytes.len() / B::bytes();
++        let extra_bytes = bytes.len() % B::bytes();
++
++        bit_vec.nbits = len;
++
++        let mut i = 0;
++        while i < complete_words {
++            let mut accumulator = B::zero();
++            let mut idx = 0;
++            while idx < B::bytes() {
++                accumulator |=
++                    B::from_byte(reverse_bits_adapted(bytes[i * B::bytes() + idx])) << (idx * 8);
++                idx += 1;
++            }
++            bit_vec.storage.push(accumulator);
++            i += 1;
++        }
++
++        if extra_bytes > 0 {
++            let mut last_word = B::zero();
++            let start = complete_words * B::bytes();
++            let mut i = 0;
++            while start + i < bytes.len() {
++                last_word |= B::from_byte(reverse_bits_adapted(bytes[start + i])) << (i * 8);
++                i += 1;
++            }
++            bit_vec.storage.push(last_word);
++        }
++
++        bit_vec
++    }
++}
++
++impl<B: BitBlock> Blocks<'_, B> {
++    /// Release `Iterator::next` for `Blocks` (lib.rs:2362): `Option::cloned` -> `match`.
++    #[doc(hidden)]
++    pub fn next_adapted(&mut self) -> Option<B> {
++        match self.iter.next() {
++            Some(x) => Some(*x),
++            None => None,
++        }
++    }
++}
++
++impl<B: BitBlock> Iter<'_, B> {
++    /// Release `Iterator::nth` for `Iter` (lib.rs:2259): `Range::nth` and
++    /// `Option::and_then` -> explicit checked arithmetic and `match`.
++    #[doc(hidden)]
++    pub fn nth_adapted(&mut self, n: usize) -> Option<bool> {
++        let start = self.range.start;
++        let end = self.range.end;
++        let index = match start.checked_add(n) {
++            Some(plus_n) if plus_n < end => {
++                self.range.start = plus_n + 1;
++                Some(plus_n)
++            }
++            _ => {
++                self.range.start = end;
++                None
++            }
++        };
++        match index {
++            Some(i) => self.bit_vec.get(i),
++            None => None,
++        }
++    }
++
++    /// Release `Iterator::size_hint` for `Iter` (lib.rs:2266): `Range::size_hint`.
++    #[doc(hidden)]
++    pub fn size_hint_adapted(&self) -> (usize, Option<usize>) {
++        if self.range.start < self.range.end {
++            let n = self.range.end - self.range.start;
++            (n, Some(n))
++        } else {
++            (0, Some(0))
++        }
++    }
++}
++
++impl<'a, B: BitBlock> Iter<'a, B> {
++    /// Release derived `Clone::clone` for `Iter` (lib.rs:2189): the derive clones
++    /// the shared reference and the `Range` (`Range::clone` -> explicit fields).
++    #[doc(hidden)]
++    pub fn clone_adapted(&self) -> Iter<'a, B> {
++        Iter {
++            bit_vec: self.bit_vec,
++            range: self.range.start..self.range.end,
++        }
++    }
++}
+--- release/src/lib.rs
++++ adapted/src/lib.rs
+@@ -132,6 +132,10 @@
+ 
+ mod util;
+ 
++// Verification-only adapted bodies (add-only).
++mod adapted;
++pub use adapted::reverse_bits_adapted;
++
+ use core::cell::RefCell;
+ use core::cmp::Ordering;
+ use core::fmt::Write;
+--- release/tests/differential.rs
++++ adapted/tests/differential.rs
+@@ -0,0 +1,150 @@
++//! Differential tests: each `*_adapted` body against the unchanged release body
++//! in the same crate, on deterministic pseudo-random vectors over all five
++//! primitive block types. Native evidence only; not a proof of equivalence.
++
++use bit_vec::{BitBlock, BitVec};
++use std::panic::{catch_unwind, AssertUnwindSafe};
++
++struct Rng(u64);
++impl Rng {
++    fn next(&mut self) -> u64 {
++        self.0 ^= self.0 << 13;
++        self.0 ^= self.0 >> 7;
++        self.0 ^= self.0 << 17;
++        self.0
++    }
++    fn below(&mut self, n: usize) -> usize {
++        if n == 0 { 0 } else { (self.next() % n as u64) as usize }
++    }
++    fn bit(&mut self) -> bool {
++        self.next() & 1 == 1
++    }
++}
++
++fn random_vec<B: BitBlock>(rng: &mut Rng, max: usize) -> BitVec<B> {
++    let len = rng.below(max + 1);
++    let mut v = BitVec::<B>::new_general();
++    for _ in 0..len {
++        v.push(rng.bit());
++    }
++    v
++}
++
++fn same_outcome<T: PartialEq + std::fmt::Debug, S: PartialEq + std::fmt::Debug>(
++    a: std::thread::Result<(T, S)>,
++    b: std::thread::Result<(T, S)>,
++) {
++    match (a, b) {
++        (Ok(x), Ok(y)) => assert_eq!(x, y),
++        (Err(_), Err(_)) => {}
++        (x, y) => panic!("panic behaviour differs: {:?} vs {:?}", x.is_ok(), y.is_ok()),
++    }
++}
++
++fn snapshot<B: BitBlock + std::fmt::Debug>(v: &BitVec<B>) -> (Vec<B>, usize) {
++    (v.storage().to_vec(), v.len())
++}
++
++fn check_type<B: BitBlock + std::fmt::Debug>(seed: u64) {
++    let mut rng = Rng(seed);
++    for _ in 0..3000 {
++        let a = random_vec::<B>(&mut rng, 200);
++        let other_len = if rng.bit() { a.len() } else { rng.below(200) };
++        let mut b = BitVec::<B>::new_general();
++        for _ in 0..other_len {
++            b.push(rng.bit());
++        }
++        let at = rng.below(a.len() + 2);
++        let n = rng.below(150);
++        let bit = rng.bit();
++        silence(|| {
++        macro_rules! diff_mut {
++            ($release:expr, $adapted:expr) => {{
++                let r = catch_unwind(AssertUnwindSafe(|| { let mut x = a.clone(); let out = $release(&mut x); (out, snapshot(&x)) }));
++                let s = catch_unwind(AssertUnwindSafe(|| { let mut x = a.clone(); let out = $adapted(&mut x); (out, snapshot(&x)) }));
++                same_outcome(r, s);
++            }};
++        }
++        #[allow(deprecated)]
++        {
++            diff_mut!(|x: &mut BitVec<B>| x.union(&b), |x: &mut BitVec<B>| x.union_adapted(&b));
++            diff_mut!(|x: &mut BitVec<B>| x.intersect(&b), |x: &mut BitVec<B>| x.intersect_adapted(&b));
++            diff_mut!(|x: &mut BitVec<B>| x.set_all(), |x: &mut BitVec<B>| x.set_all_adapted());
++            diff_mut!(|x: &mut BitVec<B>| x.clear(), |x: &mut BitVec<B>| x.clear_adapted());
++        }
++        diff_mut!(|x: &mut BitVec<B>| x.set(at, bit), |x: &mut BitVec<B>| x.set_adapted(at, bit));
++        diff_mut!(|x: &mut BitVec<B>| x.push(bit), |x: &mut BitVec<B>| x.push_adapted(bit));
++        diff_mut!(|x: &mut BitVec<B>| { let l = x.len(); snapshot(&BitVec::<B>::from_fn_general(l, |i| (i * 7 + n) % 3 == 0)) },
++                  |x: &mut BitVec<B>| { let l = x.len(); snapshot(&BitVec::<B>::from_fn_general_adapted(l, |i| (i * 7 + n) % 3 == 0)) });
++        diff_mut!(|x: &mut BitVec<B>| x.or(&b), |x: &mut BitVec<B>| x.or_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| x.and(&b), |x: &mut BitVec<B>| x.and_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| x.difference(&b), |x: &mut BitVec<B>| x.difference_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| x.xor(&b), |x: &mut BitVec<B>| x.xor_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| x.nand(&b), |x: &mut BitVec<B>| x.nand_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| x.nor(&b), |x: &mut BitVec<B>| x.nor_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| x.xnor(&b), |x: &mut BitVec<B>| x.xnor_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| x.negate(), |x: &mut BitVec<B>| x.negate_adapted());
++        diff_mut!(|x: &mut BitVec<B>| x.all(), |x: &mut BitVec<B>| x.all_adapted());
++        diff_mut!(|x: &mut BitVec<B>| x.none(), |x: &mut BitVec<B>| x.none_adapted());
++        diff_mut!(|x: &mut BitVec<B>| x.any(), |x: &mut BitVec<B>| x.any_adapted());
++        diff_mut!(|x: &mut BitVec<B>| x.count_ones(), |x: &mut BitVec<B>| x.count_ones_adapted());
++        diff_mut!(|x: &mut BitVec<B>| x.count_zeros(), |x: &mut BitVec<B>| x.count_zeros_adapted());
++        diff_mut!(|x: &mut BitVec<B>| x.to_bytes(), |x: &mut BitVec<B>| x.to_bytes_adapted());
++        diff_mut!(|x: &mut BitVec<B>| x.truncate(at), |x: &mut BitVec<B>| x.truncate_adapted(at));
++        diff_mut!(|x: &mut BitVec<B>| x.grow(n, bit), |x: &mut BitVec<B>| x.grow_adapted(n, bit));
++        diff_mut!(|x: &mut BitVec<B>| x.pop(), |x: &mut BitVec<B>| x.pop_adapted());
++        diff_mut!(|x: &mut BitVec<B>| x.fill(bit), |x: &mut BitVec<B>| x.fill_adapted(bit));
++        diff_mut!(|x: &mut BitVec<B>| x.insert(at, bit), |x: &mut BitVec<B>| x.insert_adapted(at, bit));
++        diff_mut!(|x: &mut BitVec<B>| x.remove(at), |x: &mut BitVec<B>| x.remove_adapted(at));
++        diff_mut!(|x: &mut BitVec<B>| x.remove_all(), |x: &mut BitVec<B>| x.remove_all_adapted());
++        diff_mut!(|x: &mut BitVec<B>| snapshot(&x.split_off(at)), |x: &mut BitVec<B>| snapshot(&x.split_off_adapted(at)));
++        diff_mut!(|x: &mut BitVec<B>| { let mut o = b.clone(); x.append(&mut o); snapshot(&o) },
++                  |x: &mut BitVec<B>| { let mut o = b.clone(); x.append_adapted(&mut o); snapshot(&o) });
++        diff_mut!(|x: &mut BitVec<B>| x.clone_from(&b), |x: &mut BitVec<B>| x.clone_from_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| *x == b, |x: &mut BitVec<B>| x.eq_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| Ord::cmp(&*x, &b), |x: &mut BitVec<B>| x.cmp_adapted(&b));
++        diff_mut!(|x: &mut BitVec<B>| PartialOrd::partial_cmp(&*x, &b), |x: &mut BitVec<B>| x.partial_cmp_adapted(&b));
++        let bools: Vec<bool> = if rng.bit() { a.iter().collect() } else { b.iter().collect() };
++        diff_mut!(|x: &mut BitVec<B>| x.eq_vec(&bools), |x: &mut BitVec<B>| x.eq_vec_adapted(&bools));
++        diff_mut!(|x: &mut BitVec<B>| { let mut it = x.iter(); (it.nth(n % 64), it.nth(at % 8), it.size_hint()) },
++                  |x: &mut BitVec<B>| { let mut it = x.iter(); (it.nth_adapted(n % 64), it.nth_adapted(at % 8), it.size_hint_adapted()) });
++        diff_mut!(|x: &mut BitVec<B>| { let mut it = x.iter(); let _ = it.nth(n % 64); let c = it.clone(); (c.collect::<Vec<bool>>(), it.collect::<Vec<bool>>()) },
++                  |x: &mut BitVec<B>| { let mut it = x.iter(); let _ = it.nth(n % 64); let c = it.clone_adapted(); (c.collect::<Vec<bool>>(), it.collect::<Vec<bool>>()) });
++        diff_mut!(|x: &mut BitVec<B>| { let mut it = x.blocks(); (it.next(), it.next(), it.next()) },
++                  |x: &mut BitVec<B>| { let mut it = x.blocks(); (it.next_adapted(), it.next_adapted(), it.next_adapted()) });
++        let bytes: Vec<u8> = (0..rng.below(40)).map(|_| rng.next() as u8).collect();
++        let r = catch_unwind(|| snapshot(&BitVec::<B>::from_bytes_general(&bytes)));
++        let s = catch_unwind(|| snapshot(&BitVec::<B>::from_bytes_general_adapted(&bytes)));
++        same_outcome(r.map(|x| (x, ())), s.map(|x| (x, ())));
++        });
++    }
++}
++
++fn silence<R>(f: impl FnOnce() -> R) -> R {
++    let hook = std::panic::take_hook();
++    std::panic::set_hook(Box::new(|_| {}));
++    let r = f();
++    std::panic::set_hook(hook);
++    r
++}
++
++#[test]
++fn reverse_bits_matches_release_table() {
++    for byte in 0..=255u8 {
++        assert_eq!(bit_vec::reverse_bits_adapted(byte), byte.reverse_bits());
++        // The release table is observable through from_bytes/to_bytes:
++        let v = BitVec::from_bytes(&[byte]);
++        assert_eq!(v.storage()[0], byte.reverse_bits() as u32);
++    }
++}
++
++#[test]
++fn differential_u8() { check_type::<u8>(0x9E3779B97F4A7C15); }
++#[test]
++fn differential_u16() { check_type::<u16>(0xD1B54A32D192ED03); }
++#[test]
++fn differential_u32() { check_type::<u32>(0x94D049BB133111EB); }
++#[test]
++fn differential_u64() { check_type::<u64>(0xBF58476D1CE4E5B9); }
++#[test]
++fn differential_usize() { check_type::<usize>(0x2545F4914F6CDD1D); }

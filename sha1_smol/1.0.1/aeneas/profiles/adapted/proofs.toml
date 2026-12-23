@@ -1,0 +1,70 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "adapted::Sha1::update_adapted"
+module = "Sha1Proofs.Contracts"
+theorem = "Sha1Proofs.update_spec"
+precondition = "Rep s m (the hasher has absorbed m) and the FIPS 180-4 domain bound 8 * |m ++ data| < 2^64"
+
+[[tool.proofs]]
+api = "adapted::Sha1::digest_adapted"
+module = "Sha1Proofs.Contracts"
+theorem = "Sha1Proofs.digest_bytes_spec"
+precondition = "Rep s m and 8 * |m| < 2^64"
+
+[[tool.proofs]]
+api = "adapted::Sha1::from_adapted"
+module = "Sha1Proofs.Contracts"
+theorem = "Sha1Proofs.from_spec"
+precondition = "the AsRef instance returns ok x on data, and 8 * |x| < 2^64"
+
+[[tool.proofs]]
+api = "adapted::Sha1::update_adapted (repeated calls from Sha1::new)"
+module = "Sha1Proofs.Contracts"
+theorem = "Sha1Proofs.update_seq_spec"
+precondition = "8 * |x1 ++ ... ++ xn| < 2^64"
+
+[[tool.proofs]]
+api = "adapted::Sha1::update_adapted (multi-call equals one-shot)"
+module = "Sha1Proofs.Contracts"
+theorem = "Sha1Proofs.multi_update_eq_one_shot"
+precondition = "bytes of y = x1 ++ ... ++ xn and 8 * |y| < 2^64"
+
+[[tool.proofs]]
+api = "adapted::sha1_eq_adapted"
+module = "Sha1Proofs.Compare"
+theorem = "Sha1Proofs.Compare.sha1_eq_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::digest_cmp_adapted"
+module = "Sha1Proofs.Ord"
+theorem = "Sha1Proofs.digest_cmp_exact"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::digest_partial_cmp_adapted"
+module = "Sha1Proofs.Ord"
+theorem = "Sha1Proofs.digest_partial_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::sha1_cmp_adapted"
+module = "Sha1Proofs.Ord"
+theorem = "Sha1Proofs.sha1_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::sha1_partial_cmp_adapted"
+module = "Sha1Proofs.Ord"
+theorem = "Sha1Proofs.sha1_partial_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::Sha1::from_slice_adapted"
+module = "Sha1Proofs.Ord"
+theorem = "Sha1Proofs.from_slice_spec"
+precondition = "8 * |x| < 2^64"

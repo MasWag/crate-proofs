@@ -1,0 +1,100 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "Character::is_symbol"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_is_symbol"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Character::is_padding"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_is_padding"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Character::is_ignored"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_is_ignored"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Character::is_invalid"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_is_invalid"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Encoding::bit_width"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.bit_width_consts"
+precondition = "self is one of the 18 documented constants (HEXLOWER … BASE64URL_NOPAD) with the parameters of its rustdoc"
+
+[[tool.proofs]]
+api = "Encoding::encode_align"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.encode_align_consts"
+precondition = "self is one of the 18 documented constants (HEXLOWER … BASE64URL_NOPAD) with the parameters of its rustdoc"
+
+[[tool.proofs]]
+api = "DecodeKind: PartialEq::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodeKind_eq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "DecodeKind: Clone::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodeKind_clone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "DecodeError: PartialEq::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodeError_eq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "DecodeError: Clone::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodeError_clone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "DecodePartial: PartialEq::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodePartial_eq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "DecodePartial: Clone::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodePartial_clone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Character: PartialEq::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_eq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Character: Clone::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_clone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Encoding: PartialEq::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.encoding_eq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Encoding: Clone::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.encoding_clone"
+precondition = "true"

@@ -1,0 +1,9 @@
+# bit-vec 0.10.2 Aeneas verification
+
+- Follow the repository Aeneas and Lean verification skill. Use this version's managed profiles and keep Aeneas/Charon checkouts unpatched.
+- Use the checksum-pinned crates.io source restored in `.work/source`; never edit it. Keep the Cargo workspace independent. Extraction targets `aarch64-apple-darwin` with the release default features (`std`). Native tests use default features and all features.
+- `BitVec<B>` methods are generic over `B: BitBlock`. The concrete `u8`..`usize` `BitBlock` impls extract only with generated axioms for primitive operator trait impls, so theorems are stated for every `BitBlock` instance satisfying the reviewed `LawfulBlock` premise (operations behave as `w`-bit unsigned arithmetic). Report that premise as a trusted assumption; never claim a concrete `u32` instance was extracted.
+- Profiles: `default` (unchanged release bodies), `iter` (unchanged release bodies of `Iter`, which conflict with the default selection in one Charon run), and `adapted` (add-only rewrites of release bodies whose standard-library calls have no Aeneas model; correspondence is argued and differentially tested, never assumed formally). Track the profile of each claim in the API inventory.
+- Keep specification design (`specification.md`, `Specs.lean`), proof implementation (`Proofs/`) and independent review separate. A specification change after proof work starts must be recorded with its reason.
+- An extracted, compiled or natively tested API does not count as proved. Capacity, allocation, `Rc<RefCell<_>>` borrow guards, hashing, formatting, serde/borsh/miniserde and unsafe raw-state APIs are excluded with reasons recorded in the API inventory.
+- Run `bash scripts/setup.sh` and `bash scripts/verify.sh --offline` (per profile with `--profile`) with Python 3.11 or newer and the pinned tool cache. Keep investigation runs and restored sources ignored under `.work/`.

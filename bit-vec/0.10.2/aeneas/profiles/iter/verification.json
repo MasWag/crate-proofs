@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "native": [
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".",
+      "models": {
+        "BitVecIter.lean": "proofs/Generated/@TARGET@/BitVecIter.lean"
+      }
+    }
+  ]
+}

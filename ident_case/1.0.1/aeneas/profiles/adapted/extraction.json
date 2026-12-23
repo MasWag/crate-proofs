@@ -1,0 +1,39 @@
+{
+ "entries": [
+  "crate::adapted::apply_to_variant_adapted",
+  "crate::adapted::apply_to_field_adapted",
+  "crate::adapted::from_str_adapted"
+ ],
+ "llbc": "IdentCaseAdapted.llbc",
+ "cargo_args": [
+  "--lib",
+  "--locked",
+  "--offline"
+ ],
+ "local_scope": {
+  "opaque_crate": true,
+  "include": [
+   "crate::adapted",
+   "crate::RenameRule"
+  ]
+ },
+ "models": {
+  "IdentCaseAdapted.lean": [
+   "adapted.ascii_lower",
+   "adapted.ascii_upper",
+   "adapted.is_char_start",
+   "adapted.is_char_boundary",
+   "adapted.copy_bytes",
+   "adapted.to_ascii_lowercase",
+   "adapted.to_ascii_uppercase",
+   "adapted.replace_underscore",
+   "adapted.lower_first",
+   "adapted.snake_variant",
+   "adapted.pascal_field",
+   "adapted.apply_to_variant_adapted",
+   "adapted.apply_to_field_adapted",
+   "adapted.bytes_eq",
+   "adapted.from_str_adapted"
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "source": ".",
+ "llbc": "BitSet.llbc",
+ "cargo_args": [
+  "--lib",
+  "--locked",
+  "--offline",
+  "--no-default-features"
+ ],
+ "entries": [
+  "crate::set::_::new",
+  "crate::set::_::new_general",
+  "crate::set::_::from_bit_vec",
+  "crate::set::_::from_bit_vec_general",
+  "crate::set::_::with_capacity_general",
+  "crate::set::_::into_bit_vec",
+  "crate::set::_::get_ref",
+  "crate::set::_::get_mut",
+  "crate::set::_::contains",
+  "crate::set::_::remove",
+  "{impl core::clone::Clone for crate::set::BitSet<_>}::clone",
+  "{impl core::default::Default for crate::set::BitSet<_>}::default"
+ ],
+ "include": [
+  "crate::set::BitSet",
+  "crate::set::_",
+  "{impl core::clone::Clone for crate::set::BitSet<_>}",
+  "{impl core::default::Default for crate::set::BitSet<_>}",
+  "bit_vec"
+ ],
+ "models": {
+  "BitSet.lean": [
+   "set.BitSetU32.new",
+   "set.BitSet.new_general",
+   "set.BitSetU32.from_bit_vec",
+   "set.BitSet.from_bit_vec_general",
+   "set.BitSet.with_capacity_general",
+   "set.BitSet.into_bit_vec",
+   "set.BitSet.get_ref",
+   "set.BitSet.get_mut",
+   "set.BitSet.contains",
+   "set.BitSet.remove",
+   "set.BitSet.Insts.CoreCloneClone.clone",
+   "set.BitSet.Insts.CoreDefaultDefault.default",
+   "bit_vec.BitVec.get",
+   "bit_vec.BitVec.set",
+   "bit_vec.BitVec.from_elem_general"
+  ]
+ }
+}

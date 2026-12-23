@@ -1,0 +1,16 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "TimestampError: PartialEq::eq"
+module = "Proofs"
+theorem = "HumantimeDefaultProofs.timestampErrorEq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TimestampError: Clone::clone"
+module = "Proofs"
+theorem = "HumantimeDefaultProofs.timestampErrorClone"
+precondition = "true"

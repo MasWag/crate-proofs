@@ -1,0 +1,35 @@
+{
+ "release": ".work/source (checked by source.lock.json)",
+ "patches": {
+  "cargo-workspace.patch": "beb4108b83923d5440eb0755208461f0121e78f0aba71ceab2004ca1e7f3542a",
+  "adapted.patch": "f88e38e80e467991c72ae7c688da51b08876b5d1f506da35a72ed9f234cc6e78"
+ },
+ "files": {
+  ".cargo_vcs_info.json": "ba258c852739eccded1dafc840049581e6655a0a5224a03484464d88ead23929",
+  "Cargo.lock": "6d6a63c0b17d5dd92d6522d3cf5814cf1771a03bdc966964da6b94feb1c2a238",
+  "Cargo.toml": "46498d9622548e0cbeead1d9fcd6e6e671183324d644c10880d809103ea7a1b8",
+  "Cargo.toml.orig": "6ef5780dad83050985be7331c0735d256c1bd670f4d37c1b1d7706eff0c12805",
+  "LICENSE-APACHE": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90",
+  "LICENSE-MIT": "f51ac2c59a222f7476ce507ca879960e2b64ea64bb2786eefdbeb7b0b538d1b7",
+  "README.md": "b2d64d934d9feba634360ba8061f8ebf815961a4a961b6855b73c743256695d4",
+  "RELEASES.md": "b0b80e93bbfffd37f26b58ad76f37eb08c4cb80bb27fde689542913c2293b233",
+  "benches/bench.rs": "4cb34507c7b1f70fd21572adfb67a07f24c620cb6d7a6dccda6189636fb8c543",
+  "src/adapted.rs": "d5e433d4d9e0f7787020d63337e2627b2d0622183dd1b60e4c1b84a13f3e479e",
+  "src/iter.rs": "bcaf7fdf9c482714823b1a9ad190c2fc59db086fd962b42e1001c74496b0594f",
+  "src/lib.rs": "e3f41dc935375a51e46d2508ded81126aa5274fc6aaecb0c9cf7c8079a282e18",
+  "src/set.rs": "9f872600ec337afa1634903e14c859a4438b6440ed805fc7fecb28b74791f2f2",
+  "src/util.rs": "d0b265b6f4be3b5134899b51f6f772b52aefba1f3fde318e3f019f38384b9ff2",
+  "tests/adapted_differential.rs": "d444c7eed10bc54c5ab6acc0903704e2b02de6bde935a54fd3f0a955aa048ba0",
+  "tests/serialization.rs": "ef217ae49cbd4daf41ac6745725ffcb1736cff7c65f85575751ddd85187821b1",
+  "tests/set.rs": "13978dee2ba889d41c3662d323e816bfe608edf07a42bd2869f501dd4ce65d50"
+ },
+ "correspondence": {
+  "adapted::grow_adapted, fill_adapted, none_adapted, truncate_bv_adapted, remove_all_adapted, mask_for_bits_adapted, fix_last_block_adapted, is_last_block_fixed_adapted, reverse_bits_adapted, from_bytes_general_bv_adapted": "bit-vec 0.10.1 src/lib.rs:1711, 1848, 1503, 1604, 1995, 427, 708+721, 695+736, util.rs:1, lib.rs:585",
+  "adapted::{count,len,is_empty,make_empty,reset,clear,insert,truncate,other_op,union_with,intersect_with,difference_with,symmetric_difference_with,is_subset,is_superset,is_disjoint,shrink_to_fit,extend,from_iter,clone_from,eq,cmp,partial_cmp,from_bytes_general}_adapted": "bit-set 0.11.1 src/set.rs:605, 614, 620, 630, 640, 647, 686, 714, 335, 438, 461, 493, 517, 667, 680, 661, 394, 47, 38, 23, 70, 63, 56, 191",
+  "adapted::{BlocksAdapted, TwoBitPositionsAdapted, BlockIterAdapted, IntersectionAdapted, iter/union/intersection/difference/symmetric_difference_adapted}": "bit-vec Blocks (lib.rs Iterator impl); bit-set src/iter.rs:4-376",
+  "note": "Release bodies called unchanged from adapted code: BitSet::contains, BitSet::default, util::blocks_for_bits, BitVec::{len,get,storage,storage_mut,set_len,clone,with_capacity_general,Index}. Equivalence of the adapted bodies to the release is checked natively by tests/adapted_differential.rs (u8, u32, u64), not formally.",
+  "adapted::set_adapted, remove_adapted": "bit-vec 0.10.1 src/lib.rs:895 (BitVec::set; assertion message made constant); bit-set src/set.rs:703 (BitSet::remove)",
+  "cargo-workspace.patch": "Adds [workspace] and the [[test]] entry for tests/adapted_differential.rs to Cargo.toml, and the [[patch.unused]] creusot-std entry (inherited ancestor .cargo/config.toml of this checkout) to Cargo.lock; no dependency change.",
+  "disclosed differences": "BitVec::set assert message made constant (set_adapted); Vec::truncate/clear as guarded Vec::resize; BitVec::shrink_to_fit (capacity only) omitted in shrink_to_fit_adapted; Vec::clone_from as assignment of BitVec::clone (allocation reuse only); Extend/FromIterator over a slice; iterator adaptors as index loops; fn(B,B)->B merge pointer as OpAdapted; u8::bits() as the constant 8."
+ }
+}

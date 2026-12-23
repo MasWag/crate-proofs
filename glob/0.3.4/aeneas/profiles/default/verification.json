@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline"
+    ]
+  ],
+  "additional_checks": [
+    [
+      "python3",
+      "scripts/check-extraction.py",
+      "default"
+    ]
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs"
+}

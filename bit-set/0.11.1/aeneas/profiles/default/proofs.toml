@@ -1,0 +1,70 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "BitSet::new"
+module = "Proofs.Release"
+theorem = "BitSetProofs.new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::new_general"
+module = "Proofs.Release"
+theorem = "BitSetProofs.new_general"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet: Default::default"
+module = "Proofs.Release"
+theorem = "BitSetProofs.default"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::with_capacity_general"
+module = "Proofs.Release"
+theorem = "BitSetProofs.with_capacity_general"
+precondition = "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5)"
+
+[[tool.proofs]]
+api = "BitSet::from_bit_vec"
+module = "Proofs.Release"
+theorem = "BitSetProofs.from_bit_vec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::from_bit_vec_general"
+module = "Proofs.Release"
+theorem = "BitSetProofs.from_bit_vec_general"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::into_bit_vec"
+module = "Proofs.Release"
+theorem = "BitSetProofs.into_bit_vec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::get_ref"
+module = "Proofs.Release"
+theorem = "BitSetProofs.get_ref"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::get_mut"
+module = "Proofs.Release"
+theorem = "BitSetProofs.get_mut"
+precondition = "true"
+
+[[tool.proofs]]
+api = "BitSet::contains"
+module = "Proofs.Release"
+theorem = "BitSetProofs.contains"
+precondition = "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5); self satisfies the BitVec invariant (T1)"
+
+[[tool.proofs]]
+api = "BitSet: Clone::clone"
+module = "Proofs.Release"
+theorem = "BitSetProofs.clone"
+precondition = "B = u32; the BitBlock<u32> instance satisfies LawfulU32 (trusted premise T5)"

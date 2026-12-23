@@ -1,0 +1,7 @@
+# Adapted-profile theorems concern the add-only rewrites, not the release APIs,
+# so this profile maps no API claims (see api-inventory.md and results.md).
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+proofs = []

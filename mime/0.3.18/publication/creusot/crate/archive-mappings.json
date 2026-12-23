@@ -1,0 +1,58 @@
+[
+  {
+    "api": "mime::Mime::type_",
+    "target": "impl_Mime/type",
+    "source": "src/lib.rs",
+    "declaration_line": 146,
+    "precondition": "For the release body under the stated trusted str indexing model. The stored offsets used by this accessor must be ordered, lie on character boundaries of the text, and not overflow when incremented by one (the release panics otherwise in debug builds)."
+  },
+  {
+    "api": "mime::Mime::subtype",
+    "target": "impl_Mime/subtype",
+    "source": "src/lib.rs",
+    "declaration_line": 169,
+    "precondition": "For the release body under the stated trusted str indexing model. The stored offsets used by this accessor must be ordered, lie on character boundaries of the text, and not overflow when incremented by one (the release panics otherwise in debug builds)."
+  },
+  {
+    "api": "mime::Mime::suffix",
+    "target": "impl_Mime/suffix",
+    "source": "src/lib.rs",
+    "declaration_line": 201,
+    "precondition": "For the release body under the stated trusted str indexing model. The stored offsets used by this accessor must be ordered, lie on character boundaries of the text, and not overflow when incremented by one (the release panics otherwise in debug builds)."
+  },
+  {
+    "api": "mime::Mime::essence_str",
+    "target": "impl_Mime/essence_str",
+    "source": "src/lib.rs",
+    "declaration_line": 249,
+    "precondition": "For the release body under the stated trusted str indexing model. The stored offsets used by this accessor must be ordered, lie on character boundaries of the text, and not overflow when incremented by one (the release panics otherwise in debug builds)."
+  },
+  {
+    "api": "<mime::Mime as core::convert::AsRef<str>>::as_ref",
+    "target": "impl_AsRef_for_Mime/as_ref",
+    "source": "src/lib.rs",
+    "declaration_line": 373,
+    "precondition": "For the release body under the stated trusted str indexing model."
+  },
+  {
+    "api": "<&str as core::convert::From<mime::Name>>::from",
+    "target": "impl_From_for_ref_str/from",
+    "source": "src/lib.rs",
+    "declaration_line": 438,
+    "precondition": "For the release body under the stated trusted str indexing model."
+  },
+  {
+    "api": "mime::Name::as_str",
+    "target": "impl_Name/as_str",
+    "source": "src/lib.rs",
+    "declaration_line": 409,
+    "precondition": "For the release body under the stated trusted str indexing model."
+  },
+  {
+    "api": "mime::MimeIter::new",
+    "target": "parse/impl_MimeIter/new",
+    "source": "src/parse.rs",
+    "declaration_line": 73,
+    "precondition": "For the release body under the stated trusted str indexing model."
+  }
+]

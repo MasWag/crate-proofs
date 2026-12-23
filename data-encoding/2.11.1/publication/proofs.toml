@@ -1,0 +1,132 @@
+# proofs.rs report configuration for data-encoding 2.11.1 (default profile only).
+#
+# Selected package: this directory's Cargo.toml, which compiles the byte-identical
+# crates.io release tree in release/ (checked against ../source.lock.json).
+# Lean package: proofs/ (managed default-profile sources copied byte-for-byte).
+# Run `python3 check.py` here to check the derivation and mapping invariants.
+
+[report]
+title = "Accessor, character and derived-trait contracts for data-encoding 2.11.1"
+explanation = '''
+data-encoding implements base-2^n encodings (hexadecimal, base32, base64 and custom alphabets) and exposes 18 predefined encodings such as `BASE64`, `BASE32` and `HEXUPPER`. The mapped claims in this report cover the methods whose unchanged release bodies could be translated and proved. They do not cover the encoding and decoding algorithms themselves; see the limitations.
+
+Every mapped contract states that the method returns successfully with the specified value for every input it quantifies over, so within the model it also rules out panics and arithmetic overflow.
+
+Predefined encodings. Each of the 18 predefined constants is checked, by kernel evaluation, against the parameters written in its rustdoc (symbols, bit width, bit order, padding, trailing-bit check, ignored characters, wrapping and translation), as recorded in an independent specification model. For each constant, `Encoding::bit_width` returns the documented bit width and `Encoding::encode_align` returns the documented alignment (the bytes per block, or for the two MIME encodings the input bytes per 76-character line).
+
+Characters and derived traits. `Character::is_symbol` returns `Some(value)` exactly for `Symbol { value }`, and `is_padding`, `is_ignored` and `is_invalid` return `true` exactly for their variant. The derived `PartialEq` for `DecodeKind`, `DecodeError`, `DecodePartial`, `Character` and `Encoding` returns `true` exactly for equal values, and the derived `Clone` returns an equal value; for `Encoding` this is the byte table of the `&'static [u8]` representation used without the `alloc` feature.
+'''
+trusted_assumptions = '''
+The claims rely on the pinned Charon and Aeneas translation of the crate's compiled Rust into Lean, on the Aeneas models of Rust scalars, slices and standard-library operations, and on the Lean kernel. The translated code was compiled only for the 64-bit `aarch64-apple-darwin` target with default features disabled. The model treats every arithmetic overflow as a failure, independent of the build profile.
+
+The meaning of "documented parameters" comes from an executable specification model written from RFC 4648 and the crate's rustdoc before the proofs, by a separate role; its RFC 4648 §10 test vectors and the rustdoc examples are checked inside the model, partly by kernel evaluation and partly by `#guard` interpreter checks. The 18 constants are connected to that model by kernel evaluation of their byte tables. A local audit checked the mapped theorems and their transitive axioms; only Lean's standard `propext`, `Classical.choice` and `Quot.sound` occur, with no `sorry` or added axiom. The audit does not establish that the translation or the library models match Rust semantics.
+'''
+limitations = '''
+The accessor results apply to the 18 predefined encodings. Encoding, decoding and specification construction are outside scope. Any supplementary proofs about rewritten code are excluded from the API claims.
+'''
+environment = '''
+Lean 4.35.0 on aarch64-apple-darwin with Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. Default Cargo features were disabled. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with a [publication patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) for compiler-expanded API discovery, feature selection and reuse of pinned Lake dependencies.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+# Derived Clone/PartialEq impls are visible to API discovery only through macro expansion.
+expand_api = true
+
+[[tool.proofs]]
+api = "Character::is_symbol"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_is_symbol"
+precondition = "For every Character, returns Some(value) exactly for Symbol { value } and None otherwise."
+
+[[tool.proofs]]
+api = "Character::is_padding"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_is_padding"
+precondition = "For every Character, returns true exactly for Padding."
+
+[[tool.proofs]]
+api = "Character::is_ignored"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_is_ignored"
+precondition = "For every Character, returns true exactly for Ignored."
+
+[[tool.proofs]]
+api = "Character::is_invalid"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_is_invalid"
+precondition = "For every Character, returns true exactly for Invalid."
+
+[[tool.proofs]]
+api = "Encoding::bit_width"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.bit_width_consts"
+precondition = "For each of the 18 predefined encodings, returns its documented bit width."
+
+[[tool.proofs]]
+api = "Encoding::encode_align"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.encode_align_consts"
+precondition = "For each of the 18 predefined encodings, returns the documented alignment (bytes per block, or input bytes per wrapped line)."
+
+[[tool.proofs]]
+api = "<data_encoding::DecodeKind as core::cmp::PartialEq>::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodeKind_eq"
+precondition = "For every pair of values, returns true exactly when they are equal."
+
+[[tool.proofs]]
+api = "<data_encoding::DecodeKind as core::clone::Clone>::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodeKind_clone"
+precondition = "For every value, returns an equal value."
+
+[[tool.proofs]]
+api = "<data_encoding::DecodeError as core::cmp::PartialEq>::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodeError_eq"
+precondition = "For every pair of values, returns true exactly when they are equal."
+
+[[tool.proofs]]
+api = "<data_encoding::DecodeError as core::clone::Clone>::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodeError_clone"
+precondition = "For every value, returns an equal value."
+
+[[tool.proofs]]
+api = "<data_encoding::DecodePartial as core::cmp::PartialEq>::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodePartial_eq"
+precondition = "For every pair of values, returns true exactly when they are equal."
+
+[[tool.proofs]]
+api = "<data_encoding::DecodePartial as core::clone::Clone>::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.decodePartial_clone"
+precondition = "For every value, returns an equal value."
+
+[[tool.proofs]]
+api = "<data_encoding::Character as core::cmp::PartialEq>::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_eq"
+precondition = "For every pair of values, returns true exactly when they are equal."
+
+[[tool.proofs]]
+api = "<data_encoding::Character as core::clone::Clone>::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.character_clone"
+precondition = "For every value, returns an equal value."
+
+[[tool.proofs]]
+api = "<data_encoding::Encoding as core::cmp::PartialEq>::eq"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.encoding_eq"
+precondition = "For every pair of encodings, returns true exactly when their byte tables are equal."
+
+[[tool.proofs]]
+api = "<data_encoding::Encoding as core::clone::Clone>::clone"
+module = "Proofs.Api"
+theorem = "DataEncodingProofs.encoding_clone"
+precondition = "For every encoding, returns an equal encoding."

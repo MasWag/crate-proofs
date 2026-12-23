@@ -1,0 +1,12 @@
+[package]
+name = "mime-0-3-18-native-findings"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Native reproductions of the findings against the untouched crates.io release
+# restored in ../../.work/source (checked by ../../source.lock.json).
+[dependencies]
+mime = { version = "=0.3.18", path = "../../.work/source" }
+
+[workspace]

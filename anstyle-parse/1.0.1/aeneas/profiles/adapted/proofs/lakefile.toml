@@ -1,0 +1,16 @@
+name = "anstyle_parse_adapted_proofs"
+defaultTargets = ["Specs", "Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "AnstyleParseAdapted"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Specs"
+
+[[lean_lib]]
+name = "Proofs"

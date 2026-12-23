@@ -1,0 +1,38 @@
+{
+  "entries": [
+    "crate::BitVec::new_general",
+    "crate::BitVec::with_capacity_general",
+    "crate::BitVec::from_elem_general",
+    "crate::BitVec::from_fn_general",
+    "crate::BitVec::blocks",
+    "crate::BitVec::storage",
+    "crate::BitVec::get",
+    "crate::BitVec::get_unchecked",
+    "crate::BitVec::set",
+    "crate::BitVec::len",
+    "crate::BitVec::is_empty",
+    "crate::BitVec::push",
+    "crate::BitVec::iter"
+  ],
+  "foreign_impl_entries": [
+    "{impl core::ops::index::Index for crate::BitVec}::index",
+    "{impl core::default::Default for crate::BitVec}::default",
+    "{impl core::clone::Clone for crate::BitVec}::clone",
+    "{impl core::iter::traits::iterator::Iterator for crate::IntoIter}::next",
+    "{impl core::iter::traits::double_ended::DoubleEndedIterator for crate::IntoIter}::next_back",
+    "{impl core::iter::traits::collect::IntoIterator for crate::BitVec}::into_iter"
+  ],
+  "llbc": "BitVecRs.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "BitVecRs.lean": [
+      "BitVec.get",
+      "BitVec.set",
+      "BitVec.push"
+    ]
+  }
+}

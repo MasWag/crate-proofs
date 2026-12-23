@@ -1,0 +1,432 @@
+{
+  "checked": [
+    {
+      "name": "Sha1Proofs.digest_length_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.new_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.default_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.reset_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.clone_sha1_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.bytes_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "support",
+      "precondition": "stateWords d.data = H.toList (H names the five words of d)"
+    },
+    {
+      "name": "Sha1Proofs.bytes_spec_total",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_eq_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_default_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_clone_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.parse_error_eq_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.parse_error_cmp_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.parse_error_partial_cmp_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.parse_error_clone_spec",
+      "module": "Sha1Proofs.Api",
+      "scope": "public-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.rotate_left_bv",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.wrapping_add_bv",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.u32x4_add_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.u32x4_bitxor_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_first_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_first_add_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_first_half_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1msg1_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1msg2_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1rnds4c_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1rnds4p_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1rnds4m_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_digest_round_x4_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.sha1_digest_round_x4_fail",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.schedule_lt16",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.schedule_rec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.msgQ_schedule_step",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.msg_schedule_step",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.round4_e",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.round_x4_fips",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Rounds.round_x4_spec",
+      "module": "Sha1Proofs.Rounds",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Process.words_loop_spec",
+      "module": "Sha1Proofs.Process",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.process_correct",
+      "module": "Sha1Proofs.Process",
+      "scope": "adapted-model",
+      "precondition": "stateWords s = H.toList (H names the five chaining words)"
+    },
+    {
+      "name": "Sha1Proofs.Update.input_spec",
+      "module": "Sha1Proofs.Update",
+      "scope": "private-model",
+      "precondition": "ProcessCorrect; stateWords st = H.toList; blocks.len < 64; len + blocks.len + |x| <= U64.max"
+    },
+    {
+      "name": "Sha1Proofs.new_rep",
+      "module": "Sha1Proofs.Update",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.update_spec_of",
+      "module": "Sha1Proofs.Update",
+      "scope": "support",
+      "precondition": "ProcessCorrect hypothesis; Rep s m (the hasher has absorbed m) and the FIPS 180-4 domain bound 8 * |m ++ data| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.from_spec_of",
+      "module": "Sha1Proofs.Update",
+      "scope": "support",
+      "precondition": "ProcessCorrect hypothesis; as_ref returns x; 8 * |x| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.update_seq_spec_of",
+      "module": "Sha1Proofs.Update",
+      "scope": "support",
+      "precondition": "ProcessCorrect hypothesis; 8 * |concatenation| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.Digest.blocksOf_pad",
+      "module": "Sha1Proofs.Digest",
+      "scope": "support",
+      "precondition": "Absorbed h len bufLen buf m"
+    },
+    {
+      "name": "Sha1Proofs.Digest.last_buffer",
+      "module": "Sha1Proofs.Digest",
+      "scope": "private-model",
+      "precondition": "n = 128; blk has 64 bytes; bl < 64; E is the 8 big-endian bytes of bits; p = 56 if bl < 56 else 120"
+    },
+    {
+      "name": "Sha1Proofs.digest_spec_of",
+      "module": "Sha1Proofs.Digest",
+      "scope": "support",
+      "precondition": "ProcessCorrect hypothesis; Rep s m; 8 * |m| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.Compare.sha1_eq_spec",
+      "module": "Sha1Proofs.Compare",
+      "scope": "adapted-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_cmp_spec",
+      "module": "Sha1Proofs.Compare",
+      "scope": "adapted-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.sha1_eq_not_observational",
+      "module": "Sha1Proofs.Compare",
+      "scope": "refutation-or-record",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.update_spec",
+      "module": "Sha1Proofs.Contracts",
+      "scope": "adapted-model",
+      "precondition": "Rep s m (the hasher has absorbed m) and the FIPS 180-4 domain bound 8 * |m ++ data| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.digest_spec",
+      "module": "Sha1Proofs.Contracts",
+      "scope": "adapted-model",
+      "precondition": "Rep s m and 8 * |m| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.digest_bytes_spec",
+      "module": "Sha1Proofs.Contracts",
+      "scope": "adapted-model",
+      "precondition": "Rep s m and 8 * |m| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.from_spec",
+      "module": "Sha1Proofs.Contracts",
+      "scope": "adapted-model",
+      "precondition": "the AsRef instance returns ok x on data, and 8 * |x| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.update_seq_spec",
+      "module": "Sha1Proofs.Contracts",
+      "scope": "adapted-model",
+      "precondition": "8 * |x1 ++ ... ++ xn| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.multi_update_eq_one_shot",
+      "module": "Sha1Proofs.Contracts",
+      "scope": "adapted-model",
+      "precondition": "bytes of y = x1 ++ ... ++ xn and 8 * |y| < 2^64"
+    },
+    {
+      "name": "Sha1Proofs.reset_not_eq_new",
+      "module": "Sha1Proofs.Contracts",
+      "scope": "refutation-or-record",
+      "precondition": "0 < |x| < 64 and the first byte of x is nonzero"
+    },
+    {
+      "name": "Sha1Proofs.Ord.lexCmp_eq",
+      "module": "Sha1Proofs.Ord",
+      "scope": "support",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.Ord.blocks_loop_wp",
+      "module": "Sha1Proofs.Ord",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.blocks_cmp_spec",
+      "module": "Sha1Proofs.Ord",
+      "scope": "private-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_cmp_exact",
+      "module": "Sha1Proofs.Ord",
+      "scope": "adapted-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.digest_partial_cmp_spec",
+      "module": "Sha1Proofs.Ord",
+      "scope": "adapted-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.sha1_cmp_spec",
+      "module": "Sha1Proofs.Ord",
+      "scope": "adapted-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.sha1_partial_cmp_spec",
+      "module": "Sha1Proofs.Ord",
+      "scope": "adapted-model",
+      "precondition": "true"
+    },
+    {
+      "name": "Sha1Proofs.from_slice_spec",
+      "module": "Sha1Proofs.Ord",
+      "scope": "adapted-model",
+      "precondition": "8 * |x| < 2^64"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "adapted::Sha1::update_adapted",
+      "theorem": "Sha1Proofs.update_spec"
+    },
+    {
+      "api": "adapted::Sha1::digest_adapted",
+      "theorem": "Sha1Proofs.digest_bytes_spec"
+    },
+    {
+      "api": "adapted::Sha1::from_adapted",
+      "theorem": "Sha1Proofs.from_spec"
+    },
+    {
+      "api": "adapted::Sha1::update_adapted (repeated calls from Sha1::new)",
+      "theorem": "Sha1Proofs.update_seq_spec"
+    },
+    {
+      "api": "adapted::Sha1::update_adapted (multi-call equals one-shot)",
+      "theorem": "Sha1Proofs.multi_update_eq_one_shot"
+    },
+    {
+      "api": "adapted::sha1_eq_adapted",
+      "theorem": "Sha1Proofs.Compare.sha1_eq_spec"
+    },
+    {
+      "api": "adapted::digest_cmp_adapted",
+      "theorem": "Sha1Proofs.digest_cmp_exact"
+    },
+    {
+      "api": "adapted::digest_partial_cmp_adapted",
+      "theorem": "Sha1Proofs.digest_partial_cmp_spec"
+    },
+    {
+      "api": "adapted::sha1_cmp_adapted",
+      "theorem": "Sha1Proofs.sha1_cmp_spec"
+    },
+    {
+      "api": "adapted::sha1_partial_cmp_adapted",
+      "theorem": "Sha1Proofs.sha1_partial_cmp_spec"
+    },
+    {
+      "api": "adapted::Sha1::from_slice_adapted",
+      "theorem": "Sha1Proofs.from_slice_spec"
+    }
+  ],
+  "extracted_but_unproved": [
+    "FromStr for Digest: not adapted (needs str and from_str_radix substitutes); refuted natively (SHA1-002, SHA1-003)",
+    "Sha1::from at D = &str: str::as_bytes is not modelled by the pinned backend (the &[u8] instance is covered by from_slice_spec)"
+  ]
+}

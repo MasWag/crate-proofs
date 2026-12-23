@@ -1,0 +1,127 @@
+# Local managed mappings for the adapted profile. These APIs are functions of the add-only
+# verification adaptation (src/adapted.rs), not release bodies; they are not proofs.rs claims.
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [RenameRule::None] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_none"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [RenameRule::LowerCase] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_lower"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [RenameRule::PascalCase] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_pascal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [RenameRule::CamelCase, success] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_camel_ok"
+precondition = "charBoundary1 (bytes s): byte offset 1 is a char boundary"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [RenameRule::CamelCase, panic] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_camel_fail"
+precondition = "not charBoundary1 (bytes s)"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [RenameRule::SnakeCase] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_snake"
+precondition = "the classifier instance answers a pure classifier U at every non-initial char-start offset of the input (ClassifierModels); 2 * input length <= usize::MAX"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [RenameRule::ScreamingSnakeCase] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_screaming_snake"
+precondition = "the classifier instance answers a pure classifier U at every non-initial char-start offset of the input (ClassifierModels); 2 * input length <= usize::MAX"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [RenameRule::KebabCase] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_kebab"
+precondition = "the classifier instance answers a pure classifier U at every non-initial char-start offset of the input (ClassifierModels); 2 * input length <= usize::MAX"
+
+[[tool.proofs]]
+api = "adapted::apply_to_variant_adapted [all rules] (adapted RenameRule::apply_to_variant)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.variant_exact"
+precondition = "the classifier instance answers a pure classifier U at every non-initial char-start offset of the input (ClassifierModels); 2 * input length <= usize::MAX for the three snake-based rules"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [RenameRule::None] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_none"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [RenameRule::LowerCase] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_lower"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [RenameRule::PascalCase] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_pascal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [RenameRule::CamelCase, success] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_camel_ok"
+precondition = "charBoundary1 (pascalField (bytes s))"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [RenameRule::CamelCase, panic] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_camel_fail"
+precondition = "not charBoundary1 (pascalField (bytes s))"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [RenameRule::SnakeCase] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_snake"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [RenameRule::ScreamingSnakeCase] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_screaming_snake"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [RenameRule::KebabCase] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_kebab"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::apply_to_field_adapted [all rules] (adapted RenameRule::apply_to_field)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.field_exact"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::from_str_adapted (adapted <RenameRule as FromStr>::from_str)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.from_str_exact"
+precondition = "true"
+
+[[tool.proofs]]
+api = "adapted::from_str_adapted never yields RenameRule::None (adapted <RenameRule as FromStr>::from_str)"
+module = "Proofs.Contracts"
+theorem = "IdentCaseProofs.from_str_never_none"
+precondition = "true"

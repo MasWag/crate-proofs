@@ -1,0 +1,16 @@
+name = "bit_vec_iter_proofs"
+defaultTargets = ["IterProofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "BitVecIter"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "IterSpecs"
+
+[[lean_lib]]
+name = "IterProofs"

@@ -1,0 +1,60 @@
+{
+  "entries": [
+    "crate::BitVec::from_fn_general_adapted",
+    "crate::BitVec::push_adapted",
+    "crate::BitVec::set_adapted",
+    "crate::adapted::reverse_bits_adapted",
+    "crate::BitVec::union_adapted",
+    "crate::BitVec::intersect_adapted",
+    "crate::BitVec::or_adapted",
+    "crate::BitVec::and_adapted",
+    "crate::BitVec::difference_adapted",
+    "crate::BitVec::xor_adapted",
+    "crate::BitVec::nand_adapted",
+    "crate::BitVec::nor_adapted",
+    "crate::BitVec::xnor_adapted",
+    "crate::BitVec::set_all_adapted",
+    "crate::BitVec::negate_adapted",
+    "crate::BitVec::all_adapted",
+    "crate::BitVec::count_ones_adapted",
+    "crate::BitVec::count_zeros_adapted",
+    "crate::BitVec::append_adapted",
+    "crate::BitVec::split_off_adapted",
+    "crate::BitVec::none_adapted",
+    "crate::BitVec::any_adapted",
+    "crate::BitVec::to_bytes_adapted",
+    "crate::BitVec::eq_vec_adapted",
+    "crate::BitVec::truncate_adapted",
+    "crate::BitVec::grow_adapted",
+    "crate::BitVec::pop_adapted",
+    "crate::BitVec::clear_adapted",
+    "crate::BitVec::fill_adapted",
+    "crate::BitVec::insert_adapted",
+    "crate::BitVec::remove_adapted",
+    "crate::BitVec::remove_all_adapted",
+    "crate::BitVec::clone_from_adapted",
+    "crate::BitVec::eq_adapted",
+    "crate::BitVec::cmp_adapted",
+    "crate::BitVec::partial_cmp_adapted",
+    "crate::BitVec::from_bytes_general_adapted",
+    "crate::Blocks::next_adapted",
+    "crate::Iter::nth_adapted",
+    "crate::Iter::size_hint_adapted",
+    "crate::Iter::clone_adapted"
+  ],
+  "llbc": "BitVecAdapted.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "BitVecAdapted.lean": [
+      "adapted.BitVec.pop_adapted",
+      "adapted.BitVec.or_adapted",
+      "adapted.BitVec.split_off_adapted",
+      "adapted.BitVec.cmp_adapted",
+      "adapted.reverse_bits_adapted"
+    ]
+  }
+}

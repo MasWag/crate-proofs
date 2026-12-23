@@ -1,0 +1,20 @@
+name = "data_encoding_publication"
+version = "0.1.0"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+git = { url = "https://github.com/AeneasVerif/aeneas", subDir = "backends/lean" }
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+
+[[lean_lib]]
+name = "DataEncoding"
+
+[[lean_lib]]
+name = "SpecModel"
+
+[[lean_lib]]
+name = "ConstTables"
+
+[[lean_lib]]
+name = "Proofs"

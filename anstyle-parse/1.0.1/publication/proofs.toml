@@ -1,0 +1,129 @@
+# proofs.rs report for anstyle-parse 1.0.1 (default profile: unchanged release bodies).
+# [report] prose is added below the tool mappings.
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+# Derived Clone/Default/PartialEq impls are visible to the official
+# recorder's API discovery only through compiler macro expansion.
+expand_api = true
+
+[[tool.proofs]]
+api = "<anstyle_parse::Params as core::default::Default>::default"
+module = "Proofs.Params"
+theorem = "AnstyleParseProofs.paramsDefault"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::Params as core::clone::Clone>::clone"
+module = "Proofs.Params"
+theorem = "AnstyleParseProofs.paramsClone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Params::is_empty"
+module = "Proofs.Params"
+theorem = "AnstyleParseProofs.paramsIsEmpty"
+precondition = "the Params value was built by the crate (ParamsRepr)"
+
+[[tool.proofs]]
+api = "<anstyle_parse::Params as core::cmp::PartialEq>::eq"
+module = "Proofs.Params"
+theorem = "AnstyleParseProofs.paramsEqSound"
+precondition = "both values were built by the crate (ParamsRepr); one direction only: a true result implies equal parameter lists"
+
+[[tool.proofs]]
+api = "<anstyle_parse::ParamsIter as Iterator>::next"
+module = "Proofs.Params"
+theorem = "AnstyleParseProofs.paramsNext"
+precondition = "the iterator comes from Params::iter and was advanced only by next (IterAt)"
+
+[[tool.proofs]]
+api = "<anstyle_parse::state::State as core::default::Default>::default"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.stateDefault"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::state::State as core::clone::Clone>::clone"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.stateClone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::state::State as core::cmp::PartialEq>::eq"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.stateEq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::state::Action as core::default::Default>::default"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.actionDefault"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::state::Action as core::clone::Clone>::clone"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.actionClone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::state::Action as core::cmp::PartialEq>::eq"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.actionEq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::AsciiParser as core::default::Default>::default"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.asciiParserDefault"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::AsciiParser as core::clone::Clone>::clone"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.asciiParserClone"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::AsciiParser as core::cmp::PartialEq>::eq"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.asciiParserEq"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::Parser as core::clone::Clone>::clone"
+module = "Proofs.Derives"
+theorem = "AnstyleParseProofs.parserClone"
+precondition = "C::clone returns its argument unchanged"
+
+[report]
+title = "Parameter access, iteration and derived traits in anstyle-parse 1.0.1"
+explanation = '''
+Each recorded contract states that the method returns successfully with the stated result for every input that meets its premise. Within the model, each claim therefore also rules out a panic.
+
+- `Params::default()` holds no parameters and no open subparameter group. `Params::clone` returns an identical value, including its internal storage.
+- `Params::is_empty` returns `true` exactly when the value holds no parameters.
+- `==` on `Params` always returns, and when it returns `true` the two values hold the same parameters with the same subparameters. Only this direction is claimed. Two values with the same parameters can compare unequal (ANSTYLE-PARSE-002).
+- `ParamsIter::next` works on an iterator that comes from `Params::iter` and has been advanced only by `next`. It returns the next parameter as one slice, the parameter followed by its subparameters, and moves past it. After the last parameter it returns `None`, and it keeps returning `None`. The borrowed `Params` is not changed. For the parameters of `ESC [ 1:2;3 m`, the slices are `[1, 2]` and `[3]`. This is a statement about one call. That a new iterator starts before the first parameter is proved only for the adapted copy of `Params::iter`.
+- `State::default()` is `Ground`, `Action::default()` is `Nop`, and `AsciiParser::default()` is the unit value. For all three types, `clone` returns the same value. `==` is variant equality for `State` and `Action` and is always `true` for `AsciiParser`.
+- `Parser<C>::clone` returns an identical parser for every accumulator type `C` whose `clone` returns its argument unchanged. The claim does not establish that premise for any particular accumulator. For the default accumulator, `Utf8Parser`, it is not proved.
+
+**The `Params` premise.** The claims for `is_empty`, `==` and `next` assume a well-formed `Params`: every parameter has at least one value, there are at most 32 values in total, and the internal value and count slots describe the parameter list. Slots beyond the stored values may hold anything. `Params::default()` is proved well formed and `clone` copies a value exactly.
+'''
+trusted_assumptions = '''
+The recorded claims rely on three things. First, Charon and Aeneas must translate the crate's compiled Rust into Lean faithfully. Second, the Lean kernel must be sound. Third, the Aeneas models of the standard-library operations that the code uses must match Rust. These are fixed-size arrays and slices with range indexing, array `Clone` and `PartialEq`, `Vec` creation, length, push, cloning and comparison, and scalar arithmetic, comparisons, casts and shifts. The model treats arithmetic overflow and panics as failures, so a contract that requires success also rules out a panic within the model.
+
+Shared references are modelled as the values they point to. `ParamsIter` is modelled as holding a copy of the borrowed `Params`. This is sound because the borrowed value cannot change while the iterator exists.
+
+The `Parser<C>::clone` claim is generic in `C`. It assumes only the stated premise about the supplied `C::clone`.
+'''
+limitations = '''
+The claims exclude parser state transitions, the converse of the equality implication and iterator size hints. Any supplementary proofs about rewritten code are excluded from the API claims.
+'''
+environment = '''
+Lean 4.35.0 on aarch64-apple-darwin with Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with a [publication patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) for compiler-expanded API discovery, feature selection and reuse of pinned Lake dependencies.
+'''
+

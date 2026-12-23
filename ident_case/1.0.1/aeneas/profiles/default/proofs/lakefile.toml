@@ -1,0 +1,13 @@
+name = "ident_case_proofs"
+defaultTargets = ["ReleaseProofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "IdentCase"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "ReleaseProofs"

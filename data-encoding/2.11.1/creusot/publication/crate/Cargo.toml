@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "data-encoding"
+version = "2.11.1"
+edition = "2018"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }
