@@ -1,0 +1,21 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Initial state of UTF-16 iterators created by chars and char_indices"
+explanation = '''
+For any slice of 16-bit code units, the Utf16CharsEx implementation for [u16] creates iterators whose remaining input is exactly the original sequence, in order. This holds for both chars() and char_indices(), including empty slices and inputs with isolated surrogates. The iterator returned by char_indices() also starts with a front offset of zero. Neither method requires well-formed UTF-16.
+
+The proof follows both calls through the named iterator constructors to the handler-based constructors. The same run checks that as_slice() exposes the current remaining sequence and offset() reads the stored front counter. The recorder lists the two slice methods individually. The generic and macro-generated methods are supporting proofs.
+'''
+trusted_assumptions = '''
+The proofs rely on Creusot's translation of Rust values and shared references, its contracts for slice iteration and Iter::as_slice, and the Why3 and SMT solver toolchain. The slice contracts relate the iterator's logical view to its input and to the code units returned by its accessor. The standard-library implementations and the verifier are trusted.
+'''
+limitations = '''
+The selected method bodies and signatures are unchanged from utf16_iter 1.1.0. The verification copy adds contracts and logical projections and excludes iterator advancement, surrogate lookahead, the replacement constant and error dispatch. The proof does not establish decoding, malformed-input recovery, size hints or how the front counter changes during traversal. In particular, an empty remaining slice alone does not establish that the stored counter equals the original input length. Sequence equality does not imply pointer identity.
+'''
+environment = '''
+The views profile uses Creusot 0.14.0, Rust nightly-2026-08-03 and utf_types 1.0.0 on aarch64-apple-darwin with default features. The version's creusot directory contains the annotated sources and selected goals in targets.json. Run bash publication/record.sh --local there to repeat the selected proofs without recording or publishing.
+'''

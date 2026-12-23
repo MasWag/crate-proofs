@@ -1,0 +1,30 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "UTF-8 decoding, parser initialization, enum conversions and parameter iterators in anstyle-parse 1.0.1"
+explanation = '''
+`anstyle-parse` turns terminal input bytes into actions. This report covers the default UTF-8 accumulator and selected operations used to construct and inspect the parser.
+
+- Starting with an empty `Utf8Parser`, each call to `CharAccumulator::add` preserves the decoder invariant. It returns `None` while the pending bytes form a proper prefix of a well-formed sequence. Completing the sequence returns the corresponding Unicode scalar. Invalid input returns U+FFFD and clears the pending bytes. These guarantees use a model of Unicode Table 3-7. The supporting decoder proof checks the scalar-value precondition at the unsafe integer-to-character conversion.
+- `Parser::new` produces a parser in its initial state. The supporting proof for generic `Parser<C>::default()` initializes the parser fields and uses the result of `C::default()` for the accumulator.
+- For every byte, `State::try_from` and `Action::try_from` return the corresponding declared variant for values 0 through 15 and `Err` containing the original byte otherwise.
+- `Params::iter` and `IntoIterator for &Params` start at index zero over the supplied parameters. `Params::is_empty` checks whether the stored length is zero. `Params::len` returns the stored slot count, including subparameters.
+
+The contracts establish partial correctness and check modeled panic conditions. They do not establish general termination or the behavior of arbitrary callbacks beyond their contracts.
+'''
+trusted_assumptions = '''
+The proofs rely on Creusot and its standard-library models, the Why3 translation and the Z3 and Alt-Ergo solvers. Two additional library specifications model Rust operations. For a valid Unicode scalar, `char::from_u32_unchecked` returns the character with that value. Array defaults of lengths 2, 16 and 32 initialize each element according to its type's default contract. The instantiated element types have unconditional defaults. No application algorithm or transition table is assumed correct.
+'''
+limitations = '''
+The handwritten bodies covered here retain their release text. The annotated package embeds `utf8parse` 0.2.2 as a module, exposes selected private fields within the crate under verification, uses contract-bearing derive macros and omits selected equality derives under verification. Its verification-only exclusions skip unsupported or out-of-scope implementations. There is no formal proof that these build changes preserve all release behavior.
+
+Coverage excludes the full terminal state transition `state::state_change`, the main `Parser::advance` method, OSC dispatch, and iteration after construction. In particular, the checked count is a storage measure and makes no claim about the number of iterator items. The UTF-8 claim concerns individual accumulator steps. It does not establish stream-level recovery or completeness of the Table 3-7 transcription. This report concerns the default UTF-8 feature on the stated target.
+'''
+environment = '''
+Creusot 0.14.0 (revision `65349025c67e69fcd7479f1f420fa5904f69bc27`), Rust `nightly-2026-08-03`, Why3 1.8.2+git, Why3find 1.3.0+dev, Z3 5.1.0 and Alt-Ergo 2.6.4 on `aarch64-apple-darwin`. The source derives from checksum-pinned crates.io releases of `anstyle-parse` 1.0.1 and `utf8parse` 0.2.2.
+
+The separate verification profile closed 243 root goals in 89 selected modules with caching disabled. Its pre- and post-run checks matched the annotated sources to the two archives after reversing the documented verification changes. Separate native comparisons of that profile against the release passed in debug and optimized builds using Rust 1.94.1. The publication package has additional verification-only exclusions and uses the same selected modules. Constructor and iterator conversion claims draw on these supporting proofs even where the recorder does not map the methods individually.
+'''

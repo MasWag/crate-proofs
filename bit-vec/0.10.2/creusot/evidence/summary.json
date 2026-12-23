@@ -1,0 +1,71 @@
+{
+  "claimed_closed": true,
+  "claimed_count": 62,
+  "claimed_root_count": 125,
+  "closed_module_count": 69,
+  "closed_root_count": 140,
+  "compile_exit": 0,
+  "correspondence_exit": 0,
+  "inputs_sha256": {
+    "Cargo.lock": "a8e6a272e5ddf589bb774420af0cec3c4f640d7c5fb6c589f66782e25ecf7af9",
+    "Cargo.toml": "a83de0a4f8d8a55575757fa8bf2d2f222277d14803dbbd265c803cadbd28a5d1",
+    "scripts/annotate.py": "1eb680ab0b4d29fc1c509c1a0f092239d8eae7dd710501f0a72d16ddd3916065",
+    "scripts/blocks.rs": "10a394eb1b099fce458d12f600427eccc8e4837b732725d6e8646da64dbc3ef2",
+    "scripts/verify.py": "e371a5f3e532af5906688386d1850db639797dab466cd064bb0983c16bf49ab6",
+    "specification.md": "c66c6769c1436429c464af76f391f1939e08853b55bbc0776d842eb84ba71b2f",
+    "src/lib.rs": "1d452a1e738e7694b86fc7b146c51d2fc6036f51473ccc112ce64bfde1649532",
+    "src/util.rs": "2e4f2fb75c12d8944e213c932164e3764110327a06072cd40443e0c342c02219",
+    "targets.json": "8a6e67f598fc2b39492e130abd0dcc372af016cef358d7aca73bc3fe511d9984",
+    "toolchain.lock.json": "0bcad51ee8b688546a0d7ace9ee2cc3c789fb3e399d56544093701d28903d234",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "inputs_unchanged": true,
+  "local_checks_sha256": {
+    "all.log": "77638d5224d9393ca56370cd94e01b5efa0352106b5e5b4b8972f9eef3938130",
+    "negative-compile.log": "a5b08874a132988e4f17410370f9e06e3bbe0babfa2505825a660f037f5ce73e",
+    "negative.log": "b963547935e97234235eac4d8a1748db7826201b067bd4d6c08531bc4a9c1f45",
+    "negative.patch": "e4d799b3c88e9785f06288353e1cd498ec233baa7d485f07f8e62fff1b222aba",
+    "tests.log": "4a71a8c3a0f33c5c38d82798c511e77d6ad1f9ff7baa557b42b32a08b2b40e40"
+  },
+  "logs_sha256": {
+    "compile.log": "3f21093ba768fcd835ee193491affc6f1c4d3bfe33b6f1ccec57d77cd0edbe81",
+    "correspondence.log": "b92d42a202fa3159ac4f5210d342fd7e992ac40147a634bb9c734c186c84eefe",
+    "inputs-after.json": "b6b5ec5a26925e9a42135e76b8e045fe633a17e49b9ecd3b025cc1b0436dd28b",
+    "inputs-before.json": "b6b5ec5a26925e9a42135e76b8e045fe633a17e49b9ecd3b025cc1b0436dd28b",
+    "native-tests.log": "7674edeebcf9a80f1589ec3ef08e9a8edff8b53e8390c0fa1aa57c06350e0871",
+    "proof.log": "c6f34d892ac0258f0b765292594279ff9bb036638c4687f5d7f75fe5aeaafd4e",
+    "result.json": "81f4d6441e6b4ba3eaac6e36fb92f2fce315689cba73a1cf89a60f957df1a6e9"
+  },
+  "module_count": 80,
+  "native_status": "passed",
+  "open_unclaimed": [
+    "impl_BitBlock_for_u16/count_ones",
+    "impl_BitBlock_for_u16/count_zeros",
+    "impl_BitBlock_for_u32/count_ones",
+    "impl_BitBlock_for_u32/count_zeros",
+    "impl_BitBlock_for_u64/count_ones",
+    "impl_BitBlock_for_u64/count_zeros",
+    "impl_BitBlock_for_u8/count_ones",
+    "impl_BitBlock_for_u8/count_zeros",
+    "impl_BitBlock_for_usize/count_ones",
+    "impl_BitBlock_for_usize/count_zeros",
+    "trait_BitBlock/count_zeros"
+  ],
+  "prove_exit": 1,
+  "prover_cache": false,
+  "root_count": 151,
+  "run": "run-s8u1ybm0",
+  "schema_version": 1,
+  "scope": "Annotation-only copy of release lib.rs; claimed modules only; partial correctness.",
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

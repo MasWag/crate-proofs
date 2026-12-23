@@ -1,0 +1,53 @@
+{
+  "claimed_closed": true,
+  "claimed_count": 27,
+  "closed_root_count": 62,
+  "compile_exit": 0,
+  "correspondence_exit": 0,
+  "inputs_unchanged": true,
+  "logs_sha256": {
+    "compile.log": "dd0420f22352eb59069c740de375778ac4dd3766b7e1413d80bbf826e33c8107",
+    "correspondence.log": "b92d42a202fa3159ac4f5210d342fd7e992ac40147a634bb9c734c186c84eefe",
+    "inputs-after.json": "524afab5241072bdc1a203bff52f0792f502a7a788785ead5c4ad4d42ecbdca3",
+    "inputs-before.json": "524afab5241072bdc1a203bff52f0792f502a7a788785ead5c4ad4d42ecbdca3",
+    "native-tests.log": "104f947ee792fa0f4587f7880a4bcfd861b02d47109a516480d10c9471c765d3",
+    "proof.log": "f215e57903cb44e0025df9f3b5fdd69fd60a6136f07e160998767af69edea767",
+    "result.json": "c8ca4e79546bb681a62c0a1892d0b2c0c611a059a7828009d771dd86a3011f20"
+  },
+  "native_status": "passed",
+  "open_unclaimed": [
+    "impl_BitBlock_for_u16/count_ones",
+    "impl_BitBlock_for_u16/count_zeros",
+    "impl_BitBlock_for_u32/count_ones",
+    "impl_BitBlock_for_u32/count_zeros",
+    "impl_BitBlock_for_u64/count_ones",
+    "impl_BitBlock_for_u64/count_zeros",
+    "impl_BitBlock_for_u8/count_ones",
+    "impl_BitBlock_for_u8/count_zeros",
+    "impl_BitBlock_for_usize/count_ones",
+    "impl_BitBlock_for_usize/count_zeros",
+    "trait_BitBlock/count_zeros"
+  ],
+  "prover_cache": false,
+  "publication_scoped_run": {
+    "command": "cargo creusot --no-cache <27 claimed verif/bit_vec_rlib/*.coma> -- --lib --locked --offline",
+    "log_sha256": "13bf0f94b7e0479727d7cc42258ca302e957f45491e05a1d0b6d24f10ac66bd9",
+    "result_line": "Proved (27 files) \u2714",
+    "workspace": "fresh copy of publication/crate outside the repository"
+  },
+  "root_count": 73,
+  "run": "run-g8nlcbrd",
+  "schema_version": 1,
+  "scope": "Annotation-only copy of release lib.rs; claimed modules only; partial correctness.",
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

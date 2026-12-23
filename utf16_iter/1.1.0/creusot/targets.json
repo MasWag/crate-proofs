@@ -1,0 +1,103 @@
+{
+  "reporting": {
+    "handler/impl_Utf16CharsWithHandler_H/error": [
+      "vc_error_H",
+      "vc_error_H'0"
+    ],
+    "report/impl_Utf16Handler_for_ErrorReportingHandler/error": [
+      "vc_error_ErrorReportingHandler"
+    ]
+  },
+  "views": {
+    "basic/impl_DefaultHandler/new": [
+      "vc_new"
+    ],
+    "basic/impl_Utf16CharIndices/as_slice": [
+      "vc_as_slice",
+      "vc_as_slice_DefaultHandler"
+    ],
+    "basic/impl_Utf16CharIndices/new": [
+      "vc_new",
+      "vc_new'0",
+      "vc_new_DefaultHandler"
+    ],
+    "basic/impl_Utf16CharIndices/offset": [
+      "vc_offset",
+      "vc_offset_DefaultHandler"
+    ],
+    "basic/impl_Utf16Chars/as_slice": [
+      "vc_as_slice",
+      "vc_as_slice_DefaultHandler"
+    ],
+    "basic/impl_Utf16Chars/new": [
+      "vc_new",
+      "vc_new'0",
+      "vc_new_DefaultHandler"
+    ],
+    "basic/impl_Utf16CharsEx_for_slice_u16/char_indices": [
+      "vc_char_indices_slice_u16",
+      "vc_new"
+    ],
+    "basic/impl_Utf16CharsEx_for_slice_u16/char_indices__refines": [
+      "refines"
+    ],
+    "basic/impl_Utf16CharsEx_for_slice_u16/chars": [
+      "vc_chars_slice_u16",
+      "vc_new"
+    ],
+    "basic/impl_Utf16CharsEx_for_slice_u16/chars__refines": [
+      "refines"
+    ],
+    "handler/impl_Utf16CharsWithHandler_H/as_slice": [
+      "vc_as_slice_H",
+      "vc_as_slice_u16"
+    ],
+    "handler/impl_Utf16CharsWithHandler_H/handler": [
+      "vc_handler_H"
+    ],
+    "handler/impl_Utf16CharsWithHandler_H/new": [
+      "vc_iter_u16",
+      "vc_new_H"
+    ],
+    "indices/impl_Utf16CharIndicesWithHandler_H/as_slice": [
+      "vc_as_slice_H",
+      "vc_as_slice_H'0"
+    ],
+    "indices/impl_Utf16CharIndicesWithHandler_H/handler": [
+      "vc_handler_H",
+      "vc_handler_H'0"
+    ],
+    "indices/impl_Utf16CharIndicesWithHandler_H/new": [
+      "vc_new_H",
+      "vc_new_H'0"
+    ],
+    "indices/impl_Utf16CharIndicesWithHandler_H/offset": [
+      "vc_offset_H"
+    ],
+    "report/impl_ErrorReportingHandler/new": [
+      "vc_new"
+    ],
+    "report/impl_ErrorReportingUtf16CharIndices/as_slice": [
+      "vc_as_slice",
+      "vc_as_slice_ErrorReportingHandler"
+    ],
+    "report/impl_ErrorReportingUtf16CharIndices/new": [
+      "vc_new",
+      "vc_new'0",
+      "vc_new_ErrorReportingHandler"
+    ],
+    "report/impl_ErrorReportingUtf16CharIndices/offset": [
+      "vc_offset",
+      "vc_offset_ErrorReportingHandler"
+    ],
+    "report/impl_ErrorReportingUtf16Chars/as_slice": [
+      "vc_as_slice",
+      "vc_as_slice_ErrorReportingHandler"
+    ],
+    "report/impl_ErrorReportingUtf16Chars/new": [
+      "vc_new",
+      "vc_new'0",
+      "vc_new_ErrorReportingHandler"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+[workspace]
+[package]
+name = "probe2"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+creusot-std = "=0.14.0"
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

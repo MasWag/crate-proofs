@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "anstyle-parse"
+version = "1.0.1"
+edition = "2021"
+publish = false
+
+[features]
+default = ["utf8"]
+utf8 = ["dep:utf8parse"]
+core = []
+
+[dependencies]
+utf8parse = { version = "=0.2.2", optional = true }
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

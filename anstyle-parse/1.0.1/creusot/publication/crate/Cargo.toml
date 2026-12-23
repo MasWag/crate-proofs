@@ -1,0 +1,26 @@
+[workspace]
+
+[package]
+name = "anstyle-parse"
+version = "1.0.1"
+edition = "2021"
+publish = false
+
+[lib]
+name = "anstyle_parse"
+path = "src/lib.rs"
+
+[features]
+default = ["utf8"]
+# The annotated copy embeds utf8parse 0.2.2 as the module `src/utf8parse`.
+utf8 = []
+# Declared only so that the release `cfg(feature = "core")` items are known; not enabled or verified.
+core = []
+# Declared only for the embedded utf8parse `cfg(feature = "nightly")` items; not enabled.
+nightly = []
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

@@ -1,0 +1,133 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling getrandom v0.4.3
+   Compiling cfg-if v1.0.5
+   Compiling syn v2.0.119
+   Compiling uuid v1.29.2
+   Compiling pearlite-syn v0.14.0
+   Compiling creusot-std-proc v0.14.0
+    Checking creusot-std v0.14.0
+    Checking bit-vec v0.10.2 (<fresh-copy>)
+warning: unused import: `std::rc::Rc`
+   --> src/lib.rs:104:5
+    |
+104 | use std::rc::Rc;
+    |     ^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::string::String`
+   --> src/lib.rs:106:5
+    |
+106 | use std::string::String;
+    |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `core::cell::RefCell`
+   --> src/lib.rs:138:5
+    |
+138 | use core::cell::RefCell;
+    |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `core::cmp::Ordering`
+   --> src/lib.rs:139:5
+    |
+139 | use core::cmp::Ordering;
+    |     ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `core::iter::FromIterator`
+   --> src/lib.rs:141:5
+    |
+141 | use core::iter::FromIterator;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `cmp`, `iter`, and `mem`
+   --> src/lib.rs:143:12
+    |
+143 | use core::{cmp, fmt, hash, iter, mem, slice};
+    |            ^^^             ^^^^  ^^^
+
+warning: unused import: `core::fmt::Write`
+   --> src/lib.rs:140:5
+    |
+140 | use core::fmt::Write;
+    |     ^^^^^^^^^^^^^^^^
+
+warning: fields `bit_vec` and `range` are never read
+    --> src/lib.rs:2280:5
+     |
+2279 | pub struct Iter<'a, B: 'a = u32> {
+     |            ---- fields in this struct
+2280 |     bit_vec: &'a BitVec<B>,
+     |     ^^^^^^^
+2281 |     range: Range<usize>,
+     |     ^^^^^
+     |
+     = note: `Iter` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `bit_vec` and `range` are never read
+    --> src/lib.rs:2418:5
+     |
+2417 | pub struct IntoIter<B = u32> {
+     |            -------- fields in this struct
+2418 |     bit_vec: BitVec<B>,
+     |     ^^^^^^^
+2419 |     range: Range<usize>,
+     |     ^^^^^
+
+warning: field `iter` is never read
+    --> src/lib.rs:2461:5
+     |
+2460 | pub struct Blocks<'a, B: 'a> {
+     |            ------ field in this struct
+2461 |     iter: slice::Iter<'a, B>,
+     |     ^^^^
+     |
+     = note: `Blocks` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: calling external function `count_ones` with no contract will yield an impossible precondition
+   --> src/lib.rs:193:44
+    |
+193 |               fn count_ones(self) -> usize { self.count_ones() as usize }
+    |                                              ^^^^^^^^^^^^^^^^^ function called here
+...
+206 | / bit_block_impl! {
+207 | |     (u8, 8, 8),  // creusot-annotation
+208 | |     (u16, 16, 16),  // creusot-annotation
+209 | |     (u32, 32, 32),  // creusot-annotation
+210 | |     (u64, 64, 64),  // creusot-annotation
+211 | |     (usize, core::mem::size_of::<usize>() * 8, 64)  // creusot-annotation
+212 | | }
+    | |_- in this macro invocation
+    |
+    = note: `#[warn(creusot::contractless_external_function)]` on by default
+    = note: this warning originates in the macro `bit_block_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: calling external function `count_zeros` with no contract will yield an impossible precondition
+   --> src/lib.rs:195:45
+    |
+195 |               fn count_zeros(self) -> usize { self.count_zeros() as usize }
+    |                                               ^^^^^^^^^^^^^^^^^^ function called here
+...
+206 | / bit_block_impl! {
+207 | |     (u8, 8, 8),  // creusot-annotation
+208 | |     (u16, 16, 16),  // creusot-annotation
+209 | |     (u32, 32, 32),  // creusot-annotation
+210 | |     (u64, 64, 64),  // creusot-annotation
+211 | |     (usize, core::mem::size_of::<usize>() * 8, 64)  // creusot-annotation
+212 | | }
+    | |_- in this macro invocation
+    |
+    = note: this warning originates in the macro `bit_block_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `bit-vec` (lib) generated 12 warnings (run `cargo fix --lib -p bit-vec` to apply 6 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.14s
+Warning, file "<home>/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 158, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "<home>/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 462, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "<home>/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 766, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "<home>/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 1070, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "<home>/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 1374, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "verif/bit_vec_rlib/impl_BitBlock_for_usize/bits.coma", line 20, characters 6-24: axiom size_of_usize_spec does not contain any local abstract symbol (contains: int, (<=), size_of_usize)
+Proved (27 files) ✔

@@ -1,0 +1,17 @@
+{
+  "command": "cargo creusot --no-cache --why3session -j 4 <claimed Coma paths>",
+  "log_sha256": "4d15928d7a2f0bc0669d43df4c04b57b537e8f6aa557bfa3b2f8159091a75d32",
+  "module_count": 62,
+  "proof_input_sha256": {
+    "Cargo.lock": "d1c44c77234a83b6d00d6b1b8e90dc2daa0c3dc10d5cf2bbed03a160356826db",
+    "Cargo.toml": "d472530f00e1b88a311d438fbe84c301f4f423af2068c219446e57cc1d09444f",
+    "src/lib.rs": "1d452a1e738e7694b86fc7b146c51d2fc6036f51473ccc112ce64bfde1649532",
+    "src/util.rs": "2e4f2fb75c12d8944e213c932164e3764110327a06072cd40443e0c342c02219",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "proof_json_and_why3session_checked": true,
+  "result": "Proved (62 files) \u2714",
+  "root_count": 125,
+  "scope": "Standalone recording-crate proof, without invocation of the recorder. Report prose is separate from proof inputs.",
+  "targets_sha256": "8a6e67f598fc2b39492e130abd0dcc372af016cef358d7aca73bc3fe511d9984"
+}

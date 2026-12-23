@@ -1,0 +1,379 @@
+{
+  "claimed": [
+    "blocks_for_bits",
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/produces_back_refl",
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/produces_back_refl__refines",
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/produces_back_trans",
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/produces_back_trans__refines",
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/size_hint_back_spec",
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/size_hint_back_spec__refines",
+    "blocks_spec/impl_ExactSizeIteratorSpec_for_Blocks_B/size_hint_exact",
+    "blocks_spec/impl_ExactSizeIteratorSpec_for_Blocks_B/size_hint_exact__refines",
+    "blocks_spec/impl_IteratorSpec_for_Blocks_B/produces_refl",
+    "blocks_spec/impl_IteratorSpec_for_Blocks_B/produces_refl__refines",
+    "blocks_spec/impl_IteratorSpec_for_Blocks_B/produces_trans",
+    "blocks_spec/impl_IteratorSpec_for_Blocks_B/produces_trans__refines",
+    "impl_BitBlock_for_u16/bits",
+    "impl_BitBlock_for_u16/bits__refines",
+    "impl_BitBlock_for_u16/from_byte",
+    "impl_BitBlock_for_u16/one",
+    "impl_BitBlock_for_u16/zero",
+    "impl_BitBlock_for_u32/bits",
+    "impl_BitBlock_for_u32/bits__refines",
+    "impl_BitBlock_for_u32/from_byte",
+    "impl_BitBlock_for_u32/one",
+    "impl_BitBlock_for_u32/zero",
+    "impl_BitBlock_for_u64/bits",
+    "impl_BitBlock_for_u64/bits__refines",
+    "impl_BitBlock_for_u64/from_byte",
+    "impl_BitBlock_for_u64/one",
+    "impl_BitBlock_for_u64/zero",
+    "impl_BitBlock_for_u8/bits",
+    "impl_BitBlock_for_u8/bits__refines",
+    "impl_BitBlock_for_u8/from_byte",
+    "impl_BitBlock_for_u8/one",
+    "impl_BitBlock_for_u8/zero",
+    "impl_BitBlock_for_usize/bits",
+    "impl_BitBlock_for_usize/bits__refines",
+    "impl_BitBlock_for_usize/from_byte",
+    "impl_BitBlock_for_usize/one",
+    "impl_BitBlock_for_usize/zero",
+    "impl_BitVec_B/blocks",
+    "impl_BitVec_B/capacity",
+    "impl_BitVec_B/is_empty",
+    "impl_BitVec_B/len",
+    "impl_BitVec_B/new_general",
+    "impl_BitVec_B/remove_all",
+    "impl_BitVec_B/reserve",
+    "impl_BitVec_B/reserve_exact",
+    "impl_BitVec_B/shrink_to_fit",
+    "impl_BitVec_B/storage",
+    "impl_BitVec_B/storage_len_matches_nbits",
+    "impl_BitVec_B/with_capacity_general",
+    "impl_BitVec_u32/new",
+    "impl_BitVec_u32/with_capacity",
+    "impl_Default_for_BitVec_B/default",
+    "impl_Default_for_BitVec_B/default__refines",
+    "impl_DoubleEndedIterator_for_Blocks_B/next_back",
+    "impl_DoubleEndedIterator_for_Blocks_B/next_back__refines",
+    "impl_Iterator_for_Blocks_B/next",
+    "impl_Iterator_for_Blocks_B/next__refines",
+    "impl_Iterator_for_Blocks_B/size_hint",
+    "impl_Iterator_for_Blocks_B/size_hint__refines",
+    "primitive_widths_stable",
+    "trait_BitBlock/bytes"
+  ],
+  "roots": {
+    "blocks_for_bits": [
+      "vc_bits_B",
+      "vc_blocks_for_bits_B"
+    ],
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/produces_back_refl": [
+      "vc_produces_back_refl_Blocks_B"
+    ],
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/produces_back_refl__refines": [
+      "refines"
+    ],
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/produces_back_trans": [
+      "vc_produces_back_trans_Blocks_B"
+    ],
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/produces_back_trans__refines": [
+      "refines"
+    ],
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/size_hint_back_spec": [
+      "vc_size_hint_Blocks_B",
+      "vc_size_hint_back_spec_Blocks_B"
+    ],
+    "blocks_spec/impl_DoubleEndedIteratorSpec_for_Blocks_B/size_hint_back_spec__refines": [
+      "refines",
+      "vc_size_hint_Blocks_B"
+    ],
+    "blocks_spec/impl_ExactSizeIteratorSpec_for_Blocks_B/size_hint_exact": [
+      "vc_size_hint_Blocks_B",
+      "vc_size_hint_exact_Blocks_B"
+    ],
+    "blocks_spec/impl_ExactSizeIteratorSpec_for_Blocks_B/size_hint_exact__refines": [
+      "refines",
+      "vc_size_hint_Blocks_B"
+    ],
+    "blocks_spec/impl_IteratorSpec_for_Blocks_B/produces_refl": [
+      "vc_produces_refl_Blocks_B"
+    ],
+    "blocks_spec/impl_IteratorSpec_for_Blocks_B/produces_refl__refines": [
+      "refines"
+    ],
+    "blocks_spec/impl_IteratorSpec_for_Blocks_B/produces_trans": [
+      "vc_produces_trans_Blocks_B"
+    ],
+    "blocks_spec/impl_IteratorSpec_for_Blocks_B/produces_trans__refines": [
+      "refines"
+    ],
+    "impl_BitBlock_for_u16/bits": [
+      "vc_bits_u16"
+    ],
+    "impl_BitBlock_for_u16/bits__refines": [
+      "refines"
+    ],
+    "impl_BitBlock_for_u16/count_ones": [
+      "vc_count_ones_u16"
+    ],
+    "impl_BitBlock_for_u16/count_zeros": [
+      "vc_count_zeros_u16"
+    ],
+    "impl_BitBlock_for_u16/from_byte": [
+      "vc_from_byte_u16",
+      "vc_from_u16"
+    ],
+    "impl_BitBlock_for_u16/one": [
+      "vc_one_u16"
+    ],
+    "impl_BitBlock_for_u16/zero": [
+      "vc_zero_u16"
+    ],
+    "impl_BitBlock_for_u32/bits": [
+      "vc_bits_u32"
+    ],
+    "impl_BitBlock_for_u32/bits__refines": [
+      "refines"
+    ],
+    "impl_BitBlock_for_u32/count_ones": [
+      "vc_count_ones_u32"
+    ],
+    "impl_BitBlock_for_u32/count_zeros": [
+      "vc_count_zeros_u32"
+    ],
+    "impl_BitBlock_for_u32/from_byte": [
+      "vc_from_byte_u32",
+      "vc_from_u32"
+    ],
+    "impl_BitBlock_for_u32/one": [
+      "vc_one_u32"
+    ],
+    "impl_BitBlock_for_u32/zero": [
+      "vc_zero_u32"
+    ],
+    "impl_BitBlock_for_u64/bits": [
+      "vc_bits_u64"
+    ],
+    "impl_BitBlock_for_u64/bits__refines": [
+      "refines"
+    ],
+    "impl_BitBlock_for_u64/count_ones": [
+      "vc_count_ones_u64"
+    ],
+    "impl_BitBlock_for_u64/count_zeros": [
+      "vc_count_zeros_u64"
+    ],
+    "impl_BitBlock_for_u64/from_byte": [
+      "vc_from_byte_u64",
+      "vc_from_u64"
+    ],
+    "impl_BitBlock_for_u64/one": [
+      "vc_one_u64"
+    ],
+    "impl_BitBlock_for_u64/zero": [
+      "vc_zero_u64"
+    ],
+    "impl_BitBlock_for_u8/bits": [
+      "vc_bits_u8"
+    ],
+    "impl_BitBlock_for_u8/bits__refines": [
+      "refines"
+    ],
+    "impl_BitBlock_for_u8/count_ones": [
+      "vc_count_ones_u8"
+    ],
+    "impl_BitBlock_for_u8/count_zeros": [
+      "vc_count_zeros_u8"
+    ],
+    "impl_BitBlock_for_u8/from_byte": [
+      "vc_from_byte_u8",
+      "vc_from_u8"
+    ],
+    "impl_BitBlock_for_u8/one": [
+      "vc_one_u8"
+    ],
+    "impl_BitBlock_for_u8/zero": [
+      "vc_zero_u8"
+    ],
+    "impl_BitBlock_for_usize/bits": [
+      "vc_bits_usize",
+      "vc_size_of_usize'0"
+    ],
+    "impl_BitBlock_for_usize/bits__refines": [
+      "refines"
+    ],
+    "impl_BitBlock_for_usize/count_ones": [
+      "vc_count_ones_usize"
+    ],
+    "impl_BitBlock_for_usize/count_zeros": [
+      "vc_count_zeros_usize"
+    ],
+    "impl_BitBlock_for_usize/from_byte": [
+      "vc_from_byte_usize",
+      "vc_from_usize"
+    ],
+    "impl_BitBlock_for_usize/one": [
+      "vc_one_usize"
+    ],
+    "impl_BitBlock_for_usize/zero": [
+      "vc_zero_usize"
+    ],
+    "impl_BitVec_B/blocks": [
+      "vc_blocks_B",
+      "vc_deref_Vec_B_Global",
+      "vc_iter_B"
+    ],
+    "impl_BitVec_B/capacity": [
+      "vc_bits_B",
+      "vc_capacity_B",
+      "vc_capacity_B'0",
+      "vc_saturating_mul"
+    ],
+    "impl_BitVec_B/is_empty": [
+      "vc_is_empty_B",
+      "vc_len_B"
+    ],
+    "impl_BitVec_B/len": [
+      "vc_len_B"
+    ],
+    "impl_BitVec_B/new_general": [
+      "vc_default_BitVec_B",
+      "vc_new_general_B"
+    ],
+    "impl_BitVec_B/remove_all": [
+      "vc_clear_B",
+      "vc_remove_all_B"
+    ],
+    "impl_BitVec_B/reserve": [
+      "vc_bits_B",
+      "vc_blocks_for_bits_B",
+      "vc_capacity_B",
+      "vc_checked_add",
+      "vc_expect_usize",
+      "vc_len_B",
+      "vc_len_B'0",
+      "vc_reserve_B",
+      "vc_reserve_B'0"
+    ],
+    "impl_BitVec_B/reserve_exact": [
+      "vc_bits_B",
+      "vc_blocks_for_bits_B",
+      "vc_capacity_B",
+      "vc_checked_add",
+      "vc_expect_usize",
+      "vc_len_B",
+      "vc_len_B'0",
+      "vc_reserve_exact_B",
+      "vc_reserve_exact_B'0"
+    ],
+    "impl_BitVec_B/shrink_to_fit": [
+      "vc_shrink_to_fit_B",
+      "vc_shrink_to_fit_B'0"
+    ],
+    "impl_BitVec_B/storage": [
+      "vc_deref_Vec_B_Global",
+      "vc_storage_B"
+    ],
+    "impl_BitVec_B/storage_len_matches_nbits": [
+      "vc_bits_B",
+      "vc_blocks_for_bits_B",
+      "vc_len_B",
+      "vc_storage_len_matches_nbits_B"
+    ],
+    "impl_BitVec_B/with_capacity_general": [
+      "vc_bits_B",
+      "vc_blocks_for_bits_B",
+      "vc_with_capacity_B",
+      "vc_with_capacity_general_B"
+    ],
+    "impl_BitVec_u32/new": [
+      "vc_default_BitVec_u32",
+      "vc_new"
+    ],
+    "impl_BitVec_u32/with_capacity": [
+      "vc_with_capacity",
+      "vc_with_capacity_general_u32"
+    ],
+    "impl_Clone_for_Blocks_B/clone": [
+      "vc_clone_Blocks_B",
+      "vc_clone_Iter_B"
+    ],
+    "impl_Clone_for_Blocks_B/clone__refines": [
+      "refines"
+    ],
+    "impl_Clone_for_Iter_B/clone": [
+      "vc_clone_Iter_B",
+      "vc_clone_Range_usize",
+      "vc_clone_ref_BitVec_B"
+    ],
+    "impl_Clone_for_Iter_B/clone__refines": [
+      "refines"
+    ],
+    "impl_Debug_for_DeserializeError/fmt": [
+      "vc_fmt_DeserializeError",
+      "vc_write_str"
+    ],
+    "impl_Default_for_BitVec_B/default": [
+      "vc_default_BitVec_B",
+      "vc_new_B"
+    ],
+    "impl_Default_for_BitVec_B/default__refines": [
+      "refines"
+    ],
+    "impl_DeserializeError/simple_description": [
+      "vc_simple_description"
+    ],
+    "impl_Display_for_DeserializeError/fmt": [
+      "vc_fmt_DeserializeError",
+      "vc_simple_description",
+      "vc_write_str"
+    ],
+    "impl_DoubleEndedIterator_for_Blocks_B/next_back": [
+      "vc_clone_B",
+      "vc_cloned_B",
+      "vc_next_back_Blocks_B",
+      "vc_next_back_Iter_B",
+      "vc_size_hint_Iter_B"
+    ],
+    "impl_DoubleEndedIterator_for_Blocks_B/next_back__refines": [
+      "refines",
+      "vc_clone_B",
+      "vc_size_hint_Blocks_B"
+    ],
+    "impl_Iterator_for_Blocks_B/next": [
+      "vc_clone_B",
+      "vc_cloned_B",
+      "vc_next_Blocks_B",
+      "vc_next_Iter_B"
+    ],
+    "impl_Iterator_for_Blocks_B/next__refines": [
+      "refines",
+      "vc_clone_B"
+    ],
+    "impl_Iterator_for_Blocks_B/size_hint": [
+      "vc_size_hint_Blocks_B",
+      "vc_size_hint_Iter_B"
+    ],
+    "impl_Iterator_for_Blocks_B/size_hint__refines": [
+      "refines"
+    ],
+    "primitive_widths_stable": [
+      "vc_bits_u16",
+      "vc_bits_u32",
+      "vc_bits_u64",
+      "vc_bits_u8",
+      "vc_bits_usize",
+      "vc_primitive_widths_stable"
+    ],
+    "trait_BitBlock/bytes": [
+      "vc_bits_Self",
+      "vc_bytes_Self"
+    ],
+    "trait_BitBlock/count_zeros": [
+      "vc_bits_Self",
+      "vc_count_ones_Self",
+      "vc_count_zeros_Self"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Block iteration, storage and empty constructors in bit-vec 0.10.2"
+explanation = '''
+`BitVec` stores bits in a vector of blocks. The proof checks that `blocks()` starts with exactly the stored blocks and that `Blocks::size_hint` gives their exact remaining count in both bounds. A successful `next` consumes the first block reference and a successful `next_back` consumes the last. Returning `None` requires empty input. Each returned value satisfies the block type's clone contract, which leaves its value unspecified for a generic block type.
+
+The same proof run checks these additional properties of the release bodies.
+
+- `Default::default`, `new_general`, `with_capacity_general` and the `u32` constructors `new` and `with_capacity` produce zero bits and empty storage. This covers every requested capacity within the allocation model.
+- `len` returns the bit count, `is_empty` tests whether it is zero, `storage` exposes the full block sequence and `remove_all` empties both the bit sequence and storage.
+- `capacity` is at least eight times the stored block count, capped at `usize::MAX`. `shrink_to_fit` preserves bit length and stored contents. So do `reserve` and `reserve_exact` when the requested total length fits in `usize` and the block width is stable.
+- For `u8`, `u16`, `u32`, `u64` and `usize`, the proof checks stable exact widths, `one`, `zero` and preservation of the numeric value in `from_byte`. The default `BitBlock::bytes` returns one eighth of an allowed bit width.
+
+The checked bodies avoid panics under these conditions and models. The proof establishes partial correctness, without a termination guarantee.
+'''
+trusted_assumptions = '''
+The proof relies on Creusot's Rust translation, Why3 and the solvers. It uses creusot-std contracts for vector contents and capacity bounds, slice iterator steps, integer conversions and arithmetic. For example, reservation preserves the modeled vector contents, and slice iteration removes a reference from the corresponding end.
+
+The added width contract requires `BitBlock::bits()` to return a multiple of eight of at least eight. The five primitive implementations meet it. Other implementations must satisfy this contract, and the reservation results additionally require agreement across calls.
+'''
+limitations = '''
+The verified copy preserves release function bodies. It adds contracts, proof-only iterator laws and a width lemma, a macro argument used only in a contract, and configuration attributes excluding unselected code during verification.
+
+The iterator laws track counts. The proof leaves equality between cloned values and source values open. It also leaves physical allocation, allocation failure, capacity-overflow failures inside the allocator or vector library, and the exact capacity after reservation open. Generic bit manipulation, bit iteration, packed-byte conversion, population counts, mutable bit guards and optional serialization features are outside this report.
+'''
+environment = '''
+Creusot 0.14.0, Rust nightly-2026-08-03, default `std` feature, `aarch64-apple-darwin` with 64-bit `usize`. The local evidence in `bit-vec/0.10.2/creusot/results.md` and `targets.json` covers the selected method bodies, helpers, laws and refinements. The recorder maps a subset of these proofs to public API entries.
+'''

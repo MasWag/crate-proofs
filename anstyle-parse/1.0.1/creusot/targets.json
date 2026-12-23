@@ -1,0 +1,479 @@
+{
+  "excluded": {
+    "impl_CharAccumulator_for_AsciiParser/add": "AsciiParser: out of scope (finding 003)",
+    "impl_Clone_for_AsciiParser/clone": "AsciiParser derives: out of scope",
+    "impl_Clone_for_Parser_C/clone": "Clone for Parser<C>: out of scope",
+    "impl_Clone_for_Parser_C/clone__refines": "Clone for Parser<C>: out of scope",
+    "impl_Debug_for_AsciiParser/fmt": "Debug: out of scope",
+    "impl_Debug_for_Parser_C/fmt": "Debug: out of scope",
+    "impl_Debug_for_Utf8Parser/fmt": "Debug: out of scope",
+    "impl_Default_for_AsciiParser/default": "AsciiParser derives: out of scope",
+    "impl_Eq_for_AsciiParser/assert_fields_are_eq": "AsciiParser derives: out of scope",
+    "impl_Parser_C/advance": "ADV-*: blocked; reaches osc_dispatch (no_translate, raw-pointer dereference) and state_change (transmute without contract)",
+    "impl_Parser_C/intermediates": "RangeTo array indexing has no contract in Creusot 0.14",
+    "impl_Parser_C/perform_action": "ADV-* helper: blocked (calls osc_dispatch, which is not translated); Creusot 0.14 also emits Coma that Why3 cannot parse for this module (record literal for the osc_params store)",
+    "impl_Parser_C/perform_state_change": "ADV-* helper: blocked (calls perform_action)",
+    "impl_PartialEq_for_AsciiParser/eq": "AsciiParser derives: out of scope",
+    "impl_PartialEq_for_AsciiParser/eq__refines": "AsciiParser derives: out of scope",
+    "params/impl_Clone_for_Params/clone": "Params derives and iterator advancement outside the construction and storage proofs",
+    "params/impl_Clone_for_Params/clone__refines": "Params derives and iterator advancement outside the construction and storage proofs",
+    "params/impl_Debug_for_Params/fmt": "Debug: out of scope",
+    "params/impl_Eq_for_Params/assert_fields_are_eq": "Params derives and iterator advancement outside the construction and storage proofs",
+    "params/impl_Iterator_for_ParamsIter/next": "Params derives and iterator advancement outside the construction and storage proofs",
+    "params/impl_Iterator_for_ParamsIter/next__refines": "Params derives and iterator advancement outside the construction and storage proofs",
+    "params/impl_Iterator_for_ParamsIter/size_hint": "Params derives and iterator advancement outside the construction and storage proofs",
+    "params/impl_Iterator_for_ParamsIter/size_hint__refines": "Params derives and iterator advancement outside the construction and storage proofs",
+    "params/impl_PartialEq_for_Params/eq": "Params derives and iterator advancement outside the construction and storage proofs",
+    "params/impl_PartialEq_for_Params/eq__refines": "Params derives and iterator advancement outside the construction and storage proofs",
+    "state/definitions/impl_Clone_for_Action/clone": "State and Action derives outside the conversion proofs",
+    "state/definitions/impl_Clone_for_State/clone": "State and Action derives outside the conversion proofs",
+    "state/definitions/impl_Debug_for_Action/fmt": "Debug: out of scope",
+    "state/definitions/impl_Debug_for_State/fmt": "Debug: out of scope",
+    "state/definitions/impl_Default_for_Action/default": "State and Action derives outside the conversion proofs",
+    "state/definitions/impl_Eq_for_Action/assert_fields_are_eq": "State and Action derives outside the conversion proofs",
+    "state/definitions/impl_Eq_for_State/assert_fields_are_eq": "State and Action derives outside the conversion proofs",
+    "state/definitions/impl_PartialEq_for_Action/eq": "State and Action derives outside the conversion proofs",
+    "state/definitions/impl_PartialEq_for_Action/eq__refines": "State and Action derives outside the conversion proofs",
+    "state/definitions/impl_PartialEq_for_State/eq": "State and Action derives outside the conversion proofs",
+    "state/definitions/impl_PartialEq_for_State/eq__refines": "State and Action derives outside the conversion proofs",
+    "state/definitions/unpack": "UNPACK: blocked (mem::transmute has no contract; no model added)",
+    "state/state_change": "SC: blocked by unpack and state_change_",
+    "state/state_change_0": "SC-LOOKUP: Creusot emits an unconstrained u8 for the State discriminant cast, losing the 0..16 bound",
+    "state/table/STATE_CHANGES": "Table agreement remains open",
+    "trait_Perform/csi_dispatch": "Perform default methods: not targets",
+    "trait_Perform/esc_dispatch": "Perform default methods: not targets",
+    "trait_Perform/execute": "Perform default methods: not targets",
+    "trait_Perform/hook": "Perform default methods: not targets",
+    "trait_Perform/osc_dispatch": "Perform default methods: not targets",
+    "trait_Perform/print": "Perform default methods: not targets",
+    "trait_Perform/put": "Perform default methods: not targets",
+    "trait_Perform/unhook": "Perform default methods: not targets",
+    "utf8parse/impl_Debug_for_Parser/fmt": "Debug: out of scope",
+    "utf8parse/types/impl_Clone_for_Action/clone": "utf8parse Action clone: not a target (not used by the targets)",
+    "utf8parse/types/impl_Debug_for_Action/fmt": "Debug: out of scope",
+    "utf8parse/types/impl_Debug_for_State/fmt": "Debug: out of scope"
+  },
+  "targets": {
+    "impl_CharAccumulator_for_Utf8Parser/add": [
+      "vc_add_Utf8Parser",
+      "vc_advance_VtUtf8Receiver",
+      "vc_codepoint_VtUtf8Receiver",
+      "vc_invalid_sequence_VtUtf8Receiver"
+    ],
+    "impl_CharAccumulator_for_Utf8Parser/add__refines": [
+      "refines"
+    ],
+    "impl_Clone_for_Utf8Parser/clone": [
+      "vc_clone_Parser",
+      "vc_clone_State",
+      "vc_clone_Utf8Parser",
+      "vc_clone_u32"
+    ],
+    "impl_Clone_for_Utf8Parser/clone__refines": [
+      "refines",
+      "vc_clone_Parser",
+      "vc_clone_State",
+      "vc_clone_u32"
+    ],
+    "impl_Default_for_Parser_C/default": [
+      "vc_default_C",
+      "vc_default_Params",
+      "vc_default_Parser_C",
+      "vc_default_State",
+      "vc_default_Vec_u8_Global",
+      "vc_default_array_tup2_usize_usize_n",
+      "vc_default_array_u16_32",
+      "vc_default_array_u8_32",
+      "vc_default_array_u8_n",
+      "vc_default_bool",
+      "vc_default_tup2_usize_usize",
+      "vc_default_u16",
+      "vc_default_u8",
+      "vc_default_usize"
+    ],
+    "impl_Default_for_Parser_C/default__refines": [
+      "refines",
+      "vc_default_C",
+      "vc_default_Params",
+      "vc_default_State",
+      "vc_default_Vec_u8_Global",
+      "vc_default_array_tup2_usize_usize_n",
+      "vc_default_array_u16_32",
+      "vc_default_array_u8_32",
+      "vc_default_array_u8_n",
+      "vc_default_bool",
+      "vc_default_tup2_usize_usize",
+      "vc_default_u16",
+      "vc_default_u8",
+      "vc_default_usize"
+    ],
+    "impl_Default_for_Utf8Parser/default": [
+      "vc_default_Parser",
+      "vc_default_State",
+      "vc_default_Utf8Parser",
+      "vc_default_u32"
+    ],
+    "impl_Default_for_Utf8Parser/default__refines": [
+      "refines",
+      "vc_default_Parser",
+      "vc_default_State",
+      "vc_default_u32"
+    ],
+    "impl_Eq_for_Utf8Parser/assert_fields_are_eq": [
+      "vc_assert_fields_are_eq_Utf8Parser"
+    ],
+    "impl_Parser_C/new": [
+      "vc_default_Params",
+      "vc_default_Parser",
+      "vc_default_Parser_Utf8Parser",
+      "vc_default_State",
+      "vc_default_State'0",
+      "vc_default_Utf8Parser",
+      "vc_default_Vec_u8_Global",
+      "vc_default_array_tup2_usize_usize_n",
+      "vc_default_array_u16_32",
+      "vc_default_array_u8_32",
+      "vc_default_array_u8_n",
+      "vc_default_bool",
+      "vc_default_tup2_usize_usize",
+      "vc_default_u16",
+      "vc_default_u32",
+      "vc_default_u8",
+      "vc_default_usize",
+      "vc_new_C"
+    ],
+    "impl_Parser_C/params": [
+      "vc_params_C"
+    ],
+    "impl_Parser_C/process_utf8": [
+      "vc_add_C",
+      "vc_elim_Some",
+      "vc_print_P",
+      "vc_process_utf8_C"
+    ],
+    "impl_PartialEq_for_Utf8Parser/eq": [
+      "vc_eq_Parser",
+      "vc_eq_Utf8Parser"
+    ],
+    "impl_PartialEq_for_Utf8Parser/eq__refines": [
+      "refines"
+    ],
+    "impl_Receiver_for_VtUtf8Receiver/codepoint": [
+      "vc_codepoint_VtUtf8Receiver"
+    ],
+    "impl_Receiver_for_VtUtf8Receiver/invalid_sequence": [
+      "vc_invalid_sequence_VtUtf8Receiver"
+    ],
+    "params/impl_Default_for_Params/default": [
+      "vc_default_Params",
+      "vc_default_array_u16_32",
+      "vc_default_array_u8_32",
+      "vc_default_u16",
+      "vc_default_u8",
+      "vc_default_usize"
+    ],
+    "params/impl_Default_for_Params/default__refines": [
+      "refines",
+      "vc_default_array_u16_32",
+      "vc_default_array_u8_32",
+      "vc_default_u16",
+      "vc_default_u8",
+      "vc_default_usize"
+    ],
+    "params/impl_IntoIterator_for_ref_Params/into_iter": [
+      "vc_into_iter_ref_Params",
+      "vc_iter"
+    ],
+    "params/impl_IteratorSpec_for_ParamsIter/completed": [
+      "vc_completed_ParamsIter"
+    ],
+    "params/impl_IteratorSpec_for_ParamsIter/produces": [
+      "vc_produces_ParamsIter"
+    ],
+    "params/impl_IteratorSpec_for_ParamsIter/produces_refl": [
+      "vc_produces_refl_ParamsIter"
+    ],
+    "params/impl_IteratorSpec_for_ParamsIter/produces_refl__refines": [
+      "refines"
+    ],
+    "params/impl_IteratorSpec_for_ParamsIter/produces_trans": [
+      "vc_produces_trans_ParamsIter"
+    ],
+    "params/impl_IteratorSpec_for_ParamsIter/produces_trans__refines": [
+      "refines"
+    ],
+    "params/impl_Params/clear": [
+      "vc_clear"
+    ],
+    "params/impl_Params/extend": [
+      "vc_extend"
+    ],
+    "params/impl_Params/is_empty": [
+      "vc_is_empty"
+    ],
+    "params/impl_Params/is_full": [
+      "vc_is_full"
+    ],
+    "params/impl_Params/iter": [
+      "vc_iter",
+      "vc_new"
+    ],
+    "params/impl_Params/len": [
+      "vc_len'0"
+    ],
+    "params/impl_Params/push": [
+      "vc_push"
+    ],
+    "params/impl_ParamsIter/new": [
+      "vc_new"
+    ],
+    "params/impl_Params_0/groups_from": [
+      "vc_groups_from"
+    ],
+    "params/impl_Params_0/is_initial": [
+      "vc_is_initial"
+    ],
+    "params/impl_Params_0/open_len": [
+      "vc_open_len"
+    ],
+    "params/impl_Params_0/params_inv": [
+      "vc_params_inv"
+    ],
+    "params/impl_Params_0/wf_from": [
+      "vc_wf_from"
+    ],
+    "parser_spec/default_gen": [
+      "vc_default_C",
+      "vc_default_Params",
+      "vc_default_Parser_C",
+      "vc_default_State",
+      "vc_default_Vec_u8_Global",
+      "vc_default_array_tup2_usize_usize_n",
+      "vc_default_array_u16_32",
+      "vc_default_array_u8_32",
+      "vc_default_array_u8_n",
+      "vc_default_bool",
+      "vc_default_gen_C",
+      "vc_default_tup2_usize_usize",
+      "vc_default_u16",
+      "vc_default_u8",
+      "vc_default_usize"
+    ],
+    "parser_spec/default_u8": [
+      "vc_default_Params",
+      "vc_default_Parser",
+      "vc_default_Parser_Utf8Parser",
+      "vc_default_State",
+      "vc_default_State'0",
+      "vc_default_Utf8Parser",
+      "vc_default_Vec_u8_Global",
+      "vc_default_array_tup2_usize_usize_n",
+      "vc_default_array_u16_32",
+      "vc_default_array_u8_32",
+      "vc_default_array_u8_n",
+      "vc_default_bool",
+      "vc_default_tup2_usize_usize",
+      "vc_default_u16",
+      "vc_default_u32",
+      "vc_default_u8",
+      "vc_default_u8'0",
+      "vc_default_usize"
+    ],
+    "parser_spec/impl_DeepModel_for_Utf8Parser/deep_model": [
+      "vc_deep_model_Utf8Parser"
+    ],
+    "parser_spec/impl_Invariant_for_Utf8Parser/invariant": [
+      "vc_invariant_Utf8Parser"
+    ],
+    "parser_spec/impl_View_for_Utf8Parser/view": [
+      "vc_view_Utf8Parser"
+    ],
+    "parser_spec/is_initial": [
+      "vc_is_initial"
+    ],
+    "parser_spec/is_initial_fields": [
+      "vc_is_initial_fields_C"
+    ],
+    "parser_spec/model": [
+      "vc_model_C"
+    ],
+    "parser_spec/osc_last_end": [
+      "vc_osc_last_end_C"
+    ],
+    "parser_spec/parser_inv": [
+      "vc_parser_inv_C"
+    ],
+    "parser_spec/stale_params_after_clear": [
+      "vc_clear",
+      "vc_default_Params",
+      "vc_default_array_u16_32",
+      "vc_default_array_u8_32",
+      "vc_default_u16",
+      "vc_default_u8",
+      "vc_default_usize",
+      "vc_push",
+      "vc_stale_params_after_clear"
+    ],
+    "parser_spec/u8_add_restart_refuted": [
+      "vc_add_Utf8Parser",
+      "vc_default_Parser",
+      "vc_default_State",
+      "vc_default_Utf8Parser",
+      "vc_default_u32",
+      "vc_u8_add_restart_refuted"
+    ],
+    "parser_spec/u8_clone": [
+      "vc_clone_Parser",
+      "vc_clone_State",
+      "vc_clone_Utf8Parser",
+      "vc_clone_u32",
+      "vc_u8_clone"
+    ],
+    "parser_spec/u8_default": [
+      "vc_default_Parser",
+      "vc_default_State",
+      "vc_default_Utf8Parser",
+      "vc_default_u32",
+      "vc_u8_default"
+    ],
+    "parser_spec/u8_eq": [
+      "vc_eq_ref_Utf8Parser",
+      "vc_u8_eq"
+    ],
+    "state/definitions/ACTIONS": [
+      "vc_const_ACTIONS_def"
+    ],
+    "state/definitions/STATES": [
+      "vc_const_STATES_def"
+    ],
+    "state/definitions/impl_Default_for_State/default": [
+      "vc_default_State"
+    ],
+    "state/definitions/impl_TryFrom_for_Action/try_from": [
+      "vc_copied_Action",
+      "vc_get_Action",
+      "vc_ok_or_ref_Action",
+      "vc_set_ACTIONS",
+      "vc_try_from_Action"
+    ],
+    "state/definitions/impl_TryFrom_for_State/try_from": [
+      "vc_copied_State",
+      "vc_get_State",
+      "vc_ok_or_ref_State",
+      "vc_set_STATES",
+      "vc_try_from_State"
+    ],
+    "utf8_spec/lemma_decode_scalar": [
+      "vc_lemma_decode_scalar"
+    ],
+    "utf8parse/impl_Clone_for_Parser/clone": [
+      "vc_clone_Parser",
+      "vc_clone_State",
+      "vc_clone_u32"
+    ],
+    "utf8parse/impl_Default_for_Parser/default": [
+      "vc_default_Parser",
+      "vc_default_State",
+      "vc_default_u32"
+    ],
+    "utf8parse/impl_Eq_for_Parser/assert_fields_are_eq": [
+      "vc_assert_fields_are_eq_Parser"
+    ],
+    "utf8parse/impl_Parser/advance": [
+      "vc_advance",
+      "vc_advance_R",
+      "vc_codepoint_R",
+      "vc_invalid_sequence_R",
+      "vc_perform_action_R"
+    ],
+    "utf8parse/impl_Parser/new": [
+      "vc_new"
+    ],
+    "utf8parse/impl_Parser/perform_action": [
+      "vc_codepoint_R",
+      "vc_from_u32_unchecked",
+      "vc_invalid_sequence_R",
+      "vc_perform_action_R"
+    ],
+    "utf8parse/impl_PartialEq_for_Parser/eq": [
+      "vc_eq_Parser",
+      "vc_eq_State"
+    ],
+    "utf8parse/impl_PartialEq_for_Parser/eq__refines": [
+      "refines"
+    ],
+    "utf8parse/model/byte": [
+      "vc_byte"
+    ],
+    "utf8parse/model/impl_DeepModel_for_Parser/deep_model": [
+      "vc_deep_model_Parser"
+    ],
+    "utf8parse/model/impl_Parser/inv_u8p": [
+      "vc_inv_u8p"
+    ],
+    "utf8parse/model/impl_View_for_Parser/view": [
+      "vc_view_Parser"
+    ],
+    "utf8parse/model/lemma_dec_enc": [
+      "vc_lemma_dec_enc"
+    ],
+    "utf8parse/model/lemma_dec_enc1": [
+      "vc_lemma_dec_enc1"
+    ],
+    "utf8parse/model/lemma_dec_enc2": [
+      "vc_lemma_dec_enc2"
+    ],
+    "utf8parse/model/lemma_dec_enc3": [
+      "vc_lemma_dec_enc3"
+    ],
+    "utf8parse/model/lemma_deep_model_view": [
+      "vc_lemma_deep_model_view"
+    ],
+    "utf8parse/model/lemma_enc_fun": [
+      "vc_lemma_enc_fun"
+    ],
+    "utf8parse/model/lemma_enc_inj": [
+      "vc_lemma_enc_inj"
+    ],
+    "utf8parse/model/lemma_step": [
+      "vc_lemma_step"
+    ],
+    "utf8parse/model/lemma_view": [
+      "vc_lemma_view"
+    ],
+    "utf8parse/model/u8p_clone": [
+      "vc_clone_Parser",
+      "vc_clone_State",
+      "vc_clone_u32",
+      "vc_u8p_clone"
+    ],
+    "utf8parse/model/u8p_default": [
+      "vc_default_Parser",
+      "vc_default_State",
+      "vc_default_u32",
+      "vc_u8p_default"
+    ],
+    "utf8parse/model/u8p_eq": [
+      "vc_eq_ref_Parser",
+      "vc_u8p_eq"
+    ],
+    "utf8parse/types/impl_Clone_for_State/clone": [
+      "vc_clone_State"
+    ],
+    "utf8parse/types/impl_Default_for_State/default": [
+      "vc_default_State"
+    ],
+    "utf8parse/types/impl_Eq_for_State/assert_fields_are_eq": [
+      "vc_assert_fields_are_eq_State"
+    ],
+    "utf8parse/types/impl_PartialEq_for_State/eq": [
+      "vc_eq_State"
+    ],
+    "utf8parse/types/impl_PartialEq_for_State/eq__refines": [
+      "refines"
+    ],
+    "utf8parse/types/impl_State/advance": [
+      "vc_advance"
+    ]
+  }
+}
