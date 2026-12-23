@@ -1,0 +1,643 @@
+rustc 1.91.0 (f8297e351 2025-10-28)
+binary: rustc
+commit-hash: f8297e351a40c1439a467bbbb6879088047f50b3
+commit-date: 2025-10-28
+host: aarch64-apple-darwin
+release: 1.91.0
+LLVM version: 21.1.2
+cargo 1.91.0 (ea2d97820 2025-10-10)
+release: 1.91.0
+commit-hash: ea2d97820c16195b0ca3fadb4319fe512c199a43
+commit-date: 2025-10-10
+host: aarch64-apple-darwin
+libgit2: 1.9.1 (sys:0.20.2 vendored)
+libcurl: 8.7.1 (sys:0.4.83+curl-8.15.0 system ssl:(SecureTransport) LibreSSL/3.3.6)
+ssl: OpenSSL 3.5.2 5 Aug 2025
+os: Mac OS 26.6.2 [64-bit]
+{
+  "creusot_cargo_lock_sha256": "f81b65ff0f3260932bff22890e042059ed0213322e6d7d5c15ef2f1594ce090c",
+  "creusot_cargo_toml_sha256": "c5d5eb4a168d7f5f26a62cbf8363d3f11dee8c265170cc065adeafbbec62bb86",
+  "creusot_src": {
+    "decoder_lemmas.rs": {
+      "executable": false,
+      "sha256": "09c18e0ef66e615ca4d4da14aee45cca84570fea3434b342a5d398f1b8b570a8"
+    },
+    "decoder_specs.rs": {
+      "executable": false,
+      "sha256": "73898c16a3aeb663838020bc173fa27ce715debf27a2f5863addd18c96405087"
+    },
+    "encode_model.rs": {
+      "executable": false,
+      "sha256": "f20c4faaf60eaab81f33ec23c7f93393f6e5c9f3f9a6e8efe57fd80b64db38d6"
+    },
+    "lib.rs": {
+      "executable": false,
+      "sha256": "578290873545cd4734d0ef7e203382b9f5a6e6c4ae516d67062f361ff94704b1"
+    },
+    "round_trip.rs": {
+      "executable": false,
+      "sha256": "eeddde4f1dba5a76c1c961d16897924383dbab9e1803b1ca5a4934bea13af938"
+    },
+    "unicode.rs": {
+      "executable": false,
+      "sha256": "cee1fc394d1fcaaa574ce69c6ca4d75c05ca6c602ae6a7e427d89b942c63334d"
+    }
+  },
+  "release_source_lock_sha256": "7e1b52c5e1219750c782ec552b87c6e6e2872fd5a42cde7c73ec7a0506125254"
+}
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /private/tmp/cesu8-creusot014.3RbvMr/native-cargo-config.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /private/tmp/cesu8-creusot014.3RbvMr/tmp/cesu8-creusot-native.DbFHZT4G/cargo-config.toml
+5f9942fc57e23885282ecb29677c5b5fc5f77f25ca8accd8cdbe7b08e53e71f6  /private/tmp/cesu8-creusot014.3RbvMr/tmp/cesu8-creusot-native.DbFHZT4G/test-inputs/decoder_findings.rs
+161bcfe3c7b25bdd816976081c3954a6a72ec0c7954cc878109d855bdd4dbd85  /private/tmp/cesu8-creusot014.3RbvMr/tmp/cesu8-creusot-native.DbFHZT4G/test-inputs/release_differential.rs
+657585f5727655c984f3021b46069b9323520da6ec7b4e0a2bceec2a46c6644b  /private/tmp/cesu8-creusot014.3RbvMr/tmp/cesu8-creusot-native.DbFHZT4G/test-inputs/scalar_oracle.rs
+creusot-std 0.14.0 /Users/mwaga/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.14.0
+revision=unavailable sha256=012301ab28c1873af4c26bd7ff452125109acf82c8b738383fb8d673185cbc78
+creusot-std-proc 0.14.0 /Users/mwaga/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-proc-0.14.0
+revision=unavailable sha256=20d0953f3fa5f5bbc71bc1a6720cbbf3a5d6838f253c0478945a248197d73e49
+pearlite-syn 0.14.0 /Users/mwaga/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pearlite-syn-0.14.0
+revision=unavailable sha256=ec6446c9ce99f0258e4d463b3c6c6ca80aa73988db932ad1be4e08d3fc8a1c94
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling unicode-ident v1.0.27
+   Compiling getrandom v0.4.3
+   Compiling cfg-if v1.0.5
+   Compiling syn v2.0.119
+   Compiling uuid v1.29.2
+   Compiling pearlite-syn v0.14.0
+   Compiling creusot-std-proc v0.14.0
+   Compiling creusot-std v0.14.0
+   Compiling cesu8 v1.1.0 (/private/tmp/cesu8-creusot014.3RbvMr/tmp/cesu8-creusot-native.DbFHZT4G/creusot)
+warning: unused imports: `Int`, `Seq`, `View`, `invariant`, and `pearlite`
+  --> src/lib.rs:90:52
+   |
+90 | ...ise_proof, ensures, invariant, ghost, logic, pearlite, proof_assert, requires, snapshot, Int, Seq, Snapshot, View};
+   |                        ^^^^^^^^^                ^^^^^^^^                                    ^^^  ^^^            ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `creusot_std::std::char::CharExt`
+  --> src/lib.rs:93:5
+   |
+93 | use creusot_std::std::char::CharExt;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `View`
+  --> src/unicode.rs:13:37
+   |
+13 | use creusot_std::prelude::{ensures, View};
+   |                                     ^^^^
+
+warning: unused import: `creusot_std::std::slice::SliceExt`
+  --> src/decoder_specs.rs:45:5
+   |
+45 | use creusot_std::std::slice::SliceExt;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `creusot_std::std::iter::IteratorSpec`
+  --> src/decoder_specs.rs:46:5
+   |
+46 | use creusot_std::std::iter::IteratorSpec;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `creusot_std::std::char::CharExt`
+   --> src/decoder_specs.rs:157:5
+    |
+157 | use creusot_std::std::char::CharExt;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Int`, `Seq`, `ensures`, `pearlite`, `proof_assert`, `requires`, and `variant`
+ --> src/encode_model.rs:1:28
+  |
+1 | use creusot_std::prelude::{ensures, requires, logic, pearlite, proof_assert, trusted, variant, Int, Seq};
+  |                            ^^^^^^^  ^^^^^^^^         ^^^^^^^^  ^^^^^^^^^^^^           ^^^^^^^  ^^^  ^^^
+
+warning: unused import: `creusot_std::std::char::CharExt`
+ --> src/encode_model.rs:2:5
+  |
+2 | use creusot_std::std::char::CharExt;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::borrow::Cow`
+ --> src/encode_model.rs:3:5
+  |
+3 | use std::borrow::Cow;
+  |     ^^^^^^^^^^^^^^^^
+
+warning: trait objects without an explicit `dyn` are deprecated
+   --> src/lib.rs:122:32
+    |
+122 |     fn cause(&self) -> Option<&Error> { None }
+    |                                ^^^^^
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+    = note: `#[warn(bare_trait_objects)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: if this is a dyn-compatible trait, use `dyn`
+    |
+122 |     fn cause(&self) -> Option<&dyn Error> { None }
+    |                                +++
+
+warning: unused variable: `before`
+  --> src/decoder_specs.rs:55:9
+   |
+55 |     let before = snapshot! { *iter };
+   |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_before`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `java`
+   --> src/lib.rs:205:17
+    |
+205 |             let java = snapshot! { decoder_specs::java_variant(variant) };
+    |                 ^^^^ help: if this is intentional, prefix it with an underscore: `_java`
+
+warning: unused variable: `expected`
+   --> src/lib.rs:206:17
+    |
+206 |             let expected = snapshot! { decoder_lemmas::fallback(bytes@, *java) };
+    |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_expected`
+
+warning: unused variable: `source`
+   --> src/lib.rs:275:9
+    |
+275 |     let source = snapshot! { iter@@ };
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_source`
+
+warning: unused variable: `base`
+   --> src/lib.rs:276:9
+    |
+276 |     let base = snapshot! { decoded@ };
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
+
+warning: unused variable: `java`
+   --> src/lib.rs:277:9
+    |
+277 |     let java = snapshot! { decoder_specs::java_variant(variant) };
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_java`
+
+warning: variable `prefix` is assigned to, but never used
+   --> src/lib.rs:278:13
+    |
+278 |     let mut prefix = snapshot! { Seq::<char>::empty() };
+    |             ^^^^^^
+    |
+    = note: consider using `_prefix` instead
+
+warning: unused variable: `before`
+   --> src/lib.rs:289:13
+    |
+289 |         let before = snapshot! { iter@@ };
+    |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_before`
+
+warning: value assigned to `prefix` is never read
+   --> src/lib.rs:326:9
+    |
+326 |         prefix = next_prefix;
+    |         ^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `input`
+   --> src/lib.rs:335:9
+    |
+335 |     let input = snapshot! { iter@@.push_front(first) };
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_input`
+
+warning: variable `read` is assigned to, but never used
+   --> src/lib.rs:336:13
+    |
+336 |     let mut read = snapshot! { 1 };
+    |             ^^^^
+    |
+    = note: consider using `_read` instead
+
+warning: unused variable: `java`
+   --> src/lib.rs:337:9
+    |
+337 |     let java = snapshot! { decoder_specs::java_variant(*variant) };
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_java`
+
+warning: unused variable: `pending`
+   --> src/lib.rs:362:21
+    |
+362 |                 let pending = snapshot! { iter@@ };
+    |                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pending`
+...
+400 |         match next!() {
+    |               ------- in this macro invocation
+    |
+    = note: this warning originates in the macro `next` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: value assigned to `read` is never read
+   --> src/lib.rs:370:25
+    |
+370 |                         read = snapshot! { *read + 1 };
+    |                         ^^^^
+...
+400 |         match next!() {
+    |               ------- in this macro invocation
+    |
+    = help: maybe it is overwritten before being read?
+    = note: this warning originates in the macro `next` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `pending`
+   --> src/lib.rs:362:21
+    |
+362 |                 let pending = snapshot! { iter@@ };
+    |                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pending`
+...
+410 |         let second = next_cont!();
+    |                      ------------ in this macro invocation
+    |
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: value assigned to `read` is never read
+   --> src/lib.rs:370:25
+    |
+370 |                         read = snapshot! { *read + 1 };
+    |                         ^^^^
+...
+410 |         let second = next_cont!();
+    |                      ------------ in this macro invocation
+    |
+    = help: maybe it is overwritten before being read?
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `pending`
+   --> src/lib.rs:362:21
+    |
+362 |                 let pending = snapshot! { iter@@ };
+    |                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pending`
+...
+420 |                 let third = next_cont!();
+    |                             ------------ in this macro invocation
+    |
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: value assigned to `read` is never read
+   --> src/lib.rs:370:25
+    |
+370 |                         read = snapshot! { *read + 1 };
+    |                         ^^^^
+...
+420 |                 let third = next_cont!();
+    |                             ------------ in this macro invocation
+    |
+    = help: maybe it is overwritten before being read?
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `pending`
+   --> src/lib.rs:362:21
+    |
+362 |                 let pending = snapshot! { iter@@ };
+    |                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pending`
+...
+434 |                         if next!() != 0xED { err!() }
+    |                            ------- in this macro invocation
+    |
+    = note: this warning originates in the macro `next` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: value assigned to `read` is never read
+   --> src/lib.rs:370:25
+    |
+370 |                         read = snapshot! { *read + 1 };
+    |                         ^^^^
+...
+434 |                         if next!() != 0xED { err!() }
+    |                            ------- in this macro invocation
+    |
+    = help: maybe it is overwritten before being read?
+    = note: this warning originates in the macro `next` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `pending`
+   --> src/lib.rs:362:21
+    |
+362 |                 let pending = snapshot! { iter@@ };
+    |                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pending`
+...
+435 |                         let fifth = next_cont!();
+    |                                     ------------ in this macro invocation
+    |
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: value assigned to `read` is never read
+   --> src/lib.rs:370:25
+    |
+370 |                         read = snapshot! { *read + 1 };
+    |                         ^^^^
+...
+435 |                         let fifth = next_cont!();
+    |                                     ------------ in this macro invocation
+    |
+    = help: maybe it is overwritten before being read?
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: unused variable: `pending`
+   --> src/lib.rs:362:21
+    |
+362 |                 let pending = snapshot! { iter@@ };
+    |                     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_pending`
+...
+437 |                         let sixth = next_cont!();
+    |                                     ------------ in this macro invocation
+    |
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: value assigned to `read` is never read
+   --> src/lib.rs:370:25
+    |
+370 |                         read = snapshot! { *read + 1 };
+    |                         ^^^^
+...
+437 |                         let sixth = next_cont!();
+    |                                     ------------ in this macro invocation
+    |
+    = help: maybe it is overwritten before being read?
+    = note: this warning originates in the macro `next` which comes from the expansion of the macro `next_cont` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: variable `remaining` is assigned to, but never used
+   --> src/lib.rs:626:13
+    |
+626 |     let mut remaining = snapshot!(text@);
+    |             ^^^^^^^^^
+    |
+    = note: consider using `_remaining` instead
+
+warning: unused variable: `head`
+   --> src/lib.rs:635:13
+    |
+635 |         let head = snapshot!((*scalar).to_utf8());
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_head`
+
+warning: unused variable: `previous`
+   --> src/lib.rs:658:13
+    |
+658 |         let previous = snapshot!(encoded@);
+    |             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_previous`
+
+warning: value assigned to `remaining` is never read
+   --> src/lib.rs:666:18
+    |
+666 |         ghost! { remaining = tail; };
+    |                  ^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: unused variable: `scalar`
+   --> src/lib.rs:676:75
+    |
+676 | fn append_encoded_scalar(encoded: &mut Vec<u8>, chunk: &[u8], java: bool, scalar: Snapshot<char>) {
+    |                                                                           ^^^^^^ help: if this is intentional, prefix it with an underscore: `_scalar`
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:161:26
+    |
+161 | pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+    |                          ^^^^^            ^^^^^^^^ the same lifetime is hidden here
+    |                          |
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+161 | pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<'_, str>, Cesu8DecodingError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:190:31
+    |
+190 | pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+    |                               ^^^^^            ^^^^^^^^ the same lifetime is hidden here
+    |                               |
+    |                               the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+190 | pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<'_, str>, Cesu8DecodingError> {
+    |                                                    +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:196:31
+    |
+196 | fn from_cesu8_internal(bytes: &[u8], variant: Variant) ->
+    |                               ^^^^^ the lifetime is elided here
+197 |     Result<Cow<str>, Cesu8DecodingError>
+    |            ^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+197 |     Result<Cow<'_, str>, Cesu8DecodingError>
+    |                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:578:23
+    |
+578 | pub fn to_cesu8(text: &str) -> Cow<[u8]> {
+    |                       ^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                       |
+    |                       the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+578 | pub fn to_cesu8(text: &str) -> Cow<'_, [u8]> {
+    |                                    +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:608:28
+    |
+608 | pub fn to_java_cesu8(text: &str) -> Cow<[u8]> {
+    |                            ^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                            |
+    |                            the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+608 | pub fn to_java_cesu8(text: &str) -> Cow<'_, [u8]> {
+    |                                         +++
+
+warning: `cesu8` (lib) generated 44 warnings (run `cargo fix --lib -p cesu8` to apply 15 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.21s
+warning: `...` range patterns are deprecated
+   --> release/src/lib.rs:280:46
+    |
+280 |                         (0xE0         , 0xA0 ... 0xBF) |
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+    = note: `#[warn(ellipsis_inclusive_range_patterns)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+
+warning: `...` range patterns are deprecated
+   --> release/src/lib.rs:281:31
+    |
+281 |                         (0xE1 ... 0xEC, 0x80 ... 0xBF) |
+    |                               ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> release/src/lib.rs:281:46
+    |
+281 |                         (0xE1 ... 0xEC, 0x80 ... 0xBF) |
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> release/src/lib.rs:282:46
+    |
+282 |                         (0xED         , 0x80 ... 0x9F) |
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> release/src/lib.rs:283:31
+    |
+283 |                         (0xEE ... 0xEF, 0x80 ... 0xBF) => {
+    |                               ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> release/src/lib.rs:283:46
+    |
+283 |                         (0xEE ... 0xEF, 0x80 ... 0xBF) => {
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> release/src/lib.rs:288:46
+    |
+288 |                         (0xED         , 0xA0 ... 0xAF) => {
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: trait objects without an explicit `dyn` are deprecated
+   --> release/src/lib.rs:109:32
+    |
+109 |     fn cause(&self) -> Option<&Error> { None }
+    |                                ^^^^^
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+    = note: `#[warn(bare_trait_objects)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: if this is a dyn-compatible trait, use `dyn`
+    |
+109 |     fn cause(&self) -> Option<&dyn Error> { None }
+    |                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> release/src/lib.rs:147:26
+    |
+147 | pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+    |                          ^^^^^            ^^^^^^^^ the same lifetime is hidden here
+    |                          |
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+147 | pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<'_, str>, Cesu8DecodingError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> release/src/lib.rs:175:31
+    |
+175 | pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+    |                               ^^^^^            ^^^^^^^^ the same lifetime is hidden here
+    |                               |
+    |                               the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+175 | pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<'_, str>, Cesu8DecodingError> {
+    |                                                    +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> release/src/lib.rs:180:31
+    |
+180 | fn from_cesu8_internal(bytes: &[u8], variant: Variant) ->
+    |                               ^^^^^ the lifetime is elided here
+181 |     Result<Cow<str>, Cesu8DecodingError>
+    |            ^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+181 |     Result<Cow<'_, str>, Cesu8DecodingError>
+    |                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> release/src/lib.rs:346:23
+    |
+346 | pub fn to_cesu8(text: &str) -> Cow<[u8]> {
+    |                       ^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                       |
+    |                       the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+346 | pub fn to_cesu8(text: &str) -> Cow<'_, [u8]> {
+    |                                    +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> release/src/lib.rs:373:28
+    |
+373 | pub fn to_java_cesu8(text: &str) -> Cow<[u8]> {
+    |                            ^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                            |
+    |                            the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+373 | pub fn to_java_cesu8(text: &str) -> Cow<'_, [u8]> {
+    |                                         +++
+
+warning: 13 warnings emitted
+
+
+running 3 tests
+test java_raw_nul_acceptance_depends_on_unrelated_suffix ... ok
+test utf8_fast_path_accepts_noncanonical_cesu8 ... ok
+test four_byte_utf8_acceptance_depends_on_unrelated_suffix ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test mixed_strings_and_decoder_suffixes_match_the_release ... ok
+test deterministic_long_byte_inputs_match_the_release ... ok
+test all_zero_one_and_two_byte_inputs_match_the_release ... ok
+test all_unicode_scalars_match_the_release ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s
+
+
+running 3 tests
+test canonical_encodings_preserve_scalar_order_in_strings ... ok
+test malformed_utf16_encodings_are_rejected ... ok
+test every_unicode_scalar_matches_an_independent_encoding_oracle ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+Native inputs matched before and after the run.

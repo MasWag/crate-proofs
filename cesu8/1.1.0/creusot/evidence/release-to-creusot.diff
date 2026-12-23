@@ -1,0 +1,370 @@
+--- /dev/null
++++ creusot/src/decoder_specs.rs
+@@ -0,0 +1,37 @@
++use creusot_std::prelude::*;
++#[cfg(creusot)]
++use std::str::Utf8Error;
++
++#[logic(open)]
++pub fn ordinary_utf8(bytes: Seq<u8>) -> bool {
++    pearlite! { exists<chars: Seq<char>> chars.to_bytes() == bytes }
++}
++
++#[logic(open)]
++pub fn borrowed_bytes(conversion: Result<std::borrow::Cow<str>, super::Cesu8DecodingError>,
++                      bytes: Seq<u8>) -> bool {
++    pearlite! {
++        match conversion {
++            Ok(std::borrow::Cow::Borrowed(text)) => text@.to_bytes() == bytes,
++            _ => false,
++        }
++    }
++}
++
++extern_spec! {
++    mod core {
++        mod str {
++            #[ensures(match result {
++                Ok(text) => text@.to_bytes() == bytes@,
++                Err(_) => !ordinary_utf8(bytes@),
++            })]
++            fn from_utf8(bytes: &[u8]) -> Result<&str, Utf8Error>;
++        }
++    }
++}
++
++#[logic(open)]
++pub fn supplementary(second: Int, third: Int, fifth: Int, sixth: Int) -> Int {
++    pearlite! { 0x10000 + ((second - 160) * 64 + third - 128) * 1024
++                      + (fifth - 176) * 64 + sixth - 128 }
++}
+--- /dev/null
++++ creusot/src/encode_model.rs
+@@ -0,0 +1,99 @@
++use creusot_std::prelude::{ensures, logic, pearlite, proof_assert, trusted, variant, Int, Seq};
++use creusot_std::std::char::CharExt;
++use std::borrow::Cow;
++
++#[logic(open)]
++pub(crate) fn borrowed_encoding(value: Cow<'_, [u8]>, bytes: Seq<u8>) -> bool {
++    pearlite! {
++        match value {
++            Cow::Borrowed(borrowed) => borrowed@ == bytes,
++            Cow::Owned(_) => false,
++        }
++    }
++}
++
++// The installed standard-library model exposes char::to_utf8 as opaque.
++// Supply only its ordinary UTF-8 byte layout on valid Rust char scalars.
++#[logic(open)]
++pub(crate) fn utf8_layout(c: char) -> bool {
++    pearlite! {
++        let n = c@;
++        let bytes = c.to_utf8();
++        if n <= 127 {
++            bytes.len() == 1 && bytes[0]@ == n
++        } else if n <= 2047 {
++            bytes.len() == 2 && bytes[0]@ == 192 + n / 64
++                && bytes[1]@ == 128 + n % 64
++        } else if n <= 65535 {
++            bytes.len() == 3 && bytes[0]@ == 224 + n / 4096
++                && bytes[1]@ == 128 + (n / 64) % 64
++                && bytes[2]@ == 128 + n % 64
++        } else {
++            bytes.len() == 4 && bytes[0]@ == 240 + n / 262144
++                && bytes[1]@ == 128 + (n / 4096) % 64
++                && bytes[2]@ == 128 + (n / 64) % 64
++                && bytes[3]@ == 128 + n % 64
++        }
++    }
++}
++
++#[trusted]
++#[logic]
++#[ensures(utf8_layout(c))]
++pub(crate) fn standard_utf8_layout(c: char) {}
++
++#[logic(open)]
++pub(crate) fn compatible_scalars(chars: Seq<char>, java: bool) -> bool {
++    pearlite! {
++        forall<i: Int> 0 <= i && i < chars.len() ==>
++            chars[i]@ <= 65535 && (!java || chars[i]@ != 0)
++    }
++}
++
++#[logic]
++#[ensures(super::compatible_bytes(c.to_utf8(), java) ==
++    (c@ <= 65535 && (!java || c@ != 0)))]
++fn scalar_compatibility(c: char, java: bool) {
++    standard_utf8_layout(c);
++}
++
++#[logic]
++#[ensures(super::compatible_bytes(left.concat(right), java) ==
++    (super::compatible_bytes(left, java) && super::compatible_bytes(right, java)))]
++fn concat_compatibility(left: Seq<u8>, right: Seq<u8>, java: bool) {
++    pearlite! {
++        let whole = left.concat(right);
++        proof_assert!(forall<i: Int> #[trigger(left[i])]
++            0 <= i && i < left.len() ==> whole[i] == left[i]);
++        proof_assert!(forall<i: Int> #[trigger(right[i])]
++            0 <= i && i < right.len() ==> whole[left.len() + i] == right[i]);
++        proof_assert!(forall<i: Int> #[trigger(whole[i])]
++            0 <= i && i < whole.len() ==>
++            whole[i] == if i < left.len() { left[i] } else { right[i - left.len()] });
++        if super::compatible_bytes(whole, java) {
++            proof_assert!(super::compatible_bytes(left, java));
++            proof_assert!(super::compatible_bytes(right, java));
++        }
++        if super::compatible_bytes(left, java) && super::compatible_bytes(right, java) {
++            proof_assert!(super::compatible_bytes(whole, java));
++        }
++    }
++}
++
++#[logic]
++#[variant(chars.len())]
++#[ensures(super::compatible_bytes(chars.to_bytes(), java) == compatible_scalars(chars, java))]
++pub(crate) fn lift_compatibility(chars: Seq<char>, java: bool) {
++    pearlite! {
++        let _ = Seq::<char>::cons_flat_map::<u8>;
++        if chars.len() > 0 {
++            let c = chars[0];
++            let tail = chars.tail();
++            proof_assert! { chars == tail.cons(c) };
++            tail.cons_flat_map(c, |part: char| part.to_utf8());
++            scalar_compatibility(c, java);
++            lift_compatibility(tail, java);
++            concat_compatibility(c.to_utf8(), tail.to_bytes(), java);
++        }
++    }
++}
+--- release/src/lib.rs
++++ creusot/src/lib.rs
+@@ -84,16 +84,23 @@
+ 
+ #![warn(missing_docs)]
+ 
++extern crate core;
++extern crate creusot_std;
++
++use creusot_std::prelude::{ensures, invariant, logic, pearlite, proof_assert, requires, Int, Seq, View};
++
+ 
+ use std::borrow::Cow;
+ use std::error::Error;
+ use std::fmt;
+ use std::result::Result;
+ use std::slice;
+-use std::str::{from_utf8, from_utf8_unchecked};
++use std::str::from_utf8;
+ use unicode::utf8_char_width;
+ 
+ mod unicode;
++mod decoder_specs;
++mod encode_model;
+ 
+ /// Mask of the value bits of a continuation byte.
+ const CONT_MASK: u8 = 0b0011_1111u8;
+@@ -116,7 +123,7 @@
+ }
+ 
+ /// Which variant of the encoding are we working with?
+-#[derive(PartialEq, Eq)]
++#[derive(PartialEq, Eq, creusot_std::prelude::DeepModel)]
+ enum Variant {
+     /// Regular CESU-8, with '\0' represented by itself.
+     Standard,
+@@ -144,6 +151,8 @@
+ /// assert_eq!(Cow::Borrowed("\u{10401}"),
+ ///            from_cesu8(data).unwrap());
+ /// ```
++#[requires(decoder_specs::ordinary_utf8(bytes@))]
++#[ensures(decoder_specs::borrowed_bytes(result, bytes@))]
+ pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+     from_cesu8_internal(bytes, Variant::Standard)
+ }
+@@ -172,11 +181,15 @@
+ /// assert_eq!(Cow::Borrowed("\0\0"),
+ ///            from_java_cesu8(data).unwrap());
+ /// ```
++#[requires(decoder_specs::ordinary_utf8(bytes@))]
++#[ensures(decoder_specs::borrowed_bytes(result, bytes@))]
+ pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+     from_cesu8_internal(bytes, Variant::Java)
+ }
+ 
+ /// Do the actual work of decoding.
++#[requires(decoder_specs::ordinary_utf8(bytes@))]
++#[ensures(decoder_specs::borrowed_bytes(result, bytes@))]
+ fn from_cesu8_internal(bytes: &[u8], variant: Variant) ->
+     Result<Cow<str>, Cesu8DecodingError>
+ {
+@@ -304,28 +317,37 @@
+ 
+ /// Convert the two trailing bytes from a CESU-8 surrogate to a regular
+ /// surrogate value.
++#[requires(128 <= second@ && second@ <= 191)]
++#[requires(128 <= third@ && third@ <= 191)]
++#[ensures(result@ == 0xD000 + (second@ - 128) * 64 + third@ - 128)]
+ fn dec_surrogate(second: u8, third: u8) -> u32 {
+-    0xD000u32 | ((second & CONT_MASK) as u32) << 6 | (third & CONT_MASK) as u32
++    0xD000 + ((second as u32) - 128) * 64 + ((third as u32) - 128)
+ }
+ 
+ /// Convert the bytes from a CESU-8 surrogate pair into a valid UTF-8
+ /// sequence.  Assumes input is valid.
++#[requires(160 <= second@ && second@ <= 175)]
++#[requires(128 <= third@ && third@ <= 191)]
++#[requires(176 <= fifth@ && fifth@ <= 191)]
++#[requires(128 <= sixth@ && sixth@ <= 191)]
++#[ensures({
++    let c = decoder_specs::supplementary(second@, third@, fifth@, sixth@);
++    result@[0]@ == 240 + c / 262144 &&
++    result@[1]@ == 128 + (c / 4096) % 64 &&
++    result@[2]@ == 128 + (c / 64) % 64 &&
++    result@[3]@ == 128 + c % 64
++})]
+ fn dec_surrogates(second: u8, third: u8, fifth: u8, sixth: u8) -> [u8; 4] {
+-    // Convert to a 32-bit code point.
+-    let s1 = dec_surrogate(second, third);
+-    let s2 = dec_surrogate(fifth, sixth);
+-    let c = 0x10000 + (((s1 - 0xD800) << 10) | (s2 - 0xDC00));
+-    //println!("{:0>8b} {:0>8b} {:0>8b} -> {:0>16b}", 0xEDu8, second, third, s1);
+-    //println!("{:0>8b} {:0>8b} {:0>8b} -> {:0>16b}", 0xEDu8, fifth, sixth, s2);
+-    //println!("-> {:0>32b}", c);
+-    assert!(0x010000 <= c && c <= 0x10FFFF);
+-
+-    // Convert to UTF-8.
+-    // 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
+-    [0b1111_0000u8 | ((c & 0b1_1100_0000_0000_0000_0000) >> 18) as u8,
+-     TAG_CONT_U8   | ((c & 0b0_0011_1111_0000_0000_0000) >> 12) as u8,
+-     TAG_CONT_U8   | ((c & 0b0_0000_0000_1111_1100_0000) >>  6) as u8,
+-     TAG_CONT_U8   | ((c & 0b0_0000_0000_0000_0011_1111)      ) as u8]
++    let high = dec_surrogate(second, third) - 0xD800;
++    let low = dec_surrogate(fifth, sixth) - 0xDC00;
++    let scalar = 0x10000 + high * 1024 + low;
++    assert!(0x010000 <= scalar && scalar <= 0x10FFFF);
++    [
++        (240 + scalar / 262144) as u8,
++        (128 + (scalar / 4096) % 64) as u8,
++        (128 + (scalar / 64) % 64) as u8,
++        (128 + scalar % 64) as u8,
++    ]
+ }
+ 
+ /// Convert a Rust `&str` to CESU-8 bytes.
+@@ -343,6 +365,8 @@
+ /// assert_eq!(Cow::Borrowed(&[0xED, 0xA0, 0x81, 0xED, 0xB0, 0x81]),
+ ///            to_cesu8("\u{10401}"));
+ /// ```
++#[requires(compatible_bytes(text@.to_bytes(), false))]
++#[ensures(encode_model::borrowed_encoding(result, text@.to_bytes()))]
+ pub fn to_cesu8(text: &str) -> Cow<[u8]> {
+     if is_valid_cesu8(text) {
+         Cow::Borrowed(text.as_bytes())
+@@ -370,6 +394,8 @@
+ /// assert_eq!(Cow::Borrowed(&[0xC0, 0x80, 0xC0, 0x80]),
+ ///            to_java_cesu8("\0\0"));
+ /// ```
++#[requires(compatible_bytes(text@.to_bytes(), true))]
++#[ensures(encode_model::borrowed_encoding(result, text@.to_bytes()))]
+ pub fn to_java_cesu8(text: &str) -> Cow<[u8]> {
+     if is_valid_java_cesu8(text) {
+         Cow::Borrowed(text.as_bytes())
+@@ -402,8 +428,10 @@
+                 encoded.extend(bytes[i..i+w].iter().cloned());
+             } else {
+                 // Encode 4-byte sequences as 6 bytes.
+-                let s = unsafe { from_utf8_unchecked(&bytes[i..i+w]) };
+-                let c = s.chars().next().unwrap() as u32 - 0x10000;
++                let c = (((b & 7) as u32) << 18
++                    | (((bytes[i + 1] & CONT_MASK) as u32) << 12)
++                    | (((bytes[i + 2] & CONT_MASK) as u32) << 6)
++                    | ((bytes[i + 3] & CONT_MASK) as u32)) - 0x10000;
+                 let mut s: [u16; 2] = [0; 2];
+                 s[0] = ((c >> 10) as u16)   | 0xD800;
+                 s[1] = ((c & 0x3FF) as u16) | 0xDC00;
+@@ -416,20 +444,49 @@
+     encoded
+ }
+ 
++#[logic(open)]
++pub(crate) fn compatible_bytes(bytes: Seq<u8>, java: bool) -> bool {
++    pearlite! {
++        forall<i: Int> 0 <= i && i < bytes.len() ==>
++            !(240 <= bytes[i]@ && bytes[i]@ <= 244) && (!java || bytes[i]@ != 0)
++    }
++}
++
+ /// Check whether a Rust string contains valid CESU-8 data.
++#[ensures(result == compatible_bytes(text@.to_bytes(), false))]
+ pub fn is_valid_cesu8(text: &str) -> bool {
+-    // We rely on the fact that Rust strings are guaranteed to be valid
+-    // UTF-8.
+-    for b in text.bytes() {
+-        if (b & !CONT_MASK) == TAG_CONT_U8 { continue; }
+-        if utf8_char_width(b) > 3 { return false; }
++    let bytes = text.as_bytes();
++    let mut i = 0;
++    #[invariant(i@ <= bytes@.len())]
++    #[invariant(forall<j: Int> 0 <= j && j < i@ ==> !(240 <= bytes@[j]@ && bytes@[j]@ <= 244))]
++    while i < bytes.len() {
++        let b = bytes[i];
++        if utf8_char_width(b) > 3 {
++            return false;
++        }
++        i += 1;
+     }
+     true
+ }
+ 
++#[ensures(result == pearlite! { forall<i: Int> 0 <= i && i < bytes@.len() ==> bytes@[i]@ != 0 })]
++fn no_null(bytes: &[u8]) -> bool {
++    let mut i = 0;
++    #[invariant(i@ <= bytes@.len())]
++    #[invariant(forall<j: Int> 0 <= j && j < i@ ==> bytes@[j]@ != 0)]
++    while i < bytes.len() {
++        if bytes[i] == 0 {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
+ /// Check whether a Rust string contains valid Java's modified UTF-8 data.
++#[ensures(result == compatible_bytes(text@.to_bytes(), true))]
+ pub fn is_valid_java_cesu8(text: &str) -> bool {
+-    !text.contains('\0') && is_valid_cesu8(text)
++    no_null(text.as_bytes()) && is_valid_cesu8(text)
+ }
+ 
+ #[test]
+--- release/src/unicode.rs
++++ creusot/src/unicode.rs
+@@ -10,8 +10,10 @@
+ // (This used to be in the Rust unicode crate, which is now gone, so we'll
+ // just include it inline.)
+ 
++use creusot_std::prelude::{ensures, View};
++
+ // https://tools.ietf.org/html/rfc3629
+-static UTF8_CHAR_WIDTH: [u8; 256] = [
++const UTF8_CHAR_WIDTH: [u8; 256] = [
+ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1, // 0x1F
+ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+@@ -32,6 +34,11 @@
+ 
+ /// Given a first byte, determine how many bytes are in this UTF-8 character
+ #[inline]
++#[ensures(result@ == if b@ < 128 { 1 }
++    else if 194 <= b@ && b@ <= 223 { 2 }
++    else if 224 <= b@ && b@ <= 239 { 3 }
++    else if 240 <= b@ && b@ <= 244 { 4 }
++    else { 0 })]
+ pub fn utf8_char_width(b: u8) -> usize {
+     return UTF8_CHAR_WIDTH[b as usize] as usize;
+ }

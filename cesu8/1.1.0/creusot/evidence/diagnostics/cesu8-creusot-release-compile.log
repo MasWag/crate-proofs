@@ -1,0 +1,167 @@
+    Checking cesu8 v1.1.0 (/Users/mwaga/crate-proofs/cesu8/1.1.0/creusot)
+warning: unused imports: `Int`, `Seq`, `View`, `ensures`, `invariant`, `logic`, `pearlite`, `proof_assert`, and `requires`
+  --> src/lib.rs:89:28
+   |
+89 | use creusot_std::prelude::{ensures, invariant, logic, pearlite, proof_assert, requires, Int, Seq, View};
+   |                            ^^^^^^^  ^^^^^^^^^  ^^^^^  ^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^  ^^^  ^^^  ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `...` range patterns are deprecated
+   --> src/lib.rs:284:46
+    |
+284 |                         (0xE0         , 0xA0 ... 0xBF) |
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+    = note: `#[warn(ellipsis_inclusive_range_patterns)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+
+warning: `...` range patterns are deprecated
+   --> src/lib.rs:285:31
+    |
+285 |                         (0xE1 ... 0xEC, 0x80 ... 0xBF) |
+    |                               ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> src/lib.rs:285:46
+    |
+285 |                         (0xE1 ... 0xEC, 0x80 ... 0xBF) |
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> src/lib.rs:286:46
+    |
+286 |                         (0xED         , 0x80 ... 0x9F) |
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> src/lib.rs:287:31
+    |
+287 |                         (0xEE ... 0xEF, 0x80 ... 0xBF) => {
+    |                               ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> src/lib.rs:287:46
+    |
+287 |                         (0xEE ... 0xEF, 0x80 ... 0xBF) => {
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: `...` range patterns are deprecated
+   --> src/lib.rs:292:46
+    |
+292 |                         (0xED         , 0xA0 ... 0xAF) => {
+    |                                              ^^^ help: use `..=` for an inclusive range
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+
+warning: trait objects without an explicit `dyn` are deprecated
+   --> src/lib.rs:113:32
+    |
+113 |     fn cause(&self) -> Option<&Error> { None }
+    |                                ^^^^^
+    |
+    = warning: this is accepted in the current edition (Rust 2015) but is a hard error in Rust 2021!
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2021/warnings-promoted-to-error.html>
+    = note: `#[warn(bare_trait_objects)]` (part of `#[warn(rust_2021_compatibility)]`) on by default
+help: if this is a dyn-compatible trait, use `dyn`
+    |
+113 |     fn cause(&self) -> Option<&dyn Error> { None }
+    |                                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:151:26
+    |
+151 | pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+    |                          ^^^^^            ^^^^^^^^ the same lifetime is hidden here
+    |                          |
+    |                          the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+151 | pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<'_, str>, Cesu8DecodingError> {
+    |                                               +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:179:31
+    |
+179 | pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+    |                               ^^^^^            ^^^^^^^^ the same lifetime is hidden here
+    |                               |
+    |                               the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+179 | pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<'_, str>, Cesu8DecodingError> {
+    |                                                    +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:184:31
+    |
+184 | fn from_cesu8_internal(bytes: &[u8], variant: Variant) ->
+    |                               ^^^^^ the lifetime is elided here
+185 |     Result<Cow<str>, Cesu8DecodingError>
+    |            ^^^^^^^^ the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+185 |     Result<Cow<'_, str>, Cesu8DecodingError>
+    |                +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:350:23
+    |
+350 | pub fn to_cesu8(text: &str) -> Cow<[u8]> {
+    |                       ^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                       |
+    |                       the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+350 | pub fn to_cesu8(text: &str) -> Cow<'_, [u8]> {
+    |                                    +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/lib.rs:377:28
+    |
+377 | pub fn to_java_cesu8(text: &str) -> Cow<[u8]> {
+    |                            ^^^^     ^^^^^^^^^ the same lifetime is hidden here
+    |                            |
+    |                            the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+377 | pub fn to_java_cesu8(text: &str) -> Cow<'_, [u8]> {
+    |                                         +++
+
+error: unsupported definition kind DefId(0:24 ~ cesu8[f41f]::unicode::UTF8_CHAR_WIDTH) Static { safety: Safe, mutability: Not, nested: false }
+  --> src/unicode.rs:14:1
+   |
+14 | static UTF8_CHAR_WIDTH: [u8; 256] = [
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `cesu8` (lib) generated 14 warnings
+error: could not compile `cesu8` (lib) due to 1 previous error; 14 warnings emitted
+Error: Compilation failed

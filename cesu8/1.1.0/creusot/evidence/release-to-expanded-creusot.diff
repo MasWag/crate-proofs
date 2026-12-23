@@ -1,0 +1,1648 @@
+--- /dev/null
++++ creusot/src/decoder_lemmas.rs
+@@ -0,0 +1,359 @@
++use creusot_std::prelude::*;
++use creusot_std::std::char::CharExt;
++
++use super::decoder_specs::{scalar, scalar_char, scalar_char_value, step, supplementary};
++use super::encode_model::{encode_chars, encode_token, split_encoding, standard_utf8_layout};
++
++#[logic]
++#[ensures(step(encode_token(c, java).concat(rest), java) ==
++    Some((encode_token(c, java).len(), c@)))]
++pub(crate) fn step_canonical(c: char, rest: Seq<u8>, java: bool) {
++    pearlite! {
++        standard_utf8_layout(c);
++        let token = encode_token(c, java);
++        let input = token.concat(rest);
++        let n = c@;
++        proof_assert!(scalar(n));
++        if java && n == 0 {
++            proof_assert!(token.len() == 2 && input[0]@ == 192 && input[1]@ == 128);
++        } else if n <= 127 {
++            proof_assert!(token.len() == 1 && input[0]@ == n);
++        } else if n <= 2047 {
++            proof_assert!(token.len() == 2 && input[0]@ == 192 + n / 64 &&
++                input[1]@ == 128 + n % 64);
++        } else if n <= 65535 {
++            proof_assert!(token.len() == 3 && input[0]@ == 224 + n / 4096 &&
++                input[1]@ == 128 + (n / 64) % 64 && input[2]@ == 128 + n % 64);
++        } else {
++            let high = (n - 65536) / 1024;
++            let low = (n - 65536) % 1024;
++            proof_assert!(0 <= high && high <= 1023 && 0 <= low && low <= 1023);
++            proof_assert!(token.len() == 6 && input[0]@ == 237 &&
++                input[1]@ == 160 + high / 64 && input[2]@ == 128 + high % 64 &&
++                input[3]@ == 237 &&
++                input[4]@ == 176 + low / 64 && input[5]@ == 128 + low % 64);
++            proof_assert!(supplementary(input[1]@, input[2]@, input[4]@, input[5]@) == n);
++        }
++    }
++}
++
++#[logic]
++#[requires(step(input, java) == Some((width, value)))]
++#[ensures(0 < width && width <= input.len() && scalar(value))]
++pub(crate) fn step_bounds(input: Seq<u8>, java: bool, width: Int, value: Int) {}
++
++#[logic]
++#[requires(step(input, java) == Some((width, value)))]
++#[ensures(input.subsequence(0, width) == encode_token(scalar_char(value), java))]
++pub(crate) fn step_sound(input: Seq<u8>, java: bool, width: Int, value: Int) {
++    pearlite! {
++        step_bounds(input, java, width, value);
++        scalar_char_value(value);
++        let c = scalar_char(value);
++        standard_utf8_layout(c);
++        let token = encode_token(c, java);
++        let consumed = input.subsequence(0, width);
++        if width == 1 {
++            proof_assert!(token.len() == 1 && input[0] == token[0]);
++        } else if width == 2 {
++            proof_assert!(token.len() == 2 && input[0] == token[0] && input[1] == token[1]);
++        } else if width == 3 {
++            proof_assert!(token.len() == 3 &&
++                input[0] == token[0] && input[1] == token[1] && input[2] == token[2]);
++        } else {
++            let high = (input[1]@ - 160) * 64 + input[2]@ - 128;
++            let low = (input[4]@ - 176) * 64 + input[5]@ - 128;
++            proof_assert!(width == 6 && 65536 < value + 1 && 0 <= high && high <= 1023 &&
++                0 <= low && low <= 1023 && value == 65536 + 1024 * high + low);
++            proof_assert!(high == (value - 65536) / 1024 && low == (value - 65536) % 1024);
++            proof_assert!(token.len() == 6 && input[0] == token[0] &&
++                input[1] == token[1] && input[2] == token[2] &&
++                input[3] == token[3] && input[4] == token[4] && input[5] == token[5]);
++        };
++        proof_assert!(forall<i: Int> #[trigger(consumed[i])] 0 <= i && i < width ==>
++            consumed[i] == input[i]);
++        proof_assert!(forall<i: Int> #[trigger(consumed[i])] 0 <= i && i < width ==>
++            consumed[i] == token[i]);
++        proof_assert!(consumed.ext_eq(token));
++    }
++}
++
++#[logic(open(crate))]
++#[variant(bytes.len())]
++pub(crate) fn fallback(bytes: Seq<u8>, java: bool) -> Option<Seq<char>> {
++    pearlite! {
++        if bytes.len() == 0 {
++            Some(Seq::empty())
++        } else {
++            match step(bytes, java) {
++                Some((width, value)) => if 0 < width && width <= bytes.len() {
++                    let rest = bytes.subsequence(width, bytes.len());
++                    match fallback(rest, java) {
++                        Some(chars) => Some(chars.cons(scalar_char(value))),
++                        None => None,
++                    }
++                } else {
++                    None
++                },
++                _ => None,
++            }
++        }
++    }
++}
++
++#[logic]
++#[requires(step(bytes, java) == Some((width, value)))]
++#[ensures(fallback(bytes, java) ==
++    match fallback(bytes.subsequence(width, bytes.len()), java) {
++        Some(chars) => Some(chars.cons(scalar_char(value))),
++        None => None,
++    })]
++pub(crate) fn fallback_step(bytes: Seq<u8>, java: bool, width: Int, value: Int) {
++    pearlite! { step_bounds(bytes, java, width, value) }
++}
++
++#[logic]
++#[requires(chars.len() > 0)]
++#[ensures(chars == chars.tail().cons(chars[0]))]
++fn char_head_tail(chars: Seq<char>) {}
++
++#[logic]
++#[ensures(tail.cons(head)[0] == head && tail.cons(head).tail() == tail)]
++fn char_cons(head: char, tail: Seq<char>) {}
++
++#[logic]
++#[requires(0 <= width && width <= bytes.len())]
++#[ensures(bytes == bytes.subsequence(0, width).concat(bytes.subsequence(width, bytes.len())))]
++fn join_byte_subsequences(bytes: Seq<u8>, width: Int) {
++    pearlite! {
++        let prefix = bytes.subsequence(0, width);
++        let rest = bytes.subsequence(width, bytes.len());
++        let combined = prefix.concat(rest);
++        proof_assert!(combined.len() == bytes.len());
++        proof_assert!(forall<i: Int> 0 <= i && i < width ==> combined[i] == bytes[i]);
++        proof_assert!(forall<i: Int> width <= i && i < bytes.len() ==> combined[i] == bytes[i]);
++        proof_assert!(bytes.ext_eq(combined));
++    }
++}
++
++#[logic]
++#[variant(chars.len())]
++#[ensures(fallback(encode_chars(chars, java), java) == Some(chars))]
++pub(crate) fn fallback_canonical(chars: Seq<char>, java: bool) {
++    pearlite! {
++        if chars.len() != 0 {
++            char_head_tail(chars);
++            split_encoding(chars, java);
++            let c = chars[0];
++            let tail = chars.tail();
++            let token = encode_token(c, java);
++            let rest = encode_chars(tail, java);
++            let bytes = token.concat(rest);
++            step_canonical(c, rest, java);
++            proof_assert!(scalar(c@));
++            scalar_char_value(c@);
++            proof_assert!(c == scalar_char(c@));
++            proof_assert!(bytes.subsequence(0, bytes.len()).ext_eq(bytes));
++            proof_assert!({
++                super::encode_model::advance_bytes(bytes, 0, token, rest);
++                bytes.subsequence(token.len(), bytes.len()) == rest
++            });
++            fallback_canonical(tail, java);
++            fallback_step(bytes, java, token.len(), c@);
++            proof_assert!(chars == tail.cons(c));
++        } else {
++            proof_assert!(chars.ext_eq(Seq::empty()));
++            let mapped = chars.map(|c: char| encode_token(c, java));
++            proof_assert!(mapped.len() == 0);
++            proof_assert!(encode_chars(chars, java) == mapped.flatten());
++            proof_assert!(encode_chars(chars, java).len() == 0);
++            proof_assert!(fallback(Seq::<u8>::empty(), java) == Some(Seq::<char>::empty()));
++        }
++    }
++}
++
++#[logic]
++#[variant(bytes.len())]
++#[ensures(match fallback(bytes, java) {
++    Some(chars) => encode_chars(chars, java) == bytes && chars.to_bytes().len() <= bytes.len(),
++    None => true,
++})]
++pub(crate) fn fallback_sound(bytes: Seq<u8>, java: bool) {
++    pearlite! {
++        match step(bytes, java) {
++            Some((width, value)) => {
++                step_bounds(bytes, java, width, value);
++                let rest = bytes.subsequence(width, bytes.len());
++                fallback_sound(rest, java);
++                fallback_step(bytes, java, width, value);
++                match fallback(rest, java) {
++                    Some(tail) => {
++                        step_sound(bytes, java, width, value);
++                        let c = scalar_char(value);
++                        let chars = tail.cons(c);
++                        char_cons(c, tail);
++                        proof_assert!(chars[0] == c && chars.tail() == tail);
++                        split_encoding(chars, java);
++                        proof_assert!(c.to_utf8().len() <= width);
++                        join_byte_subsequences(bytes, width);
++                    }
++                    None => (),
++                }
++            }
++            None => (),
++        }
++    }
++}
++
++#[logic]
++#[ensures(match fallback(bytes, java) {
++    None => !(exists<chars: Seq<char>> encode_chars(chars, java) == bytes),
++    Some(chars) => encode_chars(chars, java) == bytes && chars.to_bytes().len() <= bytes.len(),
++})]
++pub(crate) fn fallback_witness(bytes: Seq<u8>, java: bool) {
++    pearlite! {
++        match fallback(bytes, java) {
++            Some(_) => fallback_sound(bytes, java),
++            None => if (exists<chars: Seq<char>> encode_chars(chars, java) == bytes) {
++                let chars = creusot_std::logic::such_that(|chars: Seq<char>| encode_chars(chars, java) == bytes);
++                fallback_canonical(chars, java);
++            },
++        }
++    }
++}
++
++#[logic(open(crate))]
++fn excludes_cesu8_markers(bytes: Seq<u8>) -> bool {
++    pearlite! {
++        forall<i: Int> #[trigger(bytes[i])]
++            0 <= i && i < bytes.len() ==> bytes[i]@ != 192 &&
++            (i + 1 < bytes.len() && bytes[i]@ == 237 ==> bytes[i + 1]@ < 160)
++    }
++}
++
++#[logic]
++#[ensures(excludes_cesu8_markers(c.to_utf8()))]
++#[ensures(c.to_utf8().len() > 0 && c.to_utf8()[c.to_utf8().len() - 1]@ != 237)]
++fn scalar_excludes_markers(c: char) {
++    pearlite! {
++        standard_utf8_layout(c);
++        let bytes = c.to_utf8();
++        if c@ <= 127 {
++            proof_assert!(bytes.len() == 1 && bytes[0]@ < 128);
++        } else if c@ <= 2047 {
++            proof_assert!(bytes.len() == 2 && 194 <= bytes[0]@ && bytes[0]@ <= 223 &&
++                128 <= bytes[1]@ && bytes[1]@ <= 191);
++        } else if c@ <= 65535 {
++            proof_assert!(bytes.len() == 3 && 224 <= bytes[0]@ && bytes[0]@ <= 239 &&
++                128 <= bytes[1]@ && bytes[1]@ <= 191 && 128 <= bytes[2]@ && bytes[2]@ <= 191);
++            if bytes[0]@ == 237 {
++                proof_assert!(53248 <= c@ && c@ < 57344);
++                proof_assert!(c@ < 55296 && bytes[1]@ < 160);
++            }
++        } else {
++            proof_assert!(bytes.len() == 4 && 240 <= bytes[0]@ && bytes[0]@ <= 244 &&
++                128 <= bytes[1]@ && bytes[1]@ <= 191 && 128 <= bytes[2]@ &&
++                bytes[2]@ <= 191 && 128 <= bytes[3]@ && bytes[3]@ <= 191);
++        }
++    }
++}
++
++#[logic]
++#[requires(excludes_cesu8_markers(prefix) && excludes_cesu8_markers(suffix))]
++#[requires(prefix.len() == 0 || prefix[prefix.len() - 1]@ != 237)]
++#[ensures(excludes_cesu8_markers(prefix.concat(suffix)))]
++fn excludes_markers_concat(prefix: Seq<u8>, suffix: Seq<u8>) {
++    pearlite! {
++        let bytes = prefix.concat(suffix);
++        proof_assert!(forall<i: Int> #[trigger(bytes[i])]
++            0 <= i && i < bytes.len() ==> if i < prefix.len() {
++                bytes[i] == prefix[i] && (i + 1 < prefix.len() ==> bytes[i + 1] == prefix[i + 1])
++            } else {
++                bytes[i] == suffix[i - prefix.len()] &&
++                (i + 1 < bytes.len() ==> bytes[i + 1] == suffix[i + 1 - prefix.len()])
++            });
++    }
++}
++
++#[logic]
++#[variant(chars.len())]
++#[ensures(excludes_cesu8_markers(chars.to_bytes()))]
++fn utf8_excludes_markers(chars: Seq<char>) {
++    pearlite! {
++        if chars.len() > 0 {
++            split_encoding(chars, false);
++            let c = chars[0];
++            let rest = chars.tail();
++            scalar_excludes_markers(c);
++            utf8_excludes_markers(rest);
++            excludes_markers_concat(c.to_utf8(), rest.to_bytes());
++        }
++    }
++}
++
++#[logic]
++#[requires(excludes_cesu8_markers(prefix.concat(suffix)))]
++#[ensures(excludes_cesu8_markers(prefix) && excludes_cesu8_markers(suffix))]
++fn excludes_markers_split(prefix: Seq<u8>, suffix: Seq<u8>) {
++    pearlite! {
++        let bytes = prefix.concat(suffix);
++        proof_assert!(forall<i: Int> #[trigger(prefix[i])]
++            0 <= i && i < prefix.len() ==> bytes[i] == prefix[i] &&
++                (i + 1 < prefix.len() ==> bytes[i + 1] == prefix[i + 1]));
++        proof_assert!(forall<i: Int> #[trigger(suffix[i])]
++            0 <= i && i < suffix.len() ==> bytes[prefix.len() + i] == suffix[i] &&
++                (i + 1 < suffix.len() ==> bytes[prefix.len() + i + 1] == suffix[i + 1]));
++    }
++}
++
++#[logic]
++#[requires(excludes_cesu8_markers(encode_token(c, java)))]
++#[ensures(c@ <= 65535 && (!java || c@ != 0))]
++fn token_excludes_markers(c: char, java: bool) {
++    pearlite! {
++        let token = encode_token(c, java);
++        if java && c@ == 0 {
++            proof_assert!(token.len() == 2 && token[0]@ == 192);
++        } else if c@ > 65535 {
++            let high = (c@ - 65536) / 1024;
++            proof_assert!(0 <= high && high <= 1023);
++            proof_assert!(token.len() == 6 && token[0]@ == 237 && 160 <= token[1]@);
++        }
++    }
++}
++
++#[logic]
++#[variant(chars.len())]
++#[requires(excludes_cesu8_markers(encode_chars(chars, java)))]
++#[ensures(super::encode_model::compatible_scalars(chars, java))]
++fn encoding_excludes_markers(chars: Seq<char>, java: bool) {
++    pearlite! {
++        if chars.len() > 0 {
++            split_encoding(chars, java);
++            let c = chars[0];
++            let rest = chars.tail();
++            excludes_markers_split(encode_token(c, java), encode_chars(rest, java));
++            token_excludes_markers(c, java);
++            encoding_excludes_markers(rest, java);
++            proof_assert!(chars == rest.cons(c));
++        }
++    }
++}
++
++#[logic]
++#[ensures(super::decoder_specs::ordinary_utf8(encode_chars(chars, java)) ==
++    super::encode_model::compatible_scalars(chars, java))]
++pub(crate) fn canonical_ownership(chars: Seq<char>, java: bool) {
++    pearlite! {
++        let bytes = encode_chars(chars, java);
++        if super::decoder_specs::ordinary_utf8(bytes) {
++            let decoded = creusot_std::logic::such_that(|decoded: Seq<char>| decoded.to_bytes() == bytes);
++            utf8_excludes_markers(decoded);
++            encoding_excludes_markers(chars, java);
++        }
++        if super::encode_model::compatible_scalars(chars, java) {
++            super::encode_model::compatible_encoding(chars, java);
++            proof_assert!(exists<decoded: Seq<char>> decoded.to_bytes() == bytes);
++        }
++    }
++}
+--- /dev/null
++++ creusot/src/decoder_specs.rs
+@@ -0,0 +1,327 @@
++use creusot_std::prelude::*;
++#[cfg(creusot)]
++use std::str::Utf8Error;
++
++#[logic(open(crate))]
++pub fn ordinary_utf8(bytes: Seq<u8>) -> bool {
++    pearlite! { exists<chars: Seq<char>> chars.to_bytes() == bytes }
++}
++
++#[logic(open(crate))]
++pub fn borrowed_bytes(conversion: Result<std::borrow::Cow<str>, super::Cesu8DecodingError>,
++                      bytes: Seq<u8>) -> bool {
++    pearlite! {
++        match conversion {
++            Ok(std::borrow::Cow::Borrowed(text)) => text@.to_bytes() == bytes,
++            _ => false,
++        }
++    }
++}
++
++extern_spec! {
++    mod core {
++        mod str {
++            #[ensures(match result {
++                Ok(text) => text@.to_bytes() == bytes@,
++                Err(_) => !ordinary_utf8(bytes@),
++            })]
++            fn from_utf8(bytes: &[u8]) -> Result<&str, Utf8Error>;
++        }
++    }
++}
++
++#[logic(open(crate))]
++pub fn supplementary(second: Int, third: Int, fifth: Int, sixth: Int) -> Int {
++    pearlite! { 0x10000 + ((second - 160) * 64 + third - 128) * 1024
++                      + (fifth - 176) * 64 + sixth - 128 }
++}
++
++use creusot_std::std::slice::SliceExt;
++use creusot_std::std::iter::IteratorSpec;
++use std::slice::Iter;
++
++// This wrapper makes the reference-valued iterator contract available on bytes.
++#[ensures(match result {
++    None => iter@@.len() == 0 && (^iter)@@ == iter@@,
++    Some(byte) => iter@@.len() > 0 && byte == iter@@[0] && (^iter)@@ == iter@@.tail(),
++})]
++pub(crate) fn next_byte(iter: &mut Iter<'_, u8>) -> Option<u8> {
++    let before = snapshot! { *iter };
++    match iter.next() {
++        None => None,
++        Some(byte) => {
++            proof_assert! {
++                let left = before@.to_ref_seq();
++                let right = iter@.to_ref_seq();
++                left == right.cons(byte)
++            };
++            proof_assert! {
++                let left = before@@;
++                let right = iter@@;
++                left.len() == right.len() + 1 &&
++                left[0] == *byte &&
++                forall<i: Int> 0 <= i && i < right.len() ==> left[i + 1] == right[i]
++            };
++            proof_assert! { iter@@.ext_eq(before@@.tail()) };
++            Some(*byte)
++        }
++    }
++}
++
++#[logic(open(crate))]
++pub(crate) fn java_variant(variant: super::Variant) -> bool {
++    pearlite! { match variant { super::Variant::Java => true, super::Variant::Standard => false } }
++}
++
++#[logic(open(crate))]
++pub(crate) fn continuation(byte: Int) -> bool {
++    pearlite! { 128 <= byte && byte <= 191 }
++}
++
++#[logic(open(crate))]
++pub(crate) fn step(bytes: Seq<u8>, java: bool) -> Option<(Int, Int)> {
++    pearlite! {
++        let first = bytes[0]@;
++        let second = bytes[1]@;
++        let third = bytes[2]@;
++        let fifth = bytes[4]@;
++        let sixth = bytes[5]@;
++        if bytes.len() == 0 || java && first == 0 {
++            None
++        } else if first < 128 {
++            Some((1, first))
++        } else if first == 192 && java {
++            if bytes.len() >= 2 && second == 128 { Some((2, 0)) } else { None }
++        } else if bytes.len() < 2 || !continuation(second) {
++            None
++        } else if 194 <= first && first <= 223 {
++            Some((2, (first - 192) * 64 + second - 128))
++        } else if bytes.len() < 3 || !continuation(third) {
++            None
++        } else if first == 224 && second >= 160 ||
++                  225 <= first && first <= 236 ||
++                  first == 237 && second < 160 ||
++                  238 <= first && first <= 239 {
++            Some((3, (first - 224) * 4096 + (second - 128) * 64 + third - 128))
++        } else if first == 237 && 160 <= second && second <= 175 &&
++                  bytes.len() >= 6 && bytes[3]@ == 237 && 176 <= fifth && fifth <= 191 &&
++                  continuation(sixth) {
++            Some((6, supplementary(second, third, fifth, sixth)))
++        } else {
++            None
++        }
++    }
++}
++
++#[logic(open(crate))]
++pub(crate) fn scalar(n: Int) -> bool {
++    pearlite! { 0 <= n && n <= 0x10FFFF && !(0xD800 <= n && n < 0xE000) }
++}
++
++#[logic]
++#[builtin("creusot.prelude.Char.of_int")]
++pub(crate) fn scalar_char(_n: Int) -> char {
++    dead
++}
++
++#[logic]
++#[requires(scalar(n))]
++#[ensures(scalar_char(n)@ == n)]
++pub(crate) fn scalar_char_value(n: Int) {}
++
++#[logic(open(crate))]
++pub(crate) fn token_observation(
++    input: Seq<u8>,
++    rest: Seq<u8>,
++    initial: Seq<u8>,
++    output: Seq<u8>,
++    java: bool,
++    success: bool,
++) -> bool {
++    pearlite! {
++        match step(input, java) {
++            None => !success,
++            Some((len, n)) => success && 0 < len && len <= input.len() && scalar(n) &&
++                rest == input.subsequence(len, input.len()) &&
++                output == initial.concat(scalar_char(n).to_utf8()),
++        }
++    }
++}
++
++use creusot_std::std::char::CharExt;
++
++#[logic(open(crate))]
++pub(crate) fn prepend(prefix: Seq<char>, suffix: Option<Seq<char>>) -> Option<Seq<char>> {
++    pearlite! { match suffix { Some(chars) => Some(prefix.concat(chars)), None => None } }
++}
++
++#[logic]
++#[ensures(prepend(prefix.snoc(c), suffix) ==
++    prepend(prefix, match suffix { Some(chars) => Some(chars.cons(c)), None => None }))]
++pub(crate) fn prepend_cons(prefix: Seq<char>, c: char, suffix: Option<Seq<char>>) {
++    pearlite! {
++        match suffix {
++            Some(chars) => {
++            let single = Seq::singleton(c);
++            proof_assert!(prefix.snoc(c) == prefix.concat(single));
++            proof_assert!(chars.cons(c) == single.concat(chars));
++            prefix.concat_assoc(single, chars);
++            }
++            None => (),
++        }
++    }
++}
++
++#[logic]
++#[ensures(prefix.snoc(c).to_bytes() == prefix.to_bytes().concat(c.to_utf8()))]
++pub(crate) fn append_scalar(prefix: Seq<char>, c: char) {
++    pearlite! { prefix.snoc_flat_map(c, |part: char| part.to_utf8()) }
++}
++
++#[logic(open(crate))]
++pub(crate) fn decode_result(
++    conversion: Result<std::borrow::Cow<str>, super::Cesu8DecodingError>,
++    bytes: Seq<u8>,
++    java: bool,
++) -> bool {
++    pearlite! {
++        if ordinary_utf8(bytes) {
++            borrowed_bytes(conversion, bytes)
++        } else {
++            match conversion {
++                Ok(std::borrow::Cow::Owned(text)) =>
++                    super::encode_model::encode_chars(text@, java) == bytes,
++                Err(_) => !(exists<chars: Seq<char>> super::encode_model::encode_chars(chars, java) == bytes),
++                _ => false,
++            }
++        }
++    }
++}
++
++// Translate Vec::extend's completed cloned-iterator observation to byte equality.
++#[ensures((^decoded)@ == decoded@.concat(bytes@))]
++pub(crate) fn extend_bytes(decoded: &mut Vec<u8>, bytes: &[u8]) {
++    decoded.extend(bytes.iter().cloned());
++}
++
++#[logic]
++#[requires(0 <= offset && offset < input.len())]
++#[requires(pending == input.subsequence(offset, input.len()))]
++#[ensures(pending[0] == input[offset] &&
++    pending.tail() == input.subsequence(offset + 1, input.len()))]
++pub(crate) fn advance_suffix(input: Seq<u8>, offset: Int, pending: Seq<u8>) {
++    pearlite! {
++        let tail = pending.tail();
++        let suffix = input.subsequence(offset + 1, input.len());
++        proof_assert!(tail.ext_eq(suffix));
++    }
++}
++
++#[logic]
++#[ensures(rest == rest.cons(first).subsequence(1, rest.len() + 1))]
++pub(crate) fn first_suffix(rest: Seq<u8>, first: u8) {
++    pearlite! { proof_assert!(rest.ext_eq(rest.cons(first).subsequence(1, rest.len() + 1))) }
++}
++
++#[logic]
++#[requires(byte@ < 128)]
++#[ensures(Seq::singleton(byte) == scalar_char(byte@).to_utf8())]
++pub(crate) fn ascii_output(byte: u8) {
++    pearlite! {
++        scalar_char_value(byte@);
++        super::encode_model::standard_utf8_layout(scalar_char(byte@));
++        proof_assert!(Seq::singleton(byte).ext_eq(scalar_char(byte@).to_utf8()));
++    }
++}
++
++#[logic]
++#[requires(194 <= first@ && first@ <= 223 && continuation(second@))]
++#[requires(output.len() == 2 && output[0] == first && output[1] == second)]
++#[ensures(output == scalar_char((first@ - 192) * 64 + second@ - 128).to_utf8())]
++pub(crate) fn two_byte_output(first: u8, second: u8, output: Seq<u8>) {
++    pearlite! {
++        let n = (first@ - 192) * 64 + second@ - 128;
++        proof_assert!(128 <= n && n <= 2047);
++        scalar_char_value(n);
++        let c = scalar_char(n);
++        super::encode_model::standard_utf8_layout(c);
++        proof_assert!(n / 64 == first@ - 192 && n % 64 == second@ - 128);
++        proof_assert!(output.ext_eq(c.to_utf8()));
++    }
++}
++
++#[logic(open(crate))]
++pub(crate) fn ordinary_three(first: Int, second: Int) -> bool {
++    pearlite! {
++        first == 224 && second >= 160 ||
++        225 <= first && first <= 236 ||
++        first == 237 && second < 160 ||
++        238 <= first && first <= 239
++    }
++}
++
++#[logic]
++#[requires(ordinary_three(first@, second@) && continuation(second@) && continuation(third@))]
++#[requires(output.len() == 3 && output[0] == first && output[1] == second && output[2] == third)]
++#[ensures(output == scalar_char((first@ - 224) * 4096 + (second@ - 128) * 64 + third@ - 128).to_utf8())]
++pub(crate) fn three_byte_output(first: u8, second: u8, third: u8, output: Seq<u8>) {
++    pearlite! {
++        let n = (first@ - 224) * 4096 + (second@ - 128) * 64 + third@ - 128;
++        proof_assert!(2048 <= n && n <= 65535 && !(0xD800 <= n && n < 0xE000));
++        scalar_char_value(n);
++        let c = scalar_char(n);
++        super::encode_model::standard_utf8_layout(c);
++        proof_assert!(n / 4096 == first@ - 224 && (n / 64) % 64 == second@ - 128 &&
++            n % 64 == third@ - 128);
++        proof_assert!(output.ext_eq(c.to_utf8()));
++    }
++}
++
++#[logic]
++#[requires(0x10000 <= n && n <= 0x10FFFF)]
++#[requires(output.len() == 4 &&
++    output[0]@ == 240 + n / 262144 &&
++    output[1]@ == 128 + (n / 4096) % 64 &&
++    output[2]@ == 128 + (n / 64) % 64 &&
++    output[3]@ == 128 + n % 64)]
++#[ensures(output == scalar_char(n).to_utf8())]
++pub(crate) fn supplementary_output(n: Int, output: Seq<u8>) {
++    pearlite! {
++        scalar_char_value(n);
++        super::encode_model::standard_utf8_layout(scalar_char(n));
++        proof_assert!(output.ext_eq(scalar_char(n).to_utf8()));
++    }
++}
++
++#[bitwise_proof]
++#[ensures(result == continuation(byte@))]
++pub(crate) fn continuation_byte(byte: u8) -> bool {
++    byte & !super::CONT_MASK == super::TAG_CONT_U8
++}
++
++#[logic]
++#[requires(byte@ < 128)]
++#[ensures(prefix.snoc(byte) == prefix.concat(scalar_char(byte@).to_utf8()))]
++pub(crate) fn append_ascii(prefix: Seq<u8>, byte: u8) {
++    pearlite! {
++        ascii_output(byte);
++        proof_assert!(prefix.snoc(byte).ext_eq(prefix.concat(Seq::singleton(byte))));
++    }
++}
++
++#[logic]
++#[ensures(prepend(Seq::empty(), suffix) == suffix)]
++pub(crate) fn prepend_empty(suffix: Option<Seq<char>>) {
++    pearlite! {
++        match suffix {
++            Some(chars) => proof_assert!(Seq::empty().concat(chars).ext_eq(chars)),
++            None => (),
++        }
++    }
++}
++
++#[logic]
++#[ensures(prepend(prefix, Some(Seq::empty())) == Some(prefix))]
++pub(crate) fn prepend_end(prefix: Seq<char>) {
++    pearlite! { proof_assert!(prefix.concat(Seq::empty()).ext_eq(prefix)) }
++}
+--- /dev/null
++++ creusot/src/encode_model.rs
+@@ -0,0 +1,183 @@
++use creusot_std::prelude::{ensures, requires, logic, pearlite, proof_assert, trusted, variant, Int, Seq};
++use creusot_std::std::char::CharExt;
++use std::borrow::Cow;
++
++// The installed standard-library model exposes char::to_utf8 as opaque.
++// Supply only its ordinary UTF-8 byte layout on valid Rust char scalars.
++#[logic(open(crate))]
++pub(crate) fn utf8_layout(c: char) -> bool {
++    pearlite! {
++        let n = c@;
++        let bytes = c.to_utf8();
++        if n <= 127 {
++            bytes.len() == 1 && bytes[0]@ == n
++        } else if n <= 2047 {
++            bytes.len() == 2 && bytes[0]@ == 192 + n / 64
++                && bytes[1]@ == 128 + n % 64
++        } else if n <= 65535 {
++            bytes.len() == 3 && bytes[0]@ == 224 + n / 4096
++                && bytes[1]@ == 128 + (n / 64) % 64
++                && bytes[2]@ == 128 + n % 64
++        } else {
++            bytes.len() == 4 && bytes[0]@ == 240 + n / 262144
++                && bytes[1]@ == 128 + (n / 4096) % 64
++                && bytes[2]@ == 128 + (n / 64) % 64
++                && bytes[3]@ == 128 + n % 64
++        }
++    }
++}
++
++#[trusted]
++#[logic]
++#[ensures(utf8_layout(c))]
++pub(crate) fn standard_utf8_layout(c: char) {}
++
++#[logic(open(crate))]
++pub(crate) fn compatible_scalars(chars: Seq<char>, java: bool) -> bool {
++    pearlite! {
++        forall<i: Int> 0 <= i && i < chars.len() ==>
++            chars[i]@ <= 65535 && (!java || chars[i]@ != 0)
++    }
++}
++
++#[logic]
++#[ensures(super::compatible_bytes(c.to_utf8(), java) ==
++    (c@ <= 65535 && (!java || c@ != 0)))]
++fn scalar_compatibility(c: char, java: bool) {
++    standard_utf8_layout(c);
++}
++
++#[logic]
++#[ensures(super::compatible_bytes(left.concat(right), java) ==
++    (super::compatible_bytes(left, java) && super::compatible_bytes(right, java)))]
++fn concat_compatibility(left: Seq<u8>, right: Seq<u8>, java: bool) {
++    pearlite! {
++        let whole = left.concat(right);
++        proof_assert!(forall<i: Int> #[trigger(left[i])]
++            0 <= i && i < left.len() ==> whole[i] == left[i]);
++        proof_assert!(forall<i: Int> #[trigger(right[i])]
++            0 <= i && i < right.len() ==> whole[left.len() + i] == right[i]);
++        proof_assert!(forall<i: Int> #[trigger(whole[i])]
++            0 <= i && i < whole.len() ==>
++            whole[i] == if i < left.len() { left[i] } else { right[i - left.len()] });
++        if super::compatible_bytes(whole, java) {
++            proof_assert!(super::compatible_bytes(left, java));
++            proof_assert!(super::compatible_bytes(right, java));
++        }
++        if super::compatible_bytes(left, java) && super::compatible_bytes(right, java) {
++            proof_assert!(super::compatible_bytes(whole, java));
++        }
++    }
++}
++
++#[logic]
++#[variant(chars.len())]
++#[ensures(super::compatible_bytes(chars.to_bytes(), java) == compatible_scalars(chars, java))]
++pub(crate) fn lift_compatibility(chars: Seq<char>, java: bool) {
++    pearlite! {
++        let _ = Seq::<char>::cons_flat_map::<u8>;
++        if chars.len() > 0 {
++            let c = chars[0];
++            let tail = chars.tail();
++            proof_assert! { chars == tail.cons(c) };
++            tail.cons_flat_map(c, |part: char| part.to_utf8());
++            scalar_compatibility(c, java);
++            lift_compatibility(tail, java);
++            concat_compatibility(c.to_utf8(), tail.to_bytes(), java);
++        }
++    }
++}
++
++#[logic(opaque)]
++#[requires(0 <= n && n <= 255)]
++#[ensures(result@ == n)]
++#[variant(n)]
++pub(crate) fn octet(n: Int) -> u8 {
++    pearlite! { if n == 0 { 0u8 } else { octet(n - 1) + 1u8 } }
++}
++
++#[logic(open(crate))]
++pub(crate) fn encode_token(c: char, java: bool) -> Seq<u8> {
++    pearlite! {
++        if java && c@ == 0 {
++            seq![192u8, 128u8]
++        } else if c@ <= 65535 {
++            c.to_utf8()
++        } else {
++            let payload = c@ - 65536;
++            let high = payload / 1024;
++            let low = payload % 1024;
++            seq![
++                237u8, octet(160 + high / 64), octet(128 + high % 64),
++                237u8, octet(176 + low / 64), octet(128 + low % 64)
++            ]
++        }
++    }
++}
++
++#[logic(open(crate))]
++pub(crate) fn encode_chars(chars: Seq<char>, java: bool) -> Seq<u8> {
++    pearlite! { chars.flat_map(|c: char| encode_token(c, java)) }
++}
++
++#[logic]
++#[requires(chars.len() > 0)]
++#[ensures(utf8_layout(chars[0]))]
++#[ensures(chars.to_bytes() == chars[0].to_utf8().concat(chars.tail().to_bytes()))]
++#[ensures(encode_chars(chars, java) == encode_token(chars[0], java).concat(encode_chars(chars.tail(), java)))]
++pub(crate) fn split_encoding(chars: Seq<char>, java: bool) {
++    pearlite! {
++        let c = chars[0];
++        let tail = chars.tail();
++        proof_assert!(chars == tail.cons(c));
++        tail.cons_flat_map(c, |x: char| x.to_utf8());
++        tail.cons_flat_map(c, |x: char| encode_token(x, java));
++        standard_utf8_layout(c);
++    }
++}
++
++#[logic]
++#[variant(chars.len())]
++#[requires(compatible_scalars(chars, java))]
++#[ensures(encode_chars(chars, java) == chars.to_bytes())]
++pub(crate) fn compatible_encoding(chars: Seq<char>, java: bool) {
++    pearlite! {
++        if chars.len() != 0 {
++            split_encoding(chars, java);
++            let tail = chars.tail();
++            proof_assert!(compatible_scalars(tail, java));
++            compatible_encoding(tail, java);
++        }
++    }
++}
++
++#[logic(open(crate))]
++pub(crate) fn output(value: Cow<'_, [u8]>, chars: Seq<char>, java: bool) -> bool {
++    pearlite! {
++        let expected = encode_chars(chars, java);
++        match value {
++            Cow::Borrowed(bytes) => compatible_scalars(chars, java) && bytes@ == expected,
++            Cow::Owned(bytes) => !compatible_scalars(chars, java) && bytes@ == expected,
++        }
++    }
++}
++
++#[logic]
++#[requires(0 <= i && i <= bytes.len())]
++#[requires(bytes.subsequence(i, bytes.len()) == head.concat(tail))]
++#[ensures(i + head.len() <= bytes.len())]
++#[ensures(bytes.subsequence(i, i + head.len()) == head)]
++#[ensures(bytes.subsequence(i + head.len(), bytes.len()) == tail)]
++pub(crate) fn advance_bytes(bytes: Seq<u8>, i: Int, head: Seq<u8>, tail: Seq<u8>) {
++    pearlite! {
++        proof_assert!(forall<j: Int> 0 <= j && j < head.len() ==> bytes[i + j] == head[j]);
++        proof_assert!(forall<j: Int> 0 <= j && j < tail.len() ==>
++            bytes[i + head.len() + j] == tail[j]);
++    }
++}
++
++
++#[logic]
++#[requires(0 <= n && n <= isize::MAX@)]
++#[ensures(n + n <= usize::MAX@ && (n + n) / 4 == n / 2)]
++pub(crate) fn capacity_identity(n: Int) {}
+--- release/src/lib.rs
++++ creusot/src/lib.rs
+@@ -84,16 +84,29 @@
+ 
+ #![warn(missing_docs)]
+ 
+-
++extern crate core;
++extern crate creusot_std;
++
++use creusot_std::prelude::{bitwise_proof, ensures, invariant, ghost, logic, pearlite, proof_assert, requires, snapshot, Int, Seq, Snapshot, View};
++
++
++use creusot_std::std::char::CharExt;
+ use std::borrow::Cow;
+ use std::error::Error;
+ use std::fmt;
+ use std::result::Result;
+ use std::slice;
+-use std::str::{from_utf8, from_utf8_unchecked};
++use std::str::from_utf8;
+ use unicode::utf8_char_width;
+ 
+ mod unicode;
++mod decoder_specs;
++#[cfg(creusot)]
++#[cfg(creusot)]
++mod decoder_lemmas;
++mod encode_model;
++#[cfg(creusot)]
++mod round_trip;
+ 
+ /// Mask of the value bits of a continuation byte.
+ const CONT_MASK: u8 = 0b0011_1111u8;
+@@ -116,7 +129,7 @@
+ }
+ 
+ /// Which variant of the encoding are we working with?
+-#[derive(PartialEq, Eq)]
++#[derive(creusot_std::prelude::PartialEq, Eq, creusot_std::prelude::DeepModel)]
+ enum Variant {
+     /// Regular CESU-8, with '\0' represented by itself.
+     Standard,
+@@ -144,6 +157,7 @@
+ /// assert_eq!(Cow::Borrowed("\u{10401}"),
+ ///            from_cesu8(data).unwrap());
+ /// ```
++#[ensures(decoder_specs::decode_result(result, bytes@, false))]
+ pub fn from_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+     from_cesu8_internal(bytes, Variant::Standard)
+ }
+@@ -172,25 +186,51 @@
+ /// assert_eq!(Cow::Borrowed("\0\0"),
+ ///            from_java_cesu8(data).unwrap());
+ /// ```
++#[ensures(decoder_specs::decode_result(result, bytes@, true))]
+ pub fn from_java_cesu8(bytes: &[u8]) -> Result<Cow<str>, Cesu8DecodingError> {
+     from_cesu8_internal(bytes, Variant::Java)
+ }
+ 
+ /// Do the actual work of decoding.
++#[ensures(decoder_specs::decode_result(result, bytes@, decoder_specs::java_variant(variant)))]
+ fn from_cesu8_internal(bytes: &[u8], variant: Variant) ->
+     Result<Cow<str>, Cesu8DecodingError>
+ {
+     match from_utf8(bytes) {
+-        Ok(str) => Ok(Cow::Borrowed(str)),
++        Ok(str) => {
++            proof_assert! { decoder_specs::ordinary_utf8(bytes@) };
++            Ok(Cow::Borrowed(str))
++        }
+         _ => {
++            let java = snapshot! { decoder_specs::java_variant(variant) };
++            let expected = snapshot! { decoder_lemmas::fallback(bytes@, *java) };
++            proof_assert! { decoder_lemmas::fallback_witness(bytes@, *java); true };
+             let mut decoded = Vec::with_capacity(bytes.len());
+-            if decode_from_iter(&mut decoded, &mut bytes.iter(), variant) {
++            let mut iter = bytes.iter();
++            proof_assert! { iter@@ == bytes@ && decoded@ == Seq::empty() };
++            if decode_from_iter(&mut decoded, &mut iter, variant) {
++                proof_assert! {
++                    match *expected {
++                        Some(chars) => decoded@ == chars.to_bytes(),
++                        None => false,
++                    }
++                };
++                proof_assert! { decoder_specs::ordinary_utf8(decoded@) };
+                 // Keep this assertion in debug mode only.  It's important
+                 // that this assertion is true, because Rust assumes that
+                 // all UTF-8 strings are valid.
+                 debug_assert!(from_utf8(&decoded[..]).is_ok());
+-                Ok(Cow::Owned(unsafe { String::from_utf8_unchecked(decoded) }))
++                let text = unsafe { String::from_utf8_unchecked(decoded) };
++                proof_assert! {
++                    creusot_std::std::string::injective_to_bytes();
++                    match *expected {
++                        Some(chars) => text@ == chars,
++                        None => false,
++                    }
++                };
++                Ok(Cow::Owned(text))
+             } else {
++                proof_assert! { *expected == None };
+                 Err(Cesu8DecodingError)
+             }
+         }
+@@ -223,19 +263,117 @@
+ }
+ 
+ // Our internal decoder, based on Rust's is_utf8 implementation.
++#[ensures(match decoder_lemmas::fallback(iter@@, decoder_specs::java_variant(variant)) {
++    None => !result,
++    Some(chars) => result && (^iter)@@.len() == 0 &&
++        (^decoded)@ == decoded@.concat(chars.to_bytes()),
++})]
+ fn decode_from_iter(
+     decoded: &mut Vec<u8>, iter: &mut slice::Iter<u8>, variant: Variant)
+     -> bool
+ {
++    let source = snapshot! { iter@@ };
++    let base = snapshot! { decoded@ };
++    let java = snapshot! { decoder_specs::java_variant(variant) };
++    let mut prefix = snapshot! { Seq::<char>::empty() };
++    proof_assert! {
++        decoder_specs::prepend_empty(decoder_lemmas::fallback(*source, *java));
++        true
++    };
++
++
++    #[invariant(decoded@ == (*base).concat((*prefix).to_bytes()))]
++    #[invariant(decoder_lemmas::fallback(*source, *java) ==
++        decoder_specs::prepend(*prefix, decoder_lemmas::fallback(iter@@, *java)))]
++    loop {
++        let before = snapshot! { iter@@ };
++        let first = match decoder_specs::next_byte(iter) {
++            Some(byte) => byte,
++            None => {
++                proof_assert! {
++                    decoder_specs::prepend_end(*prefix);
++                    decoder_lemmas::fallback(iter@@, *java) == Some(Seq::empty())
++                };
++                proof_assert! { decoder_lemmas::fallback(*source, *java) == Some(*prefix) };
++                return true;
++            }
++        };
++        proof_assert! { (*before).tail().cons(first) == *before };
++        if !decode_one(decoded, iter, &variant, first) {
++            proof_assert! { decoder_specs::step(*before, *java) == None };
++            return false;
++        }
++        let next_prefix = snapshot! {
++            match decoder_specs::step(*before, *java) {
++                Some((width, n)) => (*prefix).snoc(decoder_specs::scalar_char(n)),
++                None => *prefix,
++            }
++        };
++        proof_assert! {
++            match decoder_specs::step(*before, *java) {
++                Some((width, n)) => {
++                decoder_lemmas::fallback_step(*before, *java, width, n);
++                decoder_specs::append_scalar(*prefix, decoder_specs::scalar_char(n));
++                decoder_specs::prepend_cons(*prefix, decoder_specs::scalar_char(n),
++                    decoder_lemmas::fallback(iter@@, *java));
++                }
++                None => (),
++            };
++            true
++        };
++        prefix = next_prefix;
++    }
++}
++
++#[ensures(decoder_specs::token_observation(
++    iter@@.cons(first), (^iter)@@, decoded@, (^decoded)@,
++    decoder_specs::java_variant(*variant), result,
++))]
++fn decode_one(decoded: &mut Vec<u8>, iter: &mut slice::Iter<u8>, variant: &Variant, first: u8) -> bool {
++    let input = snapshot! { iter@@.cons(first) };
++    let mut read = snapshot! { 1 };
++    let java = snapshot! { decoder_specs::java_variant(*variant) };
++    proof_assert! {
++        decoder_specs::first_suffix(iter@@, first);
++        iter@@ == (*input).subsequence(*read, (*input).len()) && (*input)[0] == first
++    };
+     macro_rules! err {
+-        () => { return false }
++        () => {{
++            proof_assert! { decoder_specs::step(*input, *java) == None };
++            return false;
++        }}
++    }
++    macro_rules! success {
++        ($width:literal, $($value:tt)+) => {{
++            proof_assert! {
++                let value = $($value)+;
++                decoder_specs::step(*input, *java) == Some(($width, value)) &&
++                    decoder_specs::scalar(value) &&
++                    iter@@ == (*input).subsequence($width, (*input).len())
++            };
++            return true;
++        }}
+     }
+     macro_rules! next {
+         () => {
+-            match iter.next() {
+-                Some(a) => *a,
+-                // We needed data, but there was none: error!
+-                None => err!()
++            {
++                let pending = snapshot! { iter@@ };
++                match decoder_specs::next_byte(iter) {
++                    Some(byte) => {
++                        proof_assert! {
++                            decoder_specs::advance_suffix(*input, *read, *pending);
++                            *read < (*input).len() && byte == (*input)[*read] &&
++                            iter@@ == (*input).subsequence(*read + 1, (*input).len())
++                        };
++                        read = snapshot! { *read + 1 };
++                        byte
++                    }
++                    // We needed data, but there was none: error!
++                    None => {
++                        proof_assert! { (*input).len() == *read };
++                        err!();
++                    }
++                }
+             }
+         }
+     }
+@@ -243,82 +381,173 @@
+         () => {
+             {
+                 let byte = next!();
+-                if (byte) & !CONT_MASK == TAG_CONT_U8 { byte } else { err!() }
++                if decoder_specs::continuation_byte(byte) { byte } else { err!() }
+             }
+         }
+     }
+ 
+-    loop {
+-        let first = match iter.next() {
+-            Some(&b) => b,
+-            // We're at the end of the iterator and a codepoint boundary at
+-            // the same time, so this string is valid.
+-            None => return true
+-        };
+-
+-        if variant == Variant::Java && first == 0 {
+-            // Java's modified UTF-8 should never contain \0 directly.
+-            err!();
+-        } else if first < 128 {
+-            // Pass ASCII through directly.
+-            decoded.push(first);
+-        } else if first == 0xc0 && variant == Variant::Java {
+-            match next!() {
+-                0x80 => decoded.push(0),
+-                _ => err!(),
++    if *variant == Variant::Java && first == 0 {
++        // Java's modified UTF-8 should never contain \0 directly.
++        err!();
++    } else if first < 128 {
++        // Pass ASCII through directly.
++        proof_assert! { decoder_specs::append_ascii(decoded@, first); true };
++        decoded.push(first);
++        success!(1, first@);
++    } else if first == 0xc0 && *variant == Variant::Java {
++        match next!() {
++            0x80 => {
++                proof_assert! { decoder_specs::append_ascii(decoded@, 0u8); true };
++                decoded.push(0);
++                success!(2, 0);
+             }
+-        } else {
+-            let w = utf8_char_width(first);
+-            let second = next_cont!();
+-            match w {
+-                // Two-byte sequences can be used directly.
+-                2 => { decoded.extend([first, second].iter().cloned()); }
+-                3 => {
+-                    let third = next_cont!();
+-                    match (first, second) {
+-                        // These are valid UTF-8, so pass them through.
+-                        (0xE0         , 0xA0 ... 0xBF) |
+-                        (0xE1 ... 0xEC, 0x80 ... 0xBF) |
+-                        (0xED         , 0x80 ... 0x9F) |
+-                        (0xEE ... 0xEF, 0x80 ... 0xBF) => {
+-                            decoded.extend([first, second, third].iter()
+-                                               .cloned())
+-                        }
+-                        // First half a surrogate pair, so decode.
+-                        (0xED         , 0xA0 ... 0xAF) => {
+-                            if next!() != 0xED { err!() }
+-                            let fifth = next_cont!();
+-                            if fifth < 0xB0 || 0xBF < fifth { err!() }
+-                            let sixth = next_cont!();
+-                            let s = dec_surrogates(second, third, fifth, sixth);
+-                            decoded.extend(s.iter().cloned());
+-                        }
+-                        _ => err!()
++            _ => err!(),
++        }
++    } else {
++        let w = utf8_char_width(first);
++        let second = next_cont!();
++        match w {
++            // Two-byte sequences can be used directly.
++            2 => {
++                let output = [first, second];
++                proof_assert! { decoder_specs::two_byte_output(first, second, output@); true };
++                decoder_specs::extend_bytes(decoded, &output);
++                success!(2, (first@ - 192) * 64 + second@ - 128);
++            }
++            3 => {
++                let third = next_cont!();
++                match (first, second) {
++                    // These are valid UTF-8, so pass them through.
++                    (0xE0         , 0xA0 ... 0xBF) |
++                    (0xE1 ... 0xEC, 0x80 ... 0xBF) |
++                    (0xED         , 0x80 ... 0x9F) |
++                    (0xEE ... 0xEF, 0x80 ... 0xBF) => {
++                        let output = [first, second, third];
++                        proof_assert! { decoder_specs::three_byte_output(first, second, third, output@); true };
++                        decoder_specs::extend_bytes(decoded, &output);
++                        success!(3, (first@ - 224) * 4096 + (second@ - 128) * 64 + third@ - 128);
+                     }
++                    // First half a surrogate pair, so decode.
++                    (0xED         , 0xA0 ... 0xAF) => {
++                        if next!() != 0xED { err!() }
++                        let fifth = next_cont!();
++                        if fifth < 0xB0 || 0xBF < fifth { err!() }
++                        let sixth = next_cont!();
++                        let s = dec_surrogates(second, third, fifth, sixth);
++                        proof_assert! {
++                            decoder_specs::supplementary_output(
++                                decoder_specs::supplementary(second@, third@, fifth@, sixth@), s@);
++                            true
++                        };
++                        decoder_specs::extend_bytes(decoded, &s);
++                        success!(6, decoder_specs::supplementary(second@, third@, fifth@, sixth@));
++                    }
++                    _ => err!()
+                 }
+-                _ => err!()
+             }
++            _ => err!()
+         }
+     }
+ }
+ 
+ /// Convert the two trailing bytes from a CESU-8 surrogate to a regular
+ /// surrogate value.
++#[ensures(result@ == 0xD000 + (second@ % 64) * 64 + third@ % 64)]
++#[bitwise_proof]
+ fn dec_surrogate(second: u8, third: u8) -> u32 {
+     0xD000u32 | ((second & CONT_MASK) as u32) << 6 | (third & CONT_MASK) as u32
+ }
+ 
++#[logic]
++#[bitwise_proof]
++#[requires(high@ < 1024 && low@ < 1024)]
++#[ensures((((high << 10u32) | low)@) == high@ * 1024 + low@)]
++fn surrogate_pair_payload(high: u32, low: u32) {
++    proof_assert!(((high << 10u32) | low) == ((high << 10u32) + low));
++    proof_assert!((high << 10u32)@ == high@ * 1024);
++}
++
++#[logic]
++#[bitwise_proof]
++#[requires(c@ <= 0x10FFFF)]
++#[ensures((c & 0x3fu32)@ == c@ % 64)]
++fn low_utf8_digit(c: u32) {
++    pearlite! {
++        let low = c & 0x3fu32;
++        let high = c >> 6u32;
++        let shifted = high << 6u32;
++        proof_assert!(low@ < 64);
++        proof_assert!(high@ == c@ / 64);
++        proof_assert!(shifted@ == high@ * 64);
++        proof_assert!(c == shifted | low);
++        proof_assert!(shifted | low == shifted + low);
++        proof_assert!(c@ == shifted@ + low@);
++    }
++}
++
++#[logic]
++#[bitwise_proof]
++#[requires(c@ <= 0x10FFFF)]
++#[ensures(((c & 0xfc0u32) >> 6u32)@ == (c@ / 64) % 64)]
++#[ensures(((c & 0x3f000u32) >> 12u32)@ == (c@ / 4096) % 64)]
++fn middle_utf8_digits(c: u32) {
++    proof_assert!(((c & 0xfc0u32) >> 6u32) == ((c >> 6u32) & 0x3fu32));
++    proof_assert!(((c & 0x3f000u32) >> 12u32) == ((c >> 12u32) & 0x3fu32));
++    proof_assert!((c >> 6u32)@ == c@ / 64);
++    proof_assert!((c >> 12u32)@ == c@ / 4096);
++    proof_assert!({
++        low_utf8_digit(c >> 6u32);
++        ((c >> 6u32) & 0x3fu32)@ == (c >> 6u32)@ % 64
++    });
++    proof_assert!({
++        low_utf8_digit(c >> 12u32);
++        ((c >> 12u32) & 0x3fu32)@ == (c >> 12u32)@ % 64
++    });
++}
++
+ /// Convert the bytes from a CESU-8 surrogate pair into a valid UTF-8
+ /// sequence.  Assumes input is valid.
++#[requires(160 <= second@ && second@ <= 175)]
++#[requires(128 <= third@ && third@ <= 191)]
++#[requires(176 <= fifth@ && fifth@ <= 191)]
++#[requires(128 <= sixth@ && sixth@ <= 191)]
++#[ensures({
++    let c = decoder_specs::supplementary(second@, third@, fifth@, sixth@);
++    result@[0]@ == 240 + c / 262144 &&
++    result@[1]@ == 128 + (c / 4096) % 64 &&
++    result@[2]@ == 128 + (c / 64) % 64 &&
++    result@[3]@ == 128 + c % 64
++})]
++#[bitwise_proof]
+ fn dec_surrogates(second: u8, third: u8, fifth: u8, sixth: u8) -> [u8; 4] {
+     // Convert to a 32-bit code point.
+     let s1 = dec_surrogate(second, third);
+     let s2 = dec_surrogate(fifth, sixth);
++    proof_assert!(second@ % 64 == second@ - 128 && third@ % 64 == third@ - 128);
++    proof_assert!(fifth@ % 64 == fifth@ - 128 && sixth@ % 64 == sixth@ - 128);
++    proof_assert!(s1@ == 0xD000 + (second@ - 128) * 64 + third@ - 128);
++    proof_assert!(s2@ == 0xD000 + (fifth@ - 128) * 64 + sixth@ - 128);
++    proof_assert!(0xD800 <= s1@ && s1@ < 0xDC00);
++    proof_assert!(0xDC00 <= s2@ && s2@ < 0xE000);
++    proof_assert!({
++        surrogate_pair_payload(s1 - 0xD800u32, s2 - 0xDC00u32);
++        (((s1 - 0xD800u32) << 10u32) | (s2 - 0xDC00u32))@
++            == (s1@ - 0xD800) * 1024 + s2@ - 0xDC00
++    });
+     let c = 0x10000 + (((s1 - 0xD800) << 10) | (s2 - 0xDC00));
+     //println!("{:0>8b} {:0>8b} {:0>8b} -> {:0>16b}", 0xEDu8, second, third, s1);
+     //println!("{:0>8b} {:0>8b} {:0>8b} -> {:0>16b}", 0xEDu8, fifth, sixth, s2);
+     //println!("-> {:0>32b}", c);
+     assert!(0x010000 <= c && c <= 0x10FFFF);
++    proof_assert!(c@ == 0x10000 + (s1@ - 0xD800) * 1024 + s2@ - 0xDC00);
++    proof_assert!(c@ == decoder_specs::supplementary(second@, third@, fifth@, sixth@));
++    proof_assert!({ low_utf8_digit(c); (c & 0x3fu32)@ == c@ % 64 });
++    proof_assert!({
++        middle_utf8_digits(c);
++        ((c & 0xfc0u32) >> 6u32)@ == (c@ / 64) % 64
++            && ((c & 0x3f000u32) >> 12u32)@ == (c@ / 4096) % 64
++    });
++    proof_assert!(((c & 0x1c0000u32) >> 18u32)@ == c@ / 262144);
+ 
+     // Convert to UTF-8.
+     // 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
+@@ -343,8 +572,11 @@
+ /// assert_eq!(Cow::Borrowed(&[0xED, 0xA0, 0x81, 0xED, 0xB0, 0x81]),
+ ///            to_cesu8("\u{10401}"));
+ /// ```
++#[ensures(encode_model::output(result, text@, false))]
+ pub fn to_cesu8(text: &str) -> Cow<[u8]> {
++    proof_assert!({ encode_model::lift_compatibility(text@, false); true });
+     if is_valid_cesu8(text) {
++        proof_assert!({ encode_model::compatible_encoding(text@, false); true });
+         Cow::Borrowed(text.as_bytes())
+     } else {
+         Cow::Owned(to_cesu8_internal(text, Variant::Standard))
+@@ -370,66 +602,143 @@
+ /// assert_eq!(Cow::Borrowed(&[0xC0, 0x80, 0xC0, 0x80]),
+ ///            to_java_cesu8("\0\0"));
+ /// ```
++#[ensures(encode_model::output(result, text@, true))]
+ pub fn to_java_cesu8(text: &str) -> Cow<[u8]> {
++    proof_assert!({ encode_model::lift_compatibility(text@, true); true });
+     if is_valid_java_cesu8(text) {
++        proof_assert!({ encode_model::compatible_encoding(text@, true); true });
+         Cow::Borrowed(text.as_bytes())
+     } else {
+         Cow::Owned(to_cesu8_internal(text, Variant::Java))
+     }
+ }
+ 
++#[ensures(result@ == encode_model::encode_chars(text@, decoder_specs::java_variant(variant)))]
+ fn to_cesu8_internal(text: &str, variant: Variant) -> Vec<u8> {
+     let bytes = text.as_bytes();
+-    let mut encoded = Vec::with_capacity(bytes.len() + bytes.len() >> 2);
++    let java = variant == Variant::Java;
++    // The release expression is (len + len) >> 2. A valid byte slice
++    // fits in isize::MAX bytes, so len / 2 gives the same capacity request.
++    let mut encoded = Vec::with_capacity(bytes.len() / 2);
+     let mut i = 0;
++    let mut remaining = snapshot!(text@);
++    #[invariant(i@ <= bytes@.len())]
++    #[invariant(bytes@ == text@.to_bytes())]
++    #[invariant(bytes@.subsequence(i@, bytes@.len()) == (*remaining).to_bytes())]
++    #[invariant(encoded@.concat(encode_model::encode_chars(*remaining, java)) ==
++        encode_model::encode_chars(text@, java))]
++    while i < bytes.len() {
++        proof_assert!((*remaining).len() > 0);
++        let scalar = snapshot!((*remaining)[0]);
++        let head = snapshot!((*scalar).to_utf8());
++        let tail = snapshot!((*remaining).tail());
++        proof_assert!({
++            encode_model::split_encoding(*remaining, java);
++            encode_model::utf8_layout(*scalar)
++                && (*remaining).to_bytes() == (*head).concat((*tail).to_bytes())
++                && encode_model::encode_chars(*remaining, java) ==
++                    encode_model::encode_token(*scalar, java).concat(
++                        encode_model::encode_chars(*tail, java))
++        });
++        proof_assert!({
++            encode_model::advance_bytes(bytes@, i@, *head, (*tail).to_bytes());
++            i@ + (*head).len() <= bytes@.len()
++                && bytes@.subsequence(i@, i@ + (*head).len()) == *head
++                && bytes@.subsequence(i@ + (*head).len(), bytes@.len()) == (*tail).to_bytes()
++        });
++        proof_assert!(bytes@[i@] == (*head)[0]);
++        let width = utf8_char_width(bytes[i]);
++        proof_assert!(width@ == (*head).len());
++        assert!(width <= 4);
++        assert!(i + width <= bytes.len());
++        let chunk = &bytes[i..i + width];
++        proof_assert!(chunk@ == *head);
++        let previous = snapshot!(encoded@);
++        append_encoded_scalar(&mut encoded, chunk, java, scalar);
++        proof_assert!({
++            (*previous).concat_assoc(encode_model::encode_token(*scalar, java),
++                                      encode_model::encode_chars(*tail, java));
++            encoded@.concat(encode_model::encode_chars(*tail, java)) ==
++                encode_model::encode_chars(text@, java)
++        });
++        ghost! { remaining = tail; };
++        i += width;
++    }
++    proof_assert!((*remaining).len() == 0);
++    encoded
++}
++
++#[requires(chunk@ == (*scalar).to_utf8())]
++#[requires(encode_model::utf8_layout(*scalar))]
++#[ensures((^encoded)@ == encoded@.concat(encode_model::encode_token(*scalar, java)))]
++fn append_encoded_scalar(encoded: &mut Vec<u8>, chunk: &[u8], java: bool, scalar: Snapshot<char>) {
++    if java && chunk[0] == 0 {
++        encoded.push(0xc0);
++        encoded.push(0x80);
++    } else if chunk.len() == 1 {
++        encoded.push(chunk[0]);
++    } else if chunk.len() != 4 {
++        decoder_specs::extend_bytes(encoded, chunk);
++    } else {
++        let c = ((chunk[0] as u32 - 240) * 262144)
++            + ((chunk[1] as u32 - 128) * 4096)
++            + ((chunk[2] as u32 - 128) * 64)
++            + (chunk[3] as u32 - 128);
++        proof_assert!(c@ == (*scalar)@);
++        let payload = c - 65536;
++        let high = (0xD800 + payload / 1024) as u16;
++        let low = (0xDC00 + payload % 1024) as u16;
++        let first = enc_surrogate(high);
++        let second = enc_surrogate(low);
++        proof_assert!(first@.concat(second@) == encode_model::encode_token(*scalar, java));
++        decoder_specs::extend_bytes(encoded, &first);
++        decoder_specs::extend_bytes(encoded, &second);
++    }
++}
++
++#[logic(open)]
++pub(crate) fn compatible_bytes(bytes: Seq<u8>, java: bool) -> bool {
++    pearlite! {
++        forall<i: Int> 0 <= i && i < bytes.len() ==>
++            !(240 <= bytes[i]@ && bytes[i]@ <= 244) && (!java || bytes[i]@ != 0)
++    }
++}
++
++/// Check whether a Rust string contains valid CESU-8 data.
++#[ensures(result == compatible_bytes(text@.to_bytes(), false))]
++pub fn is_valid_cesu8(text: &str) -> bool {
++    let bytes = text.as_bytes();
++    let mut i = 0;
++    #[invariant(i@ <= bytes@.len())]
++    #[invariant(forall<j: Int> 0 <= j && j < i@ ==> !(240 <= bytes@[j]@ && bytes@[j]@ <= 244))]
+     while i < bytes.len() {
+         let b = bytes[i];
+-        if variant == Variant::Java && b == 0 {
+-            encoded.push(0xc0);
+-            encoded.push(0x80);
+-            i += 1;
+-        } else if b < 128 {
+-            // Pass ASCII through quickly.
+-            encoded.push(b);
+-            i += 1;
+-        } else {
+-            // Figure out how many bytes we need for this character.
+-            let w = utf8_char_width(b);
+-            assert!(w <= 4);
+-            assert!(i + w <= bytes.len());
+-            if w != 4 {
+-                // Pass through short UTF-8 sequences unmodified.
+-                encoded.extend(bytes[i..i+w].iter().cloned());
+-            } else {
+-                // Encode 4-byte sequences as 6 bytes.
+-                let s = unsafe { from_utf8_unchecked(&bytes[i..i+w]) };
+-                let c = s.chars().next().unwrap() as u32 - 0x10000;
+-                let mut s: [u16; 2] = [0; 2];
+-                s[0] = ((c >> 10) as u16)   | 0xD800;
+-                s[1] = ((c & 0x3FF) as u16) | 0xDC00;
+-                encoded.extend(enc_surrogate(s[0]).iter().cloned());
+-                encoded.extend(enc_surrogate(s[1]).iter().cloned());
+-            }
+-            i += w;
+-        }
+-    }
+-    encoded
+-}
+-
+-/// Check whether a Rust string contains valid CESU-8 data.
+-pub fn is_valid_cesu8(text: &str) -> bool {
+-    // We rely on the fact that Rust strings are guaranteed to be valid
+-    // UTF-8.
+-    for b in text.bytes() {
+-        if (b & !CONT_MASK) == TAG_CONT_U8 { continue; }
+-        if utf8_char_width(b) > 3 { return false; }
++        if utf8_char_width(b) > 3 {
++            return false;
++        }
++        i += 1;
+     }
+     true
+ }
+ 
++#[ensures(result == pearlite! { forall<i: Int> 0 <= i && i < bytes@.len() ==> bytes@[i]@ != 0 })]
++fn no_null(bytes: &[u8]) -> bool {
++    let mut i = 0;
++    #[invariant(i@ <= bytes@.len())]
++    #[invariant(forall<j: Int> 0 <= j && j < i@ ==> bytes@[j]@ != 0)]
++    while i < bytes.len() {
++        if bytes[i] == 0 {
++            return false;
++        }
++        i += 1;
++    }
++    true
++}
++
+ /// Check whether a Rust string contains valid Java's modified UTF-8 data.
++#[ensures(result == compatible_bytes(text@.to_bytes(), true))]
+ pub fn is_valid_java_cesu8(text: &str) -> bool {
+-    !text.contains('\0') && is_valid_cesu8(text)
++    no_null(text.as_bytes()) && is_valid_cesu8(text)
+ }
+ 
+ #[test]
+@@ -444,6 +753,11 @@
+ 
+ 
+ /// Encode a single surrogate as CESU-8.
++#[bitwise_proof]
++#[requires(0xD800 <= surrogate@ && surrogate@ <= 0xDFFF)]
++#[ensures(result@[0]@ == 237 &&
++          result@[1]@ == 128 + (surrogate@ / 64) % 64 &&
++          result@[2]@ == 128 + surrogate@ % 64)]
+ fn enc_surrogate(surrogate: u16) -> [u8; 3] {
+     assert!(0xD800 <= surrogate && surrogate <= 0xDFFF);
+     // 1110xxxx 10xxxxxx 10xxxxxx
+--- /dev/null
++++ creusot/src/round_trip.rs
+@@ -0,0 +1,82 @@
++use creusot_std::prelude::*;
++use std::borrow::Cow;
++
++use super::decoder_lemmas::{canonical_ownership, fallback, fallback_canonical};
++use super::decoder_specs::{decode_result, ordinary_utf8};
++use super::encode_model::{compatible_encoding, compatible_scalars, encode_chars};
++use super::{from_cesu8, from_java_cesu8, to_cesu8, to_java_cesu8, Cesu8DecodingError};
++
++#[logic]
++fn observes_round_trip(
++    decoded: Result<Cow<'_, str>, Cesu8DecodingError>,
++    chars: Seq<char>,
++    java: bool,
++) -> bool {
++    pearlite! {
++        match decoded {
++            Ok(Cow::Borrowed(text)) => compatible_scalars(chars, java) && text@ == chars,
++            Ok(Cow::Owned(text)) => !compatible_scalars(chars, java) && text@ == chars,
++            Err(_) => false,
++        }
++    }
++}
++
++#[logic]
++#[requires(decode_result(decoded, encode_chars(chars, java), java))]
++#[ensures(observes_round_trip(decoded, chars, java))]
++fn round_trip_model(
++    decoded: Result<Cow<'_, str>, Cesu8DecodingError>,
++    chars: Seq<char>,
++    java: bool,
++) {
++    pearlite! {
++        let bytes = encode_chars(chars, java);
++        canonical_ownership(chars, java);
++        proof_assert!(ordinary_utf8(bytes) == compatible_scalars(chars, java));
++        match decoded {
++            Ok(Cow::Borrowed(text)) => {
++                proof_assert!(compatible_scalars(chars, java));
++                compatible_encoding(chars, java);
++                creusot_std::std::string::injective_to_bytes();
++                proof_assert!(text@ == chars);
++            }
++            Ok(Cow::Owned(text)) => {
++                proof_assert!(!compatible_scalars(chars, java));
++                fallback_canonical(chars, java);
++                fallback_canonical(text@, java);
++                proof_assert!(encode_chars(text@, java) == bytes);
++                proof_assert!(fallback(bytes, java) == Some(chars) &&
++                    fallback(bytes, java) == Some(text@));
++            }
++            Err(_) => proof_assert!(exists<other: Seq<char>> encode_chars(other, java) == bytes),
++        }
++    }
++}
++
++pub(crate) fn cesu8_round_trip(text: &str) {
++    let encoded = to_cesu8(text);
++    let bytes = match &encoded {
++        Cow::Borrowed(bytes) => *bytes,
++        Cow::Owned(bytes) => &bytes[..],
++    };
++    proof_assert!(bytes@ == encode_chars(text@, false));
++    let decoded = from_cesu8(bytes);
++    proof_assert!({
++        round_trip_model(decoded, text@, false);
++        observes_round_trip(decoded, text@, false)
++    });
++}
++
++pub(crate) fn java_cesu8_round_trip(text: &str) {
++    let encoded = to_java_cesu8(text);
++    let bytes = match &encoded {
++        Cow::Borrowed(bytes) => *bytes,
++        Cow::Owned(bytes) => &bytes[..],
++    };
++    proof_assert!(bytes@ == encode_chars(text@, true));
++    let decoded = from_java_cesu8(bytes);
++    proof_assert!({
++        round_trip_model(decoded, text@, true);
++        observes_round_trip(decoded, text@, true)
++    });
++}
+--- release/src/unicode.rs
++++ creusot/src/unicode.rs
+@@ -10,8 +10,10 @@
+ // (This used to be in the Rust unicode crate, which is now gone, so we'll
+ // just include it inline.)
+ 
++use creusot_std::prelude::{ensures, View};
++
+ // https://tools.ietf.org/html/rfc3629
+-static UTF8_CHAR_WIDTH: [u8; 256] = [
++const UTF8_CHAR_WIDTH: [u8; 256] = [
+ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1, // 0x1F
+ 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+@@ -32,6 +34,11 @@
+ 
+ /// Given a first byte, determine how many bytes are in this UTF-8 character
+ #[inline]
++#[ensures(result@ == if b@ < 128 { 1 }
++    else if 194 <= b@ && b@ <= 223 { 2 }
++    else if 224 <= b@ && b@ <= 239 { 3 }
++    else if 240 <= b@ && b@ <= 244 { 4 }
++    else { 0 })]
+ pub fn utf8_char_width(b: u8) -> usize {
+     return UTF8_CHAR_WIDTH[b as usize] as usize;
+ }

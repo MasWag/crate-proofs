@@ -1,0 +1,391 @@
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -133,6 +133,7 @@
+     );
+     let project = Project::load(args)?;
+     let config = project.config()?;
++    let cesu8_runner = cesu8_runner(&project.name, &project.version, &config.tool, &command)?;
+     if config.tool.is_aeneas() {
+         crate::aeneas::validate_command(&command)?;
+         ensure!(
+@@ -143,7 +144,7 @@
+             "Run lake build from [tool].lean_dir"
+         );
+         command = crate::aeneas::build_command(&config.tool);
+-    } else {
++    } else if !cesu8_runner {
+         ensure!(
+             command.len() >= 2
+                 && command[0] == "cargo"
+@@ -167,6 +168,10 @@
+         .unwrap_or(workspace.clone())
+         .canonicalize()?;
+     let cwd = std::env::current_dir()?.canonicalize()?;
++    ensure!(
++        !cesu8_runner || cwd == workspace,
++        "Run the cesu8 audit from its workspace"
++    );
+     let relative_cwd = cwd
+         .strip_prefix(&root)
+         .context("Run from within the source root")?;
+@@ -227,7 +232,7 @@
+     );
+     let mut selected = args.clone();
+     selected.manifest_path = Some(source.join(&relative_manifest));
+-    if !config.tool.is_aeneas() {
++    if !config.tool.is_aeneas() && !cesu8_runner {
+         apply_cargo_flags(&mut selected, &command)?;
+     }
+     let prefix = format!("{}/", project.name);
+@@ -410,16 +415,25 @@
+             .collect::<Result<_>>()?;
+     // Existing proof sessions may be useful inputs; only newly written proof files count as results.
+     let before = proof_files(&source)?;
++    let audit_dir = source.join(relative_cwd).join("evidence");
++    let previous_audits = if cesu8_runner {
++        cesu8_audits(&audit_dir)?
++    } else {
++        Default::default()
++    };
+     let started = chrono::Utc::now();
+     println!("Recording run {rid} at {}", source_ref["commit"]);
+     let env: BTreeMap<String, String> = ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTDOCFLAGS"]
+         .iter()
+         .filter_map(|k| std::env::var(k).ok().map(|v| (k.to_string(), v)))
+         .collect();
+-    let mut child = Command::new(&command[0])
++    let mut verifier = Command::new(&command[0]);
++    if !cesu8_runner {
++        verifier.env("CARGO_TARGET_DIR", stage.path().join("target"));
++    }
++    let mut child = verifier
+         .args(&command[1..])
+         .current_dir(source.join(relative_cwd))
+-        .env("CARGO_TARGET_DIR", stage.path().join("target"))
+         .env("CARGO_TERM_COLOR", "never")
+         .env("NO_COLOR", "1")
+         .stdout(Stdio::piped())
+@@ -462,6 +476,20 @@
+                 "Lake build failed; no Aeneas theorem was certified"
+             ))
+         }
++    } else if cesu8_runner {
++        (|| {
++            ensure!(status.success(), "The cesu8 proof audit failed");
++            let after = cesu8_audits(&audit_dir)?;
++            let fresh: Vec<_> = after.difference(&previous_audits).collect();
++            ensure!(fresh.len() == 1, "Expected one fresh cesu8 audit");
++            let result = cesu8_results(&source, fresh[0], &contracts)?;
++            for name in ["compile.log", "selected.log", "scalar.log", "consumer.log"] {
++                let log = fs::read_to_string(fresh[0].join(name))?;
++                stdout.push_str(&format!("\n--- {name} ---\n"));
++                stdout.push_str(&log.replace(&source.to_string_lossy().to_string(), "."));
++            }
++            Ok(result)
++        })()
+     } else if config.tool.is_creusot() {
+         creusot_results(&source, &before, &contracts)
+     } else {
+@@ -985,8 +1013,146 @@
+         results.extend(local);
+     }
+     ensure!(!results.is_empty(),"No fresh Creusot proof.json results could be mapped to source APIs. Run the prover (not compilation only); unsupported proof layouts are rejected");
++    Ok((results, verified))
++}
++const CESU8_APIS: &[&str] = &[
++    "from_cesu8",
++    "from_java_cesu8",
++    "is_valid_cesu8",
++    "is_valid_java_cesu8",
++    "to_cesu8",
++    "to_java_cesu8",
++];
++
++fn cesu8_runner(
++    name: &str,
++    version: &str,
++    tool: &crate::config::Tool,
++    command: &[String],
++) -> Result<bool> {
++    if command.first().map(String::as_str) != Some("bash") {
++        return Ok(false);
++    }
++    ensure!(
++        name == "cesu8"
++            && version == "1.1.0"
++            && tool.is_creusot()
++            && tool.version == "0.14.0"
++            && tool.target == Some(crate::config::CreusotTarget::Annotated)
++            && command == ["bash", "scripts/verify.sh"],
++        "Unsupported Creusot audit command"
++    );
++    Ok(true)
++}
++
++fn cesu8_audits(directory: &Path) -> Result<std::collections::BTreeSet<PathBuf>> {
++    if !directory.try_exists()? {
++        return Ok(Default::default());
++    }
++    let mut audits = std::collections::BTreeSet::new();
++    for entry in fs::read_dir(directory)? {
++        let entry = entry?;
++        if entry.file_type()?.is_dir() && entry.file_name().to_string_lossy().starts_with("run-") {
++            audits.insert(entry.path());
++        }
++    }
++    Ok(audits)
++}
++
++fn cesu8_results(
++    root: &Path,
++    audit: &Path,
++    contracts: &[Contract],
++) -> Result<(Vec<Value>, Vec<Contract>)> {
++    use sha2::{Digest, Sha256};
++
++    let manifest: Value = serde_json::from_slice(&fs::read(audit.join("manifest.json"))?)?;
++    ensure!(
++        manifest["schema_version"] == 1
++            && manifest["cache"] == false
++            && manifest["success"] == true
++            && manifest["inputs_unchanged"] == true
++            && manifest["tools_unchanged"] == true
++            && manifest["scalar_lift_closed"] == true
++            && manifest["consumers_closed"] == true,
++        "The fresh cesu8 audit did not pass"
++    );
++    let workspace = audit.join("workspace");
++    let mut results = Vec::new();
++    let mut verified = Vec::new();
++    for &api in CESU8_APIS {
++        let harness = format!("cesu8::{api}");
++        let mut matches = contracts.iter().filter(|c| c.harness == harness);
++        let contract = matches.next().context("Missing public cesu8 contract")?;
++        ensure!(
++            matches.next().is_none()
++                && contract.api_paths == [harness.clone()]
++                && contract.precondition == "true",
++            "Unexpected cesu8 API mapping for {api}"
++        );
++        let source = workspace.join("src/lib.rs");
++        ensure!(
++            fs::read(&source)? == fs::read(root.join(&contract.file))?,
++            "Recorded cesu8 source differs from the detached checkout"
++        );
++        let coma_path = workspace.join(format!("verif/cesu8_rlib/{api}.coma"));
++        let coma = fs::read_to_string(coma_path)?;
++        ensure!(
++            creusot_header_matches(&workspace, &coma, &source, contract),
++            "Generated declaration span does not match {api}"
++        );
++        let proof_path = workspace.join(format!("verif/cesu8_rlib/{api}/proof.json"));
++        let proof_bytes = fs::read(&proof_path)?;
++        let entry = &manifest["targets"][api];
++        let application_root = format!("vc_{api}");
++        ensure!(
++            entry["class"] == "selected"
++                && entry["application_root"] == application_root
++                && entry["closed"] == true
++                && entry["session_roots_match"] == true
++                && entry["coma_sha256"] == format!("{:x}", Sha256::digest(coma.as_bytes()))
++                && entry["json_sha256"] == format!("{:x}", Sha256::digest(&proof_bytes)),
++            "The audited proof files do not match {api}"
++        );
++        let proof: Value = serde_json::from_slice(&proof_bytes)?;
++        let modules = proof["proofs"]
++            .as_object()
++            .context("Missing proof modules")?;
++        ensure!(modules.len() == 1, "Unexpected proof modules for {api}");
++        let goals = modules
++            .get("Coma")
++            .and_then(Value::as_object)
++            .context("Missing Coma proof roots")?;
++        let roots = json!(goals.keys().collect::<Vec<_>>());
++        ensure!(
++            goals.contains_key(&application_root)
++                && roots == entry["roots"]
++                && roots == entry["valid_roots"]
++                && goals.values().all(proved),
++            "Missing or open proof roots for {api}"
++        );
++        let proof_file = proof_path
++            .strip_prefix(root)?
++            .to_string_lossy()
++            .replace('\\', "/");
++        for (goal, tree) in goals {
++            results.push(json!({
++                "ruleId": format!("Coma/{goal}"),
++                "kind": "pass",
++                "level": "none",
++                "message": {"text": goal},
++                "properties": {"harness": contract.harness, "proof": tree, "proofFile": proof_file},
++                "locations": [{"physicalLocation": {
++                    "artifactLocation": {"uri": contract.file},
++                    "region": {"startLine": contract.first_line, "endLine": contract.last_line}
++                }}]
++            }));
++        }
++        verified.push(contract.clone());
++    }
+     Ok((results, verified))
+ }
++
+ // Creusot 0.13+ emits methods under impl_Type / impl_Trait_for_Type rather
+ // than their source paths. Use the generated declaration span, not the lossy
+ // directory name, to distinguish same-named methods and external trait aliases.
+@@ -1003,6 +1169,15 @@
+     let Ok(coma) = fs::read_to_string(directory.with_extension("coma")) else {
+         return false;
+     };
++    creusot_header_matches(root, &coma, &root.join(&contract.file), contract)
++}
++
++fn creusot_header_matches(
++    root: &Path,
++    coma: &str,
++    expected_file: &Path,
++    contract: &Contract,
++) -> bool {
+     let Some(header) = coma
+         .lines()
+         .next()
+@@ -1029,10 +1204,7 @@
+     } else {
+         root.join(source)
+     };
+-    let (Ok(source), Ok(expected)) = (
+-        source.canonicalize(),
+-        root.join(&contract.file).canonicalize(),
+-    ) else {
++    let (Ok(source), Ok(expected)) = (source.canonicalize(), expected_file.canonicalize()) else {
+         return false;
+     };
+     source == expected
+@@ -1491,3 +1663,127 @@
+             .is_empty());
+     }
+ }
++
++#[cfg(test)]
++mod cesu8_tests {
++    use super::*;
++    use sha2::{Digest, Sha256};
++
++    #[test]
++    fn accepts_only_the_exact_cesu8_command() {
++        let tool = crate::config::Tool {
++            name: "creusot".into(),
++            version: "0.14.0".into(),
++            target: Some(crate::config::CreusotTarget::Annotated),
++            ..Default::default()
++        };
++        let command = vec!["bash".into(), "scripts/verify.sh".into()];
++        assert!(cesu8_runner("cesu8", "1.1.0", &tool, &command).unwrap());
++        assert!(cesu8_runner("other", "1.1.0", &tool, &command).is_err());
++        let mut altered = command;
++        altered.push("--targets".into());
++        assert!(cesu8_runner("cesu8", "1.1.0", &tool, &altered).is_err());
++    }
++
++    #[test]
++    fn identifies_fresh_audit_directories_and_ignores_trials() {
++        let root = tempfile::tempdir().unwrap();
++        fs::create_dir(root.path().join("run-old")).unwrap();
++        let before = cesu8_audits(root.path()).unwrap();
++        fs::create_dir(root.path().join("trial-new")).unwrap();
++        fs::create_dir(root.path().join("run-new")).unwrap();
++        let after = cesu8_audits(root.path()).unwrap();
++        assert_eq!(
++            after.difference(&before).collect::<Vec<_>>(),
++            vec![&root.path().join("run-new")]
++        );
++    }
++
++    #[test]
++    fn rejects_stale_missing_and_open_public_proof_roots() {
++        let root = tempfile::tempdir().unwrap();
++        let audit = root.path().join("evidence/run-fresh");
++        let workspace = audit.join("workspace");
++        let snapshot = root.path().join("src/lib.rs");
++        let copied = workspace.join("src/lib.rs");
++        for dir in [
++            snapshot.parent().unwrap().to_path_buf(),
++            copied.parent().unwrap().to_path_buf(),
++            workspace.join("verif/cesu8_rlib"),
++        ] {
++            fs::create_dir_all(dir).unwrap();
++        }
++        fs::write(&snapshot, "fixture").unwrap();
++        fs::copy(&snapshot, &copied).unwrap();
++        let mut manifest = json!({
++            "schema_version": 1, "cache": false, "success": true, "inputs_unchanged": true,
++            "tools_unchanged": true, "scalar_lift_closed": true, "consumers_closed": true,
++            "targets": {},
++        });
++        let mut contracts = Vec::new();
++        let first = CESU8_APIS[0];
++        let first_root = format!("vc_{first}");
++        let mut sessions = BTreeMap::new();
++        for &api in CESU8_APIS {
++            let harness = format!("cesu8::{api}");
++            contracts.push(Contract {
++                api_paths: vec![harness.clone()],
++                precondition: "true".into(),
++                file: "src/lib.rs".into(),
++                first_line: 2,
++                last_line: 10,
++                harness,
++                formal: None,
++            });
++            let coma = format!("(* #\"{}\" 5 0 6 1 *)\n", copied.display());
++            let goal = format!("vc_{api}");
++            let proof = json!({"proofs": {"Coma": { &goal: {"prover": "z3@", "time": 0.003}}}});
++            let proof_bytes = serde_json::to_vec(&proof).unwrap();
++            fs::write(
++                workspace.join(format!("verif/cesu8_rlib/{api}.coma")),
++                &coma,
++            )
++            .unwrap();
++            let proof_path = workspace.join(format!("verif/cesu8_rlib/{api}/proof.json"));
++            fs::create_dir(proof_path.parent().unwrap()).unwrap();
++            fs::write(&proof_path, &proof_bytes).unwrap();
++            sessions.insert(api, proof_path);
++            manifest["targets"][api] = json!({
++                "class": "selected", "application_root": goal, "closed": true,
++                "session_roots_match": true, "roots": [goal], "valid_roots": [goal],
++                "coma_sha256": format!("{:x}", Sha256::digest(coma.as_bytes())),
++                "json_sha256": format!("{:x}", Sha256::digest(&proof_bytes)),
++            });
++        }
++        let manifest_path = audit.join("manifest.json");
++        let write_manifest =
++            |value: &Value| fs::write(&manifest_path, serde_json::to_vec(value).unwrap()).unwrap();
++        write_manifest(&manifest);
++        assert_eq!(
++            cesu8_results(root.path(), &audit, &contracts)
++                .unwrap()
++                .1
++                .len(),
++            6
++        );
++
++        let path = &sessions[first];
++        let original = fs::read(path).unwrap();
++        fs::remove_file(path).unwrap();
++        assert!(cesu8_results(root.path(), &audit, &contracts).is_err());
++
++        let open = serde_json::to_vec(&json!({"proofs": {"Coma": { &first_root: {}}}})).unwrap();
++        fs::write(path, &open).unwrap();
++        assert!(cesu8_results(root.path(), &audit, &contracts).is_err());
++        manifest["targets"][first]["json_sha256"] = json!(format!("{:x}", Sha256::digest(&open)));
++        write_manifest(&manifest);
++        assert!(cesu8_results(root.path(), &audit, &contracts).is_err());
++
++        fs::write(path, &original).unwrap();
++        manifest["targets"][first]["json_sha256"] =
++            json!(format!("{:x}", Sha256::digest(&original)));
++        manifest["success"] = json!(false);
++        write_manifest(&manifest);
++        assert!(cesu8_results(root.path(), &audit, &contracts).is_err());
++    }
++}
