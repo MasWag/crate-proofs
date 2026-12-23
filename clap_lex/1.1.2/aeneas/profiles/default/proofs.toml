@@ -1,0 +1,46 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "RawArgs::cursor"
+module = "Proofs"
+theorem = "clap_lex.cursor_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "RawArgs::seek"
+module = "Proofs"
+theorem = "clap_lex.seek_spec"
+precondition = "usize is 64-bit"
+
+[[tool.proofs]]
+api = "<clap_lex::ArgCursor as Clone>::clone"
+module = "Proofs"
+theorem = "clap_lex.cursor_clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<clap_lex::ArgCursor as PartialEq>::eq"
+module = "Proofs"
+theorem = "clap_lex.cursor_eq_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<clap_lex::ArgCursor as Ord>::cmp"
+module = "Proofs"
+theorem = "clap_lex.cursor_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<clap_lex::ArgCursor as PartialOrd>::partial_cmp"
+module = "Proofs"
+theorem = "clap_lex.cursor_partial_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<clap_lex::RawArgs as Clone>::clone"
+module = "Proofs"
+theorem = "clap_lex.raw_args_clone_spec"
+precondition = "true"

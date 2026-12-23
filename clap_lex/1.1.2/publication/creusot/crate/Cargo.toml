@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "clap-lex-creusot"
+version = "1.1.2"
+edition = "2024"
+publish = false
+
+[lib]
+name = "clap_lex"
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

@@ -1,0 +1,38 @@
+{
+  "entries": [
+    "crate::RawArgs::cursor",
+    "crate::RawArgs::seek"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "ClapLex.lean": [
+      "ArgCursor.new",
+      "RawArgs.cursor",
+      "RawArgs.seek",
+      "ArgCursor.Insts.CoreCloneClone.clone",
+      "ArgCursor.Insts.CoreCmpPartialEqArgCursor.eq",
+      "ArgCursor.Insts.CoreCmpOrd.cmp",
+      "ArgCursor.Insts.CoreCmpPartialOrdArgCursor.partial_cmp",
+      "RawArgs.Insts.CoreCloneClone.clone",
+      "std.ffi.os_str.OsString.Insts.CoreCloneClone.clone"
+    ]
+  },
+  "llbc": "ClapLex.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "dependency_include": [
+    "std::ffi::os_str::OsString",
+    "std::sys::os_str::bytes::Buf",
+    "std::ffi::os_str::_::clone",
+    "std::sys::os_str::bytes::_::clone"
+  ],
+  "foreign_impl_entries": [
+    "{impl core::clone::Clone for crate::ArgCursor}::clone",
+    "{impl core::cmp::PartialEq for crate::ArgCursor}::eq",
+    "{impl core::cmp::PartialOrd for crate::ArgCursor}::partial_cmp",
+    "{impl core::cmp::Ord for crate::ArgCursor}::cmp",
+    "{impl core::clone::Clone for crate::RawArgs}::clone"
+  ]
+}

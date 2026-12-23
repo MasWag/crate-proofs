@@ -1,0 +1,26 @@
+{
+  "entries": ["crate::byte_core"],
+  "llbc": "Bytes.llbc",
+  "cargo_args": ["--lib", "--locked", "--offline"],
+  "local_scope": {
+    "opaque_crate": true,
+    "include": ["crate::byte_core"]
+  },
+  "models": {
+    "Bytes.lean": [
+      "byte_core.is_empty",
+      "byte_core.is_stdio",
+      "byte_core.is_escape",
+      "byte_core.is_short",
+      "byte_core.is_long",
+      "byte_core.short_remainder",
+      "byte_core.long_parts_loop.body",
+      "byte_core.long_parts_loop",
+      "byte_core.long_parts",
+      "byte_core.is_number_loop.body",
+      "byte_core.is_number_loop",
+      "byte_core.is_number",
+      "byte_core.is_negative_number"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+[report]
+title = "Selected argument parsing behavior in adapted clap_lex 1.1.2"
+explanation = '''
+For the selected cursor operations, reads return the argument at the cursor if present and advance with saturation, including after the end; peeks leave the cursor unchanged. `remaining` requires the cursor to be at most the argument count. Its body checks the resulting cursor and, for any completed iterator trace, the length and items of the original suffix. This conditional assertion is not an external contract for arbitrary consumers.
+
+The adapted byte search checks prefixes and first occurrences, including empty patterns. Splitting on a nonempty delimiter checks successive fields and stable exhaustion. Parsed argument classifiers and long-option decomposition check their byte predicates and preserve the optional value. Short-flag iteration yields UTF-8 scalars, then any invalid suffix once, and remains exhausted. Both selected `Iterator::next` implementations are included. `advance_by` checks its return and resulting state when it returns; termination is not established. The numeric heuristic includes an empty payload.
+'''
+trusted_assumptions = '''
+The proof uses Creusot and its standard-library models, Why3 and the selected solvers. OS strings are modeled as Unix byte sequences; encoded access, borrowing, reconstruction, UTF-8 decoding and error positions rely on standard-library contracts. In particular, a trusted adapter calls `CharIndices::next` and assumes its forward iteration, byte index and scalar-state behavior. The short-flag decisions around that call are checked, but the standard-library implementation is not. Allocation and resource exhaustion are outside the results. See [model boundaries](../creusot/correspondence.md).
+'''
+limitations = '''
+The checked workspace adapts the release: indexed byte scans replace search and numeric iteration, classifiers use explicit byte operations, and the remaining iterator maps a function item instead of a closure. Source reasoning and finite native comparisons support correspondence; formal equivalence to the release and to the Aeneas specifications remains open. The proof does not establish allocation identity or all unsafe-code obligations.
+
+Construction from environment or generic iterators, insertion, lossy display and `seek` are outside this Creusot selection. The conditional `remaining` assertion does not establish termination of consumers. `Clone` and `Debug` type obligations do not establish clone equivalence or formatted output. See [results](../creusot/results.md) and [correspondence](../creusot/correspondence.md).
+'''
+environment = '''
+The December 14, 2026 Creusot 0.14.0 run on aarch64-apple-darwin closed 222 root goals in 76 generated modules, covering 31 selected public methods; root goals are not API counts. Separately, native comparisons passed in debug and optimized builds for 65,547 inputs per build. See the [results](../creusot/results.md) and [evidence summary](../creusot/evidence/summary.json).
+'''
+
+[[report.findings]]
+title = "Reading past the end makes remaining and insert panic"
+body = '''
+## Description
+
+In clap_lex 1.1.2, reading at the end advances the cursor past the argument list. A subsequent `remaining` or `insert` at that cursor panics, even though `is_end` is true.
+
+## Steps to Reproduce
+
+With `clap_lex = "=1.1.2"`:
+
+```rust
+let args = clap_lex::RawArgs::new(Vec::<String>::new());
+let mut cursor = args.cursor();
+assert_eq!(args.next_os(&mut cursor), None);
+assert!(args.is_end(&cursor));
+assert_eq!(args.remaining(&mut cursor).count(), 0);
+```
+
+## Expected Behavior
+
+After the read returns `None`, there are no remaining arguments, so counting them returns zero.
+
+## Actual Behavior
+
+The last line panics because the slice starts at index 1 in an empty list. `insert` at the same cursor also panics. Seeking to `SeekFrom::End(0)` first restores an in-range position. The related [pull request 6420](https://github.com/clap-rs/clap/pull/6420) was closed without being merged.
+'''
+
+[[report.findings]]
+title = "A bare dash satisfies the negative-number heuristic"
+body = '''
+## Description
+
+In clap_lex 1.1.2, `ParsedArg::is_negative_number` accepts a bare `-`, which also satisfies `is_stdio`. Is accepting an empty numeric payload intended?
+
+## Steps to Reproduce
+
+With `clap_lex = "=1.1.2"`:
+
+```rust
+let args = clap_lex::RawArgs::new(["-"]);
+let arg = args.next(&mut args.cursor()).unwrap();
+assert!(arg.is_stdio());
+assert!(!arg.is_negative_number());
+```
+
+## Expected Behavior
+
+If a negative number requires at least one digit, the last assertion succeeds.
+
+## Actual Behavior
+
+The assertion fails. The heuristic accepts the empty payload after the dash. An exhausted short-flag sequence likewise satisfies its negative-number test. The API does not explicitly promise disjoint classifications, so the intended behavior needs clarification. [Pull request 5181](https://github.com/clap-rs/clap/pull/5181) provides background on negative-number handling, rather than an exact match for this observation.
+'''

@@ -1,0 +1,228 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -116,6 +116,7 @@
+ #![warn(clippy::print_stdout)]
+ 
+ mod ext;
++mod byte_core;
+ 
+ use std::ffi::OsStr;
+ use std::ffi::OsString;
+@@ -296,17 +297,17 @@
+ 
+     /// Argument is length of 0
+     pub fn is_empty(&self) -> bool {
+-        self.inner.is_empty()
++        byte_core::is_empty(self.inner.as_encoded_bytes())
+     }
+ 
+     /// Does the argument look like a stdio argument (`-`)
+     pub fn is_stdio(&self) -> bool {
+-        self.inner == "-"
++        byte_core::is_stdio(self.inner.as_encoded_bytes())
+     }
+ 
+     /// Does the argument look like an argument escape (`--`)
+     pub fn is_escape(&self) -> bool {
+-        self.inner == "--"
++        byte_core::is_escape(self.inner.as_encoded_bytes())
+     }
+ 
+     /// Does the argument look like a negative number?
+@@ -314,54 +315,38 @@
+     /// This won't parse the number in full but attempts to see if this looks
+     /// like something along the lines of `-3`, `-0.3`, or `-33.03`
+     pub fn is_negative_number(&self) -> bool {
+-        self.to_value()
+-            .ok()
+-            .and_then(|s| Some(is_number(s.strip_prefix('-')?)))
+-            .unwrap_or_default()
++        byte_core::is_negative_number(self.inner.as_encoded_bytes())
+     }
+ 
+     /// Treat as a long-flag
+     pub fn to_long(&self) -> Option<(Result<&'s str, &'s OsStr>, Option<&'s OsStr>)> {
+-        let raw = self.inner;
+-        let remainder = raw.strip_prefix("--")?;
+-        if remainder.is_empty() {
+-            debug_assert!(self.is_escape());
+-            return None;
+-        }
+-
+-        let (flag, value) = if let Some((p0, p1)) = remainder.split_once("=") {
+-            (p0, Some(p1))
+-        } else {
+-            (remainder, None)
+-        };
++        let (flag, value) = byte_core::long_parts(self.inner.as_encoded_bytes())?;
++        // SAFETY: The slices come from the original encoding and the cuts are at
++        // the boundaries of the ASCII `--` prefix and the first ASCII `=`.
++        let flag = unsafe { OsStr::from_encoded_bytes_unchecked(flag) };
++        let value = value.map(|s| unsafe { OsStr::from_encoded_bytes_unchecked(s) });
+         let flag = flag.to_str().ok_or(flag);
+         Some((flag, value))
+     }
+ 
+     /// Can treat as a long-flag
+     pub fn is_long(&self) -> bool {
+-        self.inner.starts_with("--") && !self.is_escape()
++        byte_core::is_long(self.inner.as_encoded_bytes())
+     }
+ 
+     /// Treat as a short-flag
+     pub fn to_short(&self) -> Option<ShortFlags<'s>> {
+-        if let Some(remainder_os) = self.inner.strip_prefix("-") {
+-            if remainder_os.starts_with("-") {
+-                None
+-            } else if remainder_os.is_empty() {
+-                debug_assert!(self.is_stdio());
+-                None
+-            } else {
+-                Some(ShortFlags::new(remainder_os))
+-            }
+-        } else {
+-            None
+-        }
++        let remainder = byte_core::short_remainder(self.inner.as_encoded_bytes())?;
++        // SAFETY: The slice comes from the original encoding, immediately after
++        // the literal ASCII hyphen.
++        Some(ShortFlags::new(unsafe {
++            OsStr::from_encoded_bytes_unchecked(remainder)
++        }))
+     }
+ 
+     /// Can treat as a short-flag
+     pub fn is_short(&self) -> bool {
+-        self.inner.starts_with("-") && !self.is_stdio() && !self.inner.starts_with("--")
++        byte_core::is_short(self.inner.as_encoded_bytes())
+     }
+ 
+     /// Treat as a value
+@@ -430,7 +415,7 @@
+     ///
+     /// Ideally call this before doing any iterator
+     pub fn is_negative_number(&self) -> bool {
+-        self.invalid_suffix.is_none() && is_number(self.utf8_prefix.as_str())
++        self.invalid_suffix.is_none() && byte_core::is_number(self.utf8_prefix.as_str().as_bytes())
+     }
+ 
+     /// Advance the iterator, returning the next short flag on success
+@@ -489,38 +474,7 @@
+     }
+ }
+ 
+-fn is_number(arg: &str) -> bool {
+-    // Return true if this looks like an integer or a float where it's all
+-    // digits plus an optional single dot after some digits.
+-    //
+-    // For floats allow forms such as `1.`, `1.2`, `1.2e10`, etc.
+-    let mut seen_dot = false;
+-    let mut position_of_e = None;
+-    for (i, c) in arg.as_bytes().iter().enumerate() {
+-        match c {
+-            // Digits are always valid
+-            b'0'..=b'9' => {}
+ 
+-            // Allow a `.`, but only one, only if it comes before an
+-            // optional exponent, and only if it's not the first character.
+-            b'.' if !seen_dot && position_of_e.is_none() && i > 0 => seen_dot = true,
+-
+-            // Allow an exponent `e`/`E` but only at most one after the first
+-            // character.
+-            b'e' | b'E' if position_of_e.is_none() && i > 0 => position_of_e = Some(i),
+-
+-            _ => return false,
+-        }
+-    }
+-
+-    // Disallow `-1e` which isn't a valid float since it doesn't actually have
+-    // an exponent.
+-    match position_of_e {
+-        Some(i) => i != arg.len() - 1,
+-        None => true,
+-    }
+-}
+-
+ #[doc = include_str!("../README.md")]
+ #[cfg(doctest)]
+ pub struct ReadmeDoctests;
+--- /dev/null
++++ b/src/byte_core.rs
+@@ -0,0 +1,77 @@
++pub(crate) fn is_empty(arg: &[u8]) -> bool {
++    arg.len() == 0
++}
++
++pub(crate) fn is_stdio(arg: &[u8]) -> bool {
++    arg.len() == 1 && arg[0] == b'-'
++}
++
++pub(crate) fn is_escape(arg: &[u8]) -> bool {
++    arg.len() == 2 && arg[0] == b'-' && arg[1] == b'-'
++}
++
++pub(crate) fn is_long(arg: &[u8]) -> bool {
++    arg.len() > 2 && arg[0] == b'-' && arg[1] == b'-'
++}
++
++pub(crate) fn is_short(arg: &[u8]) -> bool {
++    arg.len() > 1 && arg[0] == b'-' && arg[1] != b'-'
++}
++
++pub(crate) fn short_remainder(arg: &[u8]) -> Option<&[u8]> {
++    if is_short(arg) { Some(&arg[1..]) } else { None }
++}
++
++pub(crate) fn long_parts(arg: &[u8]) -> Option<(&[u8], Option<&[u8]>)> {
++    if !is_long(arg) {
++        return None;
++    }
++
++    let mut i = 2;
++    while i < arg.len() {
++        if arg[i] == b'=' {
++            return Some((&arg[2..i], Some(&arg[i + 1..])));
++        }
++        i += 1;
++    }
++    Some((&arg[2..], None))
++}
++
++pub(crate) fn is_negative_number(arg: &[u8]) -> bool {
++    if arg.len() == 0 || arg[0] != b'-' {
++        return false;
++    }
++    is_number(&arg[1..])
++}
++
++pub(crate) fn is_number(arg: &[u8]) -> bool {
++    // Return true if this looks like an integer or a float where it's all
++    // digits plus an optional single dot after some digits.
++    //
++    // For floats allow forms such as `1.`, `1.2`, `1.2e10`, etc.
++    let mut seen_dot = false;
++    let mut position_of_e = None;
++    for (i, c) in arg.iter().enumerate() {
++        match c {
++            // Digits are always valid
++            b'0'..=b'9' => {}
++
++            // Allow a `.`, but only one, only if it comes before an
++            // optional exponent, and only if it's not the first character.
++            b'.' if !seen_dot && position_of_e.is_none() && i > 0 => seen_dot = true,
++
++            // Allow an exponent `e`/`E` but only at most one after the first
++            // character.
++            b'e' | b'E' if position_of_e.is_none() && i > 0 => position_of_e = Some(i),
++
++            _ => return false,
++        }
++    }
++
++    // Disallow `-1e` which isn't a valid float since it doesn't actually have
++    // an exponent.
++    match position_of_e {
++        Some(i) => i != arg.len() - 1,
++        None => true,
++    }
++}

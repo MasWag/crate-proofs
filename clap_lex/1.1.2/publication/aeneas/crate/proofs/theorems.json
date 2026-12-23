@@ -1,0 +1,106 @@
+{
+  "checked": [
+    {
+      "name": "clap_lex.cursor_spec",
+      "module": "Proofs",
+      "scope": "unchanged release body",
+      "precondition": "true"
+    },
+    {
+      "name": "clap_lex.seek_spec",
+      "module": "Proofs",
+      "scope": "unchanged release body",
+      "precondition": "usize is 64-bit"
+    },
+    {
+      "name": "clap_lex.cursor_clone_spec",
+      "module": "Proofs",
+      "scope": "unchanged release body",
+      "precondition": "true"
+    },
+    {
+      "name": "clap_lex.cursor_eq_spec",
+      "module": "Proofs",
+      "scope": "unchanged release body",
+      "precondition": "true"
+    },
+    {
+      "name": "clap_lex.cursor_cmp_spec",
+      "module": "Proofs",
+      "scope": "unchanged release body",
+      "precondition": "true"
+    },
+    {
+      "name": "clap_lex.cursor_partial_cmp_spec",
+      "module": "Proofs",
+      "scope": "unchanged release body",
+      "precondition": "true"
+    },
+    {
+      "name": "clap_lex.raw_args_clone_spec",
+      "module": "Proofs",
+      "scope": "unchanged release body",
+      "precondition": "true"
+    },
+    {
+      "name": "clap_lex_cursor_fragments.cursor_next_spec",
+      "module": "FragmentProofs",
+      "scope": "release-derived fragment"
+    },
+    {
+      "name": "clap_lex_cursor_fragments.cursor_peek_spec",
+      "module": "FragmentProofs",
+      "scope": "release-derived fragment"
+    },
+    {
+      "name": "clap_lex_cursor_fragments.parsed_arg_identity_spec",
+      "module": "FragmentProofs",
+      "scope": "release-derived fragment"
+    },
+    {
+      "name": "ClapLex.Byte.is_empty_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.is_stdio_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.is_escape_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.is_short_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.is_long_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.short_remainder_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.long_parts_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.NumberProof.is_number_spec",
+      "module": "NumberProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.NumberProof.is_negative_number_spec",
+      "module": "NumberProof",
+      "scope": "adapted-byte-core"
+    }
+  ]
+}

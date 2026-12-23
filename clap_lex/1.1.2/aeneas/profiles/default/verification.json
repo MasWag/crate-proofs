@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "bash",
+      "scripts/native.sh"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".",
+      "models": {
+        "ClapLex.lean": "proofs/Generated/@TARGET@/ClapLex.lean"
+      }
+    },
+    {
+      "config": "fragments-extraction.json",
+      "cwd": ".work/cursor-fragments",
+      "models": {
+        "CursorFragments.lean": "proofs/Generated/@TARGET@/CursorFragments.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "additional_checks": [
+    [
+      "python3.11",
+      "aeneas/profiles/default/scripts/prepare-fragments.py"
+    ]
+  ],
+  "post_checks": [
+    [
+      "python3.11",
+      "aeneas/profiles/default/scripts/prepare-fragments.py",
+      "--check"
+    ]
+  ]
+}

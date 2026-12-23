@@ -1,0 +1,66 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "RawArgs::cursor"
+module = "Proofs"
+theorem = "clap_lex.cursor_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "RawArgs::seek"
+module = "Proofs"
+theorem = "clap_lex.seek_spec"
+precondition = "usize is 64-bit"
+
+[[tool.proofs]]
+api = "<clap_lex::ArgCursor as Clone>::clone"
+module = "Proofs"
+theorem = "clap_lex.cursor_clone_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<clap_lex::ArgCursor as PartialEq>::eq"
+module = "Proofs"
+theorem = "clap_lex.cursor_eq_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<clap_lex::ArgCursor as Ord>::cmp"
+module = "Proofs"
+theorem = "clap_lex.cursor_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<clap_lex::ArgCursor as PartialOrd>::partial_cmp"
+module = "Proofs"
+theorem = "clap_lex.cursor_partial_cmp_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<clap_lex::RawArgs as Clone>::clone"
+module = "Proofs"
+theorem = "clap_lex.raw_args_clone_spec"
+precondition = "true"
+
+[report]
+title = "Cursor operations and byte lexing in clap_lex 1.1.2"
+explanation = '''
+On the modeled 64-bit target, `RawArgs::cursor` starts at zero and `seek` implements the specified clamping and signed relative arithmetic for every representable incoming cursor. Cloning preserves the modeled arguments, and the selected `ArgCursor` clone and comparison operations preserve or compare its position. These are seven checked public methods on the unchanged release source.
+
+Three additional release-derived fragment theorems cover cursor lookup and saturating advancement, and preservation of a borrowed byte slice. They do not establish the complete `next` or `peek` methods. A separate adapted byte model has nine checked theorems for argument classification, short and long decomposition, and numeric recognition, including non-UTF-8 bytes and the empty numeric payload. These byte results do not establish the public wrappers end to end.
+'''
+trusted_assumptions = '''
+The results rely on Charon and Aeneas translation, their Rust and standard-library models, and the Lean kernel. The audit permits `propext`, `Classical.choice` and `Quot.sound`. The clone result uses the pinned vector clone model and extracted Unix `OsString` clone. The byte results do not prove the OS-string encoding and unchecked reconstruction boundaries or UTF-8 wrapper behavior.
+'''
+limitations = '''
+The cursor methods use unchanged release bodies; the fragments and byte profile use separate release-derived adaptations. The byte adaptation replaces OS-string operations with byte slices and specializes the long-option separator search. Source review explains the correspondence of these operations, but equivalence to the release is not formally established. The complete `next`, `peek`, argument construction, delimiter search and short-flag iteration are not established by these results. The seek theorem is restricted to a 64-bit pointer width.
+
+Native tests and comparisons are finite checks separate from formal proof. See the [byte adaptation](https://github.com/MasWag/crate-proofs/blob/0ba40817499554954c5f7387e81f64253d682ce0/clap_lex/1.1.2/aeneas/profiles/bytes/adaptation.md) and [cursor results](https://github.com/MasWag/crate-proofs/blob/0ba40817499554954c5f7387e81f64253d682ce0/clap_lex/1.1.2/aeneas/profiles/default/results.md) for the extraction boundaries.
+'''
+environment = '''
+The managed runs passed on aarch64-apple-darwin on December 14, 2026, using unchanged Aeneas and Charon. The default run audited ten theorems; the separate byte run audited nine. Native comparisons of the release and adapted byte code passed for 271,461 inputs in each of debug and optimized builds. The unchanged release separately passed 17 doctests, with one ignored. See the [default results](https://github.com/MasWag/crate-proofs/blob/0ba40817499554954c5f7387e81f64253d682ce0/clap_lex/1.1.2/aeneas/profiles/default/results.md) and [byte results](https://github.com/MasWag/crate-proofs/blob/0ba40817499554954c5f7387e81f64253d682ce0/clap_lex/1.1.2/aeneas/profiles/bytes/results.md).
+'''

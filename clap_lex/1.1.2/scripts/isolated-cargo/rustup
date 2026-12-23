@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${CHARON_USING_CARGO:-}" == 1 && "${1:-}" == run &&
+      "${3:-}" == cargo && "${4:-}" == build &&
+      ( "$PWD" == "$CLAP_LEX_ROOT" || "$PWD" == "$CLAP_LEX_ROOT/.work/bytes" ||
+        "$PWD" == "$CLAP_LEX_ROOT/.work/cursor-fragments" ) ]]; then
+    manifest="$PWD/Cargo.toml"
+    cd "$CLAP_LEX_NEUTRAL_CWD"
+    exec "$CLAP_LEX_REAL_RUSTUP" "$@" --manifest-path "$manifest"
+fi
+exec "$CLAP_LEX_REAL_RUSTUP" "$@"

@@ -1,0 +1,23 @@
+name = "clap_lex_proofs"
+defaultTargets = ["Proofs", "FragmentProofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "ClapLex"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "CursorSpec"
+
+[[lean_lib]]
+name = "CursorFragments"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "FragmentProofs"

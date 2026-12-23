@@ -1,0 +1,51 @@
+{
+  "checked": [
+    {
+      "name": "ClapLex.Byte.is_empty_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.is_stdio_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.is_escape_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.is_short_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.is_long_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.short_remainder_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.Byte.long_parts_spec",
+      "module": "LexProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.NumberProof.is_number_spec",
+      "module": "NumberProof",
+      "scope": "adapted-byte-core"
+    },
+    {
+      "name": "ClapLex.NumberProof.is_negative_number_spec",
+      "module": "NumberProof",
+      "scope": "adapted-byte-core"
+    }
+  ],
+  "recorder_mappings": [],
+  "extracted_but_unproved": []
+}

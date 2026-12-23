@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "supported_targets": ["aarch64-apple-darwin"],
+  "native": [
+    ["python3", "aeneas/profiles/bytes/scripts/prepare-source.py"],
+    ["bash", "scripts/native.sh"],
+    ["bash", "aeneas/profiles/bytes/scripts/native-correspondence.sh"]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".work/bytes",
+      "models": {
+        "Bytes.lean": "proofs/Generated/@TARGET@/Bytes.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "additional_checks": [
+    ["python3", "aeneas/profiles/bytes/scripts/prepare-source.py", "--check"]
+  ],
+  "post_checks": [
+    ["python3", "aeneas/profiles/bytes/scripts/prepare-source.py", "--check"]
+  ]
+}
