@@ -1,0 +1,54 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+proofs = []
+
+[report]
+title = "Unicode identifier tables in unicode-ident 1.0.27"
+explanation = """
+The `unicode-ident` crate tests whether a Unicode scalar has the `XID_Start` or `XID_Continue` property. The verification work examines the compressed lookup tables used by version 1.0.27 against an independently sourced Unicode 18.0.0 property specification. For the 64-bit model, the contracts of two private numeric lookup helpers in an explicit source adaptation require normal termination and the exact corresponding Unicode 18.0.0 property for every numeric input below U+110000, including surrogate values. They also cover the bounds and shifts used by the lookup. The unchanged public `char` wrappers are separate proof obligations. The generated release `UNICODE_VERSION` constant equals `(18, 0, 0)`.
+
+On a 64-bit `aarch64-apple-darwin` host, native execution of each unchanged public classifier agreed with the Unicode 18.0.0 data for all 1,112,064 Rust scalar values. This exhaustive finite test is separate from formal verification and does not establish behavior on a different pointer width.
+"""
+trusted_assumptions = """
+The formal statements depend on Aeneas and Charon translation, the Lean models and kernel, and the faithful generation of the independent Unicode property ranges from the pinned Unicode data. The relationship between numeric helpers and the release's public character wrappers is a separate obligation.
+"""
+limitations = """
+The unchanged public classifier bodies could not be extracted by the pinned Aeneas toolchain because of the character-to-integer cast. The adaptation replaces the original indexing and shift operations with explicit bounds checks and an ordinary shift, and groups the unchanged table bytes into 64-byte static blocks. The replay check compares the grouped bytes with the release; the change makes the generated declarations tractable for verification. Correspondence to the complete unchanged release is not formally established. The public `is_xid_start` and `is_xid_continue` bodies are not claimed as verified here. Results for a 64-bit model or host do not establish correctness on 16-bit targets; the finding below describes a target-specific classification error.
+"""
+environment = """
+The managed default profile uses pinned, unmodified Aeneas and Charon and an explicit Rust source adaptation. The profile's results record the selected theorems, platform, tool and source identities, and current evidence. The independent reference is Unicode 18.0.0 Derived Core Properties.
+"""
+
+[[report.findings]]
+title = "Supplementary XID membership is wrong on 16-bit targets"
+body = '''
+## Description
+
+On `msp430-none-elf`, unicode-ident 1.0.27 produces `false` from both XID classifiers for U+10000 in the inspected optimized target code. The non-ASCII lookup converts the code point to 16-bit `usize` before computing the trie index, dropping the high bits.
+
+## Steps to reproduce
+
+With unicode-ident 1.0.27, call the classifiers on a 16-bit target.
+
+```rust
+use unicode_ident::{is_xid_continue, is_xid_start};
+
+let ch = '\u{10000}';
+let membership = (is_xid_start(ch), is_xid_continue(ch));
+assert_eq!(membership, (true, true));
+```
+
+## Expected behavior
+
+Unicode 18.0.0 lists U+10000 in both XID properties. See the [Unicode 18.0.0 data](https://www.unicode.org/Public/18.0.0/ucd/DerivedCoreProperties.txt).
+
+## Actual behavior
+
+Optimized MSP430 code generated for these API calls returns `(false, false)`. The result was checked in target code generation without running it on a device or emulator. A BMP control, U+00AA, produced `true` for both classifiers.
+
+## Environment
+
+unicode-ident 1.0.27 with Rust `nightly-2026-09-17` targeting `msp430-none-elf`.
+'''

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "archived-creusot-profile-summary",
+  "status": "passed",
+  "run": "run-mlfvyk5s",
+  "target": "aarch64-apple-darwin",
+  "tool_versions": {
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.3.2 - 64 bit - build hashcode b411c90217766c924e6ea3d0b51f452a89fd8fc2",
+    "alt-ergo": "v2.6.4"
+  },
+  "manifest_sha256": "1a0d540b9a077faf61d4d71a4a2ccded651adae57344cc787ad4068ef247b730",
+  "input_fingerprint_sha256": "a6ad65c93fc29eaba68bbcac5b23b2e84772bb0f0b7966251c078650e04ae7b2",
+  "source_and_tool_fingerprints_equal": true,
+  "cache_reused": false,
+  "archive_sha256": "641e48e4b84171c435dd9a383aac25217b40a43cae7e7959e1103982409e50ba",
+  "target_count": 856,
+  "closed_root_count": 1280,
+  "public_bodies": {
+    "is_xid_start": {
+      "actual_body_root": "vc_is_xid_start",
+      "roots": [
+        "vc_from_u32",
+        "vc_is_ascii",
+        "vc_is_xid_start",
+        "vc_leaf",
+        "vc_odd",
+        "vc_start",
+        "vc_start'0",
+        "vc_wrapping_shr"
+      ],
+      "coma_sha256": "dcd4e151e488c57cc2ba42f506d1593d884ff96f850900fa648be369b18593f8"
+    },
+    "is_xid_continue": {
+      "actual_body_root": "vc_is_xid_continue",
+      "roots": [
+        "vc_continuation",
+        "vc_continuation'0",
+        "vc_from_u32",
+        "vc_is_ascii",
+        "vc_is_xid_continue",
+        "vc_leaf",
+        "vc_odd",
+        "vc_wrapping_shr"
+      ],
+      "coma_sha256": "f5a6f50a6fe74ead028c4b654cd07461f70e5c64dfaef96a228fbc94ea54d83b"
+    }
+  },
+  "native_logs_sha256": {
+    "native-release.log": "dc3cc4c52b21e9ad8b7fcfe892582a181426b6fb03a0a6b5d05551700d02df76",
+    "native-adapted.log": "f11a86568d3824c0033a98776788a3c9aeefa7b0f4d7cfe20783f637ae4e8f01"
+  },
+  "scope": "Adapted public classifiers and complete Creusot table certificate on aarch64-apple-darwin.",
+  "archive_availability": "local-only"
+}

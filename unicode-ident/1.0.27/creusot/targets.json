@@ -1,0 +1,5983 @@
+{
+  "bits/continuation": {
+    "body_roots": [
+      "vc_continuation"
+    ],
+    "scope": "checked bitwise helper"
+  },
+  "bits/odd": {
+    "body_roots": [
+      "vc_odd"
+    ],
+    "scope": "checked bitwise helper"
+  },
+  "bits/start": {
+    "body_roots": [
+      "vc_start"
+    ],
+    "scope": "checked bitwise helper"
+  },
+  "certificate/certify_continue": {
+    "body_roots": [
+      "vc_certify_continue",
+      "vc_vc_certify_continue"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/certify_start": {
+    "body_roots": [
+      "vc_certify_start",
+      "vc_vc_certify_start"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_ascii": {
+    "body_roots": [
+      "vc_continue_ascii",
+      "vc_vc_continue_ascii"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_0": {
+    "body_roots": [
+      "vc_continue_page_0",
+      "vc_vc_continue_page_0"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_0_bits": {
+    "body_roots": [
+      "vc_continue_page_0_bits",
+      "vc_vc_continue_page_0_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1": {
+    "body_roots": [
+      "vc_continue_page_1",
+      "vc_vc_continue_page_1"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_10": {
+    "body_roots": [
+      "vc_continue_page_10",
+      "vc_vc_continue_page_10"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1023": {
+    "body_roots": [
+      "vc_continue_page_1023",
+      "vc_vc_continue_page_1023"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_107": {
+    "body_roots": [
+      "vc_continue_page_107",
+      "vc_vc_continue_page_107"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_107_bits": {
+    "body_roots": [
+      "vc_continue_page_107_bits",
+      "vc_vc_continue_page_107_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_108": {
+    "body_roots": [
+      "vc_continue_page_108",
+      "vc_vc_continue_page_108"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1087": {
+    "body_roots": [
+      "vc_continue_page_1087",
+      "vc_vc_continue_page_1087"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_10_bits": {
+    "body_roots": [
+      "vc_continue_page_10_bits",
+      "vc_vc_continue_page_10_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_11": {
+    "body_roots": [
+      "vc_continue_page_11",
+      "vc_vc_continue_page_11"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1151": {
+    "body_roots": [
+      "vc_continue_page_1151",
+      "vc_vc_continue_page_1151"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_11_bits": {
+    "body_roots": [
+      "vc_continue_page_11_bits",
+      "vc_vc_continue_page_11_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_12": {
+    "body_roots": [
+      "vc_continue_page_12",
+      "vc_vc_continue_page_12"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1215": {
+    "body_roots": [
+      "vc_continue_page_1215",
+      "vc_vc_continue_page_1215"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_124": {
+    "body_roots": [
+      "vc_continue_page_124",
+      "vc_vc_continue_page_124"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_124_bits": {
+    "body_roots": [
+      "vc_continue_page_124_bits",
+      "vc_vc_continue_page_124_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_125": {
+    "body_roots": [
+      "vc_continue_page_125",
+      "vc_vc_continue_page_125"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_125_bits": {
+    "body_roots": [
+      "vc_continue_page_125_bits",
+      "vc_vc_continue_page_125_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_126": {
+    "body_roots": [
+      "vc_continue_page_126",
+      "vc_vc_continue_page_126"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_126_bits": {
+    "body_roots": [
+      "vc_continue_page_126_bits",
+      "vc_vc_continue_page_126_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_127": {
+    "body_roots": [
+      "vc_continue_page_127",
+      "vc_vc_continue_page_127"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1279": {
+    "body_roots": [
+      "vc_continue_page_1279",
+      "vc_vc_continue_page_1279"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_127_bits": {
+    "body_roots": [
+      "vc_continue_page_127_bits",
+      "vc_vc_continue_page_127_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_128": {
+    "body_roots": [
+      "vc_continue_page_128",
+      "vc_vc_continue_page_128"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_128_bits": {
+    "body_roots": [
+      "vc_continue_page_128_bits",
+      "vc_vc_continue_page_128_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_129": {
+    "body_roots": [
+      "vc_continue_page_129",
+      "vc_vc_continue_page_129"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_129_bits": {
+    "body_roots": [
+      "vc_continue_page_129_bits",
+      "vc_vc_continue_page_129_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_12_bits": {
+    "body_roots": [
+      "vc_continue_page_12_bits",
+      "vc_vc_continue_page_12_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_13": {
+    "body_roots": [
+      "vc_continue_page_13",
+      "vc_vc_continue_page_13"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_130": {
+    "body_roots": [
+      "vc_continue_page_130",
+      "vc_vc_continue_page_130"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_130_bits": {
+    "body_roots": [
+      "vc_continue_page_130_bits",
+      "vc_vc_continue_page_130_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_131": {
+    "body_roots": [
+      "vc_continue_page_131",
+      "vc_vc_continue_page_131"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_131_bits": {
+    "body_roots": [
+      "vc_continue_page_131_bits",
+      "vc_vc_continue_page_131_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_132": {
+    "body_roots": [
+      "vc_continue_page_132",
+      "vc_vc_continue_page_132"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_132_bits": {
+    "body_roots": [
+      "vc_continue_page_132_bits",
+      "vc_vc_continue_page_132_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_133": {
+    "body_roots": [
+      "vc_continue_page_133",
+      "vc_vc_continue_page_133"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_133_bits": {
+    "body_roots": [
+      "vc_continue_page_133_bits",
+      "vc_vc_continue_page_133_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_134": {
+    "body_roots": [
+      "vc_continue_page_134",
+      "vc_vc_continue_page_134"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1343": {
+    "body_roots": [
+      "vc_continue_page_1343",
+      "vc_vc_continue_page_1343"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_134_bits": {
+    "body_roots": [
+      "vc_continue_page_134_bits",
+      "vc_vc_continue_page_134_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_135": {
+    "body_roots": [
+      "vc_continue_page_135",
+      "vc_vc_continue_page_135"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_135_bits": {
+    "body_roots": [
+      "vc_continue_page_135_bits",
+      "vc_vc_continue_page_135_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_136": {
+    "body_roots": [
+      "vc_continue_page_136",
+      "vc_vc_continue_page_136"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_136_bits": {
+    "body_roots": [
+      "vc_continue_page_136_bits",
+      "vc_vc_continue_page_136_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_137": {
+    "body_roots": [
+      "vc_continue_page_137",
+      "vc_vc_continue_page_137"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_137_bits": {
+    "body_roots": [
+      "vc_continue_page_137_bits",
+      "vc_vc_continue_page_137_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_138": {
+    "body_roots": [
+      "vc_continue_page_138",
+      "vc_vc_continue_page_138"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_138_bits": {
+    "body_roots": [
+      "vc_continue_page_138_bits",
+      "vc_vc_continue_page_138_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_139": {
+    "body_roots": [
+      "vc_continue_page_139",
+      "vc_vc_continue_page_139"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_139_bits": {
+    "body_roots": [
+      "vc_continue_page_139_bits",
+      "vc_vc_continue_page_139_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_13_bits": {
+    "body_roots": [
+      "vc_continue_page_13_bits",
+      "vc_vc_continue_page_13_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_14": {
+    "body_roots": [
+      "vc_continue_page_14",
+      "vc_vc_continue_page_14"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_140": {
+    "body_roots": [
+      "vc_continue_page_140",
+      "vc_vc_continue_page_140"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1407": {
+    "body_roots": [
+      "vc_continue_page_1407",
+      "vc_vc_continue_page_1407"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_140_bits": {
+    "body_roots": [
+      "vc_continue_page_140_bits",
+      "vc_vc_continue_page_140_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_141": {
+    "body_roots": [
+      "vc_continue_page_141",
+      "vc_vc_continue_page_141"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_141_bits": {
+    "body_roots": [
+      "vc_continue_page_141_bits",
+      "vc_vc_continue_page_141_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_142": {
+    "body_roots": [
+      "vc_continue_page_142",
+      "vc_vc_continue_page_142"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_142_bits": {
+    "body_roots": [
+      "vc_continue_page_142_bits",
+      "vc_vc_continue_page_142_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_143": {
+    "body_roots": [
+      "vc_continue_page_143",
+      "vc_vc_continue_page_143"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_143_bits": {
+    "body_roots": [
+      "vc_continue_page_143_bits",
+      "vc_vc_continue_page_143_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_144": {
+    "body_roots": [
+      "vc_continue_page_144",
+      "vc_vc_continue_page_144"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_145": {
+    "body_roots": [
+      "vc_continue_page_145",
+      "vc_vc_continue_page_145"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_145_bits": {
+    "body_roots": [
+      "vc_continue_page_145_bits",
+      "vc_vc_continue_page_145_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_146": {
+    "body_roots": [
+      "vc_continue_page_146",
+      "vc_vc_continue_page_146"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_146_bits": {
+    "body_roots": [
+      "vc_continue_page_146_bits",
+      "vc_vc_continue_page_146_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_147": {
+    "body_roots": [
+      "vc_continue_page_147",
+      "vc_vc_continue_page_147"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1471": {
+    "body_roots": [
+      "vc_continue_page_1471",
+      "vc_vc_continue_page_1471"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_147_bits": {
+    "body_roots": [
+      "vc_continue_page_147_bits",
+      "vc_vc_continue_page_147_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_148": {
+    "body_roots": [
+      "vc_continue_page_148",
+      "vc_vc_continue_page_148"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_14_bits": {
+    "body_roots": [
+      "vc_continue_page_14_bits",
+      "vc_vc_continue_page_14_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_15": {
+    "body_roots": [
+      "vc_continue_page_15",
+      "vc_vc_continue_page_15"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_151": {
+    "body_roots": [
+      "vc_continue_page_151",
+      "vc_vc_continue_page_151"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_151_bits": {
+    "body_roots": [
+      "vc_continue_page_151_bits",
+      "vc_vc_continue_page_151_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_152": {
+    "body_roots": [
+      "vc_continue_page_152",
+      "vc_vc_continue_page_152"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1535": {
+    "body_roots": [
+      "vc_continue_page_1535",
+      "vc_vc_continue_page_1535"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_154": {
+    "body_roots": [
+      "vc_continue_page_154",
+      "vc_vc_continue_page_154"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_154_bits": {
+    "body_roots": [
+      "vc_continue_page_154_bits",
+      "vc_vc_continue_page_154_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_155": {
+    "body_roots": [
+      "vc_continue_page_155",
+      "vc_vc_continue_page_155"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1599": {
+    "body_roots": [
+      "vc_continue_page_1599",
+      "vc_vc_continue_page_1599"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_15_bits": {
+    "body_roots": [
+      "vc_continue_page_15_bits",
+      "vc_vc_continue_page_15_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_16": {
+    "body_roots": [
+      "vc_continue_page_16",
+      "vc_vc_continue_page_16"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_161": {
+    "body_roots": [
+      "vc_continue_page_161",
+      "vc_vc_continue_page_161"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_161_bits": {
+    "body_roots": [
+      "vc_continue_page_161_bits",
+      "vc_vc_continue_page_161_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_162": {
+    "body_roots": [
+      "vc_continue_page_162",
+      "vc_vc_continue_page_162"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_163": {
+    "body_roots": [
+      "vc_continue_page_163",
+      "vc_vc_continue_page_163"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_163_bits": {
+    "body_roots": [
+      "vc_continue_page_163_bits",
+      "vc_vc_continue_page_163_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_164": {
+    "body_roots": [
+      "vc_continue_page_164",
+      "vc_vc_continue_page_164"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1663": {
+    "body_roots": [
+      "vc_continue_page_1663",
+      "vc_vc_continue_page_1663"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_16_bits": {
+    "body_roots": [
+      "vc_continue_page_16_bits",
+      "vc_vc_continue_page_16_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_17": {
+    "body_roots": [
+      "vc_continue_page_17",
+      "vc_vc_continue_page_17"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1727": {
+    "body_roots": [
+      "vc_continue_page_1727",
+      "vc_vc_continue_page_1727"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_176": {
+    "body_roots": [
+      "vc_continue_page_176",
+      "vc_vc_continue_page_176"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_176_bits": {
+    "body_roots": [
+      "vc_continue_page_176_bits",
+      "vc_vc_continue_page_176_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_177": {
+    "body_roots": [
+      "vc_continue_page_177",
+      "vc_vc_continue_page_177"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1791": {
+    "body_roots": [
+      "vc_continue_page_1791",
+      "vc_vc_continue_page_1791"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1792": {
+    "body_roots": [
+      "vc_continue_page_1792",
+      "vc_vc_continue_page_1792"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1792_bits": {
+    "body_roots": [
+      "vc_continue_page_1792_bits",
+      "vc_vc_continue_page_1792_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1793": {
+    "body_roots": [
+      "vc_continue_page_1793",
+      "vc_vc_continue_page_1793"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_180": {
+    "body_roots": [
+      "vc_continue_page_180",
+      "vc_vc_continue_page_180"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_181": {
+    "body_roots": [
+      "vc_continue_page_181",
+      "vc_vc_continue_page_181"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_181_bits": {
+    "body_roots": [
+      "vc_continue_page_181_bits",
+      "vc_vc_continue_page_181_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_182": {
+    "body_roots": [
+      "vc_continue_page_182",
+      "vc_vc_continue_page_182"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_182_bits": {
+    "body_roots": [
+      "vc_continue_page_182_bits",
+      "vc_vc_continue_page_182_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_183": {
+    "body_roots": [
+      "vc_continue_page_183",
+      "vc_vc_continue_page_183"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_183_bits": {
+    "body_roots": [
+      "vc_continue_page_183_bits",
+      "vc_vc_continue_page_183_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_184": {
+    "body_roots": [
+      "vc_continue_page_184",
+      "vc_vc_continue_page_184"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_198": {
+    "body_roots": [
+      "vc_continue_page_198",
+      "vc_vc_continue_page_198"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_198_bits": {
+    "body_roots": [
+      "vc_continue_page_198_bits",
+      "vc_vc_continue_page_198_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_199": {
+    "body_roots": [
+      "vc_continue_page_199",
+      "vc_vc_continue_page_199"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_1_bits": {
+    "body_roots": [
+      "vc_continue_page_1_bits",
+      "vc_vc_continue_page_1_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_2": {
+    "body_roots": [
+      "vc_continue_page_2",
+      "vc_vc_continue_page_2"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_200": {
+    "body_roots": [
+      "vc_continue_page_200",
+      "vc_vc_continue_page_200"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_200_bits": {
+    "body_roots": [
+      "vc_continue_page_200_bits",
+      "vc_vc_continue_page_200_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_201": {
+    "body_roots": [
+      "vc_continue_page_201",
+      "vc_vc_continue_page_201"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_215": {
+    "body_roots": [
+      "vc_continue_page_215",
+      "vc_vc_continue_page_215"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_215_bits": {
+    "body_roots": [
+      "vc_continue_page_215_bits",
+      "vc_vc_continue_page_215_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_216": {
+    "body_roots": [
+      "vc_continue_page_216",
+      "vc_vc_continue_page_216"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_216_bits": {
+    "body_roots": [
+      "vc_continue_page_216_bits",
+      "vc_vc_continue_page_216_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_217": {
+    "body_roots": [
+      "vc_continue_page_217",
+      "vc_vc_continue_page_217"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_217_bits": {
+    "body_roots": [
+      "vc_continue_page_217_bits",
+      "vc_vc_continue_page_217_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_218": {
+    "body_roots": [
+      "vc_continue_page_218",
+      "vc_vc_continue_page_218"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_22": {
+    "body_roots": [
+      "vc_continue_page_22",
+      "vc_vc_continue_page_22"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_222": {
+    "body_roots": [
+      "vc_continue_page_222",
+      "vc_vc_continue_page_222"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_222_bits": {
+    "body_roots": [
+      "vc_continue_page_222_bits",
+      "vc_vc_continue_page_222_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_223": {
+    "body_roots": [
+      "vc_continue_page_223",
+      "vc_vc_continue_page_223"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_22_bits": {
+    "body_roots": [
+      "vc_continue_page_22_bits",
+      "vc_vc_continue_page_22_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_23": {
+    "body_roots": [
+      "vc_continue_page_23",
+      "vc_vc_continue_page_23"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_230": {
+    "body_roots": [
+      "vc_continue_page_230",
+      "vc_vc_continue_page_230"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_230_bits": {
+    "body_roots": [
+      "vc_continue_page_230_bits",
+      "vc_vc_continue_page_230_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_231": {
+    "body_roots": [
+      "vc_continue_page_231",
+      "vc_vc_continue_page_231"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_231_bits": {
+    "body_roots": [
+      "vc_continue_page_231_bits",
+      "vc_vc_continue_page_231_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_232": {
+    "body_roots": [
+      "vc_continue_page_232",
+      "vc_vc_continue_page_232"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_232_bits": {
+    "body_roots": [
+      "vc_continue_page_232_bits",
+      "vc_vc_continue_page_232_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_233": {
+    "body_roots": [
+      "vc_continue_page_233",
+      "vc_vc_continue_page_233"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_233_bits": {
+    "body_roots": [
+      "vc_continue_page_233_bits",
+      "vc_vc_continue_page_233_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_234": {
+    "body_roots": [
+      "vc_continue_page_234",
+      "vc_vc_continue_page_234"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_234_bits": {
+    "body_roots": [
+      "vc_continue_page_234_bits",
+      "vc_vc_continue_page_234_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_235": {
+    "body_roots": [
+      "vc_continue_page_235",
+      "vc_vc_continue_page_235"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_235_bits": {
+    "body_roots": [
+      "vc_continue_page_235_bits",
+      "vc_vc_continue_page_235_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_236": {
+    "body_roots": [
+      "vc_continue_page_236",
+      "vc_vc_continue_page_236"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_237": {
+    "body_roots": [
+      "vc_continue_page_237",
+      "vc_vc_continue_page_237"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_237_bits": {
+    "body_roots": [
+      "vc_continue_page_237_bits",
+      "vc_vc_continue_page_237_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_238": {
+    "body_roots": [
+      "vc_continue_page_238",
+      "vc_vc_continue_page_238"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_239": {
+    "body_roots": [
+      "vc_continue_page_239",
+      "vc_vc_continue_page_239"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_239_bits": {
+    "body_roots": [
+      "vc_continue_page_239_bits",
+      "vc_vc_continue_page_239_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_24": {
+    "body_roots": [
+      "vc_continue_page_24",
+      "vc_vc_continue_page_24"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_240": {
+    "body_roots": [
+      "vc_continue_page_240",
+      "vc_vc_continue_page_240"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_240_bits": {
+    "body_roots": [
+      "vc_continue_page_240_bits",
+      "vc_vc_continue_page_240_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_241": {
+    "body_roots": [
+      "vc_continue_page_241",
+      "vc_vc_continue_page_241"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_241_bits": {
+    "body_roots": [
+      "vc_continue_page_241_bits",
+      "vc_vc_continue_page_241_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_242": {
+    "body_roots": [
+      "vc_continue_page_242",
+      "vc_vc_continue_page_242"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_242_bits": {
+    "body_roots": [
+      "vc_continue_page_242_bits",
+      "vc_vc_continue_page_242_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_243": {
+    "body_roots": [
+      "vc_continue_page_243",
+      "vc_vc_continue_page_243"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_243_bits": {
+    "body_roots": [
+      "vc_continue_page_243_bits",
+      "vc_vc_continue_page_243_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_244": {
+    "body_roots": [
+      "vc_continue_page_244",
+      "vc_vc_continue_page_244"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_244_bits": {
+    "body_roots": [
+      "vc_continue_page_244_bits",
+      "vc_vc_continue_page_244_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_245": {
+    "body_roots": [
+      "vc_continue_page_245",
+      "vc_vc_continue_page_245"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_247": {
+    "body_roots": [
+      "vc_continue_page_247",
+      "vc_vc_continue_page_247"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_247_bits": {
+    "body_roots": [
+      "vc_continue_page_247_bits",
+      "vc_vc_continue_page_247_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_248": {
+    "body_roots": [
+      "vc_continue_page_248",
+      "vc_vc_continue_page_248"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_24_bits": {
+    "body_roots": [
+      "vc_continue_page_24_bits",
+      "vc_vc_continue_page_24_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_25": {
+    "body_roots": [
+      "vc_continue_page_25",
+      "vc_vc_continue_page_25"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_253": {
+    "body_roots": [
+      "vc_continue_page_253",
+      "vc_vc_continue_page_253"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_253_bits": {
+    "body_roots": [
+      "vc_continue_page_253_bits",
+      "vc_vc_continue_page_253_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_254": {
+    "body_roots": [
+      "vc_continue_page_254",
+      "vc_vc_continue_page_254"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_256": {
+    "body_roots": [
+      "vc_continue_page_256",
+      "vc_vc_continue_page_256"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_26": {
+    "body_roots": [
+      "vc_continue_page_26",
+      "vc_vc_continue_page_26"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_2_bits": {
+    "body_roots": [
+      "vc_continue_page_2_bits",
+      "vc_vc_continue_page_2_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_3": {
+    "body_roots": [
+      "vc_continue_page_3",
+      "vc_vc_continue_page_3"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_320": {
+    "body_roots": [
+      "vc_continue_page_320",
+      "vc_vc_continue_page_320"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_339": {
+    "body_roots": [
+      "vc_continue_page_339",
+      "vc_vc_continue_page_339"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_339_bits": {
+    "body_roots": [
+      "vc_continue_page_339_bits",
+      "vc_vc_continue_page_339_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_340": {
+    "body_roots": [
+      "vc_continue_page_340",
+      "vc_vc_continue_page_340"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_348": {
+    "body_roots": [
+      "vc_continue_page_348",
+      "vc_vc_continue_page_348"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_348_bits": {
+    "body_roots": [
+      "vc_continue_page_348_bits",
+      "vc_vc_continue_page_348_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_349": {
+    "body_roots": [
+      "vc_continue_page_349",
+      "vc_vc_continue_page_349"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_359": {
+    "body_roots": [
+      "vc_continue_page_359",
+      "vc_vc_continue_page_359"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_359_bits": {
+    "body_roots": [
+      "vc_continue_page_359_bits",
+      "vc_vc_continue_page_359_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_360": {
+    "body_roots": [
+      "vc_continue_page_360",
+      "vc_vc_continue_page_360"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_373": {
+    "body_roots": [
+      "vc_continue_page_373",
+      "vc_vc_continue_page_373"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_373_bits": {
+    "body_roots": [
+      "vc_continue_page_373_bits",
+      "vc_vc_continue_page_373_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_374": {
+    "body_roots": [
+      "vc_continue_page_374",
+      "vc_vc_continue_page_374"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_375": {
+    "body_roots": [
+      "vc_continue_page_375",
+      "vc_vc_continue_page_375"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_375_bits": {
+    "body_roots": [
+      "vc_continue_page_375_bits",
+      "vc_vc_continue_page_375_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_376": {
+    "body_roots": [
+      "vc_continue_page_376",
+      "vc_vc_continue_page_376"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_38": {
+    "body_roots": [
+      "vc_continue_page_38",
+      "vc_vc_continue_page_38"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_380": {
+    "body_roots": [
+      "vc_continue_page_380",
+      "vc_vc_continue_page_380"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_381": {
+    "body_roots": [
+      "vc_continue_page_381",
+      "vc_vc_continue_page_381"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_381_bits": {
+    "body_roots": [
+      "vc_continue_page_381_bits",
+      "vc_vc_continue_page_381_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_382": {
+    "body_roots": [
+      "vc_continue_page_382",
+      "vc_vc_continue_page_382"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_384": {
+    "body_roots": [
+      "vc_continue_page_384",
+      "vc_vc_continue_page_384"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_38_bits": {
+    "body_roots": [
+      "vc_continue_page_38_bits",
+      "vc_vc_continue_page_38_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_39": {
+    "body_roots": [
+      "vc_continue_page_39",
+      "vc_vc_continue_page_39"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_393": {
+    "body_roots": [
+      "vc_continue_page_393",
+      "vc_vc_continue_page_393"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_393_bits": {
+    "body_roots": [
+      "vc_continue_page_393_bits",
+      "vc_vc_continue_page_393_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_394": {
+    "body_roots": [
+      "vc_continue_page_394",
+      "vc_vc_continue_page_394"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_3_bits": {
+    "body_roots": [
+      "vc_continue_page_3_bits",
+      "vc_vc_continue_page_3_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_4": {
+    "body_roots": [
+      "vc_continue_page_4",
+      "vc_vc_continue_page_4"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_410": {
+    "body_roots": [
+      "vc_continue_page_410",
+      "vc_vc_continue_page_410"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_410_bits": {
+    "body_roots": [
+      "vc_continue_page_410_bits",
+      "vc_vc_continue_page_410_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_411": {
+    "body_roots": [
+      "vc_continue_page_411",
+      "vc_vc_continue_page_411"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_475": {
+    "body_roots": [
+      "vc_continue_page_475",
+      "vc_vc_continue_page_475"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_488": {
+    "body_roots": [
+      "vc_continue_page_488",
+      "vc_vc_continue_page_488"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_4_bits": {
+    "body_roots": [
+      "vc_continue_page_4_bits",
+      "vc_vc_continue_page_4_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_5": {
+    "body_roots": [
+      "vc_continue_page_5",
+      "vc_vc_continue_page_5"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_510": {
+    "body_roots": [
+      "vc_continue_page_510",
+      "vc_vc_continue_page_510"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_510_bits": {
+    "body_roots": [
+      "vc_continue_page_510_bits",
+      "vc_vc_continue_page_510_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_511": {
+    "body_roots": [
+      "vc_continue_page_511",
+      "vc_vc_continue_page_511"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_575": {
+    "body_roots": [
+      "vc_continue_page_575",
+      "vc_vc_continue_page_575"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_5_bits": {
+    "body_roots": [
+      "vc_continue_page_5_bits",
+      "vc_vc_continue_page_5_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_6": {
+    "body_roots": [
+      "vc_continue_page_6",
+      "vc_vc_continue_page_6"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_639": {
+    "body_roots": [
+      "vc_continue_page_639",
+      "vc_vc_continue_page_639"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_6_bits": {
+    "body_roots": [
+      "vc_continue_page_6_bits",
+      "vc_vc_continue_page_6_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_7": {
+    "body_roots": [
+      "vc_continue_page_7",
+      "vc_vc_continue_page_7"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_703": {
+    "body_roots": [
+      "vc_continue_page_703",
+      "vc_vc_continue_page_703"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_767": {
+    "body_roots": [
+      "vc_continue_page_767",
+      "vc_vc_continue_page_767"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_7_bits": {
+    "body_roots": [
+      "vc_continue_page_7_bits",
+      "vc_vc_continue_page_7_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_8": {
+    "body_roots": [
+      "vc_continue_page_8",
+      "vc_vc_continue_page_8"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_82": {
+    "body_roots": [
+      "vc_continue_page_82",
+      "vc_vc_continue_page_82"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_82_bits": {
+    "body_roots": [
+      "vc_continue_page_82_bits",
+      "vc_vc_continue_page_82_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_83": {
+    "body_roots": [
+      "vc_continue_page_83",
+      "vc_vc_continue_page_83"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_831": {
+    "body_roots": [
+      "vc_continue_page_831",
+      "vc_vc_continue_page_831"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_83_bits": {
+    "body_roots": [
+      "vc_continue_page_83_bits",
+      "vc_vc_continue_page_83_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_84": {
+    "body_roots": [
+      "vc_continue_page_84",
+      "vc_vc_continue_page_84"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_84_bits": {
+    "body_roots": [
+      "vc_continue_page_84_bits",
+      "vc_vc_continue_page_84_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_85": {
+    "body_roots": [
+      "vc_continue_page_85",
+      "vc_vc_continue_page_85"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_85_bits": {
+    "body_roots": [
+      "vc_continue_page_85_bits",
+      "vc_vc_continue_page_85_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_86": {
+    "body_roots": [
+      "vc_continue_page_86",
+      "vc_vc_continue_page_86"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_895": {
+    "body_roots": [
+      "vc_continue_page_895",
+      "vc_vc_continue_page_895"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_8_bits": {
+    "body_roots": [
+      "vc_continue_page_8_bits",
+      "vc_vc_continue_page_8_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_9": {
+    "body_roots": [
+      "vc_continue_page_9",
+      "vc_vc_continue_page_9"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_959": {
+    "body_roots": [
+      "vc_continue_page_959",
+      "vc_vc_continue_page_959"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/continue_page_9_bits": {
+    "body_roots": [
+      "vc_continue_page_9_bits",
+      "vc_vc_continue_page_9_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/small_pow2": {
+    "body_roots": [
+      "vc_small_pow2",
+      "vc_vc_small_pow2"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_ascii": {
+    "body_roots": [
+      "vc_start_ascii",
+      "vc_vc_start_ascii"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_0": {
+    "body_roots": [
+      "vc_start_page_0",
+      "vc_vc_start_page_0"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_0_bits": {
+    "body_roots": [
+      "vc_start_page_0_bits",
+      "vc_vc_start_page_0_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_1": {
+    "body_roots": [
+      "vc_start_page_1",
+      "vc_vc_start_page_1"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_10": {
+    "body_roots": [
+      "vc_start_page_10",
+      "vc_vc_start_page_10"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_107": {
+    "body_roots": [
+      "vc_start_page_107",
+      "vc_vc_start_page_107"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_107_bits": {
+    "body_roots": [
+      "vc_start_page_107_bits",
+      "vc_vc_start_page_107_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_108": {
+    "body_roots": [
+      "vc_start_page_108",
+      "vc_vc_start_page_108"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_10_bits": {
+    "body_roots": [
+      "vc_start_page_10_bits",
+      "vc_vc_start_page_10_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_11": {
+    "body_roots": [
+      "vc_start_page_11",
+      "vc_vc_start_page_11"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_11_bits": {
+    "body_roots": [
+      "vc_start_page_11_bits",
+      "vc_vc_start_page_11_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_12": {
+    "body_roots": [
+      "vc_start_page_12",
+      "vc_vc_start_page_12"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_124": {
+    "body_roots": [
+      "vc_start_page_124",
+      "vc_vc_start_page_124"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_124_bits": {
+    "body_roots": [
+      "vc_start_page_124_bits",
+      "vc_vc_start_page_124_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_125": {
+    "body_roots": [
+      "vc_start_page_125",
+      "vc_vc_start_page_125"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_125_bits": {
+    "body_roots": [
+      "vc_start_page_125_bits",
+      "vc_vc_start_page_125_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_126": {
+    "body_roots": [
+      "vc_start_page_126",
+      "vc_vc_start_page_126"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_126_bits": {
+    "body_roots": [
+      "vc_start_page_126_bits",
+      "vc_vc_start_page_126_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_127": {
+    "body_roots": [
+      "vc_start_page_127",
+      "vc_vc_start_page_127"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_127_bits": {
+    "body_roots": [
+      "vc_start_page_127_bits",
+      "vc_vc_start_page_127_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_128": {
+    "body_roots": [
+      "vc_start_page_128",
+      "vc_vc_start_page_128"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_128_bits": {
+    "body_roots": [
+      "vc_start_page_128_bits",
+      "vc_vc_start_page_128_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_129": {
+    "body_roots": [
+      "vc_start_page_129",
+      "vc_vc_start_page_129"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_129_bits": {
+    "body_roots": [
+      "vc_start_page_129_bits",
+      "vc_vc_start_page_129_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_12_bits": {
+    "body_roots": [
+      "vc_start_page_12_bits",
+      "vc_vc_start_page_12_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_13": {
+    "body_roots": [
+      "vc_start_page_13",
+      "vc_vc_start_page_13"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_130": {
+    "body_roots": [
+      "vc_start_page_130",
+      "vc_vc_start_page_130"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_130_bits": {
+    "body_roots": [
+      "vc_start_page_130_bits",
+      "vc_vc_start_page_130_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_131": {
+    "body_roots": [
+      "vc_start_page_131",
+      "vc_vc_start_page_131"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_131_bits": {
+    "body_roots": [
+      "vc_start_page_131_bits",
+      "vc_vc_start_page_131_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_132": {
+    "body_roots": [
+      "vc_start_page_132",
+      "vc_vc_start_page_132"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_132_bits": {
+    "body_roots": [
+      "vc_start_page_132_bits",
+      "vc_vc_start_page_132_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_133": {
+    "body_roots": [
+      "vc_start_page_133",
+      "vc_vc_start_page_133"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_133_bits": {
+    "body_roots": [
+      "vc_start_page_133_bits",
+      "vc_vc_start_page_133_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_134": {
+    "body_roots": [
+      "vc_start_page_134",
+      "vc_vc_start_page_134"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_134_bits": {
+    "body_roots": [
+      "vc_start_page_134_bits",
+      "vc_vc_start_page_134_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_135": {
+    "body_roots": [
+      "vc_start_page_135",
+      "vc_vc_start_page_135"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_135_bits": {
+    "body_roots": [
+      "vc_start_page_135_bits",
+      "vc_vc_start_page_135_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_136": {
+    "body_roots": [
+      "vc_start_page_136",
+      "vc_vc_start_page_136"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_136_bits": {
+    "body_roots": [
+      "vc_start_page_136_bits",
+      "vc_vc_start_page_136_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_137": {
+    "body_roots": [
+      "vc_start_page_137",
+      "vc_vc_start_page_137"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_137_bits": {
+    "body_roots": [
+      "vc_start_page_137_bits",
+      "vc_vc_start_page_137_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_138": {
+    "body_roots": [
+      "vc_start_page_138",
+      "vc_vc_start_page_138"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_138_bits": {
+    "body_roots": [
+      "vc_start_page_138_bits",
+      "vc_vc_start_page_138_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_139": {
+    "body_roots": [
+      "vc_start_page_139",
+      "vc_vc_start_page_139"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_139_bits": {
+    "body_roots": [
+      "vc_start_page_139_bits",
+      "vc_vc_start_page_139_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_13_bits": {
+    "body_roots": [
+      "vc_start_page_13_bits",
+      "vc_vc_start_page_13_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_14": {
+    "body_roots": [
+      "vc_start_page_14",
+      "vc_vc_start_page_14"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_140": {
+    "body_roots": [
+      "vc_start_page_140",
+      "vc_vc_start_page_140"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_140_bits": {
+    "body_roots": [
+      "vc_start_page_140_bits",
+      "vc_vc_start_page_140_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_141": {
+    "body_roots": [
+      "vc_start_page_141",
+      "vc_vc_start_page_141"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_141_bits": {
+    "body_roots": [
+      "vc_start_page_141_bits",
+      "vc_vc_start_page_141_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_142": {
+    "body_roots": [
+      "vc_start_page_142",
+      "vc_vc_start_page_142"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_142_bits": {
+    "body_roots": [
+      "vc_start_page_142_bits",
+      "vc_vc_start_page_142_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_143": {
+    "body_roots": [
+      "vc_start_page_143",
+      "vc_vc_start_page_143"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_143_bits": {
+    "body_roots": [
+      "vc_start_page_143_bits",
+      "vc_vc_start_page_143_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_144": {
+    "body_roots": [
+      "vc_start_page_144",
+      "vc_vc_start_page_144"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_145": {
+    "body_roots": [
+      "vc_start_page_145",
+      "vc_vc_start_page_145"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_145_bits": {
+    "body_roots": [
+      "vc_start_page_145_bits",
+      "vc_vc_start_page_145_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_146": {
+    "body_roots": [
+      "vc_start_page_146",
+      "vc_vc_start_page_146"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_146_bits": {
+    "body_roots": [
+      "vc_start_page_146_bits",
+      "vc_vc_start_page_146_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_147": {
+    "body_roots": [
+      "vc_start_page_147",
+      "vc_vc_start_page_147"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_147_bits": {
+    "body_roots": [
+      "vc_start_page_147_bits",
+      "vc_vc_start_page_147_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_148": {
+    "body_roots": [
+      "vc_start_page_148",
+      "vc_vc_start_page_148"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_14_bits": {
+    "body_roots": [
+      "vc_start_page_14_bits",
+      "vc_vc_start_page_14_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_15": {
+    "body_roots": [
+      "vc_start_page_15",
+      "vc_vc_start_page_15"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_151": {
+    "body_roots": [
+      "vc_start_page_151",
+      "vc_vc_start_page_151"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_151_bits": {
+    "body_roots": [
+      "vc_start_page_151_bits",
+      "vc_vc_start_page_151_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_152": {
+    "body_roots": [
+      "vc_start_page_152",
+      "vc_vc_start_page_152"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_154": {
+    "body_roots": [
+      "vc_start_page_154",
+      "vc_vc_start_page_154"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_154_bits": {
+    "body_roots": [
+      "vc_start_page_154_bits",
+      "vc_vc_start_page_154_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_155": {
+    "body_roots": [
+      "vc_start_page_155",
+      "vc_vc_start_page_155"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_15_bits": {
+    "body_roots": [
+      "vc_start_page_15_bits",
+      "vc_vc_start_page_15_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_16": {
+    "body_roots": [
+      "vc_start_page_16",
+      "vc_vc_start_page_16"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_161": {
+    "body_roots": [
+      "vc_start_page_161",
+      "vc_vc_start_page_161"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_161_bits": {
+    "body_roots": [
+      "vc_start_page_161_bits",
+      "vc_vc_start_page_161_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_162": {
+    "body_roots": [
+      "vc_start_page_162",
+      "vc_vc_start_page_162"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_163": {
+    "body_roots": [
+      "vc_start_page_163",
+      "vc_vc_start_page_163"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_163_bits": {
+    "body_roots": [
+      "vc_start_page_163_bits",
+      "vc_vc_start_page_163_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_164": {
+    "body_roots": [
+      "vc_start_page_164",
+      "vc_vc_start_page_164"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_16_bits": {
+    "body_roots": [
+      "vc_start_page_16_bits",
+      "vc_vc_start_page_16_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_17": {
+    "body_roots": [
+      "vc_start_page_17",
+      "vc_vc_start_page_17"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_176": {
+    "body_roots": [
+      "vc_start_page_176",
+      "vc_vc_start_page_176"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_176_bits": {
+    "body_roots": [
+      "vc_start_page_176_bits",
+      "vc_vc_start_page_176_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_177": {
+    "body_roots": [
+      "vc_start_page_177",
+      "vc_vc_start_page_177"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_180": {
+    "body_roots": [
+      "vc_start_page_180",
+      "vc_vc_start_page_180"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_181": {
+    "body_roots": [
+      "vc_start_page_181",
+      "vc_vc_start_page_181"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_181_bits": {
+    "body_roots": [
+      "vc_start_page_181_bits",
+      "vc_vc_start_page_181_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_182": {
+    "body_roots": [
+      "vc_start_page_182",
+      "vc_vc_start_page_182"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_182_bits": {
+    "body_roots": [
+      "vc_start_page_182_bits",
+      "vc_vc_start_page_182_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_183": {
+    "body_roots": [
+      "vc_start_page_183",
+      "vc_vc_start_page_183"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_183_bits": {
+    "body_roots": [
+      "vc_start_page_183_bits",
+      "vc_vc_start_page_183_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_184": {
+    "body_roots": [
+      "vc_start_page_184",
+      "vc_vc_start_page_184"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_198": {
+    "body_roots": [
+      "vc_start_page_198",
+      "vc_vc_start_page_198"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_198_bits": {
+    "body_roots": [
+      "vc_start_page_198_bits",
+      "vc_vc_start_page_198_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_199": {
+    "body_roots": [
+      "vc_start_page_199",
+      "vc_vc_start_page_199"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_1_bits": {
+    "body_roots": [
+      "vc_start_page_1_bits",
+      "vc_vc_start_page_1_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_2": {
+    "body_roots": [
+      "vc_start_page_2",
+      "vc_vc_start_page_2"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_200": {
+    "body_roots": [
+      "vc_start_page_200",
+      "vc_vc_start_page_200"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_200_bits": {
+    "body_roots": [
+      "vc_start_page_200_bits",
+      "vc_vc_start_page_200_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_201": {
+    "body_roots": [
+      "vc_start_page_201",
+      "vc_vc_start_page_201"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_215": {
+    "body_roots": [
+      "vc_start_page_215",
+      "vc_vc_start_page_215"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_215_bits": {
+    "body_roots": [
+      "vc_start_page_215_bits",
+      "vc_vc_start_page_215_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_216": {
+    "body_roots": [
+      "vc_start_page_216",
+      "vc_vc_start_page_216"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_216_bits": {
+    "body_roots": [
+      "vc_start_page_216_bits",
+      "vc_vc_start_page_216_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_217": {
+    "body_roots": [
+      "vc_start_page_217",
+      "vc_vc_start_page_217"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_217_bits": {
+    "body_roots": [
+      "vc_start_page_217_bits",
+      "vc_vc_start_page_217_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_218": {
+    "body_roots": [
+      "vc_start_page_218",
+      "vc_vc_start_page_218"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_22": {
+    "body_roots": [
+      "vc_start_page_22",
+      "vc_vc_start_page_22"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_222": {
+    "body_roots": [
+      "vc_start_page_222",
+      "vc_vc_start_page_222"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_222_bits": {
+    "body_roots": [
+      "vc_start_page_222_bits",
+      "vc_vc_start_page_222_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_223": {
+    "body_roots": [
+      "vc_start_page_223",
+      "vc_vc_start_page_223"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_22_bits": {
+    "body_roots": [
+      "vc_start_page_22_bits",
+      "vc_vc_start_page_22_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_23": {
+    "body_roots": [
+      "vc_start_page_23",
+      "vc_vc_start_page_23"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_234": {
+    "body_roots": [
+      "vc_start_page_234",
+      "vc_vc_start_page_234"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_234_bits": {
+    "body_roots": [
+      "vc_start_page_234_bits",
+      "vc_vc_start_page_234_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_235": {
+    "body_roots": [
+      "vc_start_page_235",
+      "vc_vc_start_page_235"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_235_bits": {
+    "body_roots": [
+      "vc_start_page_235_bits",
+      "vc_vc_start_page_235_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_236": {
+    "body_roots": [
+      "vc_start_page_236",
+      "vc_vc_start_page_236"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_239": {
+    "body_roots": [
+      "vc_start_page_239",
+      "vc_vc_start_page_239"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_239_bits": {
+    "body_roots": [
+      "vc_start_page_239_bits",
+      "vc_vc_start_page_239_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_24": {
+    "body_roots": [
+      "vc_start_page_24",
+      "vc_vc_start_page_24"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_240": {
+    "body_roots": [
+      "vc_start_page_240",
+      "vc_vc_start_page_240"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_240_bits": {
+    "body_roots": [
+      "vc_start_page_240_bits",
+      "vc_vc_start_page_240_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_241": {
+    "body_roots": [
+      "vc_start_page_241",
+      "vc_vc_start_page_241"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_241_bits": {
+    "body_roots": [
+      "vc_start_page_241_bits",
+      "vc_vc_start_page_241_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_242": {
+    "body_roots": [
+      "vc_start_page_242",
+      "vc_vc_start_page_242"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_242_bits": {
+    "body_roots": [
+      "vc_start_page_242_bits",
+      "vc_vc_start_page_242_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_243": {
+    "body_roots": [
+      "vc_start_page_243",
+      "vc_vc_start_page_243"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_243_bits": {
+    "body_roots": [
+      "vc_start_page_243_bits",
+      "vc_vc_start_page_243_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_244": {
+    "body_roots": [
+      "vc_start_page_244",
+      "vc_vc_start_page_244"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_244_bits": {
+    "body_roots": [
+      "vc_start_page_244_bits",
+      "vc_vc_start_page_244_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_245": {
+    "body_roots": [
+      "vc_start_page_245",
+      "vc_vc_start_page_245"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_247": {
+    "body_roots": [
+      "vc_start_page_247",
+      "vc_vc_start_page_247"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_247_bits": {
+    "body_roots": [
+      "vc_start_page_247_bits",
+      "vc_vc_start_page_247_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_248": {
+    "body_roots": [
+      "vc_start_page_248",
+      "vc_vc_start_page_248"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_24_bits": {
+    "body_roots": [
+      "vc_start_page_24_bits",
+      "vc_vc_start_page_24_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_25": {
+    "body_roots": [
+      "vc_start_page_25",
+      "vc_vc_start_page_25"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_256": {
+    "body_roots": [
+      "vc_start_page_256",
+      "vc_vc_start_page_256"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_26": {
+    "body_roots": [
+      "vc_start_page_26",
+      "vc_vc_start_page_26"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_2_bits": {
+    "body_roots": [
+      "vc_start_page_2_bits",
+      "vc_vc_start_page_2_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_3": {
+    "body_roots": [
+      "vc_start_page_3",
+      "vc_vc_start_page_3"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_320": {
+    "body_roots": [
+      "vc_start_page_320",
+      "vc_vc_start_page_320"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_339": {
+    "body_roots": [
+      "vc_start_page_339",
+      "vc_vc_start_page_339"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_339_bits": {
+    "body_roots": [
+      "vc_start_page_339_bits",
+      "vc_vc_start_page_339_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_340": {
+    "body_roots": [
+      "vc_start_page_340",
+      "vc_vc_start_page_340"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_348": {
+    "body_roots": [
+      "vc_start_page_348",
+      "vc_vc_start_page_348"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_348_bits": {
+    "body_roots": [
+      "vc_start_page_348_bits",
+      "vc_vc_start_page_348_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_349": {
+    "body_roots": [
+      "vc_start_page_349",
+      "vc_vc_start_page_349"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_359": {
+    "body_roots": [
+      "vc_start_page_359",
+      "vc_vc_start_page_359"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_359_bits": {
+    "body_roots": [
+      "vc_start_page_359_bits",
+      "vc_vc_start_page_359_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_360": {
+    "body_roots": [
+      "vc_start_page_360",
+      "vc_vc_start_page_360"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_373": {
+    "body_roots": [
+      "vc_start_page_373",
+      "vc_vc_start_page_373"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_373_bits": {
+    "body_roots": [
+      "vc_start_page_373_bits",
+      "vc_vc_start_page_373_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_374": {
+    "body_roots": [
+      "vc_start_page_374",
+      "vc_vc_start_page_374"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_375": {
+    "body_roots": [
+      "vc_start_page_375",
+      "vc_vc_start_page_375"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_375_bits": {
+    "body_roots": [
+      "vc_start_page_375_bits",
+      "vc_vc_start_page_375_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_376": {
+    "body_roots": [
+      "vc_start_page_376",
+      "vc_vc_start_page_376"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_38": {
+    "body_roots": [
+      "vc_start_page_38",
+      "vc_vc_start_page_38"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_380": {
+    "body_roots": [
+      "vc_start_page_380",
+      "vc_vc_start_page_380"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_381": {
+    "body_roots": [
+      "vc_start_page_381",
+      "vc_vc_start_page_381"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_381_bits": {
+    "body_roots": [
+      "vc_start_page_381_bits",
+      "vc_vc_start_page_381_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_382": {
+    "body_roots": [
+      "vc_start_page_382",
+      "vc_vc_start_page_382"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_384": {
+    "body_roots": [
+      "vc_start_page_384",
+      "vc_vc_start_page_384"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_38_bits": {
+    "body_roots": [
+      "vc_start_page_38_bits",
+      "vc_vc_start_page_38_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_39": {
+    "body_roots": [
+      "vc_start_page_39",
+      "vc_vc_start_page_39"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_393": {
+    "body_roots": [
+      "vc_start_page_393",
+      "vc_vc_start_page_393"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_393_bits": {
+    "body_roots": [
+      "vc_start_page_393_bits",
+      "vc_vc_start_page_393_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_394": {
+    "body_roots": [
+      "vc_start_page_394",
+      "vc_vc_start_page_394"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_3_bits": {
+    "body_roots": [
+      "vc_start_page_3_bits",
+      "vc_vc_start_page_3_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_4": {
+    "body_roots": [
+      "vc_start_page_4",
+      "vc_vc_start_page_4"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_410": {
+    "body_roots": [
+      "vc_start_page_410",
+      "vc_vc_start_page_410"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_410_bits": {
+    "body_roots": [
+      "vc_start_page_410_bits",
+      "vc_vc_start_page_410_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_411": {
+    "body_roots": [
+      "vc_start_page_411",
+      "vc_vc_start_page_411"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_475": {
+    "body_roots": [
+      "vc_start_page_475",
+      "vc_vc_start_page_475"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_488": {
+    "body_roots": [
+      "vc_start_page_488",
+      "vc_vc_start_page_488"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_4_bits": {
+    "body_roots": [
+      "vc_start_page_4_bits",
+      "vc_vc_start_page_4_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_5": {
+    "body_roots": [
+      "vc_start_page_5",
+      "vc_vc_start_page_5"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_510": {
+    "body_roots": [
+      "vc_start_page_510",
+      "vc_vc_start_page_510"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_510_bits": {
+    "body_roots": [
+      "vc_start_page_510_bits",
+      "vc_vc_start_page_510_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_511": {
+    "body_roots": [
+      "vc_start_page_511",
+      "vc_vc_start_page_511"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_5_bits": {
+    "body_roots": [
+      "vc_start_page_5_bits",
+      "vc_vc_start_page_5_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_6": {
+    "body_roots": [
+      "vc_start_page_6",
+      "vc_vc_start_page_6"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_6_bits": {
+    "body_roots": [
+      "vc_start_page_6_bits",
+      "vc_vc_start_page_6_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_7": {
+    "body_roots": [
+      "vc_start_page_7",
+      "vc_vc_start_page_7"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_7_bits": {
+    "body_roots": [
+      "vc_start_page_7_bits",
+      "vc_vc_start_page_7_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_8": {
+    "body_roots": [
+      "vc_start_page_8",
+      "vc_vc_start_page_8"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_82": {
+    "body_roots": [
+      "vc_start_page_82",
+      "vc_vc_start_page_82"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_82_bits": {
+    "body_roots": [
+      "vc_start_page_82_bits",
+      "vc_vc_start_page_82_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_83": {
+    "body_roots": [
+      "vc_start_page_83",
+      "vc_vc_start_page_83"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_83_bits": {
+    "body_roots": [
+      "vc_start_page_83_bits",
+      "vc_vc_start_page_83_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_84": {
+    "body_roots": [
+      "vc_start_page_84",
+      "vc_vc_start_page_84"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_84_bits": {
+    "body_roots": [
+      "vc_start_page_84_bits",
+      "vc_vc_start_page_84_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_85": {
+    "body_roots": [
+      "vc_start_page_85",
+      "vc_vc_start_page_85"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_85_bits": {
+    "body_roots": [
+      "vc_start_page_85_bits",
+      "vc_vc_start_page_85_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_86": {
+    "body_roots": [
+      "vc_start_page_86",
+      "vc_vc_start_page_86"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_8_bits": {
+    "body_roots": [
+      "vc_start_page_8_bits",
+      "vc_vc_start_page_8_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_9": {
+    "body_roots": [
+      "vc_start_page_9",
+      "vc_vc_start_page_9"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "certificate/start_page_9_bits": {
+    "body_roots": [
+      "vc_start_page_9_bits",
+      "vc_vc_start_page_9_bits"
+    ],
+    "scope": "Unicode table-to-property certificate"
+  },
+  "is_xid_continue": {
+    "body_roots": [
+      "vc_is_xid_continue"
+    ],
+    "scope": "adapted public char API"
+  },
+  "is_xid_start": {
+    "body_roots": [
+      "vc_is_xid_start"
+    ],
+    "scope": "adapted public char API"
+  },
+  "lookup/certificate_data/continue_trie_bound": {
+    "body_roots": [
+      "vc_continue_trie_bound",
+      "vc_vc_continue_trie_bound"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_0": {
+    "body_roots": [
+      "vc_read_continue_0",
+      "vc_vc_read_continue_0"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1": {
+    "body_roots": [
+      "vc_read_continue_1",
+      "vc_vc_read_continue_1"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_10": {
+    "body_roots": [
+      "vc_read_continue_10",
+      "vc_vc_read_continue_10"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1023": {
+    "body_roots": [
+      "vc_read_continue_1023",
+      "vc_vc_read_continue_1023"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_107": {
+    "body_roots": [
+      "vc_read_continue_107",
+      "vc_vc_read_continue_107"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_108": {
+    "body_roots": [
+      "vc_read_continue_108",
+      "vc_vc_read_continue_108"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1087": {
+    "body_roots": [
+      "vc_read_continue_1087",
+      "vc_vc_read_continue_1087"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_11": {
+    "body_roots": [
+      "vc_read_continue_11",
+      "vc_vc_read_continue_11"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1151": {
+    "body_roots": [
+      "vc_read_continue_1151",
+      "vc_vc_read_continue_1151"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_12": {
+    "body_roots": [
+      "vc_read_continue_12",
+      "vc_vc_read_continue_12"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1215": {
+    "body_roots": [
+      "vc_read_continue_1215",
+      "vc_vc_read_continue_1215"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_124": {
+    "body_roots": [
+      "vc_read_continue_124",
+      "vc_vc_read_continue_124"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_125": {
+    "body_roots": [
+      "vc_read_continue_125",
+      "vc_vc_read_continue_125"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_126": {
+    "body_roots": [
+      "vc_read_continue_126",
+      "vc_vc_read_continue_126"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_127": {
+    "body_roots": [
+      "vc_read_continue_127",
+      "vc_vc_read_continue_127"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1279": {
+    "body_roots": [
+      "vc_read_continue_1279",
+      "vc_vc_read_continue_1279"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_128": {
+    "body_roots": [
+      "vc_read_continue_128",
+      "vc_vc_read_continue_128"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_129": {
+    "body_roots": [
+      "vc_read_continue_129",
+      "vc_vc_read_continue_129"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_13": {
+    "body_roots": [
+      "vc_read_continue_13",
+      "vc_vc_read_continue_13"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_130": {
+    "body_roots": [
+      "vc_read_continue_130",
+      "vc_vc_read_continue_130"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_131": {
+    "body_roots": [
+      "vc_read_continue_131",
+      "vc_vc_read_continue_131"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_132": {
+    "body_roots": [
+      "vc_read_continue_132",
+      "vc_vc_read_continue_132"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_133": {
+    "body_roots": [
+      "vc_read_continue_133",
+      "vc_vc_read_continue_133"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_134": {
+    "body_roots": [
+      "vc_read_continue_134",
+      "vc_vc_read_continue_134"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1343": {
+    "body_roots": [
+      "vc_read_continue_1343",
+      "vc_vc_read_continue_1343"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_135": {
+    "body_roots": [
+      "vc_read_continue_135",
+      "vc_vc_read_continue_135"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_136": {
+    "body_roots": [
+      "vc_read_continue_136",
+      "vc_vc_read_continue_136"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_137": {
+    "body_roots": [
+      "vc_read_continue_137",
+      "vc_vc_read_continue_137"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_138": {
+    "body_roots": [
+      "vc_read_continue_138",
+      "vc_vc_read_continue_138"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_139": {
+    "body_roots": [
+      "vc_read_continue_139",
+      "vc_vc_read_continue_139"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_14": {
+    "body_roots": [
+      "vc_read_continue_14",
+      "vc_vc_read_continue_14"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_140": {
+    "body_roots": [
+      "vc_read_continue_140",
+      "vc_vc_read_continue_140"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1407": {
+    "body_roots": [
+      "vc_read_continue_1407",
+      "vc_vc_read_continue_1407"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_141": {
+    "body_roots": [
+      "vc_read_continue_141",
+      "vc_vc_read_continue_141"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_142": {
+    "body_roots": [
+      "vc_read_continue_142",
+      "vc_vc_read_continue_142"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_143": {
+    "body_roots": [
+      "vc_read_continue_143",
+      "vc_vc_read_continue_143"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_144": {
+    "body_roots": [
+      "vc_read_continue_144",
+      "vc_vc_read_continue_144"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_145": {
+    "body_roots": [
+      "vc_read_continue_145",
+      "vc_vc_read_continue_145"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_146": {
+    "body_roots": [
+      "vc_read_continue_146",
+      "vc_vc_read_continue_146"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_147": {
+    "body_roots": [
+      "vc_read_continue_147",
+      "vc_vc_read_continue_147"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1471": {
+    "body_roots": [
+      "vc_read_continue_1471",
+      "vc_vc_read_continue_1471"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_148": {
+    "body_roots": [
+      "vc_read_continue_148",
+      "vc_vc_read_continue_148"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_15": {
+    "body_roots": [
+      "vc_read_continue_15",
+      "vc_vc_read_continue_15"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_151": {
+    "body_roots": [
+      "vc_read_continue_151",
+      "vc_vc_read_continue_151"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_152": {
+    "body_roots": [
+      "vc_read_continue_152",
+      "vc_vc_read_continue_152"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1535": {
+    "body_roots": [
+      "vc_read_continue_1535",
+      "vc_vc_read_continue_1535"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_154": {
+    "body_roots": [
+      "vc_read_continue_154",
+      "vc_vc_read_continue_154"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_155": {
+    "body_roots": [
+      "vc_read_continue_155",
+      "vc_vc_read_continue_155"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1599": {
+    "body_roots": [
+      "vc_read_continue_1599",
+      "vc_vc_read_continue_1599"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_16": {
+    "body_roots": [
+      "vc_read_continue_16",
+      "vc_vc_read_continue_16"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_161": {
+    "body_roots": [
+      "vc_read_continue_161",
+      "vc_vc_read_continue_161"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_162": {
+    "body_roots": [
+      "vc_read_continue_162",
+      "vc_vc_read_continue_162"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_163": {
+    "body_roots": [
+      "vc_read_continue_163",
+      "vc_vc_read_continue_163"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_164": {
+    "body_roots": [
+      "vc_read_continue_164",
+      "vc_vc_read_continue_164"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1663": {
+    "body_roots": [
+      "vc_read_continue_1663",
+      "vc_vc_read_continue_1663"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_17": {
+    "body_roots": [
+      "vc_read_continue_17",
+      "vc_vc_read_continue_17"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1727": {
+    "body_roots": [
+      "vc_read_continue_1727",
+      "vc_vc_read_continue_1727"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_176": {
+    "body_roots": [
+      "vc_read_continue_176",
+      "vc_vc_read_continue_176"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_177": {
+    "body_roots": [
+      "vc_read_continue_177",
+      "vc_vc_read_continue_177"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1791": {
+    "body_roots": [
+      "vc_read_continue_1791",
+      "vc_vc_read_continue_1791"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_1792": {
+    "body_roots": [
+      "vc_read_continue_1792",
+      "vc_vc_read_continue_1792"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_180": {
+    "body_roots": [
+      "vc_read_continue_180",
+      "vc_vc_read_continue_180"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_181": {
+    "body_roots": [
+      "vc_read_continue_181",
+      "vc_vc_read_continue_181"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_182": {
+    "body_roots": [
+      "vc_read_continue_182",
+      "vc_vc_read_continue_182"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_183": {
+    "body_roots": [
+      "vc_read_continue_183",
+      "vc_vc_read_continue_183"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_184": {
+    "body_roots": [
+      "vc_read_continue_184",
+      "vc_vc_read_continue_184"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_198": {
+    "body_roots": [
+      "vc_read_continue_198",
+      "vc_vc_read_continue_198"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_199": {
+    "body_roots": [
+      "vc_read_continue_199",
+      "vc_vc_read_continue_199"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_2": {
+    "body_roots": [
+      "vc_read_continue_2",
+      "vc_vc_read_continue_2"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_200": {
+    "body_roots": [
+      "vc_read_continue_200",
+      "vc_vc_read_continue_200"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_201": {
+    "body_roots": [
+      "vc_read_continue_201",
+      "vc_vc_read_continue_201"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_215": {
+    "body_roots": [
+      "vc_read_continue_215",
+      "vc_vc_read_continue_215"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_216": {
+    "body_roots": [
+      "vc_read_continue_216",
+      "vc_vc_read_continue_216"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_217": {
+    "body_roots": [
+      "vc_read_continue_217",
+      "vc_vc_read_continue_217"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_218": {
+    "body_roots": [
+      "vc_read_continue_218",
+      "vc_vc_read_continue_218"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_22": {
+    "body_roots": [
+      "vc_read_continue_22",
+      "vc_vc_read_continue_22"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_222": {
+    "body_roots": [
+      "vc_read_continue_222",
+      "vc_vc_read_continue_222"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_223": {
+    "body_roots": [
+      "vc_read_continue_223",
+      "vc_vc_read_continue_223"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_23": {
+    "body_roots": [
+      "vc_read_continue_23",
+      "vc_vc_read_continue_23"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_230": {
+    "body_roots": [
+      "vc_read_continue_230",
+      "vc_vc_read_continue_230"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_231": {
+    "body_roots": [
+      "vc_read_continue_231",
+      "vc_vc_read_continue_231"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_232": {
+    "body_roots": [
+      "vc_read_continue_232",
+      "vc_vc_read_continue_232"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_233": {
+    "body_roots": [
+      "vc_read_continue_233",
+      "vc_vc_read_continue_233"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_234": {
+    "body_roots": [
+      "vc_read_continue_234",
+      "vc_vc_read_continue_234"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_235": {
+    "body_roots": [
+      "vc_read_continue_235",
+      "vc_vc_read_continue_235"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_236": {
+    "body_roots": [
+      "vc_read_continue_236",
+      "vc_vc_read_continue_236"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_237": {
+    "body_roots": [
+      "vc_read_continue_237",
+      "vc_vc_read_continue_237"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_238": {
+    "body_roots": [
+      "vc_read_continue_238",
+      "vc_vc_read_continue_238"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_239": {
+    "body_roots": [
+      "vc_read_continue_239",
+      "vc_vc_read_continue_239"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_24": {
+    "body_roots": [
+      "vc_read_continue_24",
+      "vc_vc_read_continue_24"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_240": {
+    "body_roots": [
+      "vc_read_continue_240",
+      "vc_vc_read_continue_240"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_241": {
+    "body_roots": [
+      "vc_read_continue_241",
+      "vc_vc_read_continue_241"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_242": {
+    "body_roots": [
+      "vc_read_continue_242",
+      "vc_vc_read_continue_242"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_243": {
+    "body_roots": [
+      "vc_read_continue_243",
+      "vc_vc_read_continue_243"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_244": {
+    "body_roots": [
+      "vc_read_continue_244",
+      "vc_vc_read_continue_244"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_245": {
+    "body_roots": [
+      "vc_read_continue_245",
+      "vc_vc_read_continue_245"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_247": {
+    "body_roots": [
+      "vc_read_continue_247",
+      "vc_vc_read_continue_247"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_248": {
+    "body_roots": [
+      "vc_read_continue_248",
+      "vc_vc_read_continue_248"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_25": {
+    "body_roots": [
+      "vc_read_continue_25",
+      "vc_vc_read_continue_25"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_253": {
+    "body_roots": [
+      "vc_read_continue_253",
+      "vc_vc_read_continue_253"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_254": {
+    "body_roots": [
+      "vc_read_continue_254",
+      "vc_vc_read_continue_254"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_256": {
+    "body_roots": [
+      "vc_read_continue_256",
+      "vc_vc_read_continue_256"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_26": {
+    "body_roots": [
+      "vc_read_continue_26",
+      "vc_vc_read_continue_26"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_3": {
+    "body_roots": [
+      "vc_read_continue_3",
+      "vc_vc_read_continue_3"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_320": {
+    "body_roots": [
+      "vc_read_continue_320",
+      "vc_vc_read_continue_320"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_339": {
+    "body_roots": [
+      "vc_read_continue_339",
+      "vc_vc_read_continue_339"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_340": {
+    "body_roots": [
+      "vc_read_continue_340",
+      "vc_vc_read_continue_340"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_348": {
+    "body_roots": [
+      "vc_read_continue_348",
+      "vc_vc_read_continue_348"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_349": {
+    "body_roots": [
+      "vc_read_continue_349",
+      "vc_vc_read_continue_349"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_359": {
+    "body_roots": [
+      "vc_read_continue_359",
+      "vc_vc_read_continue_359"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_360": {
+    "body_roots": [
+      "vc_read_continue_360",
+      "vc_vc_read_continue_360"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_373": {
+    "body_roots": [
+      "vc_read_continue_373",
+      "vc_vc_read_continue_373"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_374": {
+    "body_roots": [
+      "vc_read_continue_374",
+      "vc_vc_read_continue_374"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_375": {
+    "body_roots": [
+      "vc_read_continue_375",
+      "vc_vc_read_continue_375"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_376": {
+    "body_roots": [
+      "vc_read_continue_376",
+      "vc_vc_read_continue_376"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_38": {
+    "body_roots": [
+      "vc_read_continue_38",
+      "vc_vc_read_continue_38"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_380": {
+    "body_roots": [
+      "vc_read_continue_380",
+      "vc_vc_read_continue_380"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_381": {
+    "body_roots": [
+      "vc_read_continue_381",
+      "vc_vc_read_continue_381"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_382": {
+    "body_roots": [
+      "vc_read_continue_382",
+      "vc_vc_read_continue_382"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_384": {
+    "body_roots": [
+      "vc_read_continue_384",
+      "vc_vc_read_continue_384"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_39": {
+    "body_roots": [
+      "vc_read_continue_39",
+      "vc_vc_read_continue_39"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_393": {
+    "body_roots": [
+      "vc_read_continue_393",
+      "vc_vc_read_continue_393"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_394": {
+    "body_roots": [
+      "vc_read_continue_394",
+      "vc_vc_read_continue_394"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_4": {
+    "body_roots": [
+      "vc_read_continue_4",
+      "vc_vc_read_continue_4"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_410": {
+    "body_roots": [
+      "vc_read_continue_410",
+      "vc_vc_read_continue_410"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_411": {
+    "body_roots": [
+      "vc_read_continue_411",
+      "vc_vc_read_continue_411"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_475": {
+    "body_roots": [
+      "vc_read_continue_475",
+      "vc_vc_read_continue_475"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_488": {
+    "body_roots": [
+      "vc_read_continue_488",
+      "vc_vc_read_continue_488"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_5": {
+    "body_roots": [
+      "vc_read_continue_5",
+      "vc_vc_read_continue_5"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_510": {
+    "body_roots": [
+      "vc_read_continue_510",
+      "vc_vc_read_continue_510"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_511": {
+    "body_roots": [
+      "vc_read_continue_511",
+      "vc_vc_read_continue_511"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_575": {
+    "body_roots": [
+      "vc_read_continue_575",
+      "vc_vc_read_continue_575"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_6": {
+    "body_roots": [
+      "vc_read_continue_6",
+      "vc_vc_read_continue_6"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_639": {
+    "body_roots": [
+      "vc_read_continue_639",
+      "vc_vc_read_continue_639"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_7": {
+    "body_roots": [
+      "vc_read_continue_7",
+      "vc_vc_read_continue_7"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_703": {
+    "body_roots": [
+      "vc_read_continue_703",
+      "vc_vc_read_continue_703"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_767": {
+    "body_roots": [
+      "vc_read_continue_767",
+      "vc_vc_read_continue_767"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_8": {
+    "body_roots": [
+      "vc_read_continue_8",
+      "vc_vc_read_continue_8"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_82": {
+    "body_roots": [
+      "vc_read_continue_82",
+      "vc_vc_read_continue_82"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_83": {
+    "body_roots": [
+      "vc_read_continue_83",
+      "vc_vc_read_continue_83"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_831": {
+    "body_roots": [
+      "vc_read_continue_831",
+      "vc_vc_read_continue_831"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_84": {
+    "body_roots": [
+      "vc_read_continue_84",
+      "vc_vc_read_continue_84"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_85": {
+    "body_roots": [
+      "vc_read_continue_85",
+      "vc_vc_read_continue_85"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_86": {
+    "body_roots": [
+      "vc_read_continue_86",
+      "vc_vc_read_continue_86"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_895": {
+    "body_roots": [
+      "vc_read_continue_895",
+      "vc_vc_read_continue_895"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_9": {
+    "body_roots": [
+      "vc_read_continue_9",
+      "vc_vc_read_continue_9"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_continue_959": {
+    "body_roots": [
+      "vc_read_continue_959",
+      "vc_vc_read_continue_959"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_0": {
+    "body_roots": [
+      "vc_read_start_0",
+      "vc_vc_read_start_0"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_1": {
+    "body_roots": [
+      "vc_read_start_1",
+      "vc_vc_read_start_1"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_10": {
+    "body_roots": [
+      "vc_read_start_10",
+      "vc_vc_read_start_10"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_107": {
+    "body_roots": [
+      "vc_read_start_107",
+      "vc_vc_read_start_107"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_108": {
+    "body_roots": [
+      "vc_read_start_108",
+      "vc_vc_read_start_108"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_11": {
+    "body_roots": [
+      "vc_read_start_11",
+      "vc_vc_read_start_11"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_12": {
+    "body_roots": [
+      "vc_read_start_12",
+      "vc_vc_read_start_12"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_124": {
+    "body_roots": [
+      "vc_read_start_124",
+      "vc_vc_read_start_124"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_125": {
+    "body_roots": [
+      "vc_read_start_125",
+      "vc_vc_read_start_125"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_126": {
+    "body_roots": [
+      "vc_read_start_126",
+      "vc_vc_read_start_126"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_127": {
+    "body_roots": [
+      "vc_read_start_127",
+      "vc_vc_read_start_127"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_128": {
+    "body_roots": [
+      "vc_read_start_128",
+      "vc_vc_read_start_128"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_129": {
+    "body_roots": [
+      "vc_read_start_129",
+      "vc_vc_read_start_129"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_13": {
+    "body_roots": [
+      "vc_read_start_13",
+      "vc_vc_read_start_13"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_130": {
+    "body_roots": [
+      "vc_read_start_130",
+      "vc_vc_read_start_130"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_131": {
+    "body_roots": [
+      "vc_read_start_131",
+      "vc_vc_read_start_131"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_132": {
+    "body_roots": [
+      "vc_read_start_132",
+      "vc_vc_read_start_132"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_133": {
+    "body_roots": [
+      "vc_read_start_133",
+      "vc_vc_read_start_133"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_134": {
+    "body_roots": [
+      "vc_read_start_134",
+      "vc_vc_read_start_134"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_135": {
+    "body_roots": [
+      "vc_read_start_135",
+      "vc_vc_read_start_135"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_136": {
+    "body_roots": [
+      "vc_read_start_136",
+      "vc_vc_read_start_136"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_137": {
+    "body_roots": [
+      "vc_read_start_137",
+      "vc_vc_read_start_137"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_138": {
+    "body_roots": [
+      "vc_read_start_138",
+      "vc_vc_read_start_138"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_139": {
+    "body_roots": [
+      "vc_read_start_139",
+      "vc_vc_read_start_139"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_14": {
+    "body_roots": [
+      "vc_read_start_14",
+      "vc_vc_read_start_14"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_140": {
+    "body_roots": [
+      "vc_read_start_140",
+      "vc_vc_read_start_140"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_141": {
+    "body_roots": [
+      "vc_read_start_141",
+      "vc_vc_read_start_141"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_142": {
+    "body_roots": [
+      "vc_read_start_142",
+      "vc_vc_read_start_142"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_143": {
+    "body_roots": [
+      "vc_read_start_143",
+      "vc_vc_read_start_143"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_144": {
+    "body_roots": [
+      "vc_read_start_144",
+      "vc_vc_read_start_144"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_145": {
+    "body_roots": [
+      "vc_read_start_145",
+      "vc_vc_read_start_145"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_146": {
+    "body_roots": [
+      "vc_read_start_146",
+      "vc_vc_read_start_146"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_147": {
+    "body_roots": [
+      "vc_read_start_147",
+      "vc_vc_read_start_147"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_148": {
+    "body_roots": [
+      "vc_read_start_148",
+      "vc_vc_read_start_148"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_15": {
+    "body_roots": [
+      "vc_read_start_15",
+      "vc_vc_read_start_15"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_151": {
+    "body_roots": [
+      "vc_read_start_151",
+      "vc_vc_read_start_151"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_152": {
+    "body_roots": [
+      "vc_read_start_152",
+      "vc_vc_read_start_152"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_154": {
+    "body_roots": [
+      "vc_read_start_154",
+      "vc_vc_read_start_154"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_155": {
+    "body_roots": [
+      "vc_read_start_155",
+      "vc_vc_read_start_155"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_16": {
+    "body_roots": [
+      "vc_read_start_16",
+      "vc_vc_read_start_16"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_161": {
+    "body_roots": [
+      "vc_read_start_161",
+      "vc_vc_read_start_161"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_162": {
+    "body_roots": [
+      "vc_read_start_162",
+      "vc_vc_read_start_162"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_163": {
+    "body_roots": [
+      "vc_read_start_163",
+      "vc_vc_read_start_163"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_164": {
+    "body_roots": [
+      "vc_read_start_164",
+      "vc_vc_read_start_164"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_17": {
+    "body_roots": [
+      "vc_read_start_17",
+      "vc_vc_read_start_17"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_176": {
+    "body_roots": [
+      "vc_read_start_176",
+      "vc_vc_read_start_176"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_177": {
+    "body_roots": [
+      "vc_read_start_177",
+      "vc_vc_read_start_177"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_180": {
+    "body_roots": [
+      "vc_read_start_180",
+      "vc_vc_read_start_180"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_181": {
+    "body_roots": [
+      "vc_read_start_181",
+      "vc_vc_read_start_181"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_182": {
+    "body_roots": [
+      "vc_read_start_182",
+      "vc_vc_read_start_182"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_183": {
+    "body_roots": [
+      "vc_read_start_183",
+      "vc_vc_read_start_183"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_184": {
+    "body_roots": [
+      "vc_read_start_184",
+      "vc_vc_read_start_184"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_198": {
+    "body_roots": [
+      "vc_read_start_198",
+      "vc_vc_read_start_198"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_199": {
+    "body_roots": [
+      "vc_read_start_199",
+      "vc_vc_read_start_199"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_2": {
+    "body_roots": [
+      "vc_read_start_2",
+      "vc_vc_read_start_2"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_200": {
+    "body_roots": [
+      "vc_read_start_200",
+      "vc_vc_read_start_200"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_201": {
+    "body_roots": [
+      "vc_read_start_201",
+      "vc_vc_read_start_201"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_215": {
+    "body_roots": [
+      "vc_read_start_215",
+      "vc_vc_read_start_215"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_216": {
+    "body_roots": [
+      "vc_read_start_216",
+      "vc_vc_read_start_216"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_217": {
+    "body_roots": [
+      "vc_read_start_217",
+      "vc_vc_read_start_217"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_218": {
+    "body_roots": [
+      "vc_read_start_218",
+      "vc_vc_read_start_218"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_22": {
+    "body_roots": [
+      "vc_read_start_22",
+      "vc_vc_read_start_22"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_222": {
+    "body_roots": [
+      "vc_read_start_222",
+      "vc_vc_read_start_222"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_223": {
+    "body_roots": [
+      "vc_read_start_223",
+      "vc_vc_read_start_223"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_23": {
+    "body_roots": [
+      "vc_read_start_23",
+      "vc_vc_read_start_23"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_234": {
+    "body_roots": [
+      "vc_read_start_234",
+      "vc_vc_read_start_234"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_235": {
+    "body_roots": [
+      "vc_read_start_235",
+      "vc_vc_read_start_235"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_236": {
+    "body_roots": [
+      "vc_read_start_236",
+      "vc_vc_read_start_236"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_239": {
+    "body_roots": [
+      "vc_read_start_239",
+      "vc_vc_read_start_239"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_24": {
+    "body_roots": [
+      "vc_read_start_24",
+      "vc_vc_read_start_24"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_240": {
+    "body_roots": [
+      "vc_read_start_240",
+      "vc_vc_read_start_240"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_241": {
+    "body_roots": [
+      "vc_read_start_241",
+      "vc_vc_read_start_241"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_242": {
+    "body_roots": [
+      "vc_read_start_242",
+      "vc_vc_read_start_242"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_243": {
+    "body_roots": [
+      "vc_read_start_243",
+      "vc_vc_read_start_243"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_244": {
+    "body_roots": [
+      "vc_read_start_244",
+      "vc_vc_read_start_244"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_245": {
+    "body_roots": [
+      "vc_read_start_245",
+      "vc_vc_read_start_245"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_247": {
+    "body_roots": [
+      "vc_read_start_247",
+      "vc_vc_read_start_247"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_248": {
+    "body_roots": [
+      "vc_read_start_248",
+      "vc_vc_read_start_248"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_25": {
+    "body_roots": [
+      "vc_read_start_25",
+      "vc_vc_read_start_25"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_256": {
+    "body_roots": [
+      "vc_read_start_256",
+      "vc_vc_read_start_256"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_26": {
+    "body_roots": [
+      "vc_read_start_26",
+      "vc_vc_read_start_26"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_3": {
+    "body_roots": [
+      "vc_read_start_3",
+      "vc_vc_read_start_3"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_320": {
+    "body_roots": [
+      "vc_read_start_320",
+      "vc_vc_read_start_320"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_339": {
+    "body_roots": [
+      "vc_read_start_339",
+      "vc_vc_read_start_339"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_340": {
+    "body_roots": [
+      "vc_read_start_340",
+      "vc_vc_read_start_340"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_348": {
+    "body_roots": [
+      "vc_read_start_348",
+      "vc_vc_read_start_348"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_349": {
+    "body_roots": [
+      "vc_read_start_349",
+      "vc_vc_read_start_349"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_359": {
+    "body_roots": [
+      "vc_read_start_359",
+      "vc_vc_read_start_359"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_360": {
+    "body_roots": [
+      "vc_read_start_360",
+      "vc_vc_read_start_360"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_373": {
+    "body_roots": [
+      "vc_read_start_373",
+      "vc_vc_read_start_373"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_374": {
+    "body_roots": [
+      "vc_read_start_374",
+      "vc_vc_read_start_374"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_375": {
+    "body_roots": [
+      "vc_read_start_375",
+      "vc_vc_read_start_375"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_376": {
+    "body_roots": [
+      "vc_read_start_376",
+      "vc_vc_read_start_376"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_38": {
+    "body_roots": [
+      "vc_read_start_38",
+      "vc_vc_read_start_38"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_380": {
+    "body_roots": [
+      "vc_read_start_380",
+      "vc_vc_read_start_380"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_381": {
+    "body_roots": [
+      "vc_read_start_381",
+      "vc_vc_read_start_381"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_382": {
+    "body_roots": [
+      "vc_read_start_382",
+      "vc_vc_read_start_382"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_384": {
+    "body_roots": [
+      "vc_read_start_384",
+      "vc_vc_read_start_384"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_39": {
+    "body_roots": [
+      "vc_read_start_39",
+      "vc_vc_read_start_39"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_393": {
+    "body_roots": [
+      "vc_read_start_393",
+      "vc_vc_read_start_393"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_394": {
+    "body_roots": [
+      "vc_read_start_394",
+      "vc_vc_read_start_394"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_4": {
+    "body_roots": [
+      "vc_read_start_4",
+      "vc_vc_read_start_4"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_410": {
+    "body_roots": [
+      "vc_read_start_410",
+      "vc_vc_read_start_410"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_411": {
+    "body_roots": [
+      "vc_read_start_411",
+      "vc_vc_read_start_411"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_475": {
+    "body_roots": [
+      "vc_read_start_475",
+      "vc_vc_read_start_475"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_488": {
+    "body_roots": [
+      "vc_read_start_488",
+      "vc_vc_read_start_488"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_5": {
+    "body_roots": [
+      "vc_read_start_5",
+      "vc_vc_read_start_5"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_510": {
+    "body_roots": [
+      "vc_read_start_510",
+      "vc_vc_read_start_510"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_6": {
+    "body_roots": [
+      "vc_read_start_6",
+      "vc_vc_read_start_6"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_7": {
+    "body_roots": [
+      "vc_read_start_7",
+      "vc_vc_read_start_7"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_8": {
+    "body_roots": [
+      "vc_read_start_8",
+      "vc_vc_read_start_8"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_82": {
+    "body_roots": [
+      "vc_read_start_82",
+      "vc_vc_read_start_82"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_83": {
+    "body_roots": [
+      "vc_read_start_83",
+      "vc_vc_read_start_83"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_84": {
+    "body_roots": [
+      "vc_read_start_84",
+      "vc_vc_read_start_84"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_85": {
+    "body_roots": [
+      "vc_read_start_85",
+      "vc_vc_read_start_85"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_86": {
+    "body_roots": [
+      "vc_read_start_86",
+      "vc_vc_read_start_86"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_start_9": {
+    "body_roots": [
+      "vc_read_start_9",
+      "vc_vc_read_start_9"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_0": {
+    "body_roots": [
+      "vc_read_window_0",
+      "vc_vc_read_window_0"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1056": {
+    "body_roots": [
+      "vc_read_window_1056",
+      "vc_vc_read_window_1056"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1120": {
+    "body_roots": [
+      "vc_read_window_1120",
+      "vc_vc_read_window_1120"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1184": {
+    "body_roots": [
+      "vc_read_window_1184",
+      "vc_vc_read_window_1184"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1248": {
+    "body_roots": [
+      "vc_read_window_1248",
+      "vc_vc_read_window_1248"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1312": {
+    "body_roots": [
+      "vc_read_window_1312",
+      "vc_vc_read_window_1312"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1376": {
+    "body_roots": [
+      "vc_read_window_1376",
+      "vc_vc_read_window_1376"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1440": {
+    "body_roots": [
+      "vc_read_window_1440",
+      "vc_vc_read_window_1440"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1504": {
+    "body_roots": [
+      "vc_read_window_1504",
+      "vc_vc_read_window_1504"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1568": {
+    "body_roots": [
+      "vc_read_window_1568",
+      "vc_vc_read_window_1568"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_160": {
+    "body_roots": [
+      "vc_read_window_160",
+      "vc_vc_read_window_160"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1632": {
+    "body_roots": [
+      "vc_read_window_1632",
+      "vc_vc_read_window_1632"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1696": {
+    "body_roots": [
+      "vc_read_window_1696",
+      "vc_vc_read_window_1696"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1760": {
+    "body_roots": [
+      "vc_read_window_1760",
+      "vc_vc_read_window_1760"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1824": {
+    "body_roots": [
+      "vc_read_window_1824",
+      "vc_vc_read_window_1824"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1888": {
+    "body_roots": [
+      "vc_read_window_1888",
+      "vc_vc_read_window_1888"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_1952": {
+    "body_roots": [
+      "vc_read_window_1952",
+      "vc_vc_read_window_1952"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2016": {
+    "body_roots": [
+      "vc_read_window_2016",
+      "vc_vc_read_window_2016"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2080": {
+    "body_roots": [
+      "vc_read_window_2080",
+      "vc_vc_read_window_2080"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2144": {
+    "body_roots": [
+      "vc_read_window_2144",
+      "vc_vc_read_window_2144"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2208": {
+    "body_roots": [
+      "vc_read_window_2208",
+      "vc_vc_read_window_2208"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_224": {
+    "body_roots": [
+      "vc_read_window_224",
+      "vc_vc_read_window_224"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2272": {
+    "body_roots": [
+      "vc_read_window_2272",
+      "vc_vc_read_window_2272"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2336": {
+    "body_roots": [
+      "vc_read_window_2336",
+      "vc_vc_read_window_2336"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2400": {
+    "body_roots": [
+      "vc_read_window_2400",
+      "vc_vc_read_window_2400"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2464": {
+    "body_roots": [
+      "vc_read_window_2464",
+      "vc_vc_read_window_2464"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2528": {
+    "body_roots": [
+      "vc_read_window_2528",
+      "vc_vc_read_window_2528"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2592": {
+    "body_roots": [
+      "vc_read_window_2592",
+      "vc_vc_read_window_2592"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2624": {
+    "body_roots": [
+      "vc_read_window_2624",
+      "vc_vc_read_window_2624"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2688": {
+    "body_roots": [
+      "vc_read_window_2688",
+      "vc_vc_read_window_2688"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2752": {
+    "body_roots": [
+      "vc_read_window_2752",
+      "vc_vc_read_window_2752"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2816": {
+    "body_roots": [
+      "vc_read_window_2816",
+      "vc_vc_read_window_2816"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_288": {
+    "body_roots": [
+      "vc_read_window_288",
+      "vc_vc_read_window_288"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2880": {
+    "body_roots": [
+      "vc_read_window_2880",
+      "vc_vc_read_window_2880"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_2944": {
+    "body_roots": [
+      "vc_read_window_2944",
+      "vc_vc_read_window_2944"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3008": {
+    "body_roots": [
+      "vc_read_window_3008",
+      "vc_vc_read_window_3008"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3072": {
+    "body_roots": [
+      "vc_read_window_3072",
+      "vc_vc_read_window_3072"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3104": {
+    "body_roots": [
+      "vc_read_window_3104",
+      "vc_vc_read_window_3104"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3168": {
+    "body_roots": [
+      "vc_read_window_3168",
+      "vc_vc_read_window_3168"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_32": {
+    "body_roots": [
+      "vc_read_window_32",
+      "vc_vc_read_window_32"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3200": {
+    "body_roots": [
+      "vc_read_window_3200",
+      "vc_vc_read_window_3200"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3264": {
+    "body_roots": [
+      "vc_read_window_3264",
+      "vc_vc_read_window_3264"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3296": {
+    "body_roots": [
+      "vc_read_window_3296",
+      "vc_vc_read_window_3296"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3360": {
+    "body_roots": [
+      "vc_read_window_3360",
+      "vc_vc_read_window_3360"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3392": {
+    "body_roots": [
+      "vc_read_window_3392",
+      "vc_vc_read_window_3392"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3456": {
+    "body_roots": [
+      "vc_read_window_3456",
+      "vc_vc_read_window_3456"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3488": {
+    "body_roots": [
+      "vc_read_window_3488",
+      "vc_vc_read_window_3488"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_352": {
+    "body_roots": [
+      "vc_read_window_352",
+      "vc_vc_read_window_352"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3552": {
+    "body_roots": [
+      "vc_read_window_3552",
+      "vc_vc_read_window_3552"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3584": {
+    "body_roots": [
+      "vc_read_window_3584",
+      "vc_vc_read_window_3584"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3648": {
+    "body_roots": [
+      "vc_read_window_3648",
+      "vc_vc_read_window_3648"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3712": {
+    "body_roots": [
+      "vc_read_window_3712",
+      "vc_vc_read_window_3712"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3776": {
+    "body_roots": [
+      "vc_read_window_3776",
+      "vc_vc_read_window_3776"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3840": {
+    "body_roots": [
+      "vc_read_window_3840",
+      "vc_vc_read_window_3840"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3872": {
+    "body_roots": [
+      "vc_read_window_3872",
+      "vc_vc_read_window_3872"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3904": {
+    "body_roots": [
+      "vc_read_window_3904",
+      "vc_vc_read_window_3904"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_3936": {
+    "body_roots": [
+      "vc_read_window_3936",
+      "vc_vc_read_window_3936"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4000": {
+    "body_roots": [
+      "vc_read_window_4000",
+      "vc_vc_read_window_4000"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4032": {
+    "body_roots": [
+      "vc_read_window_4032",
+      "vc_vc_read_window_4032"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4096": {
+    "body_roots": [
+      "vc_read_window_4096",
+      "vc_vc_read_window_4096"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4128": {
+    "body_roots": [
+      "vc_read_window_4128",
+      "vc_vc_read_window_4128"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_416": {
+    "body_roots": [
+      "vc_read_window_416",
+      "vc_vc_read_window_416"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4192": {
+    "body_roots": [
+      "vc_read_window_4192",
+      "vc_vc_read_window_4192"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4256": {
+    "body_roots": [
+      "vc_read_window_4256",
+      "vc_vc_read_window_4256"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4288": {
+    "body_roots": [
+      "vc_read_window_4288",
+      "vc_vc_read_window_4288"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4352": {
+    "body_roots": [
+      "vc_read_window_4352",
+      "vc_vc_read_window_4352"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4416": {
+    "body_roots": [
+      "vc_read_window_4416",
+      "vc_vc_read_window_4416"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4448": {
+    "body_roots": [
+      "vc_read_window_4448",
+      "vc_vc_read_window_4448"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4512": {
+    "body_roots": [
+      "vc_read_window_4512",
+      "vc_vc_read_window_4512"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4544": {
+    "body_roots": [
+      "vc_read_window_4544",
+      "vc_vc_read_window_4544"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4576": {
+    "body_roots": [
+      "vc_read_window_4576",
+      "vc_vc_read_window_4576"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4640": {
+    "body_roots": [
+      "vc_read_window_4640",
+      "vc_vc_read_window_4640"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4672": {
+    "body_roots": [
+      "vc_read_window_4672",
+      "vc_vc_read_window_4672"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4736": {
+    "body_roots": [
+      "vc_read_window_4736",
+      "vc_vc_read_window_4736"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4768": {
+    "body_roots": [
+      "vc_read_window_4768",
+      "vc_vc_read_window_4768"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_480": {
+    "body_roots": [
+      "vc_read_window_480",
+      "vc_vc_read_window_480"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4800": {
+    "body_roots": [
+      "vc_read_window_4800",
+      "vc_vc_read_window_4800"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4864": {
+    "body_roots": [
+      "vc_read_window_4864",
+      "vc_vc_read_window_4864"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4896": {
+    "body_roots": [
+      "vc_read_window_4896",
+      "vc_vc_read_window_4896"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_4960": {
+    "body_roots": [
+      "vc_read_window_4960",
+      "vc_vc_read_window_4960"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5024": {
+    "body_roots": [
+      "vc_read_window_5024",
+      "vc_vc_read_window_5024"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5088": {
+    "body_roots": [
+      "vc_read_window_5088",
+      "vc_vc_read_window_5088"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5152": {
+    "body_roots": [
+      "vc_read_window_5152",
+      "vc_vc_read_window_5152"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5216": {
+    "body_roots": [
+      "vc_read_window_5216",
+      "vc_vc_read_window_5216"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5280": {
+    "body_roots": [
+      "vc_read_window_5280",
+      "vc_vc_read_window_5280"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5344": {
+    "body_roots": [
+      "vc_read_window_5344",
+      "vc_vc_read_window_5344"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5408": {
+    "body_roots": [
+      "vc_read_window_5408",
+      "vc_vc_read_window_5408"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_544": {
+    "body_roots": [
+      "vc_read_window_544",
+      "vc_vc_read_window_544"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5472": {
+    "body_roots": [
+      "vc_read_window_5472",
+      "vc_vc_read_window_5472"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5536": {
+    "body_roots": [
+      "vc_read_window_5536",
+      "vc_vc_read_window_5536"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5600": {
+    "body_roots": [
+      "vc_read_window_5600",
+      "vc_vc_read_window_5600"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5664": {
+    "body_roots": [
+      "vc_read_window_5664",
+      "vc_vc_read_window_5664"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5728": {
+    "body_roots": [
+      "vc_read_window_5728",
+      "vc_vc_read_window_5728"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5792": {
+    "body_roots": [
+      "vc_read_window_5792",
+      "vc_vc_read_window_5792"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5856": {
+    "body_roots": [
+      "vc_read_window_5856",
+      "vc_vc_read_window_5856"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5920": {
+    "body_roots": [
+      "vc_read_window_5920",
+      "vc_vc_read_window_5920"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_5984": {
+    "body_roots": [
+      "vc_read_window_5984",
+      "vc_vc_read_window_5984"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6048": {
+    "body_roots": [
+      "vc_read_window_6048",
+      "vc_vc_read_window_6048"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_608": {
+    "body_roots": [
+      "vc_read_window_608",
+      "vc_vc_read_window_608"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6112": {
+    "body_roots": [
+      "vc_read_window_6112",
+      "vc_vc_read_window_6112"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6176": {
+    "body_roots": [
+      "vc_read_window_6176",
+      "vc_vc_read_window_6176"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6240": {
+    "body_roots": [
+      "vc_read_window_6240",
+      "vc_vc_read_window_6240"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6304": {
+    "body_roots": [
+      "vc_read_window_6304",
+      "vc_vc_read_window_6304"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6368": {
+    "body_roots": [
+      "vc_read_window_6368",
+      "vc_vc_read_window_6368"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6432": {
+    "body_roots": [
+      "vc_read_window_6432",
+      "vc_vc_read_window_6432"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6496": {
+    "body_roots": [
+      "vc_read_window_6496",
+      "vc_vc_read_window_6496"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6560": {
+    "body_roots": [
+      "vc_read_window_6560",
+      "vc_vc_read_window_6560"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6624": {
+    "body_roots": [
+      "vc_read_window_6624",
+      "vc_vc_read_window_6624"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6688": {
+    "body_roots": [
+      "vc_read_window_6688",
+      "vc_vc_read_window_6688"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_672": {
+    "body_roots": [
+      "vc_read_window_672",
+      "vc_vc_read_window_672"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6752": {
+    "body_roots": [
+      "vc_read_window_6752",
+      "vc_vc_read_window_6752"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6816": {
+    "body_roots": [
+      "vc_read_window_6816",
+      "vc_vc_read_window_6816"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6880": {
+    "body_roots": [
+      "vc_read_window_6880",
+      "vc_vc_read_window_6880"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_6944": {
+    "body_roots": [
+      "vc_read_window_6944",
+      "vc_vc_read_window_6944"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7008": {
+    "body_roots": [
+      "vc_read_window_7008",
+      "vc_vc_read_window_7008"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7072": {
+    "body_roots": [
+      "vc_read_window_7072",
+      "vc_vc_read_window_7072"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7136": {
+    "body_roots": [
+      "vc_read_window_7136",
+      "vc_vc_read_window_7136"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7200": {
+    "body_roots": [
+      "vc_read_window_7200",
+      "vc_vc_read_window_7200"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7264": {
+    "body_roots": [
+      "vc_read_window_7264",
+      "vc_vc_read_window_7264"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7328": {
+    "body_roots": [
+      "vc_read_window_7328",
+      "vc_vc_read_window_7328"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_736": {
+    "body_roots": [
+      "vc_read_window_736",
+      "vc_vc_read_window_736"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7392": {
+    "body_roots": [
+      "vc_read_window_7392",
+      "vc_vc_read_window_7392"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7456": {
+    "body_roots": [
+      "vc_read_window_7456",
+      "vc_vc_read_window_7456"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7488": {
+    "body_roots": [
+      "vc_read_window_7488",
+      "vc_vc_read_window_7488"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7552": {
+    "body_roots": [
+      "vc_read_window_7552",
+      "vc_vc_read_window_7552"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7584": {
+    "body_roots": [
+      "vc_read_window_7584",
+      "vc_vc_read_window_7584"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7648": {
+    "body_roots": [
+      "vc_read_window_7648",
+      "vc_vc_read_window_7648"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7712": {
+    "body_roots": [
+      "vc_read_window_7712",
+      "vc_vc_read_window_7712"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7744": {
+    "body_roots": [
+      "vc_read_window_7744",
+      "vc_vc_read_window_7744"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7808": {
+    "body_roots": [
+      "vc_read_window_7808",
+      "vc_vc_read_window_7808"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7872": {
+    "body_roots": [
+      "vc_read_window_7872",
+      "vc_vc_read_window_7872"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_7936": {
+    "body_roots": [
+      "vc_read_window_7936",
+      "vc_vc_read_window_7936"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_800": {
+    "body_roots": [
+      "vc_read_window_800",
+      "vc_vc_read_window_800"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_8000": {
+    "body_roots": [
+      "vc_read_window_8000",
+      "vc_vc_read_window_8000"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_864": {
+    "body_roots": [
+      "vc_read_window_864",
+      "vc_vc_read_window_864"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_928": {
+    "body_roots": [
+      "vc_read_window_928",
+      "vc_vc_read_window_928"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_96": {
+    "body_roots": [
+      "vc_read_window_96",
+      "vc_vc_read_window_96"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/read_window_992": {
+    "body_roots": [
+      "vc_read_window_992",
+      "vc_vc_read_window_992"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/certificate_data/start_trie_bound": {
+    "body_roots": [
+      "vc_start_trie_bound",
+      "vc_vc_start_trie_bound"
+    ],
+    "scope": "concrete table certificate"
+  },
+  "lookup/continue_trie_projection": {
+    "body_roots": [
+      "vc_continue_trie_projection",
+      "vc_vc_continue_trie_projection"
+    ],
+    "scope": "checked release byte projection"
+  },
+  "lookup/leaf_byte_projection": {
+    "body_roots": [
+      "vc_leaf_byte_projection",
+      "vc_vc_leaf_byte_projection"
+    ],
+    "scope": "checked release byte projection"
+  },
+  "lookup/start_trie_projection": {
+    "body_roots": [
+      "vc_start_trie_projection",
+      "vc_vc_start_trie_projection"
+    ],
+    "scope": "checked release byte projection"
+  },
+  "read/continuation": {
+    "body_roots": [
+      "vc_continuation"
+    ],
+    "scope": "checked concrete table read"
+  },
+  "read/leaf": {
+    "body_roots": [
+      "vc_leaf"
+    ],
+    "scope": "checked concrete table read"
+  },
+  "read/start": {
+    "body_roots": [
+      "vc_start"
+    ],
+    "scope": "checked concrete table read"
+  },
+  "tables/LEAF": {
+    "body_roots": [
+      "vc_const_LEAF_def"
+    ],
+    "scope": "constant interpretation"
+  },
+  "tables/TRIE_CONTINUE": {
+    "body_roots": [
+      "vc_const_TRIE_CONTINUE_def"
+    ],
+    "scope": "constant interpretation"
+  },
+  "tables/TRIE_START": {
+    "body_roots": [
+      "vc_const_TRIE_START_def"
+    ],
+    "scope": "constant interpretation"
+  }
+}

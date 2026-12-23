@@ -1,0 +1,76 @@
+{
+  "checked": [
+    {
+      "name": "UnicodeIdentVerification.is_xid_start_codepoint_spec",
+      "module": "Proofs.Classification",
+      "scope": "adapted numeric core; result equals Unicode 18.0.0 XID_Start",
+      "precondition": "ch.val < 1114112"
+    },
+    {
+      "name": "UnicodeIdentVerification.is_xid_continue_codepoint_spec",
+      "module": "Proofs.Classification",
+      "scope": "adapted numeric core; result equals Unicode 18.0.0 XID_Continue",
+      "precondition": "ch.val < 1114112"
+    },
+    {
+      "name": "UnicodeIdentVerification.unicode_version",
+      "module": "Proofs.Version",
+      "scope": "unchanged release public constant",
+      "precondition": "true"
+    },
+    {
+      "name": "UnicodeIdentModel.start_lookup",
+      "module": "Proofs.Lookup",
+      "scope": "generated adapted XID_Start control flow, arithmetic, and bounds",
+      "precondition": "ch.val < 1114112"
+    },
+    {
+      "name": "UnicodeIdentModel.continue_lookup",
+      "module": "Proofs.Lookup",
+      "scope": "generated adapted XID_Continue control flow, arithmetic, and bounds",
+      "precondition": "ch.val < 1114112"
+    },
+    {
+      "name": "UnicodeIdentCertificate.xidStart_eq_spec",
+      "module": "Proofs.TableCertificate",
+      "scope": "compressed bitmap agreement with independent XID_Start ranges",
+      "precondition": "n < 1114112"
+    },
+    {
+      "name": "UnicodeIdentCertificate.xidContinue_eq_spec",
+      "module": "Proofs.TableCertificate",
+      "scope": "compressed bitmap agreement with independent XID_Continue ranges",
+      "precondition": "n < 1114112"
+    },
+    {
+      "name": "UnicodeIdentSpec.xidStart_iff_member",
+      "module": "Proofs.UnicodeIdentSpec",
+      "scope": "range evaluator semantics for XID_Start",
+      "precondition": "true"
+    },
+    {
+      "name": "UnicodeIdentSpec.xidContinue_iff_member",
+      "module": "Proofs.UnicodeIdentSpec",
+      "scope": "range evaluator semantics for XID_Continue",
+      "precondition": "true"
+    },
+    {
+      "name": "UnicodeIdentModel.start_chunk_bound",
+      "module": "Proofs.ArrayBridge",
+      "scope": "chunk byte bound for XID_Start",
+      "precondition": "i < 511"
+    },
+    {
+      "name": "UnicodeIdentModel.continue_chunk_bound",
+      "module": "Proofs.ArrayBridge",
+      "scope": "chunk byte bound for XID_Continue",
+      "precondition": "i < 1793"
+    }
+  ],
+  "recorder_mappings": [],
+  "extracted_but_unproved": [],
+  "release_callables_not_extracted": [
+    "is_xid_start",
+    "is_xid_continue"
+  ]
+}

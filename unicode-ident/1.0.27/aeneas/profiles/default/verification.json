@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "python3.11",
+      "scripts/check-cargo-context.py"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--lib",
+      "--test",
+      "static_size"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--doc"
+    ],
+    [
+      "bash",
+      "scripts/check-native.sh"
+    ],
+    [
+      "python3.11",
+      "scripts/check-adapted.py"
+    ],
+    [
+      "bash",
+      "scripts/check-adapted-native.sh"
+    ]
+  ],
+  "additional_checks": [
+    [
+      "python3.11",
+      "scripts/check-adapted.py",
+      "--check"
+    ],
+    [
+      "python3.11",
+      "scripts/generate-unicode-spec.py",
+      "--check",
+      ".work/unicode-reference/DerivedCoreProperties.txt"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".work/adapted-input",
+      "models": {
+        "UnicodeIdent.lean": "proofs/Generated/@TARGET@/UnicodeIdent.lean"
+      }
+    },
+    {
+      "config": "extraction-version.json",
+      "models": {
+        "UnicodeVersion.lean": "proofs/Generated/@TARGET@/UnicodeVersion.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "post_checks": [
+    [
+      "python3.11",
+      "scripts/check-adapted.py",
+      "--check"
+    ],
+    [
+      "python3.11",
+      "scripts/generate-unicode-spec.py",
+      "--check",
+      ".work/unicode-reference/DerivedCoreProperties.txt"
+    ],
+    [
+      "python3.11",
+      "scripts/check-cargo-context.py",
+      "--check"
+    ]
+  ]
+}

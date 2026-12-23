@@ -1,0 +1,6 @@
+{
+  "entries": ["crate::tables::UNICODE_VERSION"],
+  "llbc": "UnicodeVersion.llbc",
+  "cargo_args": ["--lib", "--locked", "--offline"],
+  "models": {"UnicodeVersion.lean": ["tables.UNICODE_VERSION"]}
+}
