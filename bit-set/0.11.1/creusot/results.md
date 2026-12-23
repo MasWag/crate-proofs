@@ -6,10 +6,10 @@ Post-run status page (not fingerprinted by `scripts/verify.py`).
 
 | Field | Value |
 | --- | --- |
-| Run | `run-hpay5hhp`, superseding `run-8_99ujn6` |
+| Run | `run-1za3itkj`, superseding `run-hpay5hhp` |
 | Status | `proved-with-recorded-open-modules` |
-| Required selection | 109 modules, all 258 roots closed in both proof JSON and Why3 XML |
-| Full inventory | 279 closed of 282 roots across 112 modules |
+| Required selection | 118 modules, all 286 roots closed in both proof JSON and Why3 XML |
+| Full inventory | 288 closed of 290 roots across 120 modules |
 | Compile / required proof / open probe exits | 0 / 0 / 1 |
 | Prover cache | disabled, Z3 and Alt-Ergo, 20 s configuration for required goals |
 | Inputs unchanged before/after | yes |
@@ -20,37 +20,38 @@ Post-run status page (not fingerprinted by `scripts/verify.py`).
 
 Run `python3.11 scripts/verify.py --quick-open` in the pinned Creusot environment.
 The flag leaves the required proof configuration unchanged. It uses
-`--time 1 --depth 2 -H 2` only for the three explicitly open modules and
+`--time 1 --depth 2 -H 2` only for the two explicitly open modules and
 stores their output separately in `open.log`. The default command keeps the
 20 s configuration for all modules.
 
-The [previous run](evidence/run-8_99ujn6/summary.json) left six roots open.
-The current proof checks the finite expansion of the 32 zero bits, recovers
-the quantified condition, and connects it to the masked last block. Two
-pointwise lemmas connect global padding positions with last-block bits.
-These checks close `zero_bits_lemma`, `padding_lemma` and
-`is_last_block_fixed`. All previously required modules remain closed.
-The new inventory also includes the previously unlisted byte arithmetic
-helpers. All executable adaptations remain those listed in
-[correspondence.md](correspondence.md).
+The [previous run](evidence/run-hpay5hhp/summary.json) left byte construction
+and two trait refinements open. The new proof closes all 20 roots of
+`BitVec::from_bytes_general` and eight auxiliary roots. The private `packed`
+predicate describes each partially filled word. A byte-step lemma combines
+zero extension, byte reversal and shifted OR. Separate indexing lemmas recover
+the input bits and prove every unused bit is zero, including a partial last
+word. The original precondition and both postconditions are unchanged.
+The proof uses the existing A5 adaptation and S5 model. No executable change
+or additional trusted model was needed.
 
-The [recording selection](publication/record.py) excludes the three open
-modules, three byte-construction wrappers and both `clone_from` bodies.
-The [standalone recording-crate run](evidence/publication-scoped-summary.json) closed all 245 roots across its 104 modules. Public API mapping is separate.
+[Report 81](https://proofs.rs/report/81) retains its original 24 modules.
+The [standalone recording-crate run](evidence/publication-scoped-summary.json)
+closed 245 roots across 104 modules under the earlier scope. Neither selection
+includes C4 or either `clone_from` body. The [recording instructions](publication/README.md)
+describe how the earlier inputs are checked.
 
 ## Per-method status (B = u32 only)
 
 "Proved (release body, annotated copy)": the release body at `B = u32` (A1) with only
 annotation lines, verified by the checker. "Proved (adapted)": the body carries
-an adaptation from `correspondence.md`. "Conditional": the body is closed but
-relies on the contract of an open helper.
+an adaptation from `correspondence.md`.
 
 | API (frozen C) | Status |
 | --- | --- |
 | `new`, `new_general`, `Default::default` (C1) | proved (release body, annotated copy; impl header A1); `default` trait refinement closed |
 | `with_capacity`, `with_capacity_general` (C2) | proved (release body) — via `BitVec::from_elem(_general)`, `fix_last_block`, `const_bits_lemma` (all closed) |
 | `from_bit_vec`, `from_bit_vec_general` (C3) | proved (release body) |
-| `from_bytes`, `from_bytes_general` (C4) | **conditional**: wrappers closed, but `BitVec::from_bytes_general` (adapted A5: `reverse_bits` via `u8::reverse_bits`, S5) is open (19/20 roots; nested byte-loop invariants and postconditions). Domain restricted by `requires 8·len <= usize::MAX` (§4.1 of specification.md) |
+| `from_bytes`, `from_bytes_general` (C4) | proved for the annotated release wrappers and constructor with adapted helper `reverse_bits` (A5, S5). Domain restricted by `requires 8·len <= usize::MAX` (§4.1 of specification.md) |
 | `into_bit_vec`, `get_ref`, `get_mut` (C5–C7) | proved (release body) |
 | `capacity` (C8) | proved (release body); claim `capacity >= nbits` (from creusot-std `Vec::capacity >= len`) |
 | `reserve_len`, `reserve_len_exact` (C9) | proved (release body): `nbits` and storage unchanged for every `len`; capacity growth not claimed (T2) |
@@ -75,7 +76,7 @@ relies on the contract of an open helper.
 | `Debug`, `Display`, `Hash`, serde/borsh/miniserde | excluded (frozen §6); `Debug`/`Display`/`Hash` not compiled in the verification crate (`//~X`) |
 
 Vendored bit-vec items closed in the run: `blocks_for_bits` (generic in `B`,
-both crates), `mask_for_bits`, `from_elem(_general)`, `new_general`,
+both crates), `mask_for_bits`, `from_bytes(_general)`, `from_elem(_general)`, `new_general`,
 `with_capacity_general`, `blocks`, `storage`, `storage_mut`,
 `last_block(_mut)_with_mask`, `fix_last_block`, `storage_len_matches_nbits`,
 `ensure_invariant`, `get`, `set`, `Index::index`, `truncate`,
@@ -85,19 +86,17 @@ elements for `value == false`), `len`, `set_len`, `fill`, `shrink_to_fit`,
 `size_hint`, `Clone`, refinements), `util::reverse_bits` (adapted A5),
 `pop_prefix`, `const_bits_lemma`.
 
-## Recorded open modules (3 modules)
+## Recorded open modules (2 modules)
 
 | Module | Reason | Dependents |
 | --- | --- | --- |
-| `bit_vec/impl_BitVec_u32_1/from_bytes_general` | Nested byte-packing invariants and postconditions remain open | `BitVec::from_bytes`, `BitSet::from_bytes(_general)` (C4) |
 | `bit_vec/impl_Clone_for_BitVec_u32/clone_from__refines` | impl needs `requires source.valid()` (release `debug_assert!`), trait contract has none | generic callers of `Clone::clone_from` |
 | `set/impl_Clone_for_BitSet_u32/clone_from__refines` | same, `requires other.valid()` | generic callers |
 
 ## Std-model ledger used by closed goals
 
 S1 `u32::count_ones`, S2 `u32::count_zeros`, S3 `u8::count_ones/count_zeros`,
-S4 `Vec::truncate`, S5 `u8::reverse_bits` (only on the open
-`from_bytes_general` path) — exact contracts in `assumptions.md`; plus the
+S4 `Vec::truncate`, S5 `u8::reverse_bits` (C4 byte construction) — exact contracts in `assumptions.md`; plus the
 creusot-std 0.14.0 specifications listed there.
 
 ## Blockers and remaining work

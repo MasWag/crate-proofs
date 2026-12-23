@@ -4,6 +4,18 @@
       "vc_bits_B",
       "vc_blocks_for_bits_B"
     ],
+    "bit_vec/byte_packing/add_byte": [
+      "vc_add_byte"
+    ],
+    "bit_vec/byte_packing/byte_step": [
+      "vc_byte_step"
+    ],
+    "bit_vec/byte_packing/finish_packed": [
+      "vc_finish_packed"
+    ],
+    "bit_vec/byte_packing/packed_empty": [
+      "vc_packed_empty"
+    ],
     "bit_vec/bytes_blocks_lemma": [
       "vc_bytes_blocks_lemma"
     ],
@@ -12,6 +24,9 @@
     ],
     "bit_vec/div32_lemma": [
       "vc_div32_lemma"
+    ],
+    "bit_vec/finish_bytes": [
+      "vc_finish_bytes"
     ],
     "bit_vec/impl_BitBlock_for_u32/bits": [
       "vc_bits_u32"
@@ -116,6 +131,28 @@
       "vc_elim_Some",
       "vc_fix_last_block",
       "vc_last_block_mut_with_mask"
+    ],
+    "bit_vec/impl_BitVec_u32_1/from_bytes_general": [
+      "vc_bits_u8",
+      "vc_bytes_u32",
+      "vc_checked_mul",
+      "vc_elim_Some",
+      "vc_elim_Some'0",
+      "vc_enumerate_Iter_u8",
+      "vc_expect_usize",
+      "vc_from_byte_u32",
+      "vc_from_bytes_general",
+      "vc_index_slice_u8",
+      "vc_into_iter_Enumerate_Iter_u8",
+      "vc_into_iter_Range_usize",
+      "vc_iter_u8",
+      "vc_len_u8",
+      "vc_next_Enumerate_Iter_u8",
+      "vc_next_Range_usize",
+      "vc_push_u32",
+      "vc_reverse_bits",
+      "vc_with_capacity_general",
+      "vc_zero_u32"
     ],
     "bit_vec/impl_BitVec_u32_1/from_elem_general": [
       "vc_blocks_for_bits_u32",
@@ -317,14 +354,23 @@
     "bit_vec/masked_padding": [
       "vc_masked_padding"
     ],
+    "bit_vec/packed_zero": [
+      "vc_packed_zero"
+    ],
     "bit_vec/padding_lemma": [
       "vc_padding_lemma"
     ],
     "bit_vec/padding_position": [
       "vc_padding_position"
     ],
+    "bit_vec/place_bit": [
+      "vc_place_bit"
+    ],
     "bit_vec/pop_prefix": [
       "vc_pop_prefix_T"
+    ],
+    "bit_vec/read_packed": [
+      "vc_read_packed"
     ],
     "bit_vec/seq_bit_lemma": [
       "vc_seq_bit_lemma"
@@ -478,31 +524,6 @@
     ]
   },
   "open": {
-    "bit_vec/impl_BitVec_u32_1/from_bytes_general": {
-      "reason": "The byte packing loop invariant and conversion postconditions remain open. Callers of from_bytes_general are conditional.",
-      "roots": [
-        "vc_bits_u8",
-        "vc_bytes_u32",
-        "vc_checked_mul",
-        "vc_elim_Some",
-        "vc_elim_Some'0",
-        "vc_enumerate_Iter_u8",
-        "vc_expect_usize",
-        "vc_from_byte_u32",
-        "vc_from_bytes_general",
-        "vc_index_slice_u8",
-        "vc_into_iter_Enumerate_Iter_u8",
-        "vc_into_iter_Range_usize",
-        "vc_iter_u8",
-        "vc_len_u8",
-        "vc_next_Enumerate_Iter_u8",
-        "vc_next_Range_usize",
-        "vc_push_u32",
-        "vc_reverse_bits",
-        "vc_with_capacity_general",
-        "vc_zero_u32"
-      ]
-    },
     "bit_vec/impl_Clone_for_BitVec_u32/clone_from__refines": {
       "reason": "Trait refinement of Clone::clone_from: the impl needs `requires source.valid()` (T1; the release body debug-asserts `source.is_last_block_fixed()`), which the creusot-std trait contract (no precondition) does not provide.",
       "roots": [

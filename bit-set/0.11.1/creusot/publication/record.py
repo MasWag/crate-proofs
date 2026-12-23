@@ -10,9 +10,9 @@ HERE = Path(__file__).resolve().parent
 
 
 def selection():
-    targets = json.loads((HERE.parent / 'targets.json').read_text())
+    targets = json.loads((HERE.parent / 'evidence/run-hpay5hhp/targets.json').read_text())
     # Leave both clone_from bodies out because their trait refinements are open.
-    # None of the byte constructors has a closed end-to-end proof.
+    # The report predates the C4 proof. Reproduce its original selection.
     excluded = {'clone_from', 'from_bytes', 'from_bytes_general'}
     return {k: roots for k, roots in targets['closed'].items()
             if k.rsplit('/', 1)[-1] not in excluded}

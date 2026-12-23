@@ -185,9 +185,11 @@ for recorded runs. Draft investigation notes remain separate from the reports.
 
 Two Creusot selections passed their package checks in the same snapshot.
 
-- **bit-set** closed 279 of 282 roots in `run-hpay5hhp`. Byte packing
-  and two clone_from refinements remain open. The local selection
-  excludes the dependent methods and closed all 245 selected roots.
+- **bit-set** closed all 286 required roots in `run-1za3itkj` and 288 of
+  290 overall. Byte packing uses the existing A5 byte reversal and S5 model
+  under `8 * len <= usize::MAX`. The two `clone_from` bodies require valid
+  sources, leaving their trait refinements open. The earlier standalone
+  package closed 245 roots without byte packing or these bodies.
   [Report 81](https://proofs.rs/report/81) uses a narrower
   [24-module recording](../bit-set/0.11.1/creusot/publication/README.md)
   to avoid claims about the bundled bit-vector module.

@@ -19,8 +19,8 @@ are partial correctness (no termination obligation; relevant to the loops reache
 | `BitSet::with_capacity(k)` (u32) | blocked: u32 `BitBlock` instance needs core u32 op models absent from the Aeneas library | proved (annotated release copy) | proved (annotated release copy), Creusot |
 | `BitSet::with_capacity_general(k)` | proved (release body) | proved (annotated release copy) | proved (release body) |
 | `BitSet::from_bit_vec(bv)` (u32), `from_bit_vec_general` | proved (release body) | proved (annotated release copy) | proved (release body) |
-| `BitSet::from_bytes(b)` (u32) | blocked (u32 instance, as above) | open: 4 loop sub-goals of the vendored `BitVec::from_bytes_general` (adapted A5) | unproved |
-| `BitSet::from_bytes_general(b)` | proved (adapted rewrite) | open (same) | proved (adapted rewrite), Aeneas |
+| `BitSet::from_bytes(b)` (u32) | blocked (u32 instance, as above) | proved with adapted byte reversal (A5, S5) under `8 * len <= usize::MAX` | proved with adapted helper, Creusot |
+| `BitSet::from_bytes_general(b)` | proved (adapted rewrite) | proved with the same adaptation and bound | proved with adaptations in both tools |
 | `BitSet::capacity()` | excluded: no `Vec` capacity in the Aeneas model | proved (annotated release copy) (`capacity ≥ nbits`) | proved (annotated release copy), Creusot |
 | `BitSet::reserve_len`, `reserve_len_exact` | excluded (capacity) | proved (annotated release copy) (contents unchanged) | proved (annotated release copy), Creusot |
 | `BitSet::into_bit_vec`, `get_ref`, `get_mut` | proved (release body) | proved (annotated release copy) | proved (release body) |
@@ -40,7 +40,7 @@ are partial correctness (no termination obligation; relevant to the loops reache
 | `Iterator::next`/`size_hint`/`count` and `Clone` of the five iterator types | proved (adapted rewrite) (`size_hint` under P-SIZE) | blocked (K1/K2) | proved (adapted rewrite), Aeneas |
 | other provided `Iterator` methods | excluded: std code, follows from `next` | excluded | excluded |
 | `Clone::clone` | proved (release body) | proved (annotated release copy) | proved (release body) |
-| `Clone::clone_from` | proved (adapted rewrite) | open: depends on two open BV lemmas; trait refinement open (T1 precondition) | proved (adapted rewrite), Aeneas |
+| `Clone::clone_from` | proved (adapted rewrite) | body proved for a valid source, trait refinement open (T1 precondition) | proved (adapted rewrite), Aeneas |
 | `FromIterator<usize>`, `Extend<usize>` | proved (adapted rewrite) (slice form) | not attempted | proved (adapted rewrite), Aeneas |
 | `PartialEq::eq`, `Ord::cmp`, `PartialOrd::partial_cmp` | proved (adapted rewrite) (+ order laws) | blocked: `Iterator::eq`/`cmp` contracts, DeepModel | proved (adapted rewrite), Aeneas |
 | `BitBlock for u32` (trust premise T5) | assumed (`LawfulU32`; satisfiability proved) | impl proved; `count_ones`/`count_zeros` values rest on std models S1/S2 | Creusot: discharged except std `count_ones` model |

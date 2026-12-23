@@ -1,17 +1,19 @@
 # Recording the bit-set 0.11.1 Creusot selection
 
-The [recording crate](crate/) contains the profile's Rust sources and
+The [recording crate](crate/) contains the Rust sources from `run-hpay5hhp` and
 Why3find configuration. Its manifest changes the package name to `bit-set`
 and drops the native-test dev-dependency on the published release. The
 checker compares the remaining dependency versions and checksums with
 the profile lockfile.
 
-The [selection](record.py) starts with the closed modules in
-[targets.json](../targets.json). It omits both `clone_from` bodies because
-their trait refinements are unresolved, and the three byte-construction
-wrappers because their nested byte-packing loop remains open. The selection
-keeps all contracts in the source. [Results](../results.md) describe the
-separate local profile, assumptions and preconditions.
+The [selection](record.py) uses the [original inventory](../evidence/run-hpay5hhp/targets.json).
+When the report was recorded, both `clone_from` refinements and the nested
+byte-packing loop were open. The recording excludes both `clone_from` bodies
+and all byte constructors. The [checker](check.py) compares the recording
+crate against the original verified source hashes, the archived selection
+against its proof evidence, and both commands against their historical
+module lists. [Current local results](../results.md) include a later proof
+of byte construction outside report 81.
 
 ## Published selection
 

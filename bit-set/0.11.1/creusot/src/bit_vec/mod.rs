@@ -127,6 +127,112 @@ pub fn zext_lemma(y: u32, r: u8, t: Int) {}
     (acc.nth_bit(q) || (8 * b0 <= q && q < 8 * b0 + 8 && y.nth_bit(q - 8 * b0))))]
 pub fn shl_or_lemma(acc: u32, y: u32, s: usize, b0: Int, q: Int) {}
 
+/// Keep the bit-level definition private so the iterator proof works with
+/// whole words. The three operations expose initialization, one byte of
+/// progress, and the conversion to the public bit-index contract.
+mod byte_packing {
+    use super::*;
+
+    #[logic]
+    #[ensures(packed(0u32, bytes, off, 0))]
+    pub(super) fn packed_empty(bytes: Seq<u8>, off: Int) {
+        let _ = const_bits_lemma;
+    }
+
+    #[logic]
+    #[requires(v.nbits_l() == 8 * bytes.len())]
+    #[requires(v.storage@.len() == ceil_div(8 * bytes.len(), 32))]
+    #[requires(forall<w> 0 <= w && w < bytes.len() / 4 ==> packed(v.storage@[w], bytes, 4 * w, 4))]
+    #[requires(bytes.len() % 4 != 0 ==> packed(v.storage@[bytes.len() / 4], bytes, 4 * (bytes.len() / 4), bytes.len() % 4))]
+    #[ensures(v.valid())]
+    #[ensures(forall<k, j> 0 <= k && k < bytes.len() && 0 <= j && j < 8 ==>
+        v.elem(8 * k + j) == bytes[k].nth_bit(7 - j))]
+    pub(super) fn finish_packed(v: BitVec<B>, bytes: Seq<u8>) {
+        split4_lemma(bytes.len());
+        bytes_blocks_lemma(bytes.len());
+        finish_bytes(v, bytes)
+    }
+
+    /// The first count bytes are reversed into the word, with all higher bits zero.
+    #[logic]
+    pub(super) fn packed(x: u32, bytes: Seq<u8>, off: Int, count: Int) -> bool {
+        pearlite! { forall<b, t> 0 <= b && b < 4 && 0 <= t && t < 8 ==>
+            x.nth_bit(8 * b + t) == (b < count && bytes[off + b].nth_bit(7 - t)) }
+    }
+
+    #[logic]
+    #[requires(packed(acc, bytes, off, idx))]
+    #[requires(0 <= idx && idx < 4)]
+    #[requires(0 <= off && off + idx < bytes.len())]
+    #[requires(y@ == r@ && s@ == 8 * idx)]
+    #[requires(forall<t> 0 <= t && t < 8 ==> r.nth_bit(t) == bytes[off + idx].nth_bit(7 - t))]
+    #[ensures(packed(acc | (y << s), bytes, off, idx + 1))]
+    fn add_byte(acc: u32, bytes: Seq<u8>, off: Int, idx: Int, y: u32, r: u8, s: usize) {
+        let _ = zext_lemma;
+        let _ = place_bit;
+    }
+
+    #[logic]
+    #[requires(packed(acc, bytes, off, idx))]
+    #[requires(0 <= idx && idx < 4)]
+    #[requires(0 <= off && off + idx < bytes.len())]
+    #[ensures(forall<y: u32, r: u8, s: usize> y@ == r@ && s@ == 8 * idx &&
+        (forall<t> 0 <= t && t < 8 ==> r.nth_bit(t) == bytes[off + idx].nth_bit(7 - t)) ==>
+        packed(acc | (y << s), bytes, off, idx + 1))]
+    pub(super) fn byte_step(acc: u32, bytes: Seq<u8>, off: Int, idx: Int) {
+        let _ = add_byte;
+    }
+}
+use byte_packing::*;
+
+/// For each queried byte, a shift can affect only the destination byte.
+#[logic]
+#[requires(y@ < 256 && s@ < 32 && s@ % 8 == 0)]
+#[requires(0 <= b && b < 4 && 0 <= t && t < 8)]
+#[ensures((acc | (y << s)).nth_bit(8 * b + t) ==
+    (acc.nth_bit(8 * b + t) || (s@ == 8 * b && y.nth_bit(t))))]
+fn place_bit(acc: u32, y: u32, s: usize, b: Int, t: Int) {
+    split8_lemma(pearlite! { s@ });
+    shl_or_lemma(acc, y, s, pearlite! { s@ } / 8, 8 * b + t)
+}
+
+#[logic]
+#[requires(0 <= k && k < bytes.len() && 0 <= j && j < 8)]
+#[requires(s.len() == ceil_div(8 * bytes.len(), 32))]
+#[requires(forall<w, b, t> 0 <= w && w < s.len() && 0 <= b && b < 4 && 0 <= t && t < 8 ==>
+    s[w].nth_bit(8 * b + t) == (4 * w + b < bytes.len() && bytes[4 * w + b].nth_bit(7 - t)))]
+#[ensures(seq_bit(s, 8 * k + j) == bytes[k].nth_bit(7 - j))]
+fn read_packed(s: Seq<u32>, bytes: Seq<u8>, k: Int, j: Int) {
+    split4_lemma(k);
+    split4_lemma(bytes.len());
+    bytes_blocks_lemma(bytes.len());
+    seq_bit_lemma(s, k / 4, k % 4, j)
+}
+
+#[logic]
+#[requires(8 * bytes.len() <= i && i < 32 * s.len())]
+#[requires(forall<w, b, t> 0 <= w && w < s.len() && 0 <= b && b < 4 && 0 <= t && t < 8 ==>
+    s[w].nth_bit(8 * b + t) == (4 * w + b < bytes.len() && bytes[4 * w + b].nth_bit(7 - t)))]
+#[ensures(!seq_bit(s, i))]
+fn packed_zero(s: Seq<u32>, bytes: Seq<u8>, i: Int) {
+    split8_lemma(i);
+    split4_lemma(i / 8);
+    seq_bit_lemma(s, (i / 8) / 4, (i / 8) % 4, i % 8)
+}
+
+#[logic]
+#[requires(v.nbits_l() == 8 * bytes.len())]
+#[requires(v.storage@.len() == ceil_div(8 * bytes.len(), 32))]
+#[requires(forall<w, b, t> 0 <= w && w < v.storage@.len() && 0 <= b && b < 4 && 0 <= t && t < 8 ==>
+    v.storage@[w].nth_bit(8 * b + t) == (4 * w + b < bytes.len() && bytes[4 * w + b].nth_bit(7 - t)))]
+#[ensures(v.valid())]
+#[ensures(forall<k, j> 0 <= k && k < bytes.len() && 0 <= j && j < 8 ==>
+    v.elem(8 * k + j) == bytes[k].nth_bit(7 - j))]
+fn finish_bytes(v: BitVec<B>, bytes: Seq<u8>) {
+    let _ = read_packed;
+    let _ = packed_zero;
+}
+
 /// Euclidean decomposition by 32.
 #[logic]
 #[requires(0 <= n)]
@@ -501,15 +607,10 @@ impl BitVec<B> { //~A1
     #[ensures(result.valid() && result.nbits_l() == 8 * bytes@.len())] //@
     #[ensures(forall<k, j> 0 <= k && k < bytes@.len() && 0 <= j && j < 8 ==> //@
         result.elem(8 * k + j) == bytes@[k].nth_bit(7 - j))] //@
-    #[bitwise_proof] //@
     pub fn from_bytes_general(bytes: &[u8]) -> Self {
-        let _ = snapshot!(zext_lemma); //@
-        let _ = snapshot!(shl_or_lemma); //@
         let _ = snapshot!(const_bits_lemma); //@
         let _ = snapshot!(split4_lemma); //@
-        let _ = snapshot!(split8_lemma); //@
         let _ = snapshot!(bytes_blocks_lemma); //@
-        let _ = snapshot!(seq_bit_lemma); //@
         let len = bytes
             .len()
             .checked_mul(u8::bits())
@@ -521,13 +622,13 @@ impl BitVec<B> { //~A1
         bit_vec.nbits = len;
 
         #[invariant(bit_vec.nbits@ == len@ && bit_vec.storage@.len() == produced.len())] //@
-        #[invariant(forall<w, b, t> 0 <= w && w < bit_vec.storage@.len() && 0 <= b && b < 4 && 0 <= t && t < 8 ==> //@
-            bit_vec.storage@[w].nth_bit(8 * b + t) == bytes@[4 * w + b].nth_bit(7 - t))] //@
+        #[invariant(forall<w> 0 <= w && w < produced.len() ==> packed(bit_vec.storage@[w], bytes@, 4 * w, 4))] //@
         for i in 0..complete_words {
             let mut accumulator = B::zero();
-            #[invariant(forall<b, t> 0 <= b && b < 4 && 0 <= t && t < 8 ==> //@
-                accumulator.nth_bit(8 * b + t) == (b < produced.len() && bytes@[4 * i@ + b].nth_bit(7 - t)))] //@
+            let _ = snapshot!(packed_empty(bytes@, 4 * i@)); //@
+            #[invariant(packed(accumulator, bytes@, 4 * i@, produced.len()))] //@
             for idx in 0..B::bytes() {
+                let _ = snapshot!(byte_step(accumulator, bytes@, 4 * i@, idx@)); //@
                 accumulator |=
                     B::from_byte(util::reverse_bits(bytes[i * B::bytes() + idx])) << (idx * 8)
             }
@@ -536,14 +637,23 @@ impl BitVec<B> { //~A1
 
         if extra_bytes > 0 {
             let mut last_word = B::zero();
-            #[invariant(forall<b, t> 0 <= b && b < 4 && 0 <= t && t < 8 ==> //@
-                last_word.nth_bit(8 * b + t) == (b < produced.len() && bytes@[4 * complete_words@ + b].nth_bit(7 - t)))] //@
+            let _ = snapshot!(packed_empty(bytes@, 4 * complete_words@)); //@
+            #[invariant(packed(last_word, bytes@, 4 * complete_words@, produced.len()))] //@
             for (i, &byte) in bytes[complete_words * B::bytes()..].iter().enumerate() {
+//@{
+                proof_assert!(i@ < extra_bytes@);
+                proof_assert!(byte == bytes@[4 * complete_words@ + i@]);
+//@}
+                let _ = snapshot!(byte_step(last_word, bytes@, 4 * complete_words@, i@)); //@
                 last_word |= B::from_byte(util::reverse_bits(byte)) << (i * 8);
             }
+//@{
+            proof_assert!(packed(last_word, bytes@, 4 * complete_words@, extra_bytes@));
+//@}
             bit_vec.storage.push(last_word);
         }
 
+        let _ = snapshot!(finish_packed(bit_vec, bytes@)); //@
         bit_vec
     }
 
