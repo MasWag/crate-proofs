@@ -1,0 +1,20 @@
+{
+  "entries": [
+    "crate::Vec2::new",
+    "crate::Vec2::get",
+    "crate::Vec2::set"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "Release.lean": [
+      "Vec2.new",
+      "Vec2.get",
+      "Vec2.set"
+    ]
+  },
+  "llbc": "Release.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ]
+}

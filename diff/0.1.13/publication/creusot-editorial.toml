@@ -1,0 +1,66 @@
+[report]
+title = "diff 0.1.13 behavior for adapted slice, character, and line APIs"
+explanation = '''
+`diff` compares slices or strings and returns fragments identifying elements present on the left, on the right, or on both sides. For adapted versions of `slice`, `chars`, and `lines`, the checked contracts specify the returned fragments through a longest-common-subsequence table and a deterministic traceback. They apply when the stated size and allocation conditions hold and generic equality agrees with equality of deep models.
+
+The slice implementation keeps maximal, nonoverlapping equal runs at both ends. For the middle it builds a row-major table with zero borders: equal elements add one to the northwest score; otherwise the score is the maximum of the north and west scores. Its backward walk chooses the right side before the left on ties, and its output reverses that walk between the preserved ends. The character and line wrappers copy the corresponding fragment payloads; the line wrapper appends the specified empty fragment according to the inputs' terminal LF flags.
+
+These are partial-correctness results for the adapted bodies. A separate [Aeneas and Lean result](../aeneas/profiles/default/results.md) establishes optimality and ordered projections for composed extracted helpers in its own model. There is no formal bridge equating that model with the Creusot specification, so its optimality theorem is supplemental evidence rather than an end-to-end theorem about these three bodies.
+'''
+trusted_assumptions = '''
+The string contracts assume that `str::chars().collect()` produces the Unicode scalar sequence and that `str::lines().collect()` produces the modeled line tokens: splitting at LF, removing at most one preceding CR, retaining an unterminated tail, and adding no token after a final LF. These standard-library iterator implementations are not proved here. The model also assumes the specified UTF-8 byte and full-length checked-split behavior used to detect a final LF and construct the empty suffix. The diff logic, payload copying and marker selection have checked obligations under those assumptions. See the [correspondence and trust boundary](../creusot/correspondence.md).
+'''
+limitations = '''
+The verified code is a fork of the 0.1.13 release, not the release bodies themselves. Indexed scans replace iterator pipelines, the table is built row by row with `usize` scores instead of prefilled `u32` storage, and string wrappers copy payloads after the slice diff. The scans stop at the first mismatch and exclude the prefix from the suffix. On the checked 64-bit target, the representable augmented table product bounds the shorter middle below 2^32, so its scores fit the release's `u32` representation. These source arguments and finite native comparisons support correspondence, but neither release equivalence nor equivalence of the two formal specifications has been proved. Allocation size and timing differ.
+
+For lengths `a` and `b`, measured in elements for slices and Unicode scalars for strings, the fork requires `a + b <= isize::MAX` and `(a + 1) * (b + 1) <= usize::MAX`, before trimming common ends. Valid allocation layouts and available memory are also assumed. Generic equality must reflect equality of deep models; nonreflexive or effectful comparisons are excluded. The proof does not establish termination of every call or raw pointer identity. It does not cover the oversized release behavior described in the finding below.
+'''
+environment = '''
+The archived Creusot 0.14.0 run `run-auciyqi8` on `aarch64-apple-darwin` closed all 91 root obligations for the adapted code, with unchanged inputs and validated proof trees and Why3 sessions. The custom cargo-proofs integration audits and imports this archived evidence without solving the obligations again. See [results](../creusot/results.md), [evidence summary](../creusot/evidence/summary.json), and [source correspondence](../creusot/correspondence.md). Native release-versus-fork comparisons passed separately in debug and optimized builds; they are finite tests, not formal equivalence.
+'''
+
+[[report.findings]]
+title = "Oversized slice dimensions overflow the LCS table allocation"
+body = '''
+## Description
+
+In `diff` 0.1.13, `diff::slice` can overflow the product of its LCS table dimensions. With overflow checks disabled the product can wrap to zero, so the subsequent table access panics with an index-out-of-bounds error rather than rejecting the unrepresentable table size.
+
+## Steps to Reproduce
+
+On a 64-bit target, run this with `diff = "=0.1.13"` in a release build:
+
+```rust
+#[derive(Clone, Copy)]
+struct NeverEqual;
+impl PartialEq for NeverEqual {
+    fn eq(&self, _: &Self) -> bool { false }
+}
+
+fn main() {
+    const N: usize = (1usize << (usize::BITS / 2)) - 1;
+    let a: &[NeverEqual] = &[NeverEqual; N];
+    assert_eq!(a.len(), N);
+    assert_eq!((N + 1).checked_mul(N + 1), None);
+    let _ = diff::slice(a, a);
+}
+```
+
+The zero-sized input needs no large input buffer; both end comparisons return false. Each table dimension is 2^32, so their product does not fit in a 64-bit `usize`.
+
+## Expected Behavior
+
+An unrepresentable table size should be rejected before indexing, with a clear size error or panic. This is a robustness expectation; the API does not promise successful diffs for arbitrary input sizes.
+
+## Actual Behavior
+
+With default release overflow settings, the table allocation wraps to zero and indexing panics: `index out of bounds: the len is 0 but the index is 1`. With default debug settings, multiplication instead panics on overflow. No incorrect returned diff or invalid memory access was observed.
+
+## Environment
+
+Reproduced with Rust 1.94.1 on aarch64-apple-darwin, using the default debug and release overflow settings.
+
+## Additional Context
+
+[Issue #20](https://github.com/utkarshkukreti/diff.rs/issues/20) discusses quadratic memory use; [PR #6](https://github.com/utkarshkukreti/diff.rs/pull/6) concerns a different overflow. Checked dimension increments and multiplication could reject this case before table access.
+'''

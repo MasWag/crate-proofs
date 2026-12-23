@@ -1,0 +1,197 @@
+{
+  "closed_root_count": 91,
+  "compile_exit": 0,
+  "hashes": {
+    "compile.log": "fa9f111d6c5d1e71f3f6d224258e725ae57d850f6940096940942fa42ba6fcfb",
+    "inputs-after.json": "4f915b146c45de4ca0495fc968448cc782e2d60c48b34a27e4a34dbb09b73f00",
+    "inputs-before.json": "4f915b146c45de4ca0495fc968448cc782e2d60c48b34a27e4a34dbb09b73f00",
+    "proof.log": "1a91fe79facf07a0167308e7c8c2edde82a5fda0e0b3fa2548a407a871865ad8",
+    "result.json": "d3785d6f5f7a509d7af74d002867e1bcb88182b91cf7366cc8ffcd82a48f2002"
+  },
+  "inputs_unchanged": true,
+  "modules": 23,
+  "native_log_sha256": "5e8c7a633248740e5d9639b6854ac7f35ee8f39a5044b656b0afe436856c40e7",
+  "native_status": "passed",
+  "native_test_exit": 0,
+  "prove_exit": 0,
+  "prover_cache": false,
+  "release_lock_sha256": "cb226eff0cb1f5e4a9d746eaad83ed3a571b1dd38f97775d93e86a311bdd769d",
+  "root_count": 91,
+  "run": "run-auciyqi8",
+  "scope": "Adapted slice, chars, lines, table recurrence, and exact traceback. Assumes modeled equality, standard tokenization and size bounds. No proof of release equivalence.",
+  "source_files": {
+    "AGENTS.md": "3a4586d4a6bd3b8caa462ebc8be56f31a49ccd3104c0e488b68d01a6219b3cf7",
+    "Cargo.lock": "3ccf8ae36258d99f8fb9a3626734baadfa1853b305b074ea0de1e3c7331911b8",
+    "Cargo.toml": "36eba94178ebcaeaea9e93aa42667aee600d59f07dce9bac082f991b6afb60ef",
+    "README.md": "5a55b92ffe054653308be51f473b611b54f49dfe56a65e5723e2d8abae6e5602",
+    "correspondence.md": "fca7f3b078b8620674f5d7c0d7d773022d12739bd87905867a8a6de80f9b6078",
+    "native/comparison.rs": "1bd74e439738728dfc254e90a4ebb3a61b1deb6191f2961cecc5f69f724f5fab",
+    "scripts/env.sh": "8bf13ec5d4427b4d760416b73d94aa41b59ff0c2459e20c7a8cdcc6bb903ffaf",
+    "scripts/native-comparisons.sh": "91bf1e6c9d342c32ca133e720c374daab79ffb7b29a525668116e11fb079fa11",
+    "scripts/probe.sh": "7b684ca273a8ded1578060ddd737fe2b6678daef26de410a159c00fa066bfb73",
+    "scripts/verify.py": "3f23eca50248c7f5c337562cbc13e29531587ba1e5783aa462d363da8dc4df0e",
+    "specification.md": "39585e4a584537ee472a59188fbbd6a44e97d8403e3d3276f772f541a63a09d8",
+    "src/api.rs": "6d1020522fd670436fd45fd8c61be58b60622923bdbd00166c1faa5453ddd794",
+    "src/dp.rs": "b5a68614b3f7b2a715909b3df5b0aa976ef1418d9139a5e406fa7aafde821ed8",
+    "src/lib.rs": "5325c10c0aa6df9fdd36682593158d323e2d6d71182a2d452a1557057d2196a2",
+    "src/reverse.rs": "d661a0e2edc620f2758563afcd0bcbf3e37ba9445cd64b3f4b415fff4648e1fa",
+    "src/text.rs": "b8180f39e1e7b4e99392b7f0a22ed433a2fd0844c27cf70f37d57695dea655a3",
+    "targets.json": "87ec119da6e83d798dba05ee0de78430ce1df3f3e7591dd17edb8f510cd45120",
+    "toolchain.lock.json": "0bcad51ee8b688546a0d7ace9ee2cc3c789fb3e399d56544093701d28903d234",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "targets": {
+    "api/append_trace": [
+      "vc_append_trace_T"
+    ],
+    "api/backwards": [
+      "vc_backwards_T"
+    ],
+    "api/cell": [
+      "vc_cell"
+    ],
+    "api/conclude_slice": [
+      "vc_conclude_slice_T"
+    ],
+    "api/emit_suffix": [
+      "vc_emit_suffix_T",
+      "vc_len_Result_ref_T",
+      "vc_len_T",
+      "vc_push_Result_ref_T"
+    ],
+    "api/impl_Clone_for_Result_T/clone": [
+      "vc_clone_Result_T",
+      "vc_clone_T",
+      "vc_elim_Both",
+      "vc_elim_Left",
+      "vc_elim_Right"
+    ],
+    "api/impl_Clone_for_Result_T/clone__refines": [
+      "refines"
+    ],
+    "api/impl_Debug_for_Result_T/fmt": [
+      "vc_debug_tuple_field1_finish",
+      "vc_debug_tuple_field2_finish",
+      "vc_elim_Both",
+      "vc_elim_Left",
+      "vc_elim_Right",
+      "vc_fmt_Result_T"
+    ],
+    "api/impl_PartialEq_for_Result_T/eq": [
+      "vc_elim_Both",
+      "vc_elim_Left",
+      "vc_elim_Right",
+      "vc_eq_Result_T",
+      "vc_eq_T"
+    ],
+    "api/impl_PartialEq_for_Result_T/eq__refines": [
+      "refines"
+    ],
+    "api/prefix": [
+      "vc_eq_T",
+      "vc_len_T",
+      "vc_prefix_T"
+    ],
+    "api/slice": [
+      "vc_build_T",
+      "vc_deref_Vec_usize_Global",
+      "vc_deref_mut_Vec_Result_ref_T_Global",
+      "vc_emit_suffix_T",
+      "vc_len_Result_ref_T",
+      "vc_len_T",
+      "vc_max_usize",
+      "vc_prefix_T",
+      "vc_push_Result_ref_T",
+      "vc_reverse_from_Result_ref_T",
+      "vc_slice_T",
+      "vc_suffix_T",
+      "vc_trace_back_T",
+      "vc_with_capacity_Result_ref_T"
+    ],
+    "api/suffix": [
+      "vc_eq_T",
+      "vc_len_T",
+      "vc_suffix_T"
+    ],
+    "api/trace_back": [
+      "vc_push_Result_ref_T",
+      "vc_trace_back_T",
+      "vc_trace_step_T"
+    ],
+    "api/trace_step": [
+      "vc_cell",
+      "vc_trace_step_T"
+    ],
+    "dp/append_preserves": [
+      "vc_append_preserves_T"
+    ],
+    "dp/build": [
+      "vc_build_T",
+      "vc_eq_T",
+      "vc_index_Vec_usize_Global",
+      "vc_len_T",
+      "vc_push_usize",
+      "vc_with_capacity_usize"
+    ],
+    "reverse/reverse_from": [
+      "vc_len_T",
+      "vc_reverse_from_T",
+      "vc_swap_T"
+    ],
+    "text/chars": [
+      "vc_chars",
+      "vc_collect_chars",
+      "vc_copy_trace_char",
+      "vc_deref_Vec_Result_ref_char_Global",
+      "vc_deref_Vec_char_Global",
+      "vc_slice_char"
+    ],
+    "text/copy_trace": [
+      "vc_copy_trace_T",
+      "vc_elim_Both",
+      "vc_elim_Left",
+      "vc_elim_Right",
+      "vc_len_Result_ref_T",
+      "vc_push_Result_T",
+      "vc_with_capacity_Result_T"
+    ],
+    "text/empty_suffix": [
+      "vc_empty_suffix",
+      "vc_len",
+      "vc_split_at_checked",
+      "vc_unwrap_tup2_ref_str_ref_str"
+    ],
+    "text/final_lf": [
+      "vc_as_bytes",
+      "vc_final_lf",
+      "vc_len_u8"
+    ],
+    "text/lines": [
+      "vc_collect_lines",
+      "vc_copy_trace_ref_str",
+      "vc_deref_Vec_Result_ref_ref_str_Global",
+      "vc_deref_Vec_ref_str_Global",
+      "vc_elim_Some",
+      "vc_empty_suffix",
+      "vc_final_lf",
+      "vc_lines",
+      "vc_push_Result_ref_str",
+      "vc_slice_ref_str"
+    ]
+  },
+  "trusted_std_collect": [
+    "str::chars().collect()",
+    "str::lines().collect()"
+  ],
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    "crate::trace::traceback_step",
+    "crate::trace::newline_sentinel"
+  ],
+  "remove_unused_clauses": true,
+  "models": {
+    "TraceCore.lean": [
+      "trace.traceback_step",
+      "trace.newline_sentinel"
+    ]
+  },
+  "llbc": "TraceCore.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ]
+}

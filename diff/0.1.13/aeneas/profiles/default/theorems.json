@@ -1,0 +1,185 @@
+{
+  "checked": [
+    {
+      "name": "DiffSpec.trimLeft",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.trimRight",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.cell_optimal",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Alignment.bound",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Table.optimal",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.step_score",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.trace_exists",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Trace.projections",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Trace.score",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Table.traceback",
+      "module": "Specs.Codec",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Alignment.dropPrefix",
+      "module": "Specs.Trimming",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Alignment.prepend",
+      "module": "Specs.Trimming",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Optimal.prepend",
+      "module": "Specs.Trimming",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.Optimal.append",
+      "module": "Specs.Trimming",
+      "scope": "model"
+    },
+    {
+      "name": "DiffSpec.trimming_optimal",
+      "module": "Specs.Trimming",
+      "scope": "model"
+    },
+    {
+      "name": "DiffProofs.good_table",
+      "module": "Proofs.Compose",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.good_table_scores_representable",
+      "module": "Proofs.Compose",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.row_major_traceback_optimal",
+      "module": "Proofs.Compose",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.initialized_traceback_optimal",
+      "module": "Proofs.Compose",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.initialized_trimmed_traceback_optimal",
+      "module": "Proofs.Compose",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.offset_lt",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.vec2_new_spec",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.vec2_new_overflow",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.vec2_get_spec",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.vec2_set_spec",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.vec2_new_zero",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.fill_cell_spec",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.fill_cell_optimal",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.row_major_optimal",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffDP.row_major_from_new",
+      "module": "Proofs.DP",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.common_run_spec",
+      "module": "Proofs.Prefix",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.trace_realized",
+      "module": "Proofs.Steps",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.traceback_calls_optimal",
+      "module": "Proofs.Steps",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.traceback_step_spec",
+      "module": "Proofs.Trace",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.traceback_step_progress",
+      "module": "Proofs.Trace",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "DiffProofs.newline_sentinel_spec",
+      "module": "Proofs.Trace",
+      "scope": "extracted-core-helper"
+    }
+  ],
+  "recorder_mappings": []
+}

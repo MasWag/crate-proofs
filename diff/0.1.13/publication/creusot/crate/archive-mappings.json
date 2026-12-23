@@ -1,0 +1,32 @@
+[
+  {
+    "api": "diff::slice",
+    "target": "api/slice",
+    "source": "src/api.rs",
+    "owner": "",
+    "first_line": 147,
+    "declaration_line": 150,
+    "last_line": 184,
+    "precondition": "For the checked adaptation, with valid allocations, a + b \u2264 isize::MAX and (a + 1)(b + 1) \u2264 usize::MAX. Lengths count elements. PartialEq must agree with deep-model equality."
+  },
+  {
+    "api": "diff::chars",
+    "target": "text/chars",
+    "source": "src/text.rs",
+    "owner": "",
+    "first_line": 105,
+    "declaration_line": 108,
+    "last_line": 117,
+    "precondition": "For the checked adaptation, with valid allocations, a + b \u2264 isize::MAX and (a + 1)(b + 1) \u2264 usize::MAX. Lengths count Unicode scalar values. Assumes the stated standard-library tokenization and string contracts."
+  },
+  {
+    "api": "diff::lines",
+    "target": "text/lines",
+    "source": "src/text.rs",
+    "owner": "",
+    "first_line": 160,
+    "declaration_line": 163,
+    "last_line": 189,
+    "precondition": "For the checked adaptation, with valid allocations, a + b \u2264 isize::MAX and (a + 1)(b + 1) \u2264 usize::MAX. Lengths count Unicode scalar values. Assumes the stated standard-library tokenization and string contracts."
+  }
+]

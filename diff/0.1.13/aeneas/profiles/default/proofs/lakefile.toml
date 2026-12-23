@@ -1,0 +1,24 @@
+name = "diff_proofs"
+defaultTargets = ["Proofs", "Specs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "DpCore"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "TraceCore"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Specs"
+
+[[lean_lib]]
+name = "PrefixCore"
+srcDir = "Generated/@TARGET@"
