@@ -1,0 +1,9 @@
+    Checking strsim_float_probe v0.0.0 (/private/tmp/strsim-creusot-float.1wqeJQ)
+error: Unsupported pointer cast: move _3 as f64 (IntToFloat)
+ --> src/bin/cast.rs:5:5
+  |
+5 |     value as f64
+  |     ^^^^^^^^^^^^
+
+error: could not compile `strsim_float_probe` (bin "cast") due to 1 previous error
+Error: Compilation failed

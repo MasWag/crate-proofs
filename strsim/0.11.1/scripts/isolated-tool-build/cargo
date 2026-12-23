@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${1:-}" == test && "${2:-}" == --no-run && -f ../charon-ml/src/dune &&
+      -f ./Cargo.toml && -f ./Cargo.lock ]]; then
+    # The upstream Charon Makefile invokes Cargo from the crate directory.
+    # Use the exact manifest from a neutral cwd to avoid ancestor Cargo patches.
+    manifest="$PWD/Cargo.toml"
+    export CARGO_TARGET_DIR="$PWD/target"
+    cd "$STRSIM_TOOL_BUILD_CWD"
+    exec "$STRSIM_REAL_CARGO" "+$STRSIM_EXTRACTION_RUST" "$@" --locked \
+        --manifest-path "$manifest"
+fi
+
+exec "$STRSIM_REAL_CARGO" "$@"

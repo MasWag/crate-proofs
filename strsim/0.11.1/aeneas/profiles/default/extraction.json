@@ -1,0 +1,12 @@
+{
+  "entries": ["crate::generic_hamming"],
+  "llbc": "strsim.llbc",
+  "cargo_args": ["--lib", "--locked"],
+  "models": {
+    "Strsim.lean": [
+      "generic_hamming_loop.body",
+      "generic_hamming_loop",
+      "generic_hamming"
+    ]
+  }
+}

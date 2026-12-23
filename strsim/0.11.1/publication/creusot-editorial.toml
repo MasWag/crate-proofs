@@ -1,0 +1,23 @@
+# Editorial draft; tool configuration and claim mappings are supplied separately.
+[report]
+title = "strsim 0.11.1: adapted string distances and Jaro matching"
+explanation = '''
+The checked Rust adaptations operate on the Unicode scalar values of strings. Adapted `hamming` returns the mismatch count for equal scalar lengths and `DifferentLengthArgs` otherwise. Adapted `levenshtein` returns the three-candidate prefix recurrence, and adapted `osa_distance` returns the restricted adjacent-transposition recurrence. Levenshtein and OSA require the sum of scalar lengths to fit in `usize`; OSA also requires the right scalar length plus one to fit. Hamming has no length precondition.
+
+The adapted `damerau_levenshtein` string function and scalar kernels return the full last-occurrence prefix recurrence when the scalar length sum is strictly less than `usize::MAX`. A checked lemma connects the rolling kernel's reduced recurrence to that full recurrence. This establishes a recurrence result; the separate theorem equating it to the minimum length of an unrestricted edit script is not established.
+
+The adapted `jaro_pairs` kernel selects, for each left scalar in order, the least unused equal right index within the Jaro window, or the right length if no match exists. For left and right lengths `m` and `n`, the radius is `max(0, floor(max(m,n)/2) - 1)`. Its domain requires `m ≤ isize::MAX / 8`, `n ≤ isize::MAX`, and `m + radius ≤ usize::MAX` on the selected target. These checked bodies terminate under their contracts and the selected models.
+'''
+trusted_assumptions = '''
+The string results depend on assumed standard-library contracts for `str::as_bytes`, `str::split_at_checked`, and `char::from_u32`: these connect valid UTF-8 bytes and successive string suffixes to their ordered scalar values. The checked scalar decoder uses these contracts to establish its result; Rust's UTF-8 implementation is not itself proved here.
+
+The proofs also rely on the Rust-to-Coma translation and the selected Creusot, Why3 and standard-library models. In particular, vector operations abstract allocation failure and capacity-overflow panics. Thus the modeled termination and return guarantees do not establish successful allocation or absence of real capacity-overflow panics for all modeled lengths.
+'''
+limitations = '''
+These are executable adaptations, not the unchanged release bodies. Hamming uses checked UTF-8 splitting; Levenshtein and OSA use scalar vectors and indexed loops; Damerau replaces release maps, sentinels and signed indexing with explicit searches and natural indices. Jaro matching uses scalar slices and separate occupancy storage. These changes make the bodies amenable to the selected models. Finite native comparisons, including Unicode and map-collision cases, support correspondence, but all-input equivalence to release code is not formally established.
+
+Generic caller-defined traversal and comparison behavior is not covered. Jaro disagreement counting and scoring, Jaro–Winkler, normalized distances, exact floating-point results, and Sørensen–Dice are outside these guarantees. The release's Sørensen–Dice Unicode behavior has a known [upstream issue](https://github.com/rapidfuzz/strsim-rs/issues/79).
+'''
+environment = '''
+The accepted local run `run-64yugy4z` used Creusot 0.14.0 on 64-bit `aarch64-apple-darwin`, with the prover cache disabled. Its 86 root goals across 25 generated files were proved and audited. The profile's results, source correspondence, assumptions and evidence summary identify the selected inputs and retained local archive. Native comparisons are finite tests and are separate from the proof.
+'''

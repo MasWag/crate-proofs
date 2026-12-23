@@ -1,0 +1,41 @@
+{
+  "extraction_rust": "nightly-2026-11-25",
+  "host_build_environment": {
+    "DUNE_CACHE": "disabled",
+    "ac_cv_func_accept4": "no",
+    "ac_cv_func_dup3": "no",
+    "ac_cv_func_pipe2": "no"
+  },
+  "lean": "leanprover/lean4:v4.36.0",
+  "native_rust": "1.94.1",
+  "opam_sha256": "ab471d0248ed5cdfd498d92786155f237d3951ebcf3fcc24f3575356d7c45955",
+  "recipe": "aeneas-opam-v1",
+  "repositories": {
+    "aeneas": {
+      "patches": [],
+      "revision": "b434e6e83413c88a359dd15a2068885ccc4744c2",
+      "tree": "5c36f2cd69ddc401e05d377ad80e3236d2304e29",
+      "url": "https://github.com/AeneasVerif/aeneas.git"
+    },
+    "charon": {
+      "patches": [],
+      "revision": "d8d7ce8db0d39b017f79d139ecf838134e22c14e",
+      "tree": "98198eec664f674ad7c22175048f6a51fc77c1bd",
+      "url": "https://github.com/AeneasVerif/charon.git"
+    },
+    "proofs-rs": {
+      "patches": [
+        {
+          "file": "patches/cargo-proofs-preparation.patch",
+          "purpose": "Prepare pinned sources and patched tools before Cargo discovery; standard Lake/audit-only SARIF; named profile selection, target input provenance and maintained source references. Read-only independent tool-tree replay and actual tracked-file checks prevent shared-index races and index-flag bypass, including fresh checkouts.",
+          "regressions": "CLI unit/integration tests; source tampering/log separation/profile-selection tests; actual Lean/Aeneas extraction and rejection tests. Concurrent checks under held index locks; fresh missing-tree replay; assume-unchanged/skip-worktree tamper rejection.",
+          "sha256": "c6f12abf3e1e3b6f2ec910179612f3a71d51351826f7b3c7bdb97e9df700e5eb"
+        }
+      ],
+      "revision": "2446bcad7d492be2d2036629e5dc94d186a23213",
+      "tree": "e0a369bf354e14861a21819f366f2db0531d8d48",
+      "url": "https://github.com/proofs-rs/proofs-rs.git"
+    }
+  },
+  "schema_version": 1
+}

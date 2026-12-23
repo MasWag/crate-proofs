@@ -1,0 +1,19 @@
+{
+  "entries": ["crate::osa_distance_scalars"],
+  "llbc": "strsim_osa.llbc",
+  "cargo_args": ["--lib", "--locked"],
+  "models": {
+    "StrsimOsa.lean": [
+      "initial_rows_loop.body",
+      "initial_rows_loop",
+      "initial_rows",
+      "min_distance",
+      "with_transposition",
+      "osa_distance_scalars_loop0_loop0.body",
+      "osa_distance_scalars_loop0_loop0",
+      "osa_distance_scalars_loop0.body",
+      "osa_distance_scalars_loop0",
+      "osa_distance_scalars"
+    ]
+  }
+}

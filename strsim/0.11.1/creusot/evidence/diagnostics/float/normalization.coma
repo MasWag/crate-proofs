@@ -1,0 +1,25 @@
+(* #"/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/ops.rs" 14 0 14 43 *)
+
+let%span sops = "/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/ops.rs" 15 4 15 10
+let%span sops'0 = "/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/ops.rs" 13 10 13 39
+let%span sops'1 = "/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/ops.rs" 14 0 14 43
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+constant const_ONE: Float64.t = [%#sops'1] (1.0: Float64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let normalization [#"/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/ops.rs" 14 0 14 43] (d: Float64.t) (n: Float64.t)
+  (return (x: Float64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_6 <- Float64.div d n ] s1
+    | s1 = [ &_ret <- Float64.sub ([%#sops] (1.0: Float64.t)) _6 ] s2
+    | s2 = return {_ret} ] ]
+  [ & _ret: Float64.t = Any.any_l () | & d: Float64.t = d | & n: Float64.t = n | & _6: Float64.t = Any.any_l () ])
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:normalization ensures] [%#sops'0] result
+    = Float64.sub const_ONE (Float64.div d n)}
+    (! return {result}) ]

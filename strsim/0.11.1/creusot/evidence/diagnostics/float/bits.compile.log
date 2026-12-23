@@ -1,0 +1,11 @@
+    Checking strsim_float_probe v0.0.0 (/private/tmp/strsim-creusot-float.1wqeJQ)
+warning: calling external function `to_bits` with no contract will yield an impossible precondition
+ --> src/bin/bits.rs:4:5
+  |
+4 |     1.0f64.to_bits()
+  |     ^^^^^^^^^^^^^^^^ function called here
+  |
+  = note: `#[warn(creusot::contractless_external_function)]` on by default
+
+warning: `strsim_float_probe` (bin "bits") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s

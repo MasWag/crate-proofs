@@ -1,0 +1,19 @@
+# Editorial draft; tool configuration and claim mappings are supplied separately.
+[report]
+title = "strsim 0.11.1: adapted generic Hamming and distance kernels"
+explanation = '''
+The adapted `generic_hamming` returns the number of unequal pairs when the two traversals have equal lengths, and `DifferentLengthArgs` otherwise. Both outcomes are successful outer returns. The theorem assumes successful iterator conversions, finite successful traces through the first exhaustion, and that `PartialEq::ne` succeeds according to a fixed supplied relation for every pair of values of the two element types. The mismatch count in the paired prefix must fit in `usize`, including when the lengths differ.
+
+Two supplementary adapted kernels operate on ordered slices of Unicode scalar values. The Levenshtein kernel returns the three-candidate prefix recurrence when the sum of input lengths fits in `usize`. The optimal string alignment (OSA) kernel returns the restricted adjacent-transposition recurrence when that sum and the right length plus one fit in `usize`. Their theorems establish successful execution in the selected model. These kernels are not proofs of the public string entry points.
+'''
+trusted_assumptions = '''
+The results depend on the Rust-to-Lean translation and pinned standard-library models. In particular, the vector model does not establish real allocator success. The Hamming result depends on the iterator and comparison premises above; arbitrary trait implementations can panic, diverge or behave statefully.
+'''
+limitations = '''
+All three theorems cover adapted Rust bodies. To enable extraction with this registered Aeneas version, the Hamming adaptation moves the release loop into a private generic iterator helper while preserving the public signature and left-to-right conversion and iteration order. Levenshtein replaces generic traversal with indexed character slices while retaining the single-cache update order. OSA replaces string traversal and sentinel bookkeeping with indexed slices, retains the three-row update order, and binds checked index successors before constructing the loop state for the older translator. Source comparison and finite native tests support correspondence; equivalence to the release Rust bodies has not been formally proved.
+
+The slice-kernel theorems do not establish UTF-8 traversal or conversion from a string to scalars. Other public algorithms, floating-point scores, and formatting and error traits are outside this proof scope. Existing observations about the release, including the Sørensen–Dice Unicode discrepancy, are in [the earlier report's findings](https://proofs.rs/report/56).
+'''
+environment = '''
+The registered Aeneas revision is `be86ab0f1989d04944292b345b24c435be3ad10a`, with Lean 4.35.0 and unmodified pinned Aeneas and Charon sources. The managed profile records the target, source and tool locks, theorem inventory, results and evidence. The cargo-proofs preparation patch is recorded separately. Native tests are separate evidence from the formal theorems.
+'''

@@ -1,0 +1,29 @@
+{
+  "checked": [
+    {
+      "name": "StrsimProofs.generic_hamming_spec",
+      "module": "Proofs.Hamming",
+      "scope": "adapted-generic-hamming",
+      "precondition": "For the verified adaptation: successful iterator construction, finite observation traces for both iterators, total successful PartialEq::ne for the supplied comparison relation, and paired-prefix mismatch count at most Usize.max."
+    },
+    {
+      "name": "StrsimProof.levenshtein_scalars_correct",
+      "module": "Proofs.Levenshtein",
+      "scope": "adapted-levenshtein-scalar-kernel",
+      "precondition": "Sum of the input Unicode-scalar slice lengths at most Usize.max."
+    },
+    {
+      "name": "StrsimOsaProof.osa_distance_scalars_correct",
+      "module": "Proofs.Osa",
+      "scope": "adapted-osa-scalar-kernel",
+      "precondition": "The right input Unicode-scalar slice length plus one and the sum of input lengths are at most Usize.max."
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "generic_hamming",
+      "theorem": "StrsimProofs.generic_hamming_spec"
+    }
+  ],
+  "extracted_but_unproved": []
+}

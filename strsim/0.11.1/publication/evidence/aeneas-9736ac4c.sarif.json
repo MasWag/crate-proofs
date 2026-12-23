@@ -1,0 +1,1007 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "artifacts": [
+        {
+          "contents": {
+            "text": "✔ [2815/3630] Built Proofs.Spec (384ms)\n✔ [3613/3630] Built Strsim (5.4s)\n✔ [3615/3630] Built StrsimLev (5.5s)\n✔ [3617/3630] Built StrsimOsa (5.5s)\n✔ [3619/3630] Built Proofs.Levenshtein (1.5s)\n✔ [3621/3630] Built Proofs.Osa (2.1s)\n✔ [3623/3630] Built Proofs.Hamming (5.8s)\n✔ [3625/3630] Built Proofs (1.4s)\nℹ [3628/3630] Built PublicationAudit (1.4s)\ninfo: PublicationAudit.lean:5:0: proofs.rs:supplementary-audit:StrsimProofs.generic_hamming_spec\nproofs.rs:supplementary-audit:StrsimProof.levenshtein_scalars_correct\nproofs.rs:supplementary-audit:StrsimOsaProof.osa_distance_scalars_correct\nBuild completed successfully (3630 jobs).\n\n$ lake env lean --stdin (proofs.rs formal extraction and axiom audit)\nproofs.rs:formal:{\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"binders\":[{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"InputA\",\"type\":\"Type u_1\",\"type_segments\":[{\"text\":\"Type u_1\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"InputB\",\"type\":\"Type u_2\",\"type_segments\":[{\"text\":\"Type u_2\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"StateA\",\"type\":\"Type u_3\",\"type_segments\":[{\"text\":\"Type u_3\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"StateB\",\"type\":\"Type u_4\",\"type_segments\":[{\"text\":\"Type u_4\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"ElemA\",\"type\":\"Type u_5\",\"type_segments\":[{\"text\":\"Type u_5\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"ElemB\",\"type\":\"Type u_6\",\"type_segments\":[{\"text\":\"Type u_6\"}]},{\"binder\":\"explicit\",\"kind\":\"variable\",\"name\":\"iterA\",\"type\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator InputA ElemA StateA\",\"type_segments\":[{\"ref\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator\",\"text\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator\"},{\"text\":\" \"},{\"text\":\"InputA\"},{\"text\":\" \"},{\"text\":\"ElemA\"},{\"text\":\" \"},{\"text\":\"StateA\"}]},{\"binder\":\"explicit\",\"kind\":\"variable\",\"name\":\"iterB\",\"type\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator InputB ElemB StateB\",\"type_segments\":[{\"ref\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator\",\"text\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator\"},{\"text\":\" \"},{\"text\":\"InputB\"},{\"text\":\" \"},{\"text\":\"ElemB\"},{\"text\":\" \"},{\"text\":\"StateB\"}]},{\"binder\":\"explicit\",\"kind\":\"variable\",\"name\":\"partialEq\",\"type\":\"Aeneas.Std.core.cmp.PartialEq ElemA ElemB\",\"type_segments\":[{\"ref\":\"Aeneas.Std.core.cmp.PartialEq\",\"text\":\"Aeneas.Std.core.cmp.PartialEq\"},{\"text\":\" \"},{\"text\":\"ElemA\"},{\"text\":\" \"},{\"text\":\"ElemB\"}]},{\"binder\":\"explicit\",\"kind\":\"variable\",\"name\":\"different\",\"type\":\"ElemA → ElemB → Bool\",\"type_segments\":[{\"text\":\"ElemA\"},{\"text\":\" → \"},{\"text\":\"ElemB\"},{\"text\":\" → \"},{\"ref\":\"Bool\",\"text\":\"Bool\"}]},{\"binder\":\"explicit\",\"kind\":\"hypothesis\",\"name\":\"neSpec\",\"type\":\"∀ (a : ElemA) (b : ElemB), partialEq.ne a b = Aeneas.Std.Result.ok (different a b)\",\"type_segments\":[{\"text\":\"∀ (\"},{\"text\":\"a\"},{\"text\":\" : \"},{\"text\":\"ElemA\"},{\"text\":\") (\"},{\"text\":\"b\"},{\"text\":\" : \"},{\"text\":\"ElemB\"},{\"text\":\"), \"},{\"text\":\"partialEq\"},{\"text\":\".\"},{\"ref\":\"Aeneas.Std.core.cmp.PartialEq.ne\",\"text\":\"ne\"},{\"text\":\" \"},{\"text\":\"a\"},{\"text\":\" \"},{\"text\":\"b\"},{\"ref\":\"Eq\",\"text\":\" = \"},{\"ref\":\"Aeneas.Std.Result.ok\",\"text\":\"Aeneas.Std.Result.ok\"},{\"text\":\" \"},{\"text\":\"(\"},{\"text\":\"different\"},{\"text\":\" \"},{\"text\":\"a\"},{\"text\":\" \"},{\"text\":\"b\"},{\"text\":\")\"}]},{\"binder\":\"explicit\",\"kind\":\"variable\",\"name\":\"a\",\"type\":\"InputA\",\"type_segments\":[{\"text\":\"InputA\"}]},{\"binder\":\"explicit\",\"kind\":\"variable\",\"name\":\"b\",\"type\":\"InputB\",\"type_segments\":[{\"text\":\"InputB\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"stateA\",\"type\":\"StateA\",\"type_segments\":[{\"text\":\"StateA\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"stateB\",\"type\":\"StateB\",\"type_segments\":[{\"text\":\"StateB\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"xs\",\"type\":\"List ElemA\",\"type_segments\":[{\"ref\":\"List\",\"text\":\"List\"},{\"text\":\" \"},{\"text\":\"ElemA\"}]},{\"binder\":\"implicit\",\"kind\":\"variable\",\"name\":\"ys\",\"type\":\"List ElemB\",\"type_segments\":[{\"ref\":\"List\",\"text\":\"List\"},{\"text\":\" \"},{\"text\":\"ElemB\"}]},{\"binder\":\"explicit\",\"kind\":\"hypothesis\",\"name\":\"initA\",\"type\":\"iterA.into_iter a = Aeneas.Std.Result.ok stateA\",\"type_segments\":[{\"text\":\"iterA\"},{\"text\":\".\"},{\"ref\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter\",\"text\":\"into_iter\"},{\"text\":\" \"},{\"text\":\"a\"},{\"ref\":\"Eq\",\"text\":\" = \"},{\"ref\":\"Aeneas.Std.Result.ok\",\"text\":\"Aeneas.Std.Result.ok\"},{\"text\":\" \"},{\"text\":\"stateA\"}]},{\"binder\":\"explicit\",\"kind\":\"hypothesis\",\"name\":\"initB\",\"type\":\"iterB.into_iter b = Aeneas.Std.Result.ok stateB\",\"type_segments\":[{\"text\":\"iterB\"},{\"text\":\".\"},{\"ref\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter\",\"text\":\"into_iter\"},{\"text\":\" \"},{\"text\":\"b\"},{\"ref\":\"Eq\",\"text\":\" = \"},{\"ref\":\"Aeneas.Std.Result.ok\",\"text\":\"Aeneas.Std.Result.ok\"},{\"text\":\" \"},{\"text\":\"stateB\"}]},{\"binder\":\"explicit\",\"kind\":\"hypothesis\",\"name\":\"traceA\",\"type\":\"StrsimProofs.IteratorTrace iterA.iteratorInst.next stateA xs\",\"type_segments\":[{\"ref\":\"StrsimProofs.IteratorTrace\",\"text\":\"StrsimProofs.IteratorTrace\"},{\"text\":\" \"},{\"text\":\"iterA\"},{\"text\":\".\"},{\"ref\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst\",\"text\":\"iteratorInst\"},{\"text\":\".\"},{\"ref\":\"Aeneas.Std.core.iter.traits.iterator.Iterator.next\",\"text\":\"next\"},{\"text\":\" \"},{\"text\":\"stateA\"},{\"text\":\" \"},{\"text\":\"xs\"}]},{\"binder\":\"explicit\",\"kind\":\"hypothesis\",\"name\":\"traceB\",\"type\":\"StrsimProofs.IteratorTrace iterB.iteratorInst.next stateB ys\",\"type_segments\":[{\"ref\":\"StrsimProofs.IteratorTrace\",\"text\":\"StrsimProofs.IteratorTrace\"},{\"text\":\" \"},{\"text\":\"iterB\"},{\"text\":\".\"},{\"ref\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst\",\"text\":\"iteratorInst\"},{\"text\":\".\"},{\"ref\":\"Aeneas.Std.core.iter.traits.iterator.Iterator.next\",\"text\":\"next\"},{\"text\":\" \"},{\"text\":\"stateB\"},{\"text\":\" \"},{\"text\":\"ys\"}]},{\"binder\":\"explicit\",\"kind\":\"hypothesis\",\"name\":\"bound\",\"type\":\"StrsimSpec.mismatchCount different xs ys ≤ Aeneas.Std.Usize.max\",\"type_segments\":[{\"ref\":\"StrsimSpec.mismatchCount\",\"text\":\"StrsimSpec.mismatchCount\"},{\"text\":\" \"},{\"text\":\"different\"},{\"text\":\" \"},{\"text\":\"xs\"},{\"text\":\" \"},{\"text\":\"ys\"},{\"ref\":\"LE.le\",\"text\":\" ≤ \"},{\"ref\":\"Aeneas.Std.Usize.max\",\"text\":\"Aeneas.Std.Usize.max\"}]}],\"conclusion\":\"∃ out,\\n  strsim.generic_hamming iterA iterB partialEq a b = Aeneas.Std.Result.ok out ∧\\n    StrsimProofs.hammingOutput out = StrsimSpec.hamming different xs ys\",\"conclusion_segments\":[{\"text\":\"∃ \"},{\"text\":\"out\"},{\"text\":\",\\n  \"},{\"ref\":\"strsim.generic_hamming\",\"text\":\"strsim.generic_hamming\"},{\"text\":\" \"},{\"text\":\"iterA\"},{\"text\":\" \"},{\"text\":\"iterB\"},{\"text\":\" \"},{\"text\":\"partialEq\"},{\"text\":\" \"},{\"text\":\"a\"},{\"text\":\" \"},{\"text\":\"b\"},{\"ref\":\"Eq\",\"text\":\" = \"},{\"ref\":\"Aeneas.Std.Result.ok\",\"text\":\"Aeneas.Std.Result.ok\"},{\"text\":\" \"},{\"text\":\"out\"},{\"ref\":\"And\",\"text\":\" ∧\\n    \"},{\"ref\":\"StrsimProofs.hammingOutput\",\"text\":\"StrsimProofs.hammingOutput\"},{\"text\":\" \"},{\"text\":\"out\"},{\"ref\":\"Eq\",\"text\":\" = \"},{\"ref\":\"StrsimSpec.hamming\",\"text\":\"StrsimSpec.hamming\"},{\"text\":\" \"},{\"text\":\"different\"},{\"text\":\" \"},{\"text\":\"xs\"},{\"text\":\" \"},{\"text\":\"ys\"}],\"definitions\":[{\"module\":\"Aeneas.Std.Core.Iter\",\"name\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator\",\"source\":{\"first_line\":180,\"last_line\":185}},{\"module\":\"Aeneas.Std.Core.Cmp\",\"name\":\"Aeneas.Std.core.cmp.PartialEq\",\"source\":{\"first_line\":13,\"last_line\":16}},{\"module\":\"Init.Prelude\",\"name\":\"Bool\",\"source\":{\"first_line\":99,\"last_line\":111}},{\"module\":\"Init.Prelude\",\"name\":\"Eq\",\"source\":{\"first_line\":46,\"last_line\":76}},{\"module\":\"Aeneas.Std.Primitives\",\"name\":\"Aeneas.Std.Result\",\"source\":{\"first_line\":67,\"last_line\":68}},{\"module\":\"Aeneas.Std.Core.Cmp\",\"name\":\"Aeneas.Std.core.cmp.PartialEq.ne\",\"source\":{\"first_line\":16,\"last_line\":16}},{\"module\":\"Aeneas.Std.Primitives\",\"name\":\"Aeneas.Std.Result.ok\",\"source\":{\"first_line\":72,\"last_line\":72}},{\"module\":\"Init.Prelude\",\"name\":\"List\",\"source\":{\"first_line\":3104,\"last_line\":3123}},{\"module\":\"Aeneas.Std.Core.Iter\",\"name\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter\",\"source\":{\"first_line\":185,\"last_line\":185}},{\"module\":\"Proofs.Hamming\",\"name\":\"StrsimProofs.IteratorTrace\",\"source\":{\"first_line\":8,\"last_line\":14}},{\"module\":\"Aeneas.Std.Core.Iter\",\"name\":\"Aeneas.Std.core.iter.traits.iterator.Iterator.next\",\"source\":{\"first_line\":95,\"last_line\":95}},{\"module\":\"Aeneas.Std.Core.Iter\",\"name\":\"Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst\",\"source\":{\"first_line\":184,\"last_line\":184}},{\"module\":\"Init.Prelude\",\"name\":\"LE.le\",\"source\":{\"first_line\":1410,\"last_line\":1410}},{\"module\":\"Init.Prelude\",\"name\":\"Nat\",\"source\":{\"first_line\":1349,\"last_line\":1371}},{\"module\":\"Init.Prelude\",\"name\":\"instLENat\",\"source\":{\"first_line\":2034,\"last_line\":2035}},{\"module\":\"Proofs.Spec\",\"name\":\"StrsimSpec.mismatchCount\",\"source\":{\"first_line\":7,\"last_line\":11}},{\"module\":\"Aeneas.Std.Scalar.Core\",\"name\":\"Aeneas.Std.Usize.max\",\"source\":{\"first_line\":125,\"last_line\":125}},{\"module\":\"Init.Core\",\"name\":\"Exists\",\"source\":{\"first_line\":311,\"last_line\":339}},{\"module\":\"Aeneas.Std.Core.Result\",\"name\":\"Aeneas.Std.core.result.Result\",\"source\":{\"first_line\":7,\"last_line\":10}},{\"module\":\"Aeneas.Std.Scalar.Core\",\"name\":\"Aeneas.Std.Usize\",\"source\":{\"first_line\":668,\"last_line\":668}},{\"module\":\"Strsim\",\"name\":\"strsim.StrSimError\",\"source\":{\"first_line\":23,\"last_line\":28}},{\"module\":\"Init.Prelude\",\"name\":\"And\",\"source\":{\"first_line\":645,\"last_line\":659}},{\"module\":\"Strsim\",\"name\":\"strsim.generic_hamming\",\"source\":{\"first_line\":88,\"last_line\":105}},{\"module\":\"Init.Prelude\",\"name\":\"Option\",\"source\":{\"first_line\":3055,\"last_line\":3066}},{\"module\":\"Proofs.Hamming\",\"name\":\"StrsimProofs.hammingOutput\",\"source\":{\"first_line\":16,\"last_line\":18}},{\"module\":\"Proofs.Spec\",\"name\":\"StrsimSpec.hamming\",\"source\":{\"first_line\":13,\"last_line\":15}}],\"definitions_truncated\":false,\"first_line\":97,\"last_line\":122,\"module\":\"Proofs.Hamming\",\"program\":null,\"program_head\":null,\"statement\":\"∀ {InputA : Type u_1} {InputB : Type u_2} {StateA : Type u_3} {StateB : Type u_4} {ElemA : Type u_5} {ElemB : Type u_6}\\n  (iterA : Aeneas.Std.core.iter.traits.collect.IntoIterator.{u_1, u_5, u_3} InputA ElemA StateA)\\n  (iterB : Aeneas.Std.core.iter.traits.collect.IntoIterator.{u_2, u_6, u_4} InputB ElemB StateB)\\n  (partialEq : Aeneas.Std.core.cmp.PartialEq.{u_5, u_6} ElemA ElemB) (different : ElemA → ElemB → Bool)\\n  (neSpec :\\n    ∀ (a : ElemA) (b : ElemB),\\n      @Eq.{1} (Aeneas.Std.Result.{0} Bool) (@Aeneas.Std.core.cmp.PartialEq.ne.{u_5, u_6} ElemA ElemB partialEq a b)\\n        (@Aeneas.Std.Result.ok.{0} Bool (different a b)))\\n  (a : InputA) (b : InputB) {stateA : StateA} {stateB : StateB} {xs : List.{u_5} ElemA} {ys : List.{u_6} ElemB}\\n  (initA :\\n    @Eq.{u_3 + 1} (Aeneas.Std.Result.{u_3} StateA)\\n      (@Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter.{u_1, u_5, u_3} InputA ElemA StateA iterA a)\\n      (@Aeneas.Std.Result.ok.{u_3} StateA stateA))\\n  (initB :\\n    @Eq.{u_4 + 1} (Aeneas.Std.Result.{u_4} StateB)\\n      (@Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter.{u_2, u_6, u_4} InputB ElemB StateB iterB b)\\n      (@Aeneas.Std.Result.ok.{u_4} StateB stateB))\\n  (traceA :\\n    @StrsimProofs.IteratorTrace.{u_3, u_5} StateA ElemA\\n      (@Aeneas.Std.core.iter.traits.iterator.Iterator.next.{u_3, u_5} StateA ElemA\\n        (@Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst.{u_1, u_5, u_3} InputA ElemA StateA iterA))\\n      stateA xs)\\n  (traceB :\\n    @StrsimProofs.IteratorTrace.{u_4, u_6} StateB ElemB\\n      (@Aeneas.Std.core.iter.traits.iterator.Iterator.next.{u_4, u_6} StateB ElemB\\n        (@Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst.{u_2, u_6, u_4} InputB ElemB StateB iterB))\\n      stateB ys)\\n  (bound :\\n    @LE.le.{0} Nat instLENat (@StrsimSpec.mismatchCount.{u_5, u_6} ElemA ElemB different xs ys) Aeneas.Std.Usize.max),\\n  @Exists.{1} (Aeneas.Std.core.result.Result.{0, 0} Aeneas.Std.Usize strsim.StrSimError)\\n    fun (out : Aeneas.Std.core.result.Result.{0, 0} Aeneas.Std.Usize strsim.StrSimError) =>\\n    And\\n      (@Eq.{1} (Aeneas.Std.Result.{0} (Aeneas.Std.core.result.Result.{0, 0} Aeneas.Std.Usize strsim.StrSimError))\\n        (@strsim.generic_hamming.{u_1, u_2, u_5, u_6, u_3, u_4} InputA InputB ElemA ElemB StateA StateB iterA iterB\\n          partialEq a b)\\n        (@Aeneas.Std.Result.ok.{0} (Aeneas.Std.core.result.Result.{0, 0} Aeneas.Std.Usize strsim.StrSimError) out))\\n      (@Eq.{1} (Option.{0} Nat) (StrsimProofs.hammingOutput out)\\n        (@StrsimSpec.hamming.{u_5, u_6} ElemA ElemB different xs ys))\",\"theorem\":\"StrsimProofs.generic_hamming_spec\",\"translation_rerun\":false,\"version\":1}\n"
+          }
+        },
+        {
+          "contents": {
+            "text": ""
+          }
+        }
+      ],
+      "automationDetails": {
+        "guid": "9736ac4c-95e9-4b01-9dd2-207a4201a00e"
+      },
+      "invocations": [
+        {
+          "arguments": [
+            "build"
+          ],
+          "endTimeUtc": "2026-12-01T15:45:31.178555+00:00",
+          "environmentVariables": {},
+          "executableLocation": {
+            "uri": "lake"
+          },
+          "executionSuccessful": true,
+          "exitCode": 0,
+          "startTimeUtc": "2026-12-01T15:45:08.408942+00:00",
+          "stderr": {
+            "index": 1
+          },
+          "stdout": {
+            "index": 0
+          },
+          "workingDirectory": {
+            "uri": "strsim/0.11.1/publication/aeneas/crate/proofs/"
+          }
+        }
+      ],
+      "properties": {
+        "proofs": {
+          "aeneas": {
+            "api_discovery": {
+              "command": [
+                "cargo",
+                "rustc",
+                "--locked",
+                "--lib",
+                "--no-default-features",
+                "--features",
+                "<selected features>",
+                "--",
+                "-Zunpretty=expanded"
+              ],
+              "environment": {
+                "RUSTC_BOOTSTRAP": "1"
+              },
+              "mode": "compiler_expansion"
+            },
+            "audit_command": [
+              "lake",
+              "env",
+              "lean",
+              "--stdin"
+            ],
+            "audit_source": "import Lean\nimport Proofs.Hamming\nopen Lean Elab Command\n\nrun_cmd do\n  let theorem_name := `StrsimProofs.generic_hamming_spec\n  match (← getEnv).find? theorem_name with\n  | some (.thmInfo _) => pure ()\n  | _ => throwError \"Expected a theorem: StrsimProofs.generic_hamming_spec\"\n  let axioms ← Lean.collectAxioms theorem_name\n  for ax in axioms do\n    unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do\n      throwError \"Unapproved axiom in StrsimProofs.generic_hamming_spec: {ax}\"\n  liftIO <| IO.println \"proofs.rs:checked:StrsimProofs.generic_hamming_spec\"\n",
+            "backend": "lean",
+            "lean_dir": "proofs",
+            "proofs": [
+              {
+                "api": "generic_hamming",
+                "module": "Proofs.Hamming",
+                "precondition": "Successful iterator construction, finite observation traces for both iterators, total successful PartialEq::ne for the supplied comparison relation, and paired-prefix mismatch count at most Usize.max.",
+                "theorem": "StrsimProofs.generic_hamming_spec"
+              }
+            ]
+          },
+          "aeneas_extraction_source": "import Aeneas\nimport Proofs.Hamming\nset_option pp.all true\nset_option pp.universes true\nset_option pp.explicit true\nset_option pp.fullNames true\nset_option pp.notation false\nset_option pp.proofs true\nset_option pp.deepTerms true\nset_option pp.maxSteps 10000000\n-- proofs.rs adapter for Lean 4.35.0 / Aeneas be86ab0f.\n-- Uses Lean's environment, Meta telescope and pretty-printer, never source parsing.\nopen Lean Meta Elab Command\nnamespace ProofsProbe\nmeta def moduleOf (env : Environment) (n : Name) : String :=\n  match env.getModuleIdxFor? n with\n  | some idx => env.header.moduleNames[idx.toNat]!.toString\n  | none => \"\"\nmeta def pretty (e : Expr) : MetaM String := do\n  let s := (← ppExpr e).pretty\n  if s.contains '⋯' then\n    throwError \"Lean display contains an omission marker (or literal ⋯); refusing an incomplete proposition\"\n  if s.utf8ByteSize > 1000000 then throwError \"Proposition exceeds 1,000,000-byte recording limit\"\n  return s\n-- The full statement stays explicit; the inspection view uses Lean notation.\nmeta def readable (e : Expr) : MetaM String :=\n  withOptions (fun o =>\n    let o := o.setBool `pp.all false\n    let o := o.setBool `pp.explicit false\n    let o := o.setBool `pp.universes false\n    o.setBool `pp.notation true) (pretty e)\n-- Only a constant's own tag grants a link; names in plain text are never guessed.\npartial def segments (code : Widget.CodeWithInfos) (ref : Option Name := none) : Array Json :=\n  match code with\n  | .text text => #[Json.mkObj (([(\"text\", toJson text)]) ++\n      (ref.toList.map fun n => (\"ref\", toJson n.toString)))]\n  | .append parts => parts.foldl (fun acc part => acc ++ segments part ref) #[]\n  | .tag info part =>\n    let ref := match info.info.val.info with\n      | .ofTermInfo ti => ti.expr.constName?\n      | _ => none\n    segments part ref\nmeta def readableFields (key : String) (e : Expr) : MetaM (List (String × Json)) := do\n  let text ← readable e\n  let base := [(key, toJson text)]\n  try\n    let code ← withOptions (fun o =>\n      let o := o.setBool `pp.all false\n      let o := o.setBool `pp.explicit false\n      let o := o.setBool `pp.universes false\n      let o := o.setBool `pp.notation true\n      o.setBool `pp.tagAppFns true) (Widget.ppExprTagged e)\n    let parts := segments code\n    let joined := String.join (parts.toList.map fun j =>\n      (j.getObjValAs? String \"text\").toOption.getD \"\")\n    if joined != text || parts.size > 10000 || joined.utf8ByteSize > 1000000 then\n      return base\n    return base ++ [(key ++ \"_segments\", toJson parts)]\n  catch _ => return base\nmeta def inspect (n : Name) (ty : Expr) (manual : Bool) : MetaM (Option Json) := do\n  let env ← getEnv\n  forallTelescope ty fun xs conclusion => do\n    let programExpr ← try\n      let normalized ← Aeneas.Utils.normalizeLetBindings conclusion\n      let (expr, _) ← Aeneas.Step.getStepSpecFunArgsExpr normalized\n      pure (some expr)\n    catch _ => pure none\n    if programExpr.isNone && !manual then return none\n    let full ← pretty ty\n    let program ← match programExpr with\n      | some expr => pure (toJson (← readable expr))\n      | none => pure Json.null\n    let head := toJson (programExpr.bind (·.getAppFn.constName?) |>.map Name.toString)\n    let mut binders := #[]\n    for x in xs do\n      let d ← x.fvarId!.getDecl\n      let prop ← isProp d.type\n      binders := binders.push (Json.mkObj ((← readableFields \"type\" d.type) ++ [\n        (\"name\", toJson d.userName.toString),\n        (\"kind\", toJson (if d.binderInfo.isInstImplicit then \"instance\" else if prop then \"hypothesis\" else \"variable\")),\n        (\"binder\", toJson (if d.binderInfo.isInstImplicit then \"instance\" else if d.binderInfo.isExplicit then \"explicit\" else \"implicit\"))]))\n    if binders.size > 1000 then throwError \"More than 1000 binders\"\n    let some ranges ← findDeclarationRanges? n | throwError \"Missing theorem source range: {n}\"\n    let axioms ← Lean.collectAxioms n\n    let constants := ty.getUsedConstants\n    let mut definitions := #[]\n    for nm in constants.extract 0 100 do\n      let ranges ← findDeclarationRanges? nm\n      definitions := definitions.push (Json.mkObj [\n        (\"name\", toJson nm.toString), (\"module\", toJson (moduleOf env nm)),\n        (\"source\", match ranges with\n          | some r => Json.mkObj [(\"first_line\", toJson r.range.pos.line), (\"last_line\", toJson r.range.endPos.line)]\n          | none => Json.null)])\n    return some (Json.mkObj ((← readableFields \"conclusion\" conclusion) ++ [\n      (\"version\", toJson (1 : Nat)), (\"theorem\", toJson n.toString),\n      (\"module\", toJson (moduleOf env n)), (\"statement\", toJson full),\n      (\"binders\", toJson binders),\n      (\"program\", program), (\"program_head\", head),\n      (\"axioms\", toJson (axioms.map Name.toString)),\n      (\"first_line\", toJson ranges.range.pos.line), (\"last_line\", toJson ranges.range.endPos.line),\n      (\"definitions\", toJson definitions), (\"definitions_truncated\", toJson (decide (constants.size > 100))),\n      (\"translation_rerun\", toJson false)]))\nend ProofsProbe\n\nrun_cmd do\n  let manual : Array Name := #[`StrsimProofs.generic_hamming_spec]\n  let localModules : Array String := #[]\n  let roots : Array Name := #[]\n  let env ← getEnv\n  let mut closure : Array Name := #[]\n  let mut pending := roots.toList\n  while !pending.isEmpty do\n    let m := pending.head!\n    pending := pending.tail!\n    if !closure.contains m then\n      closure := closure.push m\n      if let some idx := env.header.moduleNames.findIdx? (· == m) then\n        pending := (env.header.moduleData[idx]!.imports.toList.map (·.module)) ++ pending\n  let scope := closure.filter (fun m => localModules.contains m.toString)\n  for n in manual do\n    match env.find? n with\n    | some (.thmInfo _) => pure ()\n    | _ => throwError \"Expected a theorem: {n}\"\n  for (n, ci) in env.constants.toList do\n    let explicit := manual.contains n\n    if explicit || scope.contains (ProofsProbe.moduleOf env n).toName then\n      if let .thmInfo th := ci then\n        let result ← liftTermElabM <| ProofsProbe.inspect n th.type explicit\n        if let some value := result then\n          liftIO <| IO.println (\"proofs.rs:formal:\" ++ value.compress)\n\nrun_cmd do\n  let theorem_name := `StrsimProofs.generic_hamming_spec\n  match (← getEnv).find? theorem_name with\n  | some (.thmInfo _) => pure ()\n  | _ => throwError \"Expected a theorem: StrsimProofs.generic_hamming_spec\"\n  let axioms ← Lean.collectAxioms theorem_name\n  for ax in axioms do\n    unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do\n      throwError \"Unapproved axiom in StrsimProofs.generic_hamming_spec: {ax}\"\n  liftIO <| IO.println \"proofs.rs:checked:StrsimProofs.generic_hamming_spec\"\n",
+          "cfg": [
+            "debug_assertions",
+            "panic=\"unwind\"",
+            "target_abi=\"\"",
+            "target_arch=\"aarch64\"",
+            "target_endian=\"little\"",
+            "target_env=\"\"",
+            "target_family=\"unix\"",
+            "target_feature=\"aes\"",
+            "target_feature=\"crc\"",
+            "target_feature=\"dit\"",
+            "target_feature=\"dotprod\"",
+            "target_feature=\"dpb\"",
+            "target_feature=\"dpb2\"",
+            "target_feature=\"fcma\"",
+            "target_feature=\"fhm\"",
+            "target_feature=\"flagm\"",
+            "target_feature=\"fp16\"",
+            "target_feature=\"frintts\"",
+            "target_feature=\"jsconv\"",
+            "target_feature=\"lor\"",
+            "target_feature=\"lse\"",
+            "target_feature=\"neon\"",
+            "target_feature=\"paca\"",
+            "target_feature=\"pacg\"",
+            "target_feature=\"pan\"",
+            "target_feature=\"pmuv3\"",
+            "target_feature=\"ras\"",
+            "target_feature=\"rcpc\"",
+            "target_feature=\"rcpc2\"",
+            "target_feature=\"rdm\"",
+            "target_feature=\"sb\"",
+            "target_feature=\"sha2\"",
+            "target_feature=\"sha3\"",
+            "target_feature=\"ssbs\"",
+            "target_feature=\"vh\"",
+            "target_has_atomic=\"128\"",
+            "target_has_atomic=\"16\"",
+            "target_has_atomic=\"32\"",
+            "target_has_atomic=\"64\"",
+            "target_has_atomic=\"8\"",
+            "target_has_atomic=\"ptr\"",
+            "target_os=\"macos\"",
+            "target_pointer_width=\"64\"",
+            "target_vendor=\"apple\"",
+            "unix"
+          ],
+          "contracts": [
+            {
+              "api_paths": [
+                "strsim::generic_hamming"
+              ],
+              "file": "strsim/0.11.1/publication/aeneas/crate/proofs/Proofs/Hamming.lean",
+              "first_line": 97,
+              "formal": {
+                "axioms": [
+                  "propext",
+                  "Classical.choice",
+                  "Quot.sound"
+                ],
+                "binders": [
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "InputA",
+                    "type": "Type u_1",
+                    "type_segments": [
+                      {
+                        "text": "Type u_1"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "InputB",
+                    "type": "Type u_2",
+                    "type_segments": [
+                      {
+                        "text": "Type u_2"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "StateA",
+                    "type": "Type u_3",
+                    "type_segments": [
+                      {
+                        "text": "Type u_3"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "StateB",
+                    "type": "Type u_4",
+                    "type_segments": [
+                      {
+                        "text": "Type u_4"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "ElemA",
+                    "type": "Type u_5",
+                    "type_segments": [
+                      {
+                        "text": "Type u_5"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "ElemB",
+                    "type": "Type u_6",
+                    "type_segments": [
+                      {
+                        "text": "Type u_6"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "variable",
+                    "name": "iterA",
+                    "type": "Aeneas.Std.core.iter.traits.collect.IntoIterator InputA ElemA StateA",
+                    "type_segments": [
+                      {
+                        "ref": "Aeneas.Std.core.iter.traits.collect.IntoIterator",
+                        "text": "Aeneas.Std.core.iter.traits.collect.IntoIterator"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "InputA"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "ElemA"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "StateA"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "variable",
+                    "name": "iterB",
+                    "type": "Aeneas.Std.core.iter.traits.collect.IntoIterator InputB ElemB StateB",
+                    "type_segments": [
+                      {
+                        "ref": "Aeneas.Std.core.iter.traits.collect.IntoIterator",
+                        "text": "Aeneas.Std.core.iter.traits.collect.IntoIterator"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "InputB"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "ElemB"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "StateB"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "variable",
+                    "name": "partialEq",
+                    "type": "Aeneas.Std.core.cmp.PartialEq ElemA ElemB",
+                    "type_segments": [
+                      {
+                        "ref": "Aeneas.Std.core.cmp.PartialEq",
+                        "text": "Aeneas.Std.core.cmp.PartialEq"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "ElemA"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "ElemB"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "variable",
+                    "name": "different",
+                    "type": "ElemA → ElemB → Bool",
+                    "type_segments": [
+                      {
+                        "text": "ElemA"
+                      },
+                      {
+                        "text": " → "
+                      },
+                      {
+                        "text": "ElemB"
+                      },
+                      {
+                        "text": " → "
+                      },
+                      {
+                        "ref": "Bool",
+                        "text": "Bool"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "hypothesis",
+                    "name": "neSpec",
+                    "type": "∀ (a : ElemA) (b : ElemB), partialEq.ne a b = Aeneas.Std.Result.ok (different a b)",
+                    "type_segments": [
+                      {
+                        "text": "∀ ("
+                      },
+                      {
+                        "text": "a"
+                      },
+                      {
+                        "text": " : "
+                      },
+                      {
+                        "text": "ElemA"
+                      },
+                      {
+                        "text": ") ("
+                      },
+                      {
+                        "text": "b"
+                      },
+                      {
+                        "text": " : "
+                      },
+                      {
+                        "text": "ElemB"
+                      },
+                      {
+                        "text": "), "
+                      },
+                      {
+                        "text": "partialEq"
+                      },
+                      {
+                        "text": "."
+                      },
+                      {
+                        "ref": "Aeneas.Std.core.cmp.PartialEq.ne",
+                        "text": "ne"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "a"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "b"
+                      },
+                      {
+                        "ref": "Eq",
+                        "text": " = "
+                      },
+                      {
+                        "ref": "Aeneas.Std.Result.ok",
+                        "text": "Aeneas.Std.Result.ok"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "("
+                      },
+                      {
+                        "text": "different"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "a"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "b"
+                      },
+                      {
+                        "text": ")"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "variable",
+                    "name": "a",
+                    "type": "InputA",
+                    "type_segments": [
+                      {
+                        "text": "InputA"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "variable",
+                    "name": "b",
+                    "type": "InputB",
+                    "type_segments": [
+                      {
+                        "text": "InputB"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "stateA",
+                    "type": "StateA",
+                    "type_segments": [
+                      {
+                        "text": "StateA"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "stateB",
+                    "type": "StateB",
+                    "type_segments": [
+                      {
+                        "text": "StateB"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "xs",
+                    "type": "List ElemA",
+                    "type_segments": [
+                      {
+                        "ref": "List",
+                        "text": "List"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "ElemA"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "implicit",
+                    "kind": "variable",
+                    "name": "ys",
+                    "type": "List ElemB",
+                    "type_segments": [
+                      {
+                        "ref": "List",
+                        "text": "List"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "ElemB"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "hypothesis",
+                    "name": "initA",
+                    "type": "iterA.into_iter a = Aeneas.Std.Result.ok stateA",
+                    "type_segments": [
+                      {
+                        "text": "iterA"
+                      },
+                      {
+                        "text": "."
+                      },
+                      {
+                        "ref": "Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter",
+                        "text": "into_iter"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "a"
+                      },
+                      {
+                        "ref": "Eq",
+                        "text": " = "
+                      },
+                      {
+                        "ref": "Aeneas.Std.Result.ok",
+                        "text": "Aeneas.Std.Result.ok"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "stateA"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "hypothesis",
+                    "name": "initB",
+                    "type": "iterB.into_iter b = Aeneas.Std.Result.ok stateB",
+                    "type_segments": [
+                      {
+                        "text": "iterB"
+                      },
+                      {
+                        "text": "."
+                      },
+                      {
+                        "ref": "Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter",
+                        "text": "into_iter"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "b"
+                      },
+                      {
+                        "ref": "Eq",
+                        "text": " = "
+                      },
+                      {
+                        "ref": "Aeneas.Std.Result.ok",
+                        "text": "Aeneas.Std.Result.ok"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "stateB"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "hypothesis",
+                    "name": "traceA",
+                    "type": "StrsimProofs.IteratorTrace iterA.iteratorInst.next stateA xs",
+                    "type_segments": [
+                      {
+                        "ref": "StrsimProofs.IteratorTrace",
+                        "text": "StrsimProofs.IteratorTrace"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "iterA"
+                      },
+                      {
+                        "text": "."
+                      },
+                      {
+                        "ref": "Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst",
+                        "text": "iteratorInst"
+                      },
+                      {
+                        "text": "."
+                      },
+                      {
+                        "ref": "Aeneas.Std.core.iter.traits.iterator.Iterator.next",
+                        "text": "next"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "stateA"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "xs"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "hypothesis",
+                    "name": "traceB",
+                    "type": "StrsimProofs.IteratorTrace iterB.iteratorInst.next stateB ys",
+                    "type_segments": [
+                      {
+                        "ref": "StrsimProofs.IteratorTrace",
+                        "text": "StrsimProofs.IteratorTrace"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "iterB"
+                      },
+                      {
+                        "text": "."
+                      },
+                      {
+                        "ref": "Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst",
+                        "text": "iteratorInst"
+                      },
+                      {
+                        "text": "."
+                      },
+                      {
+                        "ref": "Aeneas.Std.core.iter.traits.iterator.Iterator.next",
+                        "text": "next"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "stateB"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "ys"
+                      }
+                    ]
+                  },
+                  {
+                    "binder": "explicit",
+                    "kind": "hypothesis",
+                    "name": "bound",
+                    "type": "StrsimSpec.mismatchCount different xs ys ≤ Aeneas.Std.Usize.max",
+                    "type_segments": [
+                      {
+                        "ref": "StrsimSpec.mismatchCount",
+                        "text": "StrsimSpec.mismatchCount"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "different"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "xs"
+                      },
+                      {
+                        "text": " "
+                      },
+                      {
+                        "text": "ys"
+                      },
+                      {
+                        "ref": "LE.le",
+                        "text": " ≤ "
+                      },
+                      {
+                        "ref": "Aeneas.Std.Usize.max",
+                        "text": "Aeneas.Std.Usize.max"
+                      }
+                    ]
+                  }
+                ],
+                "conclusion": "∃ out,\n  strsim.generic_hamming iterA iterB partialEq a b = Aeneas.Std.Result.ok out ∧\n    StrsimProofs.hammingOutput out = StrsimSpec.hamming different xs ys",
+                "conclusion_segments": [
+                  {
+                    "text": "∃ "
+                  },
+                  {
+                    "text": "out"
+                  },
+                  {
+                    "text": ",\n  "
+                  },
+                  {
+                    "ref": "strsim.generic_hamming",
+                    "text": "strsim.generic_hamming"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "iterA"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "iterB"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "partialEq"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "a"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "b"
+                  },
+                  {
+                    "ref": "Eq",
+                    "text": " = "
+                  },
+                  {
+                    "ref": "Aeneas.Std.Result.ok",
+                    "text": "Aeneas.Std.Result.ok"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "out"
+                  },
+                  {
+                    "ref": "And",
+                    "text": " ∧\n    "
+                  },
+                  {
+                    "ref": "StrsimProofs.hammingOutput",
+                    "text": "StrsimProofs.hammingOutput"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "out"
+                  },
+                  {
+                    "ref": "Eq",
+                    "text": " = "
+                  },
+                  {
+                    "ref": "StrsimSpec.hamming",
+                    "text": "StrsimSpec.hamming"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "different"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "xs"
+                  },
+                  {
+                    "text": " "
+                  },
+                  {
+                    "text": "ys"
+                  }
+                ],
+                "definitions": [
+                  {
+                    "module": "Aeneas.Std.Core.Iter",
+                    "name": "Aeneas.Std.core.iter.traits.collect.IntoIterator",
+                    "source": null
+                  },
+                  {
+                    "module": "Aeneas.Std.Core.Cmp",
+                    "name": "Aeneas.Std.core.cmp.PartialEq",
+                    "source": null
+                  },
+                  {
+                    "module": "Init.Prelude",
+                    "name": "Bool",
+                    "source": null
+                  },
+                  {
+                    "module": "Init.Prelude",
+                    "name": "Eq",
+                    "source": null
+                  },
+                  {
+                    "module": "Aeneas.Std.Primitives",
+                    "name": "Aeneas.Std.Result",
+                    "source": null
+                  },
+                  {
+                    "module": "Aeneas.Std.Core.Cmp",
+                    "name": "Aeneas.Std.core.cmp.PartialEq.ne",
+                    "source": null
+                  },
+                  {
+                    "module": "Aeneas.Std.Primitives",
+                    "name": "Aeneas.Std.Result.ok",
+                    "source": null
+                  },
+                  {
+                    "module": "Init.Prelude",
+                    "name": "List",
+                    "source": null
+                  },
+                  {
+                    "module": "Aeneas.Std.Core.Iter",
+                    "name": "Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter",
+                    "source": null
+                  },
+                  {
+                    "module": "Proofs.Hamming",
+                    "name": "StrsimProofs.IteratorTrace",
+                    "source": {
+                      "file": "strsim/0.11.1/publication/aeneas/crate/proofs/Proofs/Hamming.lean",
+                      "first_line": 8,
+                      "last_line": 14
+                    }
+                  },
+                  {
+                    "module": "Aeneas.Std.Core.Iter",
+                    "name": "Aeneas.Std.core.iter.traits.iterator.Iterator.next",
+                    "source": null
+                  },
+                  {
+                    "module": "Aeneas.Std.Core.Iter",
+                    "name": "Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst",
+                    "source": null
+                  },
+                  {
+                    "module": "Init.Prelude",
+                    "name": "LE.le",
+                    "source": null
+                  },
+                  {
+                    "module": "Init.Prelude",
+                    "name": "Nat",
+                    "source": null
+                  },
+                  {
+                    "module": "Init.Prelude",
+                    "name": "instLENat",
+                    "source": null
+                  },
+                  {
+                    "module": "Proofs.Spec",
+                    "name": "StrsimSpec.mismatchCount",
+                    "source": {
+                      "file": "strsim/0.11.1/publication/aeneas/crate/proofs/Proofs/Spec.lean",
+                      "first_line": 7,
+                      "last_line": 11
+                    }
+                  },
+                  {
+                    "module": "Aeneas.Std.Scalar.Core",
+                    "name": "Aeneas.Std.Usize.max",
+                    "source": null
+                  },
+                  {
+                    "module": "Init.Core",
+                    "name": "Exists",
+                    "source": null
+                  },
+                  {
+                    "module": "Aeneas.Std.Core.Result",
+                    "name": "Aeneas.Std.core.result.Result",
+                    "source": null
+                  },
+                  {
+                    "module": "Aeneas.Std.Scalar.Core",
+                    "name": "Aeneas.Std.Usize",
+                    "source": null
+                  },
+                  {
+                    "module": "Strsim",
+                    "name": "strsim.StrSimError",
+                    "source": {
+                      "file": "strsim/0.11.1/publication/aeneas/crate/proofs/Generated/aarch64-apple-darwin/Strsim.lean",
+                      "first_line": 23,
+                      "last_line": 28
+                    }
+                  },
+                  {
+                    "module": "Init.Prelude",
+                    "name": "And",
+                    "source": null
+                  },
+                  {
+                    "module": "Strsim",
+                    "name": "strsim.generic_hamming",
+                    "source": {
+                      "file": "strsim/0.11.1/publication/aeneas/crate/proofs/Generated/aarch64-apple-darwin/Strsim.lean",
+                      "first_line": 88,
+                      "last_line": 105
+                    }
+                  },
+                  {
+                    "module": "Init.Prelude",
+                    "name": "Option",
+                    "source": null
+                  },
+                  {
+                    "module": "Proofs.Hamming",
+                    "name": "StrsimProofs.hammingOutput",
+                    "source": {
+                      "file": "strsim/0.11.1/publication/aeneas/crate/proofs/Proofs/Hamming.lean",
+                      "first_line": 16,
+                      "last_line": 18
+                    }
+                  },
+                  {
+                    "module": "Proofs.Spec",
+                    "name": "StrsimSpec.hamming",
+                    "source": {
+                      "file": "strsim/0.11.1/publication/aeneas/crate/proofs/Proofs/Spec.lean",
+                      "first_line": 13,
+                      "last_line": 15
+                    }
+                  }
+                ],
+                "definitions_truncated": false,
+                "manifest": null,
+                "mapping": "manual",
+                "module": "Proofs.Hamming",
+                "program": null,
+                "program_head": null,
+                "source": {
+                  "file": "strsim/0.11.1/publication/aeneas/crate/proofs/Proofs/Hamming.lean",
+                  "first_line": 97,
+                  "last_line": 122
+                },
+                "statement": "∀ {InputA : Type u_1} {InputB : Type u_2} {StateA : Type u_3} {StateB : Type u_4} {ElemA : Type u_5} {ElemB : Type u_6}\n  (iterA : Aeneas.Std.core.iter.traits.collect.IntoIterator.{u_1, u_5, u_3} InputA ElemA StateA)\n  (iterB : Aeneas.Std.core.iter.traits.collect.IntoIterator.{u_2, u_6, u_4} InputB ElemB StateB)\n  (partialEq : Aeneas.Std.core.cmp.PartialEq.{u_5, u_6} ElemA ElemB) (different : ElemA → ElemB → Bool)\n  (neSpec :\n    ∀ (a : ElemA) (b : ElemB),\n      @Eq.{1} (Aeneas.Std.Result.{0} Bool) (@Aeneas.Std.core.cmp.PartialEq.ne.{u_5, u_6} ElemA ElemB partialEq a b)\n        (@Aeneas.Std.Result.ok.{0} Bool (different a b)))\n  (a : InputA) (b : InputB) {stateA : StateA} {stateB : StateB} {xs : List.{u_5} ElemA} {ys : List.{u_6} ElemB}\n  (initA :\n    @Eq.{u_3 + 1} (Aeneas.Std.Result.{u_3} StateA)\n      (@Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter.{u_1, u_5, u_3} InputA ElemA StateA iterA a)\n      (@Aeneas.Std.Result.ok.{u_3} StateA stateA))\n  (initB :\n    @Eq.{u_4 + 1} (Aeneas.Std.Result.{u_4} StateB)\n      (@Aeneas.Std.core.iter.traits.collect.IntoIterator.into_iter.{u_2, u_6, u_4} InputB ElemB StateB iterB b)\n      (@Aeneas.Std.Result.ok.{u_4} StateB stateB))\n  (traceA :\n    @StrsimProofs.IteratorTrace.{u_3, u_5} StateA ElemA\n      (@Aeneas.Std.core.iter.traits.iterator.Iterator.next.{u_3, u_5} StateA ElemA\n        (@Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst.{u_1, u_5, u_3} InputA ElemA StateA iterA))\n      stateA xs)\n  (traceB :\n    @StrsimProofs.IteratorTrace.{u_4, u_6} StateB ElemB\n      (@Aeneas.Std.core.iter.traits.iterator.Iterator.next.{u_4, u_6} StateB ElemB\n        (@Aeneas.Std.core.iter.traits.collect.IntoIterator.iteratorInst.{u_2, u_6, u_4} InputB ElemB StateB iterB))\n      stateB ys)\n  (bound :\n    @LE.le.{0} Nat instLENat (@StrsimSpec.mismatchCount.{u_5, u_6} ElemA ElemB different xs ys) Aeneas.Std.Usize.max),\n  @Exists.{1} (Aeneas.Std.core.result.Result.{0, 0} Aeneas.Std.Usize strsim.StrSimError)\n    fun (out : Aeneas.Std.core.result.Result.{0, 0} Aeneas.Std.Usize strsim.StrSimError) =>\n    And\n      (@Eq.{1} (Aeneas.Std.Result.{0} (Aeneas.Std.core.result.Result.{0, 0} Aeneas.Std.Usize strsim.StrSimError))\n        (@strsim.generic_hamming.{u_1, u_2, u_5, u_6, u_3, u_4} InputA InputB ElemA ElemB StateA StateB iterA iterB\n          partialEq a b)\n        (@Aeneas.Std.Result.ok.{0} (Aeneas.Std.core.result.Result.{0, 0} Aeneas.Std.Usize strsim.StrSimError) out))\n      (@Eq.{1} (Option.{0} Nat) (StrsimProofs.hammingOutput out)\n        (@StrsimSpec.hamming.{u_5, u_6} ElemA ElemB different xs ys))",
+                "theorem": "StrsimProofs.generic_hamming_spec",
+                "translation_rerun": false,
+                "version": 1
+              },
+              "harness": "StrsimProofs.generic_hamming_spec",
+              "last_line": 122,
+              "precondition": "Successful iterator construction, finite observation traces for both iterators, total successful PartialEq::ne for the supplied comparison relation, and paired-prefix mismatch count at most Usize.max."
+            }
+          ],
+          "crate": "strsim",
+          "dependencies": [],
+          "features": [],
+          "platform": "macos aarch64",
+          "recorderVersion": "0.5.0",
+          "rustTarget": "aarch64-apple-darwin",
+          "rustc": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+          "schemaVersion": 2,
+          "target": null,
+          "version": "0.11.1"
+        }
+      },
+      "results": [
+        {
+          "kind": "pass",
+          "level": "none",
+          "message": {
+            "text": "Lean checked theorem StrsimProofs.generic_hamming_spec; axioms limited to propext, Classical.choice, Quot.sound"
+          },
+          "properties": {
+            "harness": "StrsimProofs.generic_hamming_spec"
+          },
+          "ruleId": "aeneas.lean.theorem"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "aeneas",
+          "version": "b434e6e83413c88a359dd15a2068885ccc4744c2"
+        }
+      },
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/MasWag/crate-proofs",
+          "revisionId": "c0d4e8c05bf7b3ade936eaad3fbbbe4ce0ae4214"
+        }
+      ]
+    }
+  ],
+  "version": "2.1.0"
+}

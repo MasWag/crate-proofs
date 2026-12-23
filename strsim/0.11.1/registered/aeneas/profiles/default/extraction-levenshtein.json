@@ -1,0 +1,16 @@
+{
+  "entries": ["crate::levenshtein_scalars"],
+  "llbc": "strsim_lev.llbc",
+  "cargo_args": ["--lib", "--locked"],
+  "models": {
+    "StrsimLev.lean": [
+      "levenshtein_scalars_loop0.body",
+      "levenshtein_scalars_loop0",
+      "levenshtein_scalars_loop1.body",
+      "levenshtein_scalars_loop1",
+      "levenshtein_scalars_loop1_loop0.body",
+      "levenshtein_scalars_loop1_loop0",
+      "levenshtein_scalars"
+    ]
+  }
+}

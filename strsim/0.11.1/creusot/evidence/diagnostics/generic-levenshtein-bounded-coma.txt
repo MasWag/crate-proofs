@@ -1,0 +1,78 @@
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+use int.Int
+
+type t_Iter2
+
+type t_IntoIter
+
+predicate precondition_into_iter (self: ()) (args: t_Iter2)
+
+axiom precondition_fndef: forall args: t_Iter2 [precondition_into_iter () args]. (let self = args in false)
+    -> precondition_into_iter () args
+
+predicate inv_IntoIter (_1: t_IntoIter)
+
+predicate postcondition_into_iter (self: ()) (args: t_Iter2) (result: t_IntoIter)
+
+axiom postcondition_fndef:
+  forall args: t_Iter2, result: t_IntoIter [postcondition_into_iter () args result]. postcondition_into_iter () args result
+    -> (let self = args in inv_IntoIter result)
+
+predicate postcondition_once_into_iter (self: ()) (args: t_Iter2) (result: t_IntoIter) =
+  postcondition_into_iter self args result
+
+meta "rewrite_def" predicate postcondition_once_into_iter
+
+let into_iter_ref_Iter2 (self: t_Iter2) (return (x: t_IntoIter)) =
+{[@stop_split] [@expl:into_iter requires] precondition_into_iter () self}
+  any
+  [ return (result: t_IntoIter) -> {[@stop_split] [@expl:into_iter ensures] postcondition_once_into_iter () self result}
+    (! return {result}) ]
+
+predicate precondition_count (self: ()) (args: t_IntoIter)
+
+axiom precondition_fndef'0: forall args: t_IntoIter [precondition_count () args]. (let self = args in false)
+    -> precondition_count () args
+
+predicate postcondition_count (self: ()) (args: t_IntoIter) (result: UInt64.t)
+
+axiom postcondition_fndef'0:
+  forall args: t_IntoIter, result: UInt64.t [postcondition_count () args result]. postcondition_count () args result
+    -> (let self = args in true)
+
+predicate postcondition_once_count (self: ()) (args: t_IntoIter) (result: UInt64.t) =
+  postcondition_count self args result
+
+meta "rewrite_def" predicate postcondition_once_count
+
+let count_IntoIter (self: t_IntoIter) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:count requires] precondition_count () self}
+  any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:count ensures] postcondition_once_count () self result}
+    (! return {result}) ]
+
+type t_Range_usize = { start: UInt64.t; end': UInt64.t }
+
+type t_Vec_usize_Global
+
+type t_IntoIter'0
+
+predicate precondition_into_iter'1 (self: ()) (args: t_Iter1)
+
+axiom precondition_fndef'1: forall args: t_Iter1 [precondition_into_iter'1 () args]. (let self = args in false)
+    -> precondition_into_iter'1 () args
+
+predicate inv_IntoIter'0 (_1: t_IntoIter'0)
+
+predicate postcondition_into_iter'1 (self: ()) (args: t_Iter1) (result: t_IntoIter'0)
+
+axiom postcondition_fndef'1:
+  forall args: t_Iter1, result: t_IntoIter'0 [postcondition_into_iter'1 () args result]. postcondition_into_iter'1 () args result
+    -> (let self = args in inv_IntoIter'0 result)
+
+predicate postcondition_once_into_iter'0 (self: ()) (args: t_Iter1) (result: t_IntoIter'0) =
+  postcondition_into_iter'1 self args result
+
+meta "rewrite_def" predicate postcondition_once_into_iter'0
+

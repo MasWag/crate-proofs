@@ -1,0 +1,67 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "cd071a67501b85e9cf827871e825d020ba905a868dac553ac66512e4655c40ec",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Hamming",
+        "name": "StrsimProofs.generic_hamming_spec",
+        "precondition": "For the verified adaptation: successful iterator construction, finite observation traces for both iterators, total successful PartialEq::ne for the supplied comparison relation, and paired-prefix mismatch count at most Usize.max.",
+        "scope": "adapted-generic-hamming"
+      },
+      {
+        "module": "Proofs.Levenshtein",
+        "name": "StrsimProof.levenshtein_scalars_correct",
+        "precondition": "Sum of the input Unicode-scalar slice lengths at most Usize.max.",
+        "scope": "adapted-levenshtein-scalar-kernel"
+      },
+      {
+        "module": "Proofs.Osa",
+        "name": "StrsimOsaProof.osa_distance_scalars_correct",
+        "precondition": "The right input Unicode-scalar slice length plus one and the sum of input lengths are at most Usize.max.",
+        "scope": "adapted-osa-scalar-kernel"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/default-lxzm7bqw/inputs-after.json",
+      "sha256": "ea3c86427bd0fa1d160186adc55f820e5499791c7d7016cc265de158527420ba"
+    },
+    "before": {
+      "member": "payload/default-lxzm7bqw/inputs-before.json",
+      "sha256": "ea3c86427bd0fa1d160186adc55f820e5499791c7d7016cc265de158527420ba"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/default-lxzm7bqw/audit/result.json",
+    "sha256": "aa1c67a4fe74fa3e5fdbd494b17b017d784a80164dab0eb9a52a1d06a26de85c"
+  },
+  "original_result": {
+    "member": "payload/default-lxzm7bqw/result.json",
+    "sha256": "7360b9ba37ffff97d4b141d763307b839b6e975912e88aeaf9c0257f29f53b5b"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

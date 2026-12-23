@@ -1,0 +1,41 @@
+# Reader-facing findings draft. The pinned cargo-proofs schema has no findings field.
+[[report.findings]]
+title = "Sørensen–Dice undercounts similarity for UTF-8 text"
+body = '''
+`sorensen_dice` in strsim 0.11.1 counts shared character bigrams, then
+normalizes with UTF-8 byte lengths. When inputs are unequal after whitespace removal, share a bigram, and
+contain a multibyte character, extra bytes lower the score.
+
+```rust
+assert_eq!(strsim::sorensen_dice("éa", "éab"), 2.0 / 3.0);
+```
+
+The inputs share the bigram `éa` and have one and two bigrams respectively,
+so the expected score is two-thirds. The function returns `0.4`.
+[Upstream issue #79](https://github.com/rapidfuzz/strsim-rs/issues/79)
+'''
+
+[[report.findings]]
+title = "The README's Jaro–Winkler example fails"
+body = '''
+The strsim 0.11.1 README expects the Jaro–Winkler score for these inputs to
+be within `0.001` of `0.911`:
+
+```rust
+let score = strsim::jaro_winkler("cheeseburger", "cheese fries");
+assert!((score - 0.911).abs() < 0.001);
+```
+
+The score is `0.8666666666666666`, matching the API documentation example.
+The release caps the common prefix used for the boost at four characters.
+'''
+
+[[report.findings]]
+title = "Generic Levenshtein assumes repeatable borrowed traversal"
+body = '''
+`generic_levenshtein` traverses its borrowed right operand more than once.
+The `IntoIterator` bound alone permits those traversals to yield different
+sequences. If the first traversal is empty and the next contains an element,
+the function can panic while indexing its cache. A repeatable traversal gives
+the fixed sequence needed to interpret the result as an edit distance.
+'''

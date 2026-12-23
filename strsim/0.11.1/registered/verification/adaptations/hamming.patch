@@ -1,0 +1,19 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -56,7 +56,15 @@
+     Iter2: IntoIterator<Item = Elem2>,
+     Elem1: PartialEq<Elem2>,
+ {
+-    let (mut ita, mut itb) = (a.into_iter(), b.into_iter());
++    hamming_iter(a.into_iter(), b.into_iter())
++}
++
++fn hamming_iter<Iter1, Iter2, Elem1, Elem2>(mut ita: Iter1, mut itb: Iter2) -> HammingResult
++where
++    Iter1: Iterator<Item = Elem1>,
++    Iter2: Iterator<Item = Elem2>,
++    Elem1: PartialEq<Elem2>,
++{
+     let mut count = 0;
+     loop {
+         match (ita.next(), itb.next()) {

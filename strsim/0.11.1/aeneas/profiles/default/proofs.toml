@@ -1,0 +1,61 @@
+[report]
+title = "Hamming and selected adapted distance algorithms in strsim 0.11.1"
+explanation = '''
+For the unchanged release function `generic_hamming`, the checked theorem
+establishes successful execution and returns the number of unequal pairs when
+the two traversals have equal lengths; otherwise it returns `DifferentLengthArgs`.
+It assumes successful iterator conversions, finite successful iterator traces,
+a total `ne` operation represented by a fixed relation, and a mismatch count
+that fits in `usize`. The representability premise also applies to mismatches processed before a length error.
+
+Two adapted algorithms over slices of Unicode scalar values also have
+successful-execution theorems. The single-cache Levenshtein adaptation returns
+the insertion, deletion, and substitution recurrence when the sum of the input
+lengths fits in `usize`. The three-row optimal string alignment (OSA) adaptation
+returns the restricted adjacent-transposition recurrence under that same bound
+and the additional condition that the right input length plus one fits in `usize`.
+These recurrence results do not separately establish a minimum-edit-script
+characterization.
+'''
+trusted_assumptions = '''
+The statements are interpreted through Aeneas's extraction and Lean execution
+models. In particular, the vector model does not establish that a real allocator
+succeeds; the adapted algorithms' results depend on the model's treatment of
+allocation. The Hamming theorem requires the iterator and comparison behavior
+stated above; arbitrary trait implementations can panic, diverge or behave
+statefully and do not automatically satisfy those premises.
+'''
+limitations = '''
+The `generic_hamming` theorem concerns its extracted, unchanged release body.
+The Levenshtein adaptation replaces generic borrowed iteration with indexed
+`&[char]` inputs while retaining the single-cache update order. The OSA
+adaptation retains the release's three-row rotation, replaces string iterators
+with indexed scalar slices and sentinel previous-character bookkeeping with
+indexed predecessor reads, and uses explicit vector initialization and moves to rotate row roles.
+These are separately verified
+implementations; their equivalence to the published implementations has not
+been formally established. Neither adaptation verifies UTF-8 decoding or the
+conversion from a string to scalar values.
+
+The other 13 public algorithms are not verified here. Current extraction or model
+boundaries include string `Chars`, floating-point operations, and `HashMap` for
+Damerau–Levenshtein. Formatting and error traits and behavior outside the stated
+premises are also unverified.
+'''
+environment = '''
+The source and tool revisions, target configuration, theorem inventory and final
+results are recorded in the version's Aeneas profile. The version-local findings and their native reproductions are separate from
+formal proof. The pinned Aeneas and Charon sources
+are unmodified; the profile separately records its cargo-proofs preparation patch.
+'''
+
+[tool]
+name = "aeneas"
+version = "b434e6e83413c88a359dd15a2068885ccc4744c2"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "generic_hamming"
+module = "Proofs.Hamming"
+theorem = "StrsimProofs.generic_hamming_spec"
+precondition = "Successful iterator construction, finite observation traces for both iterators, total successful PartialEq::ne for the supplied comparison relation, and paired-prefix mismatch count at most Usize.max."

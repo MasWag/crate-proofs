@@ -1,0 +1,6 @@
+# Release-boundary probes
+
+To reproduce the probes, copy this workspace's Cargo manifest and lockfile into a neutral temporary directory and use one probe as `src/lib.rs`. Run `cargo creusot --only coma -- --lib --locked --offline` with the pinned environment. The probes are separate from the proof target inventory.
+
+- [Chars probe](chars_next.rs) demonstrates the missing `IteratorSpec` implementation. The [retained error](../evidence/diagnostics/chars-next.log) comes from an additional probe that tried a concrete external contract for `<Chars as Iterator>::next`. The trait-level model requirement still applied.
+- For the generic Levenshtein probe, use the release's function body from `src/lib.rs:233–259` and add the `std::cmp::min` import. The [retained error](../evidence/diagnostics/generic-levenshtein-release.log) shows that the original generic bounds do not give an `IteratorSpec`. Adding that bound for both associated iterators and a common `DeepModel` projection for the element types permits generation. The [bounded Coma excerpt](../evidence/diagnostics/generic-levenshtein-bounded-coma.txt) shows the remaining unmodeled `IntoIterator` and `count` call preconditions. The bounded probe has no independent iterator consumer contract.

@@ -1,0 +1,8 @@
+File "/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/ops.rs", line 13, characters 10-39:
+Sub-goal Normalization ensures of goal vc_normalization.
+Prover result is: Valid (0.00s, 26 steps).
+
+File "/private/tmp/strsim-creusot-float.1wqeJQ/src/bin/ops.rs", line 18, characters 10-45:
+Sub-goal Normalization_constants ensures of goal vc_normalization_constants.
+Prover result is: Valid (0.00s, 26 steps).
+

@@ -1,0 +1,24 @@
+{
+  "audit": [
+    "Separate native differential status: passed",
+    "Audited 86 closed root goals across 25 files"
+  ],
+  "closed_root_count": 86,
+  "inputs_unchanged": true,
+  "native_status": "passed",
+  "prover_cache": false,
+  "root_count": 86,
+  "run": "run-64yugy4z",
+  "sha256": {
+    "audit.log": "00ea131d25a6de4bdda7d9316e189e8f96e2d8d2e970ae0ea2ee84678b010223",
+    "compile.log": "76ee1619f5c8e36cb7b724a08ad1b74db07dee1a461dcd5078eab01629d3af45",
+    "inputs-after.json": "5225c0baf3df17d8f8c3989a79df74b1b7f8ce6e697648cb6b2761d02c441af5",
+    "inputs-before.json": "5225c0baf3df17d8f8c3989a79df74b1b7f8ce6e697648cb6b2761d02c441af5",
+    "native-tests.log": "90bac7109227ff1643740750abf3a3d8b47c472503eba89732d586fed0a35ca2",
+    "proof.log": "960875f604474414ddb0623cc379df6332fa924bf83eeea1f7392fd47e8efdce",
+    "result.json": "e56ce83323e5c861c75f0a499c3cf4012e09431256c78456b22ac02c4f0b8da4"
+  },
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "verified_files": 25
+}

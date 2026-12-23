@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "bash",
+      "scripts/native-tests.sh"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "models": {
+        "Strsim.lean": "proofs/Generated/@TARGET@/Strsim.lean"
+      }
+    },
+    {
+      "cwd": "verification/adaptations/levenshtein",
+      "config": "extraction-levenshtein.json",
+      "models": {
+        "StrsimLev.lean": "proofs/Generated/@TARGET@/StrsimLev.lean"
+      }
+    },
+    {
+      "cwd": "verification/adaptations/osa",
+      "config": "extraction-osa.json",
+      "models": {
+        "StrsimOsa.lean": "proofs/Generated/@TARGET@/StrsimOsa.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs"
+}

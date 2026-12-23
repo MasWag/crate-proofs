@@ -1,0 +1,10 @@
+[package]
+name = "strsim-osa"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "../osa.rs"
+
+[workspace]
