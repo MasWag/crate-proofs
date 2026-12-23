@@ -2,7 +2,7 @@
 
 ## Published work
 
-The [inventory](publications.json) covers 48 public MasWag reports on 35 versions.
+The [inventory](publications.json) covers 59 public MasWag reports on 42 versions.
 The [README](../README.md#public-reports) links each report. All public records
 showed completed runs with zero failed checks. Their source commits are
 ancestors of main. These are author-recorded runs. This review
@@ -11,9 +11,24 @@ ambiguities and defects. Overlapping profiles count separately.
 
 | Tool | Reports | Claims | Findings |
 |---|---:|---:|---:|
-| Aeneas | 24 | 326 | 40 |
-| Creusot | 23 | 331 | 13 |
+| Aeneas | 33 | 410 | 40 |
+| Creusot | 25 | 335 | 13 |
 | Kani | 1 | 1 | 0 |
+
+### Reports 74–84
+
+The eleven reports add 88 public claims. Nine Aeneas reports account
+for 84 claims. The two Creusot reports cover the data-encoding specification
+constructors and the bit-set u32 implementations of Clone and Default.
+For each report, the published API identifiers and paths, premises, evidence
+lines, run ID, source revision and report text matched the reviewed recording
+and configuration. No new findings were submitted.
+
+Reports 74–77 and 81 use `a30ee4b4`. Reports 78–80 and 82–84 use
+`e73dd078`, which clarifies the block type and parameter representation
+requirements, narrows report wording and selects the exact package
+version in the recorder. Neither change to the assumptions required
+changing a Rust body or Lean theorem.
 
 ### Creusot follow-up
 
@@ -126,8 +141,11 @@ for recorded runs. Draft investigation notes remain separate from the reports.
 Two Creusot selections passed their package checks in the same snapshot.
 
 - **bit-set** closed 279 of 282 roots in `run-hpay5hhp`. Byte packing
-  and two clone_from refinements remain open. The recording selection
+  and two clone_from refinements remain open. The local selection
   excludes the dependent methods and closed all 245 selected roots.
+  [Report 81](https://proofs.rs/report/81) uses a narrower
+  [24-module recording](../bit-set/0.11.1/creusot/publication/README.md)
+  to avoid claims about the bundled bit-vector module.
   Native differential tests passed in debug and release builds.
 - **data-encoding** maps only Specification::new and Default::default.
   The 45 local roots include supporting obligations.
