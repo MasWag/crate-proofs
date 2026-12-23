@@ -2,7 +2,7 @@
 
 ## Published work
 
-The [inventory](publications.json) covers 43 public MasWag reports on 30 versions.
+The [inventory](publications.json) covers 48 public MasWag reports on 35 versions.
 The [README](../README.md#public-reports) links each report. All public records
 showed completed runs with zero failed checks. Their source commits are
 ancestors of the integration branch. These are author-recorded runs. This review
@@ -12,8 +12,24 @@ ambiguities and defects. Overlapping profiles count separately.
 | Tool | Reports | Claims | Findings |
 |---|---:|---:|---:|
 | Aeneas | 24 | 326 | 40 |
-| Creusot | 18 | 292 | 13 |
+| Creusot | 23 | 331 | 13 |
 | Kani | 1 | 1 | 0 |
+
+### Creusot follow-up
+
+Reports [69](https://proofs.rs/report/69), [70](https://proofs.rs/report/70),
+[71](https://proofs.rs/report/71), [72](https://proofs.rs/report/72) and
+[73](https://proofs.rs/report/73) add 39 claims across five releases.
+The public API paths, preconditions and evidence lines matched the recorded
+contracts. Each report links to the pushed commit used by the recorder.
+The local proofs also cover helpers, trait obligations and some methods
+that the recorder cannot map to the public catalogue. For example, report
+70 records input conversion and the optional callback wrapper. The
+[reader profile](../untrusted/0.9.0/creusot/results.md) also checks the bulk
+reader. The private slice conversion was excluded from the publication run.
+
+These publications supersede the earlier Creusot readiness notes for these
+five versions. Their separate Aeneas profiles retain their own status.
 
 Use Python 3.11+ and a full Git checkout. Run `python3 scripts/check-publications.py`
 offline. Add `--online` to compare the public catalogue and report metadata.

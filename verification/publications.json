@@ -601,6 +601,76 @@
       "run": "2eae321b-2783-4bed-8e52-ac54728baa3b",
       "profile": "default",
       "scope": "Release cursor operations and traits with separate byte-profile support"
+    },
+    {
+      "id": 69,
+      "revision": 1,
+      "date": "2026-12-23",
+      "target": "bytesize/2.9.0",
+      "tool": "creusot",
+      "tool_version": "0.14.0",
+      "claims": 25,
+      "findings": 0,
+      "source": "8f9450b6074176514bbf7041065d640cfbdfa93c",
+      "run": "c03fedea-03ed-4a82-ab8e-3c7edd072e59",
+      "profile": "integer",
+      "scope": "Checked and saturating byte counts, conversion premises and unit observations"
+    },
+    {
+      "id": 70,
+      "revision": 1,
+      "date": "2026-12-23",
+      "target": "untrusted/0.9.0",
+      "tool": "creusot",
+      "tool_version": "0.14.0",
+      "claims": 2,
+      "findings": 0,
+      "source": "8f9450b6074176514bbf7041065d640cfbdfa93c",
+      "run": "a84913ab-358b-4783-9c26-737da99a6e63",
+      "profile": "reader",
+      "scope": "Input conversion and optional callback completion with a callable reader"
+    },
+    {
+      "id": 71,
+      "revision": 1,
+      "date": "2026-12-23",
+      "target": "bit-vec/0.10.2",
+      "tool": "creusot",
+      "tool_version": "0.14.0",
+      "claims": 4,
+      "findings": 0,
+      "source": "cb47b482ea35962802028350e77cb9f057057410",
+      "run": "2a8b713b-8947-4a9d-8dce-b45ed965e093",
+      "profile": "blocks",
+      "scope": "Empty default vector, block iterator steps and exact remaining count"
+    },
+    {
+      "id": 72,
+      "revision": 1,
+      "date": "2026-12-23",
+      "target": "utf16_iter/1.1.0",
+      "tool": "creusot",
+      "tool_version": "0.14.0",
+      "claims": 2,
+      "findings": 0,
+      "source": "cb47b482ea35962802028350e77cb9f057057410",
+      "run": "303ab529-7508-4877-8ed2-35fdb80825a8",
+      "profile": "views",
+      "scope": "Initial input and offset for slice chars and char_indices"
+    },
+    {
+      "id": 73,
+      "revision": 1,
+      "date": "2026-12-23",
+      "target": "anstyle-parse/1.0.1",
+      "tool": "creusot",
+      "tool_version": "0.14.0",
+      "claims": 6,
+      "findings": 0,
+      "source": "cb47b482ea35962802028350e77cb9f057057410",
+      "run": "7b6e0889-a802-41d3-8a62-a16792bba9c5",
+      "profile": "utf8",
+      "scope": "Accumulator byte steps, enum conversions and parameter observations"
     }
   ]
 }
