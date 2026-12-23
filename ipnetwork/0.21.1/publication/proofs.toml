@@ -1,0 +1,118 @@
+[report]
+title = "Prefix validation and network sizes in ipnetwork 0.21.1"
+explanation = '''
+IPv4 accepts prefixes from 0 through 32, and IPv6 from 0 through 128. For every address and byte-sized prefix, each family's `new_checked` returns `Some` exactly in that range. Its `new` returns `Ok` on success and `Err(InvalidPrefix)` otherwise. `IpNetwork::new` applies the corresponding family rule. Success preserves the prefix and the complete address, including host bits. The `ip` and `prefix` accessors return the stored components, and `is_ipv4` and `is_ipv6` report the family.
+
+For a valid prefix `p` and address width `w`, all three `size` methods return `min(2^(w-p), 2^w - 1)` in the corresponding family. Thus an IPv4 /0 reports 4,294,967,295, one fewer than the number of IPv4 addresses.
+'''
+trusted_assumptions = '''
+The local replay regenerated the Lean model from unchanged release bodies and compared it with the model used in the proofs. Applying the results to Rust relies on Charon and Aeneas translating those bodies faithfully, the Aeneas models of integer arithmetic, address representations and Rust result types, and the Lean kernel. The transitive theorem audit allowed only `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+These results leave masking, network and broadcast addresses, membership, indexing, iteration and parsing unproved. In particular, the size formula alone cannot tell you which addresses iteration visits.
+'''
+environment = '''
+The replay used the default configuration (no optional features) on `aarch64-apple-darwin`, with Lean 4.35.0, Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with the [repository patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) to discover APIs after compiler expansion, select features and reuse pinned Lake dependencies. The separate local replay checks extraction and proofs independently of recorder discovery.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "Ipv4Network::new_checked"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_new_checked"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Ipv4Network::new"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Ipv4Network::ip"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_ip"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Ipv4Network::prefix"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_prefix"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Ipv4Network::size"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_size"
+precondition = "prefix <= 32"
+
+[[tool.proofs]]
+api = "Ipv6Network::new_checked"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_new_checked"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Ipv6Network::new"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Ipv6Network::ip"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_ip"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Ipv6Network::prefix"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_prefix"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Ipv6Network::size"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_size"
+precondition = "prefix <= 128"
+
+[[tool.proofs]]
+api = "IpNetwork::new"
+module = "Proofs"
+theorem = "IpNetworkProofs.ip_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "IpNetwork::ip"
+module = "Proofs"
+theorem = "IpNetworkProofs.ip_ip"
+precondition = "true"
+
+[[tool.proofs]]
+api = "IpNetwork::prefix"
+module = "Proofs"
+theorem = "IpNetworkProofs.ip_prefix"
+precondition = "true"
+
+[[tool.proofs]]
+api = "IpNetwork::size"
+module = "Proofs"
+theorem = "IpNetworkProofs.ip_size"
+precondition = "prefix <= 32 for IPv4 and prefix <= 128 for IPv6"
+
+[[tool.proofs]]
+api = "IpNetwork::is_ipv4"
+module = "Proofs"
+theorem = "IpNetworkProofs.is_ipv4"
+precondition = "true"
+
+[[tool.proofs]]
+api = "IpNetwork::is_ipv6"
+module = "Proofs"
+theorem = "IpNetworkProofs.is_ipv6"
+precondition = "true"

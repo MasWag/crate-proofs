@@ -1,0 +1,52 @@
+[report]
+title = "Displacement arithmetic and index bounds in phf_shared 0.14.0"
+explanation = '''
+For all four `u32` inputs, `displace` computes `(d1 * f1 + f2 + d2) mod 2^32`. If the displacement table length and output length are both positive and fit in `u32`, ordinary `get_index` selects the pair at `g mod disps.len()` and returns the displaced value modulo the output length.
+
+With `ptrhash`, `fast_reduct32` computes `floor(x * limit / 2^32)`, giving zero for a zero limit and a value below any positive limit. `hash_pilot` multiplies the XOR of the seed and zero-extended pilot by `0x517cc1b727220a95` modulo `2^64`. The PtrHash `get_index` succeeds and returns an index below `len` if both `pilots.len()` and the mathematical sum `len + remap.len()` are positive and fit in `u32`, and every remap entry is below `len`.
+'''
+trusted_assumptions = '''
+The local replay regenerated the Lean model from unchanged release bodies and compared it with the model used in the proofs. Applying the results to Rust relies on Charon and Aeneas translating those bodies faithfully, the Aeneas models of wrapping arithmetic, bit operations and slice indexing, and the Lean kernel. The transitive theorem audit allowed only `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+The lookups start from supplied hash words. The PtrHash lookup theorem establishes the output range only. Key hashing, correct key placement and collision freedom of a generated table remain unproved.
+'''
+environment = '''
+The replay used the default `std` feature plus `ptrhash` on `aarch64-apple-darwin`, with Lean 4.35.0, Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with the [repository patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) to discover APIs after compiler expansion, select features and reuse pinned Lake dependencies. The separate local replay checks extraction and proofs independently of recorder discovery.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "displace"
+module = "Proofs"
+theorem = "PhfProofs.displace_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "get_index"
+module = "Proofs"
+theorem = "PhfProofs.get_index_spec"
+precondition = "0 < disps.len() <= u32::MAX and 0 < len <= u32::MAX"
+
+[[tool.proofs]]
+api = "ptrhash::hash_pilot"
+module = "Proofs"
+theorem = "PhfProofs.hash_pilot_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ptrhash::fast_reduct32"
+module = "Proofs"
+theorem = "PhfProofs.fast_reduct32_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ptrhash::get_index"
+module = "Proofs"
+theorem = "PhfProofs.ptr_get_index_spec"
+precondition = "0 < pilots.len() <= u32::MAX, 0 < len + remap.len() <= u32::MAX, and every remap entry is less than len"

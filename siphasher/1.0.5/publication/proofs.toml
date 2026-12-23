@@ -1,0 +1,160 @@
+[report]
+title = "Key initialization, word layout and 128-bit finalization in siphasher 1.0.5"
+explanation = '''
+In both `sip` and `sip128`, the `SipHasher`, `SipHasher13` and `SipHasher24` constructors initialize the specified keyed state with zero length and empty tail. `new` uses two zero keys, `new_with_keys` uses the supplied pair and `keys` returns the stored pair for every modeled state.
+
+On the checked little-endian target, `Hash128::as_u64` returns `(h1, h2)` and `as_u128` returns `h1 + 2^64 * h2`. From the stored lanes, byte length and pending tail, each `finish128` returns both words given by the round specification. `SipHasher13` uses the 1–3 schedule. `SipHasher24` and the compatibility wrapper use 2–4.
+'''
+trusted_assumptions = '''
+The local replay regenerated the Lean model from unchanged release bodies and compared it with the model used in the proofs. Applying the results to Rust relies on Charon and Aeneas translating those bodies faithfully, the Aeneas models of fixed-width arithmetic, byte order and bit operations, and the Lean kernel. The transitive theorem audit allowed only `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+The finalization proofs start from an internal state. They leave message loading, the state produced by streaming writes, full one-shot hashing, 64-bit finalization, other byte orders and cryptographic security unproved.
+'''
+environment = '''
+The replay used the default `std` feature on `aarch64-apple-darwin`, with Lean 4.35.0, Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with the [repository patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) to discover APIs after compiler expansion, select features and reuse pinned Lake dependencies. The separate local replay checks extraction and proofs independently of recorder discovery.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "sip::SipHasher::new"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip::SipHasher::new_with_keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher_new_with_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip::SipHasher::keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip::SipHasher13::new"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher13_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip::SipHasher13::new_with_keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher13_new_with_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip::SipHasher13::keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher13_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip::SipHasher24::new"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher24_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip::SipHasher24::new_with_keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher24_new_with_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip::SipHasher24::keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip_siphasher24_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher::new"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher::new_with_keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher_new_with_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher::keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher13::new"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher13_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher13::new_with_keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher13_new_with_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher13::keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher13_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher24::new"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher24_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher24::new_with_keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher24_new_with_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::SipHasher24::keys"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher24_keys"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::Hash128::as_u64"
+module = "Proofs"
+theorem = "SipHashProofs.hash128_as_u64"
+precondition = "true"
+
+[[tool.proofs]]
+api = "sip128::Hash128::as_u128"
+module = "Proofs"
+theorem = "SipHashProofs.hash128_as_u128"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<siphasher::sip128::SipHasher as siphasher::sip128::Hasher128>::finish128"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher_finish128"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<siphasher::sip128::SipHasher13 as siphasher::sip128::Hasher128>::finish128"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher13_finish128"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<siphasher::sip128::SipHasher24 as siphasher::sip128::Hasher128>::finish128"
+module = "Proofs"
+theorem = "SipHashProofs.sip128_siphasher24_finish128"
+precondition = "true"

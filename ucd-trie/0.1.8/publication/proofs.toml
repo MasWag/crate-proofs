@@ -1,0 +1,40 @@
+[report]
+title = "Integer membership queries on ucd-trie 0.1.8 tables"
+explanation = '''
+For a well-formed trie, both borrowed and owned `contains_u32` methods test bit `c mod 64` in the word for code point `c`, including surrogate values. The first 2,048 code points use direct words, the rest below 65,536 use one table lookup to select a word, and higher code points use a page and then a word index. A missing sparse root entry means absence. Values above U+10FFFF return false. A separate proof for `TrieSetSlice` establishes this last rejection even for malformed tables.
+
+The direct table must hold at least 32 words. Every present middle root entry must select an existing word. Each present upper root entry must select a complete 64-entry page whose entries all select existing words. `TrieSetOwned::as_slice` preserves all six sequences without a shape requirement.
+'''
+trusted_assumptions = '''
+The local replay regenerated the Lean model from unchanged release bodies and compared it with the model used in the proofs. Applying the results to Rust relies on Charon and Aeneas translating those bodies faithfully, the Aeneas models of vector views, slice indexing and integer bit operations, and the Lean kernel. The transitive theorem audit allowed only `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+The proof describes the set encoded by the supplied tables. It leaves trie construction, agreement with a Unicode data release, `contains_char` and general lookup on malformed tables unproved.
+'''
+environment = '''
+The replay used the default `std` feature on `aarch64-apple-darwin`, with Lean 4.35.0, Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with the [repository patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) to discover APIs after compiler expansion, select features and reuse pinned Lake dependencies. The separate local replay checks extraction and proofs independently of recorder discovery.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "TrieSetSlice::contains_u32"
+theorem = "TrieProofs.contains_u32_spec"
+module = "Proofs"
+precondition = "The first table contains at least 32 words. Present middle root entries name existing words. Present upper root entries name complete 64-entry pages whose entries name existing words."
+
+[[tool.proofs]]
+api = "TrieSetOwned::as_slice"
+theorem = "TrieProofs.owned_as_slice"
+module = "Proofs"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TrieSetOwned::contains_u32"
+theorem = "TrieProofs.owned_contains_u32"
+module = "Proofs"
+precondition = "The first table contains at least 32 words. Present middle root entries name existing words. Present upper root entries name complete 64-entry pages whose entries name existing words."

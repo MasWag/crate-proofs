@@ -1,0 +1,160 @@
+[report]
+title = "Integer byte units and overflow handling in bytesize 2.9.0"
+explanation = '''
+`ByteSize::b` and `as_u64` preserve every byte count, and `is_zero` recognizes exactly zero. `Unit::bytes` gives 1 for bytes, powers of 1,000 for decimal units and powers of 1,024 for binary units through the sixth power. The twelve scaled constructors from `kb` through `eb` and `kib` through `eib` return the exact product provided it fits in `u64`. For all thirteen units, `from_unit_checked` returns that product in `Some`, or `None` exactly when it overflows.
+
+`checked_add`, `checked_sub` and `checked_mul` return the mathematical result in `Some` exactly when it lies between zero and `u64::MAX` inclusive, and `None` otherwise. `checked_div` returns `None` for a zero divisor and the floor quotient in `Some` otherwise. Saturating addition clamps at `u64::MAX`, and saturating subtraction clamps at zero.
+'''
+trusted_assumptions = '''
+The local replay regenerated the Lean model from unchanged release bodies and compared it with the model used in the proofs. Applying the results to Rust relies on Charon and Aeneas translating those bodies faithfully, the Aeneas models of unsigned integer arithmetic and checked operations, and the Lean kernel. The transitive theorem audit allowed only `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+The contracts exclude overflow in the twelve unchecked scaled constructors, saturating multiplication, generic free functions, trait operators, parsing, formatting and floating-point conversions.
+'''
+environment = '''
+The replay used the default `std` feature on `aarch64-apple-darwin`, with Lean 4.35.0, Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with the [repository patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) to discover APIs after compiler expansion, select features and reuse pinned Lake dependencies. The separate local replay checks extraction and proofs independently of recorder discovery.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "ByteSize::b"
+module = "Proofs"
+theorem = "ByteSizeProofs.b_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::as_u64"
+module = "Proofs"
+theorem = "ByteSizeProofs.as_u64_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::is_zero"
+module = "Proofs"
+theorem = "ByteSizeProofs.is_zero_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::kb"
+module = "Proofs"
+theorem = "ByteSizeProofs.kb_spec"
+precondition = "count * 1000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::kib"
+module = "Proofs"
+theorem = "ByteSizeProofs.kib_spec"
+precondition = "count * 1024 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::mb"
+module = "Proofs"
+theorem = "ByteSizeProofs.mb_spec"
+precondition = "count * 1000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::mib"
+module = "Proofs"
+theorem = "ByteSizeProofs.mib_spec"
+precondition = "count * 1048576 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::gb"
+module = "Proofs"
+theorem = "ByteSizeProofs.gb_spec"
+precondition = "count * 1000000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::gib"
+module = "Proofs"
+theorem = "ByteSizeProofs.gib_spec"
+precondition = "count * 1073741824 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::tb"
+module = "Proofs"
+theorem = "ByteSizeProofs.tb_spec"
+precondition = "count * 1000000000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::tib"
+module = "Proofs"
+theorem = "ByteSizeProofs.tib_spec"
+precondition = "count * 1099511627776 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::pb"
+module = "Proofs"
+theorem = "ByteSizeProofs.pb_spec"
+precondition = "count * 1000000000000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::pib"
+module = "Proofs"
+theorem = "ByteSizeProofs.pib_spec"
+precondition = "count * 1125899906842624 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::eb"
+module = "Proofs"
+theorem = "ByteSizeProofs.eb_spec"
+precondition = "count * 1000000000000000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::eib"
+module = "Proofs"
+theorem = "ByteSizeProofs.eib_spec"
+precondition = "count * 1152921504606846976 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "ByteSize::from_unit_checked"
+module = "Proofs"
+theorem = "ByteSizeProofs.from_unit_checked_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::checked_add"
+module = "Proofs"
+theorem = "ByteSizeProofs.checked_add_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::checked_sub"
+module = "Proofs"
+theorem = "ByteSizeProofs.checked_sub_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::checked_mul"
+module = "Proofs"
+theorem = "ByteSizeProofs.checked_mul_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::checked_div"
+module = "Proofs"
+theorem = "ByteSizeProofs.checked_div_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::saturating_add"
+module = "Proofs"
+theorem = "ByteSizeProofs.saturating_add_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ByteSize::saturating_sub"
+module = "Proofs"
+theorem = "ByteSizeProofs.saturating_sub_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Unit::bytes"
+module = "Proofs"
+theorem = "ByteSizeProofs.unit_bytes_spec"
+precondition = "true"

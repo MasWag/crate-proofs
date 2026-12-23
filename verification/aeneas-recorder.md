@@ -23,12 +23,17 @@ From the version directory, check the source tree and theorem mapping first.
 Use the feature flags specified by the package when recording.
 
 ```sh
-python3.12 publication/check.py
+if test -f publication/check.py; then
+    python3.12 publication/check.py
+else
+    python3.12 ../../verification/check-aeneas-publication.py .
+fi
 cd publication/proofs
 cargo +1.94.1 proofs run --manifest-path ../Cargo.toml -- lake build
 ```
 
 For packages with disabled default features, add `--no-default-features`
-before `--`. Check the resulting SARIF against the report configuration.
+before `--`. For an explicitly enabled feature use `--features NAME`
+for both recording and publication. Check the resulting SARIF against the report configuration.
 Only mapped release theorems contribute claims. Building supplementary
 Lean modules does not establish equivalence to the original Rust.

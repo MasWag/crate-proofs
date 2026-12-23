@@ -1,0 +1,38 @@
+[report]
+title = "Handler and front-offset accessors in utf16_iter 1.1.0"
+explanation = '''
+For every modeled iterator state, `Utf16CharsWithHandler::handler` returns a shared reference (&H) to the stored handler. `Utf16CharIndicesWithHandler::handler` returns a shared reference to the handler stored by its inner iterator. The indexed iterator's `offset` returns the stored front offset. These three calls succeed without any assumption about the preceding sequence of iterator steps.
+'''
+trusted_assumptions = '''
+The local replay regenerated the Lean model from unchanged release bodies and compared it with the model used in the proofs. Applying the results to Rust relies on Charon and Aeneas translating those bodies faithfully, the Aeneas models of iterator fields, generic values and shared references, and the Lean kernel. The transitive theorem audit allowed only `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+The accessor proofs do not establish how the offset changes during forward, backward or mixed traversal, or what it equals at exhaustion. Construction, decoding, error recovery, handler execution, remaining slices, size hints, counting and the concrete wrappers are outside this profile.
+'''
+environment = '''
+The replay used the default configuration (no optional features) on `aarch64-apple-darwin`, with Lean 4.35.0, Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with the [repository patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) to discover APIs after compiler expansion, select features and reuse pinned Lake dependencies. The separate local replay checks extraction and proofs independently of recorder discovery.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "Utf16CharsWithHandler::handler"
+theorem = "Utf16Proofs.handler_spec"
+module = "Proofs"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Utf16CharIndicesWithHandler::handler"
+theorem = "Utf16Proofs.indexed_handler_spec"
+module = "Proofs"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Utf16CharIndicesWithHandler::offset"
+theorem = "Utf16Proofs.offset_spec"
+module = "Proofs"
+precondition = "true"

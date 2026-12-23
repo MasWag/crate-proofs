@@ -1,0 +1,34 @@
+[report]
+title = "Line-ending bytes and lengths in base64ct 1.8.3"
+explanation = '''
+`LineEnding::as_bytes` returns exactly `[13]` for CR, `[10]` for LF and `[13, 10]` for CRLF. For every variant, `LineEnding::len` returns the length of that sequence.
+
+Two additional local proofs concern private length calculations. For every `usize` value `n`, `decoded_len` returns `floor(3n/4)`. The helper `encoded_len_inner` returns `None` exactly when the mathematical product `4n` exceeds `usize::MAX`, even if the final length would fit. Otherwise it returns `Some` of `4 * ceil(n/3)` with padding or `ceil(4n/3)` without padding.
+'''
+trusted_assumptions = '''
+The local replay regenerated the Lean model from unchanged release bodies and compared it with the model used in the proofs. Applying the results to Rust relies on Charon and Aeneas translating those bodies faithfully, the Aeneas models of array and slice values, machine arithmetic and bit operations, and the Lean kernel. The transitive theorem audit allowed only `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+Only the two line-ending methods are public API claims. The helper results leave the public `Encoding::encoded_len` caller, encoding, decoding, padding checks, incremental state and constant-time behavior unproved.
+'''
+environment = '''
+The replay used the default configuration (neither `alloc` nor `std`) on `aarch64-apple-darwin`, with Lean 4.35.0, Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with the [repository patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) to discover APIs after compiler expansion, select features and reuse pinned Lake dependencies. The separate local replay checks extraction and proofs independently of recorder discovery.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "LineEnding::as_bytes"
+theorem = "Base64Proofs.line_bytes_spec"
+module = "Proofs"
+precondition = "true"
+
+[[tool.proofs]]
+api = "LineEnding::len"
+theorem = "Base64Proofs.line_len_spec"
+module = "Proofs"
+precondition = "true"

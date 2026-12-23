@@ -39,6 +39,11 @@ published coverage.
 | ucd-trie/0.1.8 | default-m5bq2t2n | 4 | 3 |
 | utf16_iter/1.1.0 | default-plokcap_ | 3 | 3 |
 
+All eight standalone packages passed the [input comparison](check-aeneas-publication.py),
+the Lean build and the transitive axiom check for 80 mapped theorems.
+For phf_shared use `--features ptrhash` with defaults enabled. The other
+seven use default features. See the [recorder instructions](aeneas-recorder.md).
+
 For ucd-trie, the two new theorems show that borrowing preserves all six
 table sequences and that owned lookup implements the same membership
 test under the table validity conditions. The builder and character

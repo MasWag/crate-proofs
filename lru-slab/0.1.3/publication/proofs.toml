@@ -1,0 +1,52 @@
+[report]
+title = "Occupied counts, recency and vacant keys in lru-slab 0.1.3"
+explanation = '''
+If the stored count equals the number of occupied slots, `len` returns that number and `is_empty` reports whether it is zero. If the slot count fits in `u32`, `capacity` returns that count.
+
+For an order listed most recent first, `lru` returns its last key or `None` for an empty order, provided the stored head and tail encode its endpoints. If the free pointer encodes the first vacant key and the slot count fits in `u32`, `vacant_key` returns that key or the slot count when the free list is empty. Both lists must exclude `u32::MAX`, the marker for a missing endpoint.
+'''
+trusted_assumptions = '''
+The local replay regenerated the Lean model from unchanged release bodies and compared it with the model used in the proofs. Applying the results to Rust relies on Charon and Aeneas translating those bodies faithfully, the Aeneas models of slot sequences, optional values and unsigned integers, and the Lean kernel. The transitive theorem audit allowed only `propext`, `Classical.choice` and `Quot.sound`.
+'''
+limitations = '''
+These observations assume the stated relationships to the supplied lists. The private helper proofs for popping a free key and linking a new head leave public insertion, removal, access and iteration unproved. A predicted vacant key gives no guarantee that growth succeeds or that mutations maintain either list.
+'''
+environment = '''
+The replay used the default configuration (no optional features) on `aarch64-apple-darwin`, with Lean 4.35.0, Aeneas be86ab0f1989d04944292b345b24c435be3ad10a and Charon 08d7c9d50144bd84848212c24701253585e90d1f. The recorder uses cargo-proofs 0.5.0 at 9272bb9c with the [repository patch](https://github.com/MasWag/crate-proofs/blob/main/verification/aeneas-recorder-0.5.0.patch) to discover APIs after compiler expansion, select features and reuse pinned Lake dependencies. The separate local replay checks extraction and proofs independently of recorder discovery.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "LruSlab::len"
+theorem = "SlabProofs.len_spec"
+module = "Proofs"
+precondition = "The stored count equals the number of occupied slots."
+
+[[tool.proofs]]
+api = "LruSlab::is_empty"
+theorem = "SlabProofs.is_empty_spec"
+module = "Proofs"
+precondition = "The stored count equals the number of occupied slots."
+
+[[tool.proofs]]
+api = "LruSlab::capacity"
+theorem = "SlabProofs.capacity_spec"
+module = "Proofs"
+precondition = "The number of slots fits in u32."
+
+[[tool.proofs]]
+api = "LruSlab::lru"
+theorem = "SlabProofs.lru_spec"
+module = "Proofs"
+precondition = "The stored head and tail encode the supplied recency order, whose keys exclude the sentinel."
+
+[[tool.proofs]]
+api = "LruSlab::vacant_key"
+theorem = "SlabProofs.vacant_key_spec"
+module = "Proofs"
+precondition = "The stored free pointer encodes the first key in the supplied free list, whose keys exclude the sentinel, and the capacity fits in u32."
