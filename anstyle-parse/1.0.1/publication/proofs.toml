@@ -25,19 +25,19 @@ precondition = "true"
 api = "Params::is_empty"
 module = "Proofs.Params"
 theorem = "AnstyleParseProofs.paramsIsEmpty"
-precondition = "the Params value was built by the crate (ParamsRepr)"
+precondition = "ParamsRepr holds for the input parameter list"
 
 [[tool.proofs]]
 api = "<anstyle_parse::Params as core::cmp::PartialEq>::eq"
 module = "Proofs.Params"
 theorem = "AnstyleParseProofs.paramsEqSound"
-precondition = "both values were built by the crate (ParamsRepr); one direction only: a true result implies equal parameter lists"
+precondition = "ParamsRepr holds for both inputs. A true result implies equal parameter lists."
 
 [[tool.proofs]]
 api = "<anstyle_parse::ParamsIter as Iterator>::next"
 module = "Proofs.Params"
 theorem = "AnstyleParseProofs.paramsNext"
-precondition = "the iterator comes from Params::iter and was advanced only by next (IterAt)"
+precondition = "IterAt holds. ParamsRepr describes the stored groups and the index equals the start of group k for 0 ≤ k ≤ the group count."
 
 [[tool.proofs]]
 api = "<anstyle_parse::state::State as core::default::Default>::default"
@@ -105,13 +105,13 @@ explanation = '''
 Each recorded contract states that the method returns successfully with the stated result for every input that meets its premise. Within the model, each claim therefore also rules out a panic.
 
 - `Params::default()` holds no parameters and no open subparameter group. `Params::clone` returns an identical value, including its internal storage.
-- `Params::is_empty` returns `true` exactly when the value holds no parameters.
-- `==` on `Params` always returns, and when it returns `true` the two values hold the same parameters with the same subparameters. Only this direction is claimed. Two values with the same parameters can compare unequal (ANSTYLE-PARSE-002).
-- `ParamsIter::next` works on an iterator that comes from `Params::iter` and has been advanced only by `next`. It returns the next parameter as one slice, the parameter followed by its subparameters, and moves past it. After the last parameter it returns `None`, and it keeps returning `None`. The borrowed `Params` is not changed. For the parameters of `ESC [ 1:2;3 m`, the slices are `[1, 2]` and `[3]`. This is a statement about one call. That a new iterator starts before the first parameter is proved only for the adapted copy of `Params::iter`.
+- For a well-formed `Params`, `is_empty` returns `true` exactly when the value holds no parameters.
+- Comparing two well-formed `Params` values with `==` always returns. A `true` result implies that the two values hold the same parameters with the same subparameters. The converse is outside this claim.
+- `ParamsIter::next` assumes a well-formed parameter list and an index at the start of a parameter group or at the end of the list (`IterAt`). At a group boundary, it returns one slice containing the parameter followed by its subparameters, then advances to the next boundary. At the end it returns `None` and stays there. The borrowed `Params` remains unchanged. For example, the groups `[1, 2]` and `[3]` give these two slices in order when starting at index zero. This step guarantee does not depend on how the iterator was constructed. The report does not establish the initial position returned by `Params::iter`.
 - `State::default()` is `Ground`, `Action::default()` is `Nop`, and `AsciiParser::default()` is the unit value. For all three types, `clone` returns the same value. `==` is variant equality for `State` and `Action` and is always `true` for `AsciiParser`.
-- `Parser<C>::clone` returns an identical parser for every accumulator type `C` whose `clone` returns its argument unchanged. The claim does not establish that premise for any particular accumulator. For the default accumulator, `Utf8Parser`, it is not proved.
+- `Parser<C>::clone` returns an identical parser whenever the accumulator’s `C::clone` returns its argument unchanged. This report does not establish that premise for any particular accumulator.
 
-**The `Params` premise.** The claims for `is_empty`, `==` and `next` assume a well-formed `Params`: every parameter has at least one value, there are at most 32 values in total, and the internal value and count slots describe the parameter list. Slots beyond the stored values may hold anything. `Params::default()` is proved well formed and `clone` copies a value exactly.
+**The `Params` premise.** A value satisfies `ParamsRepr` when its parameters form nonempty groups containing at most 32 values in total. Its stored length equals that total. The occupied value slots hold the groups in order, and the count slot at the start of each group gives its length. Count slots at subparameter positions, unused slots and the open-group counter are unconstrained. `Params::default()` satisfies this condition, and `clone` copies the entire value.
 '''
 trusted_assumptions = '''
 The recorded claims rely on three things. First, Charon and Aeneas must translate the crate's compiled Rust into Lean faithfully. Second, the Lean kernel must be sound. Third, the Aeneas models of the standard-library operations that the code uses must match Rust. These are fixed-size arrays and slices with range indexing, array `Clone` and `PartialEq`, `Vec` creation, length, push, cloning and comparison, and scalar arithmetic, comparisons, casts and shifts. The model treats arithmetic overflow and panics as failures, so a contract that requires success also rules out a panic within the model.

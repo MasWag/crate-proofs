@@ -74,6 +74,15 @@
      if config.tool.is_aeneas() {
          crate::aeneas::validate_command(&command)?;
          ensure!(
+@@ -316,7 +314,7 @@
+             "--manifest-path",
+         ])
+         .arg(source.join(&relative_manifest))
+-        .args(["--package", &project.name, "--target", &platform])
++        .args(["--package", &format!("{}@{}", project.name, project.version), "--target", &platform])
+         .current_dir(&source)
+         .env("CARGO_TERM_COLOR", "never");
+     if !selected.features.is_empty() {
 @@ -370,6 +368,7 @@
      };
      if config.tool.is_aeneas() {

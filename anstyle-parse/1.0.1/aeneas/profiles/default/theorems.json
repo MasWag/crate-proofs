@@ -18,21 +18,21 @@
       "name": "AnstyleParseProofs.paramsIsEmpty",
       "module": "Proofs.Params",
       "scope": "public-model",
-      "precondition": "the Params value was built by the crate (ParamsRepr)",
+      "precondition": "ParamsRepr holds for the input parameter list",
       "api": "Params::is_empty"
     },
     {
       "name": "AnstyleParseProofs.paramsEqSound",
       "module": "Proofs.Params",
       "scope": "public-model",
-      "precondition": "both values were built by the crate (ParamsRepr); one direction only: a true result implies equal parameter lists",
+      "precondition": "ParamsRepr holds for both inputs. A true result implies equal parameter lists.",
       "api": "<anstyle_parse::Params as core::cmp::PartialEq>::eq"
     },
     {
       "name": "AnstyleParseProofs.paramsNext",
       "module": "Proofs.Params",
       "scope": "public-model",
-      "precondition": "the iterator comes from Params::iter and was advanced only by next (IterAt)",
+      "precondition": "IterAt holds. ParamsRepr describes the stored groups and the index equals the start of group k for 0 ≤ k ≤ the group count.",
       "api": "<anstyle_parse::ParamsIter as Iterator>::next"
     },
     {

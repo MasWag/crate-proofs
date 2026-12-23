@@ -22,7 +22,7 @@ Buffer bytes after that point are unconstrained. For the empty message this mean
 
 - `Sha1::new()` returns a hasher that represents the empty message.
 - `<Sha1 as Default>::default()` is the same computation as `Sha1::new()` and also represents the empty message.
-- `Sha1::reset`, applied to any hasher value at all, returns a hasher that represents the empty message. It keeps the 64 buffer bytes unchanged; they are not part of the represented message (see SHA1-004).
+- `Sha1::reset` changes any hasher to represent the empty message. Its 64 buffer bytes remain unchanged and no longer contribute to the represented message.
 - `<Sha1 as Clone>::clone` returns a value identical in every field, including the buffer, so the clone represents the same message as the original.
 
 **Digest.** The words of a `Digest` are its five `u32` values in order.

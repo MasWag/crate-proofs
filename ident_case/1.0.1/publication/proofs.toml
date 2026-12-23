@@ -13,7 +13,7 @@ explanation = '''
 **Three release methods.** The proofs cover the translation of the unmodified `RenameRule` trait methods. For every rule, cloning returns the same variant. Equality returns true exactly when the two variants are the same. The default is `RenameRule::None`. These operations always return and need no input restrictions.
 '''
 trusted_assumptions = '''
-The proofs rely on the Charon and Aeneas translation of optimized Rust MIR, the Aeneas models of scalars, slices, vectors and arithmetic, and the Lean kernel. The audit of 41 named theorems found only `propext`, `Classical.choice` and `Quot.sound` among their transitive axioms.
+The proofs rely on the Charon and Aeneas translation of optimized Rust MIR, the Aeneas models of scalars, slices, vectors and arithmetic, and the Lean kernel. The default profile’s audit covered the three release theorems mapped here. A separate audit covered 38 theorems about an adapted implementation and its supporting model. Both audits found only `propext`, `Classical.choice` and `Quot.sound` among the transitive axioms.
 '''
 limitations = '''
 The claims exclude applying a rule to a field or variant name. Any supplementary proofs about rewritten code are excluded from the API claims.

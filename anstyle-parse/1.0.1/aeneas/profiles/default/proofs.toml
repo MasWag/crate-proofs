@@ -19,19 +19,19 @@ precondition = "true"
 api = "Params::is_empty"
 module = "Proofs.Params"
 theorem = "AnstyleParseProofs.paramsIsEmpty"
-precondition = "the Params value was built by the crate (ParamsRepr)"
+precondition = "ParamsRepr holds for the input parameter list"
 
 [[tool.proofs]]
 api = "<anstyle_parse::Params as core::cmp::PartialEq>::eq"
 module = "Proofs.Params"
 theorem = "AnstyleParseProofs.paramsEqSound"
-precondition = "both values were built by the crate (ParamsRepr); one direction only: a true result implies equal parameter lists"
+precondition = "ParamsRepr holds for both inputs. A true result implies equal parameter lists."
 
 [[tool.proofs]]
 api = "<anstyle_parse::ParamsIter as Iterator>::next"
 module = "Proofs.Params"
 theorem = "AnstyleParseProofs.paramsNext"
-precondition = "the iterator comes from Params::iter and was advanced only by next (IterAt)"
+precondition = "IterAt holds. ParamsRepr describes the stored groups and the index equals the start of group k for 0 ≤ k ≤ the group count."
 
 [[tool.proofs]]
 api = "<anstyle_parse::state::State as core::default::Default>::default"

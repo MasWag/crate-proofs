@@ -13,13 +13,13 @@ precondition = "true"
 api = "BitSet::new_general"
 module = "Proofs.Release"
 theorem = "BitSetProofs.new_general"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet: Default::default"
 module = "Proofs.Release"
 theorem = "BitSetProofs.default"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::with_capacity_general"
@@ -37,25 +37,25 @@ precondition = "true"
 api = "BitSet::from_bit_vec_general"
 module = "Proofs.Release"
 theorem = "BitSetProofs.from_bit_vec_general"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::into_bit_vec"
 module = "Proofs.Release"
 theorem = "BitSetProofs.into_bit_vec"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::get_ref"
 module = "Proofs.Release"
 theorem = "BitSetProofs.get_ref"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::get_mut"
 module = "Proofs.Release"
 theorem = "BitSetProofs.get_mut"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::contains"

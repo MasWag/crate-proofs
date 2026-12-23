@@ -10,7 +10,8 @@ cargo +1.94.1 build --locked --manifest-path cli/Cargo.toml
 export PATH="$PWD/cli/target/debug:$PATH"
 ```
 
-The patch lets the recorder discover generic methods in expanded Rust
+The patch selects the exact package version for Cargo dependency trees.
+It lets the recorder discover generic methods in expanded Rust
 and pass the requested Cargo feature selection to expansion. On Unix,
 AENEAS_PUBLICATION_PACKAGE_CACHE can point to a trusted Lake packages
 directory containing the locked dependencies, including their build products.

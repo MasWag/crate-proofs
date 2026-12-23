@@ -30,7 +30,7 @@ The claims rely on the pinned Charon and Aeneas translation of the crate's compi
 
 The u32 block premise. bit-vec's `BitBlock` trait requires `+`, `-`, `%`, shifts by `usize`, `!`, `&`, `|`, `^`, `|=`, equality, `count_ones` and `from_byte`. The pinned Aeneas library has no models for the by-value `core::ops` implementations on `u32` or for `u32::count_ones`, so translating bit-vec's `impl BitBlock for u32` would introduce unproved axioms. Instead, the theorems for `with_capacity_general`, `contains` and `clone` hold for every `BitBlock<u32>` implementation that satisfies these laws: `bits()` is 32, `bytes()` is 4, `zero()` and `one()` are 0 and 1, the operators are the `u32` operations and fail on overflow, underflow, remainder by zero or a shift by 32 or more as a debug build does, `count_ones` is the population count, `from_byte` is zero extension, and cloning returns the same value. That bit-vec's actual implementation satisfies these laws is assumed, not proved. A separate audited theorem shows that some instance satisfies all the laws, so the premise is not vacuous. By our source review, it is the `bit_block_impl!` instance with `bits()` equal to 32, `from_byte` as `u32::from`, `count_ones` forwarding to `u32::count_ones`, literal `one` and `zero`, the trait's default `bytes()` of `bits() / 8`, and core's own `u32` operators. The premise therefore amounts to core's `u32` operations behaving as documented. It is not established for any other `BitBlock` implementation.
 
-The well-formedness premise. `contains` assumes that its set's bit vector is well-formed. This is assumed, not proved, for bit vectors supplied by callers. `BitVec`'s fields are private, bit-vec's source states this property as an invariant of its safe methods, and by our source review its serde, borsh and miniserde deserializers in 0.10.1 reject bit vectors that violate it. Only the `unsafe` methods `BitVec::storage_mut` and `BitVec::set_len` can break it, and a caller can reach them through `get_mut`. The constructor claims above show that `new`, `new_general`, `Default`, `with_capacity_general` and `from_bit_vec` of a well-formed bit vector produce well-formed sets.
+The well-formedness premise. `contains` assumes a well-formed bit vector. The proofs establish this property for `new`, `new_general`, `Default` and `with_capacity_general`. Both `from_bit_vec` variants preserve it when their input is well formed. After modifying a vector through `get_mut`, callers must ensure the block count and padding still meet the premise before relying on the membership guarantee. The proofs do not establish this invariant for every way of constructing or modifying a vector.
 
 Build modes. The model treats every integer overflow and out-of-range shift, in `u32` blocks and in `usize` arithmetic alike, as a failure, which is debug-build behavior. Because every claim requires success, no such operation overflows on the covered inputs. We infer, without a separate proof, that a release build, which wraps or masks instead of panicking, computes the same results for these claims.
 
@@ -59,13 +59,13 @@ precondition = "true"
 api = "BitSet::new_general"
 module = "Proofs.Release"
 theorem = "BitSetProofs.new_general"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "<bit_set::BitSet as Default>::default"
 module = "Proofs.Release"
 theorem = "BitSetProofs.default"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::with_capacity_general"
@@ -83,25 +83,25 @@ precondition = "true"
 api = "BitSet::from_bit_vec_general"
 module = "Proofs.Release"
 theorem = "BitSetProofs.from_bit_vec_general"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::into_bit_vec"
 module = "Proofs.Release"
 theorem = "BitSetProofs.into_bit_vec"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::get_ref"
 module = "Proofs.Release"
 theorem = "BitSetProofs.get_ref"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::get_mut"
 module = "Proofs.Release"
 theorem = "BitSetProofs.get_mut"
-precondition = "true"
+precondition = "B = u32"
 
 [[tool.proofs]]
 api = "BitSet::contains"
