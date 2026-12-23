@@ -5,7 +5,7 @@
 The [inventory](publications.json) covers 48 public MasWag reports on 35 versions.
 The [README](../README.md#public-reports) links each report. All public records
 showed completed runs with zero failed checks. Their source commits are
-ancestors of the integration branch. These are author-recorded runs. This review
+ancestors of main. These are author-recorded runs. This review
 did not replay the 43 historical recordings. Findings include conditions,
 ambiguities and defects. Overlapping profiles count separately.
 
@@ -31,7 +31,10 @@ reader. The private slice conversion was excluded from the publication run.
 These publications supersede the earlier Creusot readiness notes for these
 five versions. Their separate Aeneas profiles retain their own status.
 
-Use Python 3.11+ and a full Git checkout. Run `python3 scripts/check-publications.py`
+Use Python 3.11+ and a full Git checkout. The combined local command
+`PYTHON=python3.12 bash scripts/test-publications.sh` checks the inventory,
+the clock-dbm source archive and the repository test suite.
+For the inventory alone, run `python3 scripts/check-publications.py`
 offline. Add `--online` to compare the public catalogue and report metadata.
 Review new or revised reports against the original run, source, profile and
 premises before editing the JSON. Run with `--write-readme` to regenerate the
@@ -59,7 +62,84 @@ the cesu8 development variant, lexical-parse-integer harness and leb128fmt draft
 remain there. This branch uses the published lineages. Local receipts, raw logs
 and unpublished workspaces were not imported as published code.
 
-## Candidate decisions
+## Local follow-up
+
+This section supersedes the initial candidate assessment below. All ten Aeneas
+drafts passed the layout and package derivation checks. The table lists fresh
+offline runs on Apple Silicon. Each entry gives a local run ID and its number
+of audited theorem roots, including helpers. The audit and input hashes were
+checked against the retained receipts. Configured native tests passed separately.
+The 21 runs cover 124 default, 400 adapted and five iterator theorem roots.
+For humantime the five Python bytecode files differed between directories.
+Their hashes were checked against the retained isolated cache. The Python
+sources matched the working tree. These local runs are separate from
+the public reports listed in the inventory.
+
+| Version | Default | Adapted | Iterator |
+|---|---|---|---|
+| anstyle-parse/1.0.1 | `default-1ebc7l06` (22) | `adapted-9vheaduo` (16) | — |
+| bit-set/0.11.1 | `default-u3a3xrm4` (13) | `adapted-djjd14vc` (51) | — |
+| bit-vec/0.10.2 | `default-amcwgrk6` (15) | `adapted-c23m0qrp` (41) | `iter-bzyqdykj` (5) |
+| data-encoding/2.11.1 | `default-lhcwngeu` (18) | `adapted-vkh0k3ku` (64) | — |
+| glob/0.3.4 | `default-r64ntw_j` (4) | `adapted-xfec_j0p` (39) | — |
+| humantime/2.4.0 | `default-psqbgb1z` (3) | `adapted-vl_qu3at` (49) | — |
+| ident_case/1.0.1 | `default-h8kg6o6y` (3) | `adapted-m3wldymb` (38) | — |
+| mime/0.3.18 | `default-w7i4swka` (10) | `adapted-sygx4zon` (24) | — |
+| sha1_smol/1.0.1 | `default-03yjk71v` (35) | `adapted-maqnk9hg` (63) | — |
+| unicode-xid/0.2.6 | `default-82zejjh_` (1) | `adapted-tsr5fc8j` (15) | — |
+
+- **ident_case** now builds with the missing modules. The three default
+  mappings stay separate from the 38 adapted and supporting results.
+- **data-encoding** also passed the Creusot replay `run-ve66c15w`, with
+  45 roots across 15 modules and three native tests in each build mode.
+  The clone contract preserves padding presence. The trusted character
+  contract leaves its value unspecified.
+- **glob** now documents the adapted escape round trip for all four settings
+  of the two literal flags under case sensitivity, code-point agreement and
+  `3 × length + 4 ≤ usize::MAX`. The general matcher counterexamples remain.
+- **sha1_smol** passed lint after a theorem identifier was made compatible
+  with the audit grammar. The expanded adapted audit checks functional
+  behavior. The separate Creusot draft remains incomplete.
+- **unicode-xid** still lacks release-body proofs for the proposed classifier
+  mappings. Keep them out of a release report. The numeric transcription
+  and the release constant have different scopes.
+- **humantime** passed the expanded 49-root adapted audit. The parser returns
+  the exact documented duration for valid UTF-8 inputs with no whitespace
+  inside a number, a successful documented parse and the `SimpleSpans`
+  bounds. The offset lemma describes the documentation model only.
+
+### Publication selections
+
+Commit `cc389dae` contains nine Aeneas packages with 84 mappings to
+release APIs. The [recorder notes](aeneas-recorder.md) explain the
+publication-only changes. For bit-set and data-encoding pass
+`--no-default-features`. The other seven use default features.
+Each package passed its derivation and mapping check in a clean snapshot.
+All nine standalone Lean packages built from that snapshot with pinned
+Lake dependencies. A separate local check used the recorder's theorem
+and axiom audit on all 84 mappings. Every name resolved to a theorem
+and the only permitted axioms were propext, Classical.choice and Quot.sound.
+Supplementary proofs on adapted copies are excluded from the 84 mappings.
+These checks provide no publication receipts. Consult the public inventory
+for recorded runs. Draft investigation notes remain separate from the reports.
+
+Two Creusot selections passed their package checks in the same snapshot.
+
+- **bit-set** closed 279 of 282 roots in `run-hpay5hhp`. Byte packing
+  and two clone_from refinements remain open. The recording selection
+  excludes the dependent methods and closed all 245 selected roots.
+  Native differential tests passed in debug and release builds.
+- **data-encoding** maps only Specification::new and Default::default.
+  The 45 local roots include supporting obligations.
+
+Keep the other incomplete Creusot profiles separate. The humantime
+inputs have changed since the retained runs. The sha1_smol records
+establish translation and an inventory, with no completed proof receipt.
+The unicode-xid draft changes table storage from static to const and
+relies on a model of binary_search_by. It has no completed proof receipt.
+Earlier profile status and run IDs below describe the initial snapshot.
+
+## Initial candidate assessment
 
 The ten versions below are local drafts. Review used isolated copies of
 the original working tree, including its shared scripts. These results apply to
