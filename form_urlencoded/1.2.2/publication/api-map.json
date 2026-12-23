@@ -1,0 +1,86 @@
+[
+  {
+    "api": "<&mut alloc::string::String as form_urlencoded::Target>::as_mut_string",
+    "target": "impl_Target_for_refmut_String/as_mut_string",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1784,
+    "precondition": "true"
+  },
+  {
+    "api": "<&mut alloc::string::String as form_urlencoded::Target>::finish",
+    "target": "impl_Target_for_refmut_String/finish",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1789,
+    "precondition": "true"
+  },
+  {
+    "api": "<alloc::string::String as form_urlencoded::Target>::as_mut_string",
+    "target": "impl_Target_for_String/as_mut_string",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1769,
+    "precondition": "true"
+  },
+  {
+    "api": "<alloc::string::String as form_urlencoded::Target>::finish",
+    "target": "impl_Target_for_String/finish",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1774,
+    "precondition": "true"
+  },
+  {
+    "api": "<form_urlencoded::ByteSerialize as Iterator>::next",
+    "target": "impl_Iterator_for_ByteSerialize/next",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1640,
+    "precondition": "true"
+  },
+  {
+    "api": "<form_urlencoded::ByteSerialize as Iterator>::size_hint",
+    "target": "impl_Iterator_for_ByteSerialize/size_hint",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1704,
+    "precondition": "true"
+  },
+  {
+    "api": "<form_urlencoded::Parse as Clone>::clone",
+    "target": "impl_Clone_for_Parse/clone",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 71,
+    "precondition": "true"
+  },
+  {
+    "api": "<form_urlencoded::Parse as Iterator>::next",
+    "target": "impl_Iterator_for_Parse/next",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 246,
+    "precondition": "true"
+  },
+  {
+    "api": "<form_urlencoded::ParseIntoOwned as Iterator>::next",
+    "target": "impl_Iterator_for_ParseIntoOwned/next",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1071,
+    "precondition": "true"
+  },
+  {
+    "api": "form_urlencoded::Parse::into_owned",
+    "target": "impl_Parse_0/into_owned",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 982,
+    "precondition": "true"
+  },
+  {
+    "api": "form_urlencoded::byte_serialize",
+    "target": "byte_serialize",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 1131,
+    "precondition": "true"
+  },
+  {
+    "api": "form_urlencoded::parse",
+    "target": "parse",
+    "file": "crate/src/lib.rs",
+    "declaration_line": 52,
+    "precondition": "true"
+  }
+]

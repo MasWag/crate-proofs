@@ -1,0 +1,27 @@
+[report]
+title = "Selected date and error traits in httpdate 1.0.3"
+explanation = '''
+The selected contracts cover additional `HttpDate` and `Error` methods in the verification implementation. For valid dates, equality agrees with the seven date fields, ordering compares their Unix-second values, partial comparison returns that order, and cloning preserves the date. Conversion from a valid `HttpDate` to `SystemTime` follows the modeled timestamp. Error methods return no source or cause, provide the specified description, and conversion to `io::Error` gives kind `Other` and retains the concrete payload under the constructor model.
+
+On successful formatting to a faithful append sink, `Display for Error` appends `string contains no or an invalid date`, independently of the Debug formatting options.
+
+For a deterministic, non-panicking supported hasher, the checked hash body passes the seven typed fields in order. Equal dates produce equal modeled results when the hasher type and complete initial state are the same. The checked Debug bodies describe the date fields and error output in normal or pretty mode when formatting succeeds, the sink faithfully appends, and the stated plain formatting options hold.
+'''
+trusted_assumptions = '''
+The contracts rely on Creusot and Why3 translation and solver correctness and on standard-library models for time, formatting, hashing and error construction. The time model applies to the supported date range on reviewed 64-bit Linux or macOS arm64. The formatter model assumes a faithful append sink and describes successful writes; it makes no claim about partial writes after an error. The hash model assumes deterministic, terminating and non-panicking operations and a state sufficient to predict subsequent calls. The `io::Error` constructor model retains the supplied concrete payload; it does not establish dynamic downcast observers. These models do not prove the standard-library implementations.
+'''
+limitations = '''
+The checked body converting `SystemTime` to `HttpDate` requires a time from the Unix epoch up to, but excluding, year 10000. Its unconditional `From<SystemTime>` trait refinement remains open and is not a public claim here; the native conversion panics outside that range. Hash guarantees do not imply collision freedom, fixed digest values, cross-version stability or behavior for arbitrary hashers. Debug content is not specified for other formatter options, transforming sinks or partial writes on error. Inherited and unselected trait methods and dynamic error observers remain outside scope.
+
+The formal result concerns the verification implementation and its stated models. Native comparisons with a captured release are finite evidence and do not prove all-input source equivalence.
+'''
+environment = '''
+The original Creusot 0.13 run on `aarch64-apple-darwin` closed 268 original roots across 64 selected targets; one separately classified trait-refinement goal was expected open and is excluded from that count. Publication imports the original archived sessions after current evidence and root reconstruction checks; it does not rerun the original SMT proofs. The version-local coverage, assumptions and archive record identify the contracts, inputs and verification evidence. Native comparisons are separate execution evidence.
+
+The recorded callable contracts map to the additional selected date and error methods. Report 6 covers the four original parsing and formatting APIs. The original archive also records the open unconditional forward conversion refinement. Publication imports the original accepted SMT sessions and compiler and prover logs. The read-only audit reconstructs the archived root inventory without running SMT. It records the current Why3 binary hash separately from the original proof tool hashes. [Original evidence manifest](https://github.com/MasWag/crate-proofs/blob/9e9100c8b1727568d60a9db388f352eb4a8bf040/httpdate/1.0.3/verification/evidence/httpdate-run-Nh8aCaki/manifest.json)
+'''
+
+[tool]
+name = "creusot"
+version = "0.13.0"
+target = "annotated"

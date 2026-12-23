@@ -1,0 +1,321 @@
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -133,6 +133,25 @@
+     );
+     let project = Project::load(args)?;
+     let config = project.config()?;
++    let archive = command == [
++        "python3.11",
++        "../../form_urlencoded/1.2.2/publication/scripts/import-creusot-013-archive.py",
++    ];
++    if archive {
++        ensure!(
++            matches!(
++                (project.name.as_str(), project.version.as_str()),
++                ("form_urlencoded", "1.2.2") | ("percent-encoding", "2.3.2") | ("httpdate", "1.0.3")
++            ) && config.tool.is_creusot()
++                && config.tool.version == "0.13.0"
++                && config.tool.target == Some(crate::config::CreusotTarget::Annotated)
++                && args.features.is_empty()
++                && !args.all_features
++                && !args.no_default_features
++                && args.target.as_deref().is_none_or(|target| target == "aarch64-apple-darwin"),
++            "Unsupported configuration for the archived Creusot 0.13 build"
++        );
++    }
+     if config.tool.is_aeneas() {
+         crate::aeneas::validate_command(&command)?;
+         ensure!(
+@@ -143,7 +162,7 @@
+             "Run lake build from [tool].lean_dir"
+         );
+         command = crate::aeneas::build_command(&config.tool);
+-    } else {
++    } else if !archive {
+         ensure!(
+             command.len() >= 2
+                 && command[0] == "cargo"
+@@ -167,6 +186,10 @@
+         .unwrap_or(workspace.clone())
+         .canonicalize()?;
+     let cwd = std::env::current_dir()?.canonicalize()?;
++    ensure!(
++        !archive || cwd.join("crate/Cargo.toml") == project.manifest,
++        "Run the archived import from its version directory"
++    );
+     let relative_cwd = cwd
+         .strip_prefix(&root)
+         .context("Run from within the source root")?;
+@@ -182,7 +205,7 @@
+         if !config.tool.proofs.is_empty() {
+             crate::aeneas::discover(&project, &config.tool)?;
+         }
+-    } else {
++    } else if !archive {
+         let version = output(Command::new("cargo").args([
+             config.tool.name.as_str(),
+             if config.tool.is_creusot() {
+@@ -227,7 +250,7 @@
+     );
+     let mut selected = args.clone();
+     selected.manifest_path = Some(source.join(&relative_manifest));
+-    if !config.tool.is_aeneas() {
++    if !config.tool.is_aeneas() && !archive {
+         apply_cargo_flags(&mut selected, &command)?;
+     }
+     let prefix = format!("{}/", project.name);
+@@ -302,6 +325,19 @@
+     }
+     // Metadata unifies features across every workspace member. Cargo tree selects
+     // the actual verification package, avoiding sibling-only optional dependencies.
++    let selected_package = if archive {
++        resolved["packages"]
++            .as_array()
++            .and_then(|packages| packages.iter().find(|package| {
++                package["manifest_path"]
++                    .as_str()
++                    .is_some_and(|path| Path::new(path) == source.join(&relative_manifest))
++            }))
++            .and_then(|package| package["id"].as_str())
++            .context("Missing archived local package ID")?
++    } else {
++        &project.name
++    };
+     let mut tree_command = Command::new("cargo");
+     tree_command
+         .args([
+@@ -316,7 +352,7 @@
+             "--manifest-path",
+         ])
+         .arg(source.join(&relative_manifest))
+-        .args(["--package", &project.name, "--target", &platform])
++        .args(["--package", selected_package, "--target", &platform])
+         .current_dir(&source)
+         .env("CARGO_TERM_COLOR", "never");
+     if !selected.features.is_empty() {
+@@ -409,7 +445,8 @@
+             })
+             .collect::<Result<_>>()?;
+     // Existing proof sessions may be useful inputs; only newly written proof files count as results.
+-    let before = proof_files(&source)?;
++    let before = if archive { BTreeMap::new() } else { proof_files(&source)? };
++    let mut archive_receipt = None;
+     let started = chrono::Utc::now();
+     println!("Recording run {rid} at {}", source_ref["commit"]);
+     let env: BTreeMap<String, String> = ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTDOCFLAGS"]
+@@ -462,6 +499,17 @@
+                 "Lake build failed; no Aeneas theorem was certified"
+             ))
+         }
++    } else if archive {
++        (|| {
++            ensure!(status.success(), "Creusot archive audit did not succeed");
++            let receipt: Value = serde_json::from_str(stdout.trim())?;
++            let (results, verified, original_logs) = archive_results(
++                &source, &relative_cwd, &contracts, &receipt,
++            )?;
++            archive_receipt = Some(receipt);
++            stdout.push_str(&original_logs);
++            Ok((results, verified))
++        })()
+     } else if config.tool.is_creusot() {
+         creusot_results(&source, &before, &contracts)
+     } else {
+@@ -500,6 +548,9 @@
+     invocation["stderr"] = json!({"index":artifacts.len()});
+     artifacts.push(json!({"contents":{"text":stderr}}));
+     let mut sarif = json!({"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":config.tool.name,"version":config.tool.version}},"invocations":[invocation],"results":results,"artifacts":artifacts,"versionControlProvenance":[{"repositoryUri":source_ref["repository"],"revisionId":source_ref["commit"]}],"automationDetails":{"guid":rid},"properties":{"proofs":{"schemaVersion":2,"dependencies":dependencies,"crate":project.name,"version":project.version,"contracts":verified,"target":config.tool.target,"platform":format!("{} {}",std::env::consts::OS,std::env::consts::ARCH),"rustc":output(Command::new("rustc").arg("-vV").current_dir(source.join(relative_cwd))).unwrap_or_default(),"recorderVersion":env!("CARGO_PKG_VERSION")}}}]});
++    if let Some(receipt) = archive_receipt {
++        sarif["runs"][0]["properties"]["proofs"]["archivedProof"] = receipt;
++    }
+     sarif["runs"][0]["properties"]["proofs"]["rustTarget"] = json!(platform);
+     sarif["runs"][0]["properties"]["proofs"]["features"] = json!(captured.features);
+     sarif["runs"][0]["properties"]["proofs"]["cfg"] = json!(captured.cfg);
+@@ -939,6 +990,130 @@
+     }
+     Ok(out)
+ }
++fn archive_results(
++    root: &Path,
++    version: &Path,
++    contracts: &[Contract],
++    receipt: &Value,
++) -> Result<(Vec<Value>, Vec<Contract>, String)> {
++    use sha2::{Digest, Sha256};
++    let digest = |bytes: &[u8]| format!("{:x}", Sha256::digest(bytes));
++    let directory = root.join(version);
++    let archive: Value = serde_json::from_slice(&fs::read(directory.join("publication/archive.json"))?)?;
++    let run = archive["run"].as_str().context("Missing original run ID")?;
++    ensure!(
++        !run.is_empty() && run.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-'),
++        "Invalid original run ID"
++    );
++    let relative_archive = version.join("verification/evidence").join(run);
++    let base = root.join(&relative_archive);
++    let manifest_bytes = fs::read(base.join("manifest.json"))?;
++    let hash = digest(&manifest_bytes);
++    ensure!(
++        receipt["mode"] == "audit-import"
++            && receipt["source_run"] == run
++            && archive["manifest_sha256"] == hash
++            && receipt["manifest_sha256"] == hash,
++        "Invalid original Creusot archive receipt"
++    );
++    for field in ["selected_targets", "closed_roots", "open_targets", "excluded_targets"] {
++        ensure!(receipt[field].is_u64() && receipt[field] == archive[field],
++            "Archive receipt mismatch: {field}");
++    }
++    let manifest: Value = serde_json::from_slice(&manifest_bytes)?;
++    let mapping = serde_json::from_slice::<Vec<ArchiveApi>>(
++        &fs::read(directory.join("publication/api-map.json"))?,
++    )?;
++    ensure!(!mapping.is_empty(), "Empty archived API mapping");
++    let mut results = Vec::new();
++    let mut verified = Vec::new();
++    let mut mapped = std::collections::BTreeSet::new();
++    for entry in mapping {
++        ensure!(mapped.insert(entry.target.clone()), "Duplicate mapping for {}", entry.target);
++        let matches = contracts
++            .iter()
++            .filter(|c| c.api_paths.contains(&entry.api)
++                && c.file == path_string(&version.join(&entry.file))
++                && c.first_line <= entry.declaration_line
++                && entry.declaration_line <= c.last_line
++                && c.precondition == entry.precondition)
++            .collect::<Vec<_>>();
++        ensure!(matches.len() == 1, "Missing or ambiguous annotated source for {}", entry.api);
++        let contract = matches[0];
++        ensure!(contract.formal.as_ref().and_then(|f| f["ensures"].as_array()).is_some_and(|a| !a.is_empty()),
++            "Missing formal postcondition for {}", entry.api);
++        let item = &manifest["targets"][&entry.target];
++        ensure!(item.is_object() && item["open_goals"].as_array().is_some_and(Vec::is_empty),
++            "Missing or open original body {}", entry.target);
++        let refinement = format!("{}__refines", entry.target);
++        ensure!(manifest["expected_open"][&refinement].is_null(),
++            "Open original refinement for {}", entry.api);
++        ensure!(
++            Path::new(&entry.target).components().all(|c| matches!(c, std::path::Component::Normal(_))),
++            "Invalid path to original body"
++        );
++        let proof_path = relative_archive.join(&entry.target).join("proof.json");
++        let proof_bytes = fs::read(root.join(&proof_path))?;
++        ensure!(item["proof_json_sha256"] == digest(&proof_bytes), "Archived session changed");
++        let proof: Value = serde_json::from_slice(&proof_bytes)?;
++        let count = results.len();
++        let mut targets = std::collections::BTreeSet::new();
++        for (module, goals) in proof["proofs"].as_object().context("Missing original modules")? {
++            for (goal, tree) in goals.as_object().context("Invalid original goals")? {
++                ensure!(proved(tree), "Open archived root: {module}.{goal}");
++                targets.insert(format!("{module}.{goal}"));
++                results.push(json!({
++                    "ruleId": format!("{module}/{goal}"),
++                    "kind": "pass",
++                    "level": "none",
++                    "message": {"text": goal},
++                    "properties": {
++                        "harness": contract.harness,
++                        "proof": tree,
++                        "proofFile": path_string(&proof_path),
++                    },
++                    "locations": [{"physicalLocation": {
++                        "artifactLocation": {"uri": contract.file},
++                        "region": {"startLine": contract.first_line, "endLine": contract.last_line}
++                    }}],
++                }));
++            }
++        }
++        let inventory: Vec<String> = serde_json::from_value(item["goal_inventory"].clone())?;
++        ensure!(results.len() > count
++            && item["goals"] == results.len() - count
++            && inventory.len() == targets.len()
++            && inventory.iter().all(|root| targets.contains(root)),
++            "Archived root mismatch: {}", entry.target);
++        let mut publication_contract = contract.clone();
++        publication_contract.api_paths = vec![entry.api];
++        verified.push(publication_contract);
++    }
++    let mut logs = String::new();
++    for filename in ["compile.log", "prove.log"] {
++        let bytes = fs::read(base.join(filename))?;
++        let expected = manifest["log_sha256"][filename].as_str()
++            .or_else(|| archive["additional_log_sha256"][filename].as_str())
++            .context("Missing original log hash")?;
++        ensure!(digest(&bytes) == expected, "Archived log changed: {filename}");
++        logs.push_str(&format!("\n--- Archived Creusot 0.13 run {run}, {filename} ---\n"));
++        let log = String::from_utf8(bytes)?;
++        logs.push_str(&log.replace("/Users/keiichiw/workspace/crate-proofs/", "./")
++            .replace("/Users/keiichiw/", "<original-home>/")
++            .replace("/Users/mwaga/", "<original-home>/"));
++    }
++    Ok((results, verified, logs))
++}
++
++#[derive(Deserialize)]
++struct ArchiveApi {
++    api: String,
++    target: String,
++    file: String,
++    declaration_line: usize,
++    precondition: String,
++}
++
+ fn creusot_results(
+     root: &Path,
+     before: &BTreeMap<PathBuf, String>,
+--- a/cli/src/scan.rs
++++ b/cli/src/scan.rs
+@@ -91,6 +91,14 @@
+             | "std::hash::Hasher"
+             | "core::fmt::Display"
+             | "std::fmt::Display"
++            | "core::fmt::Debug"
++            | "std::fmt::Debug"
++            | "core::hash::Hash"
++            | "std::hash::Hash"
++            | "core::error::Error"
++            | "std::error::Error"
++            | "core::ops::Add"
++            | "core::ops::Not"
+             | "core::str::FromStr"
+             | "std::str::FromStr"
+             | "core::convert::From"
+@@ -748,7 +756,23 @@
+                     vec![self.render_type_in(self_ty, module, generics, true)?]
+                 };
+                 let local_trait = self.traits.contains(&tr);
+-                if !legacy && !local_trait {
++                // These archives include explicit From implementations on external
++                // receiver types. Require an exact local public input type.
++                let archive_from = self.creusot
++                    && matches!(self.project.name.as_str(), "percent-encoding" | "httpdate")
++                    && self.render_path(&bare_trait, module, generics)? == "From"
++                    && matches!(
++                        &trait_path.segments.last().unwrap().arguments,
++                        syn::PathArguments::AngleBracketed(args)
++                            if args.args.len() == 1
++                                && matches!(
++                                    &args.args[0],
++                                    syn::GenericArgument::Type(ty)
++                                        if self.nominal_type(ty, module)?.is_some_and(|name|
++                                            self.types.contains(&name) && self.public_items.contains(&name))
++                                )
++                    );
++                if !legacy && !local_trait && !archive_from {
+                     return Ok(vec![]);
+                 }
+                 let suffix = self.render_arguments_in(
+@@ -1057,7 +1081,13 @@
+                         let syn::Type::Path(owner) = &*i.self_ty else {
+                             continue;
+                         };
+-                        if owner.qself.is_some() || segments(&owner.path).is_err() {
++                        let mut nominal = owner.path.clone();
++                        if self.creusot && matches!(self.project.name.as_str(), "form_urlencoded" | "percent-encoding") {
++                            if let Some(last) = nominal.segments.last_mut() {
++                                last.arguments = syn::PathArguments::None;
++                            }
++                        }
++                        if owner.qself.is_some() || segments(&nominal).is_err() {
+                             continue;
+                         }
+                         CallableContext::Inherent {
