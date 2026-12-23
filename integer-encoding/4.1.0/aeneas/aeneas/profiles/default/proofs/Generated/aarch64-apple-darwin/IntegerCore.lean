@@ -21,12 +21,12 @@ set_option maxRecDepth 2048
 namespace integer_encoding
 
 /-- [integer_encoding::varint::MSB]
-    Source: '.work/source/src/varint.rs', lines 4:0-4:32
+    Source: 'upstream/src/varint.rs', lines 4:0-4:32
     Visibility: public -/
 @[global_simps, irreducible] def varint.MSB : Std.U8 := 128#u8
 
 /-- [integer_encoding::varint::required_encoded_space_unsigned]: loop body 0:
-    Source: '.work/source/src/varint.rs', lines 17:4-20:5 -/
+    Source: 'upstream/src/varint.rs', lines 17:4-20:5 -/
 @[rust_loop_body]
 def varint.required_encoded_space_unsigned_loop.body
   (v : Std.U64) (logcounter : Std.Usize) :
@@ -40,7 +40,7 @@ def varint.required_encoded_space_unsigned_loop.body
   else ok (done logcounter)
 
 /-- [integer_encoding::varint::required_encoded_space_unsigned]: loop 0:
-    Source: '.work/source/src/varint.rs', lines 17:4-20:5 -/
+    Source: 'upstream/src/varint.rs', lines 17:4-20:5 -/
 @[rust_loop]
 def varint.required_encoded_space_unsigned_loop
   (v : Std.U64) (logcounter : Std.Usize) : Result Std.Usize := do
@@ -50,7 +50,7 @@ def varint.required_encoded_space_unsigned_loop
     (v, logcounter)
 
 /-- [integer_encoding::varint::required_encoded_space_unsigned]:
-    Source: '.work/source/src/varint.rs', lines 11:0-22:1 -/
+    Source: 'upstream/src/varint.rs', lines 11:0-22:1 -/
 def varint.required_encoded_space_unsigned
   (v : Std.U64) : Result Std.Usize := do
   if v = 0#u64
@@ -58,7 +58,7 @@ def varint.required_encoded_space_unsigned
   else varint.required_encoded_space_unsigned_loop v 0#usize
 
 /-- [integer_encoding::varint::zigzag_encode]:
-    Source: '.work/source/src/varint.rs', lines 56:0-58:1 -/
+    Source: 'upstream/src/varint.rs', lines 56:0-58:1 -/
 def varint.zigzag_encode («from» : Std.I64) : Result Std.U64 := do
   let i ← «from» <<< 1#i32
   let i1 ← «from» >>> 63#i32
@@ -66,13 +66,13 @@ def varint.zigzag_encode («from» : Std.I64) : Result Std.U64 := do
   ok (IScalar.hcast .U64 i2)
 
 /-- [integer_encoding::varint::required_encoded_space_signed]:
-    Source: '.work/source/src/varint.rs', lines 26:0-28:1 -/
+    Source: 'upstream/src/varint.rs', lines 26:0-28:1 -/
 def varint.required_encoded_space_signed (v : Std.I64) : Result Std.Usize := do
   let i ← varint.zigzag_encode v
   varint.required_encoded_space_unsigned i
 
 /-- [integer_encoding::varint::zigzag_decode]:
-    Source: '.work/source/src/varint.rs', lines 64:0-66:1 -/
+    Source: 'upstream/src/varint.rs', lines 64:0-66:1 -/
 def varint.zigzag_decode («from» : Std.U64) : Result Std.I64 := do
   let i ← «from» >>> 1#i32
   let i1 ← lift («from» &&& 1#u64)
@@ -83,7 +83,7 @@ def varint.zigzag_decode («from» : Std.U64) : Result Std.I64 := do
   ok (UScalar.hcast .I64 i5)
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for usize}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 81:12-83:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 113:0-113:29
+    Source: 'upstream/src/varint.rs', lines 81:12-83:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 113:0-113:29
     Visibility: public -/
 def Usize.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.Usize) : Result Std.Usize := do
@@ -91,14 +91,14 @@ def Usize.Insts.Integer_encodingVarintVarInt.required_space
   varint.required_encoded_space_unsigned i
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u64}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 127:4-129:5
+    Source: 'upstream/src/varint.rs', lines 127:4-129:5
     Visibility: public -/
 def U64.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.U64) : Result Std.Usize := do
   varint.required_encoded_space_unsigned self
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u64}::encode_var]: loop body 0:
-    Source: '.work/source/src/varint.rs', lines 164:8-168:9
+    Source: 'upstream/src/varint.rs', lines 164:8-168:9
     Visibility: public -/
 @[rust_loop_body]
 def U64.Insts.Integer_encodingVarintVarInt.encode_var_loop.body
@@ -117,7 +117,7 @@ def U64.Insts.Integer_encodingVarintVarInt.encode_var_loop.body
   else ok (done (dst, n, i))
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u64}::encode_var]: loop 0:
-    Source: '.work/source/src/varint.rs', lines 164:8-168:9
+    Source: 'upstream/src/varint.rs', lines 164:8-168:9
     Visibility: public -/
 @[rust_loop]
 def U64.Insts.Integer_encodingVarintVarInt.encode_var_loop
@@ -130,7 +130,7 @@ def U64.Insts.Integer_encodingVarintVarInt.encode_var_loop
     (dst, n, i)
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u64}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 159:4-172:5
+    Source: 'upstream/src/varint.rs', lines 159:4-172:5
     Visibility: public -/
 def U64.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.U64) (dst : Slice Std.U8) :
@@ -147,7 +147,7 @@ def U64.Insts.Integer_encodingVarintVarInt.encode_var
   ok (i4, dst2)
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for usize}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 90:12-92:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 113:0-113:29
+    Source: 'upstream/src/varint.rs', lines 90:12-92:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 113:0-113:29
     Visibility: public -/
 def Usize.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.Usize) (dst : Slice Std.U8) :
@@ -157,7 +157,7 @@ def Usize.Insts.Integer_encodingVarintVarInt.encode_var
   U64.Insts.Integer_encodingVarintVarInt.encode_var i dst
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u32}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 81:12-83:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 114:0-114:27
+    Source: 'upstream/src/varint.rs', lines 81:12-83:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 114:0-114:27
     Visibility: public -/
 def U32.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.U32) : Result Std.Usize := do
@@ -165,7 +165,7 @@ def U32.Insts.Integer_encodingVarintVarInt.required_space
   varint.required_encoded_space_unsigned i
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u32}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 90:12-92:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 114:0-114:27
+    Source: 'upstream/src/varint.rs', lines 90:12-92:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 114:0-114:27
     Visibility: public -/
 def U32.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.U32) (dst : Slice Std.U8) :
@@ -175,7 +175,7 @@ def U32.Insts.Integer_encodingVarintVarInt.encode_var
   U64.Insts.Integer_encodingVarintVarInt.encode_var i dst
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u16}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 81:12-83:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 115:0-115:27
+    Source: 'upstream/src/varint.rs', lines 81:12-83:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 115:0-115:27
     Visibility: public -/
 def U16.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.U16) : Result Std.Usize := do
@@ -183,7 +183,7 @@ def U16.Insts.Integer_encodingVarintVarInt.required_space
   varint.required_encoded_space_unsigned i
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u16}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 90:12-92:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 115:0-115:27
+    Source: 'upstream/src/varint.rs', lines 90:12-92:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 115:0-115:27
     Visibility: public -/
 def U16.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.U16) (dst : Slice Std.U8) :
@@ -193,7 +193,7 @@ def U16.Insts.Integer_encodingVarintVarInt.encode_var
   U64.Insts.Integer_encodingVarintVarInt.encode_var i dst
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u8}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 81:12-83:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 116:0-116:26
+    Source: 'upstream/src/varint.rs', lines 81:12-83:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 116:0-116:26
     Visibility: public -/
 def U8.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.U8) : Result Std.Usize := do
@@ -201,7 +201,7 @@ def U8.Insts.Integer_encodingVarintVarInt.required_space
   varint.required_encoded_space_unsigned i
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for u8}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 90:12-92:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 116:0-116:26
+    Source: 'upstream/src/varint.rs', lines 90:12-92:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 116:0-116:26
     Visibility: public -/
 def U8.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.U8) (dst : Slice Std.U8) :
@@ -211,7 +211,7 @@ def U8.Insts.Integer_encodingVarintVarInt.encode_var
   U64.Insts.Integer_encodingVarintVarInt.encode_var i dst
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for isize}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 97:12-99:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 118:0-118:27
+    Source: 'upstream/src/varint.rs', lines 97:12-99:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 118:0-118:27
     Visibility: public -/
 def Isize.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.Isize) : Result Std.Usize := do
@@ -219,14 +219,14 @@ def Isize.Insts.Integer_encodingVarintVarInt.required_space
   varint.required_encoded_space_signed i
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i64}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 176:4-178:5
+    Source: 'upstream/src/varint.rs', lines 176:4-178:5
     Visibility: public -/
 def I64.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.I64) : Result Std.Usize := do
   varint.required_encoded_space_signed self
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i64}::encode_var]: loop body 0:
-    Source: '.work/source/src/varint.rs', lines 195:8-199:9
+    Source: 'upstream/src/varint.rs', lines 195:8-199:9
     Visibility: public -/
 @[rust_loop_body]
 def I64.Insts.Integer_encodingVarintVarInt.encode_var_loop.body
@@ -245,7 +245,7 @@ def I64.Insts.Integer_encodingVarintVarInt.encode_var_loop.body
   else ok (done (dst, n, i))
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i64}::encode_var]: loop 0:
-    Source: '.work/source/src/varint.rs', lines 195:8-199:9
+    Source: 'upstream/src/varint.rs', lines 195:8-199:9
     Visibility: public -/
 @[rust_loop]
 def I64.Insts.Integer_encodingVarintVarInt.encode_var_loop
@@ -258,7 +258,7 @@ def I64.Insts.Integer_encodingVarintVarInt.encode_var_loop
     (dst, n, i)
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i64}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 190:4-203:5
+    Source: 'upstream/src/varint.rs', lines 190:4-203:5
     Visibility: public -/
 def I64.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.I64) (dst : Slice Std.U8) :
@@ -276,7 +276,7 @@ def I64.Insts.Integer_encodingVarintVarInt.encode_var
   ok (i4, dst2)
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for isize}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 106:12-108:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 118:0-118:27
+    Source: 'upstream/src/varint.rs', lines 106:12-108:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 118:0-118:27
     Visibility: public -/
 def Isize.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.Isize) (dst : Slice Std.U8) :
@@ -286,7 +286,7 @@ def Isize.Insts.Integer_encodingVarintVarInt.encode_var
   I64.Insts.Integer_encodingVarintVarInt.encode_var i dst
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i32}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 97:12-99:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 119:0-119:25
+    Source: 'upstream/src/varint.rs', lines 97:12-99:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 119:0-119:25
     Visibility: public -/
 def I32.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.I32) : Result Std.Usize := do
@@ -294,7 +294,7 @@ def I32.Insts.Integer_encodingVarintVarInt.required_space
   varint.required_encoded_space_signed i
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i32}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 106:12-108:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 119:0-119:25
+    Source: 'upstream/src/varint.rs', lines 106:12-108:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 119:0-119:25
     Visibility: public -/
 def I32.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.I32) (dst : Slice Std.U8) :
@@ -304,7 +304,7 @@ def I32.Insts.Integer_encodingVarintVarInt.encode_var
   I64.Insts.Integer_encodingVarintVarInt.encode_var i dst
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i16}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 97:12-99:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 120:0-120:25
+    Source: 'upstream/src/varint.rs', lines 97:12-99:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 120:0-120:25
     Visibility: public -/
 def I16.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.I16) : Result Std.Usize := do
@@ -312,7 +312,7 @@ def I16.Insts.Integer_encodingVarintVarInt.required_space
   varint.required_encoded_space_signed i
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i16}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 106:12-108:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 120:0-120:25
+    Source: 'upstream/src/varint.rs', lines 106:12-108:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 120:0-120:25
     Visibility: public -/
 def I16.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.I16) (dst : Slice Std.U8) :
@@ -322,7 +322,7 @@ def I16.Insts.Integer_encodingVarintVarInt.encode_var
   I64.Insts.Integer_encodingVarintVarInt.encode_var i dst
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i8}::required_space]:
-    Source: '.work/source/src/varint.rs', lines 97:12-99:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 121:0-121:24
+    Source: 'upstream/src/varint.rs', lines 97:12-99:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 121:0-121:24
     Visibility: public -/
 def I8.Insts.Integer_encodingVarintVarInt.required_space
   (self : Std.I8) : Result Std.Usize := do
@@ -330,7 +330,7 @@ def I8.Insts.Integer_encodingVarintVarInt.required_space
   varint.required_encoded_space_signed i
 
 /-- [integer_encoding::varint::{impl integer_encoding::varint::VarInt for i8}::encode_var]:
-    Source: '.work/source/src/varint.rs', lines 106:12-108:13; this code is generated from a macro invocation at: '.work/source/src/varint.rs', lines 121:0-121:24
+    Source: 'upstream/src/varint.rs', lines 106:12-108:13; this code is generated from a macro invocation at: 'upstream/src/varint.rs', lines 121:0-121:24
     Visibility: public -/
 def I8.Insts.Integer_encodingVarintVarInt.encode_var
   (self : Std.I8) (dst : Slice Std.U8) :

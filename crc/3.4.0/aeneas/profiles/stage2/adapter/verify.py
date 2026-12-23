@@ -13,6 +13,7 @@ def catalog():
  assert spec['source'].startswith('registry+')
  path=R/'.work/cache'/(checksum+'.crate')
  if not path.exists():
+  path.parent.mkdir(parents=True,exist_ok=True)
   home=Path(os.environ.get('CARGO_HOME',str(Path.home()/'.cargo')))
   candidates=list((home/'registry/cache').glob('*/'+prefix+'.crate'))
   if candidates:shutil.copyfile(candidates[0],path)

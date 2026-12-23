@@ -60,6 +60,37 @@ The last independently checks a default constructor already covered by
 report 82. The humantime replay supersedes the historical drift notes below.
 Its selected release and adapted goals have separate results.
 
+### Historical profiles replayed on macOS arm64
+
+All four runs passed fresh extraction, model comparison, the named theorem
+and transitive axiom audits, and before/after input comparisons. Native
+tests passed separately. The last column gives the SHA-256 prefix of
+`.work/runs/<run>/result.json` in each workspace. These are local results.
+
+| Workspace | Run | Theorem roots | API mappings | Receipt |
+|---|---|---:|---:|---|
+| crc/3.4.0 | `default-hoicuo0h` | 63 | 21 | `9dc19b9ee6ce1bff` |
+| crc/3.4.0 | `stage2-_i65o0vb` | 700 | 75 | `325c1c9a42141f76` |
+| integer-encoding/4.1.0/aeneas | `default-mikln6m5` | 163 | 80 | `eb6c1e505972881a` |
+| ipnet/2.12.2 | `default-_94on_18` | 625 | 160 | `fbb8fbd952a56f58` |
+
+- CRC default covers table access and marker copying. Stage 2 covers
+  conditional checksum and update results for `Table<0>` and `Table<1>`.
+  It requires a coherent cache for `Table<1>`. Digest initialization and
+  finalization for `Table<16>` leave message processing open.
+- Integer encoding covers 80 of 90 built-in scalar contracts. Ten additional
+  short-buffer results concern existing mappings. Pointer-sized FixedInt
+  proofs assume 64 bits. Generic and async I/O remain outside formal scope.
+- IP network arithmetic and iterator contracts use the pinned runtime model.
+  Runtime-check equality and shift overflow checks passed. Keep this run local.
+
+The CRC adapters now create the catalog cache on first use. The shared runner
+resolves the legacy Aeneas path in the ipnet Lake file to the pinned backend.
+The five regenerated integer-encoding and ipnet files differ only in source
+paths in comments. Linux models were neither refreshed nor tested.
+The local tool builds used GNU Make 4.4.1 and an isolated OCaml 5.4.0 switch
+configured with `ac_cv_func_pipe2=no` for macOS compatibility.
+
 ### Reports 74–84
 
 The eleven reports add 88 public claims. Nine Aeneas reports account

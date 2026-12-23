@@ -21,7 +21,7 @@ set_option maxRecDepth 2048
 namespace integer_encoding
 
 /-- Trait declaration: [integer_encoding::fixed::FixedInt]
-    Source: '.work/source/src/fixed.rs', lines 9:0-35:1
+    Source: 'upstream/src/fixed.rs', lines 9:0-35:1
     Visibility: public -/
 structure fixed.FixedInt (Self : Type _) (Self_Bytes : Type _) where
   ENCODED_SIZE : Result Std.Usize
@@ -35,7 +35,7 @@ structure fixed.FixedInt (Self : Type _) (Self_Bytes : Type _) where
   switch_endianness : Self → Result Self
 
 /-- [integer_encoding::fixed::FixedInt::encode_fixed_vec]:
-    Source: '.work/source/src/fixed.rs', lines 27:4-29:5
+    Source: 'upstream/src/fixed.rs', lines 27:4-29:5
     Visibility: public -/
 @[trait_default]
 def fixed.FixedInt.encode_fixed_vec.default

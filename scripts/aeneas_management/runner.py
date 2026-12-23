@@ -210,7 +210,7 @@ def materialize(root, name, profile, store):
                     ignore=shutil.ignore_patterns('.lake', '.proofs-toolchain', '*.olean', '*.ilean'))
     backend = store / 'aeneas/backends/lean'
     file = dest / 'lakefile.toml'
-    text = file.read_text().replace('@AENEAS_BACKEND@', str(backend)).replace('@TARGET@', tools.host()).replace('.proofs-toolchain/aeneas/backends/lean', str(backend))
+    text = file.read_text().replace('@AENEAS_BACKEND@', str(backend)).replace('@TARGET@', tools.host())
     known = {'aeneas': backend}
     source_paths, identities, visited = {}, {}, set()
     def collect(crate, profile_name):
@@ -240,6 +240,9 @@ def materialize(root, name, profile, store):
     for requirement in original.get('require', []):
         old = requirement.get('path')
         if not old or '@' in old:
+            continue
+        if requirement['name'] == 'aeneas' and old == '.proofs-toolchain/aeneas/backends/lean':
+            text = text.replace(json.dumps(old), json.dumps(str(backend)))
             continue
         path = (profile / 'proofs' / old).resolve()
         if path not in source_paths:

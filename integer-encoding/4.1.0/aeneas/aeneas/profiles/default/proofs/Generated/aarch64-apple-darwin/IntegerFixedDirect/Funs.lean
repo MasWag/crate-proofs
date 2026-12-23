@@ -26,7 +26,7 @@ noncomputable section
 namespace IntegerFixedDirect
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for usize}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 70:0-70:21
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 70:0-70:21
     Visibility: public -/
 def Usize.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed
   (self : Std.Usize) (dst : Slice Std.U8) :
@@ -43,7 +43,7 @@ def Usize.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for usize}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 70:0-70:21
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 70:0-70:21
     Visibility: public -/
 def Usize.Insts.Integer_encodingFixedFixedIntArrayU88.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.Usize) := do
@@ -59,14 +59,14 @@ def Usize.Insts.Integer_encodingFixedFixedIntArrayU88.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for usize}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 70:0-70:21
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 70:0-70:21
     Visibility: public -/
 def Usize.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed_light
   (self : Std.Usize) : Result (Array Std.U8 8#usize) := do
   ok (core.num.Usize.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for usize}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 70:0-70:21
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 70:0-70:21
     Visibility: public -/
 def Usize.Insts.Integer_encodingFixedFixedIntArrayU88.switch_endianness
   (self : Std.Usize) : Result Std.Usize := do
@@ -74,7 +74,7 @@ def Usize.Insts.Integer_encodingFixedFixedIntArrayU88.switch_endianness
   ok (core.num.Usize.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for u64}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 71:0-71:19
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 71:0-71:19
     Visibility: public -/
 def U64.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed
   (self : Std.U64) (dst : Slice Std.U8) :
@@ -91,7 +91,7 @@ def U64.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for u64}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 71:0-71:19
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 71:0-71:19
     Visibility: public -/
 def U64.Insts.Integer_encodingFixedFixedIntArrayU88.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.U64) := do
@@ -107,14 +107,14 @@ def U64.Insts.Integer_encodingFixedFixedIntArrayU88.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for u64}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 71:0-71:19
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 71:0-71:19
     Visibility: public -/
 def U64.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed_light
   (self : Std.U64) : Result (Array Std.U8 8#usize) := do
   ok (core.num.U64.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for u64}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 71:0-71:19
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 71:0-71:19
     Visibility: public -/
 def U64.Insts.Integer_encodingFixedFixedIntArrayU88.switch_endianness
   (self : Std.U64) : Result Std.U64 := do
@@ -122,7 +122,7 @@ def U64.Insts.Integer_encodingFixedFixedIntArrayU88.switch_endianness
   ok (core.num.U64.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 4usize]> for u32}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 72:0-72:19
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 72:0-72:19
     Visibility: public -/
 def U32.Insts.Integer_encodingFixedFixedIntArrayU84.encode_fixed
   (self : Std.U32) (dst : Slice Std.U8) :
@@ -139,7 +139,7 @@ def U32.Insts.Integer_encodingFixedFixedIntArrayU84.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 4usize]> for u32}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 72:0-72:19
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 72:0-72:19
     Visibility: public -/
 def U32.Insts.Integer_encodingFixedFixedIntArrayU84.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.U32) := do
@@ -155,14 +155,14 @@ def U32.Insts.Integer_encodingFixedFixedIntArrayU84.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 4usize]> for u32}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 72:0-72:19
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 72:0-72:19
     Visibility: public -/
 def U32.Insts.Integer_encodingFixedFixedIntArrayU84.encode_fixed_light
   (self : Std.U32) : Result (Array Std.U8 4#usize) := do
   ok (core.num.U32.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 4usize]> for u32}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 72:0-72:19
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 72:0-72:19
     Visibility: public -/
 def U32.Insts.Integer_encodingFixedFixedIntArrayU84.switch_endianness
   (self : Std.U32) : Result Std.U32 := do
@@ -170,7 +170,7 @@ def U32.Insts.Integer_encodingFixedFixedIntArrayU84.switch_endianness
   ok (core.num.U32.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 2usize]> for u16}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 73:0-73:19
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 73:0-73:19
     Visibility: public -/
 def U16.Insts.Integer_encodingFixedFixedIntArrayU82.encode_fixed
   (self : Std.U16) (dst : Slice Std.U8) :
@@ -187,7 +187,7 @@ def U16.Insts.Integer_encodingFixedFixedIntArrayU82.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 2usize]> for u16}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 73:0-73:19
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 73:0-73:19
     Visibility: public -/
 def U16.Insts.Integer_encodingFixedFixedIntArrayU82.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.U16) := do
@@ -203,14 +203,14 @@ def U16.Insts.Integer_encodingFixedFixedIntArrayU82.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 2usize]> for u16}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 73:0-73:19
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 73:0-73:19
     Visibility: public -/
 def U16.Insts.Integer_encodingFixedFixedIntArrayU82.encode_fixed_light
   (self : Std.U16) : Result (Array Std.U8 2#usize) := do
   ok (core.num.U16.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 2usize]> for u16}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 73:0-73:19
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 73:0-73:19
     Visibility: public -/
 def U16.Insts.Integer_encodingFixedFixedIntArrayU82.switch_endianness
   (self : Std.U16) : Result Std.U16 := do
@@ -218,7 +218,7 @@ def U16.Insts.Integer_encodingFixedFixedIntArrayU82.switch_endianness
   ok (core.num.U16.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 1usize]> for u8}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 74:0-74:18
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 74:0-74:18
     Visibility: public -/
 def U8.Insts.Integer_encodingFixedFixedIntArrayU81.encode_fixed
   (self : Std.U8) (dst : Slice Std.U8) :
@@ -235,7 +235,7 @@ def U8.Insts.Integer_encodingFixedFixedIntArrayU81.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 1usize]> for u8}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 74:0-74:18
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 74:0-74:18
     Visibility: public -/
 def U8.Insts.Integer_encodingFixedFixedIntArrayU81.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.U8) := do
@@ -251,14 +251,14 @@ def U8.Insts.Integer_encodingFixedFixedIntArrayU81.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 1usize]> for u8}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 74:0-74:18
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 74:0-74:18
     Visibility: public -/
 def U8.Insts.Integer_encodingFixedFixedIntArrayU81.encode_fixed_light
   (self : Std.U8) : Result (Array Std.U8 1#usize) := do
   ok (core.num.U8.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 1usize]> for u8}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 74:0-74:18
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 74:0-74:18
     Visibility: public -/
 def U8.Insts.Integer_encodingFixedFixedIntArrayU81.switch_endianness
   (self : Std.U8) : Result Std.U8 := do
@@ -266,7 +266,7 @@ def U8.Insts.Integer_encodingFixedFixedIntArrayU81.switch_endianness
   ok (core.num.U8.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for isize}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 75:0-75:21
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 75:0-75:21
     Visibility: public -/
 def Isize.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed
   (self : Std.Isize) (dst : Slice Std.U8) :
@@ -283,7 +283,7 @@ def Isize.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for isize}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 75:0-75:21
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 75:0-75:21
     Visibility: public -/
 def Isize.Insts.Integer_encodingFixedFixedIntArrayU88.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.Isize) := do
@@ -299,14 +299,14 @@ def Isize.Insts.Integer_encodingFixedFixedIntArrayU88.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for isize}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 75:0-75:21
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 75:0-75:21
     Visibility: public -/
 def Isize.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed_light
   (self : Std.Isize) : Result (Array Std.U8 8#usize) := do
   ok (core.num.Isize.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for isize}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 75:0-75:21
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 75:0-75:21
     Visibility: public -/
 def Isize.Insts.Integer_encodingFixedFixedIntArrayU88.switch_endianness
   (self : Std.Isize) : Result Std.Isize := do
@@ -314,7 +314,7 @@ def Isize.Insts.Integer_encodingFixedFixedIntArrayU88.switch_endianness
   ok (core.num.Isize.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for i64}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 76:0-76:19
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 76:0-76:19
     Visibility: public -/
 def I64.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed
   (self : Std.I64) (dst : Slice Std.U8) :
@@ -331,7 +331,7 @@ def I64.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for i64}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 76:0-76:19
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 76:0-76:19
     Visibility: public -/
 def I64.Insts.Integer_encodingFixedFixedIntArrayU88.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.I64) := do
@@ -347,14 +347,14 @@ def I64.Insts.Integer_encodingFixedFixedIntArrayU88.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for i64}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 76:0-76:19
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 76:0-76:19
     Visibility: public -/
 def I64.Insts.Integer_encodingFixedFixedIntArrayU88.encode_fixed_light
   (self : Std.I64) : Result (Array Std.U8 8#usize) := do
   ok (core.num.I64.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 8usize]> for i64}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 76:0-76:19
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 76:0-76:19
     Visibility: public -/
 def I64.Insts.Integer_encodingFixedFixedIntArrayU88.switch_endianness
   (self : Std.I64) : Result Std.I64 := do
@@ -362,7 +362,7 @@ def I64.Insts.Integer_encodingFixedFixedIntArrayU88.switch_endianness
   ok (core.num.I64.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 4usize]> for i32}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 77:0-77:19
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 77:0-77:19
     Visibility: public -/
 def I32.Insts.Integer_encodingFixedFixedIntArrayU84.encode_fixed
   (self : Std.I32) (dst : Slice Std.U8) :
@@ -379,7 +379,7 @@ def I32.Insts.Integer_encodingFixedFixedIntArrayU84.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 4usize]> for i32}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 77:0-77:19
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 77:0-77:19
     Visibility: public -/
 def I32.Insts.Integer_encodingFixedFixedIntArrayU84.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.I32) := do
@@ -395,14 +395,14 @@ def I32.Insts.Integer_encodingFixedFixedIntArrayU84.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 4usize]> for i32}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 77:0-77:19
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 77:0-77:19
     Visibility: public -/
 def I32.Insts.Integer_encodingFixedFixedIntArrayU84.encode_fixed_light
   (self : Std.I32) : Result (Array Std.U8 4#usize) := do
   ok (core.num.I32.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 4usize]> for i32}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 77:0-77:19
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 77:0-77:19
     Visibility: public -/
 def I32.Insts.Integer_encodingFixedFixedIntArrayU84.switch_endianness
   (self : Std.I32) : Result Std.I32 := do
@@ -410,7 +410,7 @@ def I32.Insts.Integer_encodingFixedFixedIntArrayU84.switch_endianness
   ok (core.num.I32.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 2usize]> for i16}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 78:0-78:19
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 78:0-78:19
     Visibility: public -/
 def I16.Insts.Integer_encodingFixedFixedIntArrayU82.encode_fixed
   (self : Std.I16) (dst : Slice Std.U8) :
@@ -427,7 +427,7 @@ def I16.Insts.Integer_encodingFixedFixedIntArrayU82.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 2usize]> for i16}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 78:0-78:19
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 78:0-78:19
     Visibility: public -/
 def I16.Insts.Integer_encodingFixedFixedIntArrayU82.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.I16) := do
@@ -443,14 +443,14 @@ def I16.Insts.Integer_encodingFixedFixedIntArrayU82.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 2usize]> for i16}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 78:0-78:19
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 78:0-78:19
     Visibility: public -/
 def I16.Insts.Integer_encodingFixedFixedIntArrayU82.encode_fixed_light
   (self : Std.I16) : Result (Array Std.U8 2#usize) := do
   ok (core.num.I16.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 2usize]> for i16}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 78:0-78:19
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 78:0-78:19
     Visibility: public -/
 def I16.Insts.Integer_encodingFixedFixedIntArrayU82.switch_endianness
   (self : Std.I16) : Result Std.I16 := do
@@ -458,7 +458,7 @@ def I16.Insts.Integer_encodingFixedFixedIntArrayU82.switch_endianness
   ok (core.num.I16.from_le_bytes a)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 1usize]> for i8}::encode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 79:0-79:18
+    Source: 'upstream/src/fixed.rs', lines 42:12-49:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 79:0-79:18
     Visibility: public -/
 def I8.Insts.Integer_encodingFixedFixedIntArrayU81.encode_fixed
   (self : Std.I8) (dst : Slice Std.U8) :
@@ -475,7 +475,7 @@ def I8.Insts.Integer_encodingFixedFixedIntArrayU81.encode_fixed
   else ok (none, dst)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 1usize]> for i8}::decode_fixed]:
-    Source: '.work/source/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 79:0-79:18
+    Source: 'upstream/src/fixed.rs', lines 55:12-61:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 79:0-79:18
     Visibility: public -/
 def I8.Insts.Integer_encodingFixedFixedIntArrayU81.decode_fixed
   (src : Slice Std.U8) : Result (Option Std.I8) := do
@@ -491,14 +491,14 @@ def I8.Insts.Integer_encodingFixedFixedIntArrayU81.decode_fixed
   else ok none
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 1usize]> for i8}::encode_fixed_light]:
-    Source: '.work/source/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 79:0-79:18
+    Source: 'upstream/src/fixed.rs', lines 51:12-53:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 79:0-79:18
     Visibility: public -/
 def I8.Insts.Integer_encodingFixedFixedIntArrayU81.encode_fixed_light
   (self : Std.I8) : Result (Array Std.U8 1#usize) := do
   ok (core.num.I8.to_le_bytes self)
 
 /-- [integer_encoding::fixed::{impl integer_encoding::fixed::FixedInt<[u8; 1usize]> for i8}::switch_endianness]:
-    Source: '.work/source/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: '.work/source/src/fixed.rs', lines 79:0-79:18
+    Source: 'upstream/src/fixed.rs', lines 63:12-65:13; this code is generated from a macro invocation at: 'upstream/src/fixed.rs', lines 79:0-79:18
     Visibility: public -/
 def I8.Insts.Integer_encodingFixedFixedIntArrayU81.switch_endianness
   (self : Std.I8) : Result Std.I8 := do

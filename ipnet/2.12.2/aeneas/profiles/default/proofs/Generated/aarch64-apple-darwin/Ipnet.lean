@@ -575,7 +575,7 @@ def core.result.Result.map
   else ok r
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpAdd<u32, core::net::ip_addr::Ipv4Addr> for core::net::ip_addr::Ipv4Addr}::saturating_add]:
-    Source: '.work/source/src/ipext.rs', lines 161:12-165:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 184:0-184:42
+    Source: 'upstream/src/ipext.rs', lines 161:12-165:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 184:0-184:42
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpAddU32Ipv4Addr.saturating_add
   (self : ipnet.core.net.ip_addr.Ipv4Addr) (rhs : Std.U32) :
@@ -589,7 +589,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpAddU32Ipv4Addr.saturating_add
     i1
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpAdd<u128, core::net::ip_addr::Ipv6Addr> for core::net::ip_addr::Ipv6Addr}::saturating_add]:
-    Source: '.work/source/src/ipext.rs', lines 161:12-165:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 185:0-185:44
+    Source: 'upstream/src/ipext.rs', lines 161:12-165:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 185:0-185:44
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpAddU128Ipv6Addr.saturating_add
   (self : ipnet.core.net.ip_addr.Ipv6Addr) (rhs : Std.U128) :
@@ -603,7 +603,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpAddU128Ipv6Addr.saturating_add
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i1
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpSub<core::net::ip_addr::Ipv4Addr, u32> for core::net::ip_addr::Ipv4Addr}::saturating_sub]:
-    Source: '.work/source/src/ipext.rs', lines 175:12-179:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 187:0-187:42
+    Source: 'upstream/src/ipext.rs', lines 175:12-179:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 187:0-187:42
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpSubIpv4AddrU32.saturating_sub
   (self : ipnet.core.net.ip_addr.Ipv4Addr)
@@ -617,7 +617,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpSubIpv4AddrU32.saturating_sub
   core.convert.IntoFrom.into (core.convert.FromSame Std.U32) i1
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpSub<u32, core::net::ip_addr::Ipv4Addr> for core::net::ip_addr::Ipv4Addr}::saturating_sub]:
-    Source: '.work/source/src/ipext.rs', lines 175:12-179:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 188:0-188:42
+    Source: 'upstream/src/ipext.rs', lines 175:12-179:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 188:0-188:42
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpSubU32Ipv4Addr.saturating_sub
   (self : ipnet.core.net.ip_addr.Ipv4Addr) (rhs : Std.U32) :
@@ -631,7 +631,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpSubU32Ipv4Addr.saturating_sub
     i1
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpSub<core::net::ip_addr::Ipv6Addr, u128> for core::net::ip_addr::Ipv6Addr}::saturating_sub]:
-    Source: '.work/source/src/ipext.rs', lines 175:12-179:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 189:0-189:44
+    Source: 'upstream/src/ipext.rs', lines 175:12-179:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 189:0-189:44
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpSubIpv6AddrU128.saturating_sub
   (self : ipnet.core.net.ip_addr.Ipv6Addr)
@@ -645,7 +645,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpSubIpv6AddrU128.saturating_sub
   core.convert.IntoFrom.into (core.convert.FromSame Std.U128) i1
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpSub<u128, core::net::ip_addr::Ipv6Addr> for core::net::ip_addr::Ipv6Addr}::saturating_sub]:
-    Source: '.work/source/src/ipext.rs', lines 175:12-179:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 190:0-190:44
+    Source: 'upstream/src/ipext.rs', lines 175:12-179:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 190:0-190:44
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpSubU128Ipv6Addr.saturating_sub
   (self : ipnet.core.net.ip_addr.Ipv6Addr) (rhs : Std.U128) :
@@ -659,7 +659,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpSubU128Ipv6Addr.saturating_sub
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i1
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpBitAnd<core::net::ip_addr::Ipv4Addr, core::net::ip_addr::Ipv4Addr> for core::net::ip_addr::Ipv4Addr}::bitand]:
-    Source: '.work/source/src/ipext.rs', lines 198:12-202:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 218:0-223:1
+    Source: 'upstream/src/ipext.rs', lines 198:12-202:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 218:0-223:1
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpBitAndIpv4AddrIpv4Addr.bitand
   (self : ipnet.core.net.ip_addr.Ipv4Addr)
@@ -673,7 +673,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpBitAndIpv4AddrIpv4Addr.bitand
     i
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpBitAnd<u32, core::net::ip_addr::Ipv4Addr> for core::net::ip_addr::Ipv4Addr}::bitand]:
-    Source: '.work/source/src/ipext.rs', lines 198:12-202:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 218:0-223:1
+    Source: 'upstream/src/ipext.rs', lines 198:12-202:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 218:0-223:1
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpBitAndU32Ipv4Addr.bitand
   (self : ipnet.core.net.ip_addr.Ipv4Addr) (rhs : Std.U32) :
@@ -686,7 +686,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpBitAndU32Ipv4Addr.bitand
     i
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpBitOr<core::net::ip_addr::Ipv4Addr, core::net::ip_addr::Ipv4Addr> for core::net::ip_addr::Ipv4Addr}::bitor]:
-    Source: '.work/source/src/ipext.rs', lines 208:12-212:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 218:0-223:1
+    Source: 'upstream/src/ipext.rs', lines 208:12-212:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 218:0-223:1
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpBitOrIpv4AddrIpv4Addr.bitor
   (self : ipnet.core.net.ip_addr.Ipv4Addr)
@@ -700,7 +700,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpBitOrIpv4AddrIpv4Addr.bitor
     i
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpBitOr<u32, core::net::ip_addr::Ipv4Addr> for core::net::ip_addr::Ipv4Addr}::bitor]:
-    Source: '.work/source/src/ipext.rs', lines 208:12-212:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 218:0-223:1
+    Source: 'upstream/src/ipext.rs', lines 208:12-212:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 218:0-223:1
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpBitOrU32Ipv4Addr.bitor
   (self : ipnet.core.net.ip_addr.Ipv4Addr) (rhs : Std.U32) :
@@ -713,7 +713,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpBitOrU32Ipv4Addr.bitor
     i
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpBitAnd<core::net::ip_addr::Ipv6Addr, core::net::ip_addr::Ipv6Addr> for core::net::ip_addr::Ipv6Addr}::bitand]:
-    Source: '.work/source/src/ipext.rs', lines 198:12-202:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 218:0-223:1
+    Source: 'upstream/src/ipext.rs', lines 198:12-202:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 218:0-223:1
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpBitAndIpv6AddrIpv6Addr.bitand
   (self : ipnet.core.net.ip_addr.Ipv6Addr)
@@ -727,7 +727,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpBitAndIpv6AddrIpv6Addr.bitand
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpBitAnd<u128, core::net::ip_addr::Ipv6Addr> for core::net::ip_addr::Ipv6Addr}::bitand]:
-    Source: '.work/source/src/ipext.rs', lines 198:12-202:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 218:0-223:1
+    Source: 'upstream/src/ipext.rs', lines 198:12-202:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 218:0-223:1
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpBitAndU128Ipv6Addr.bitand
   (self : ipnet.core.net.ip_addr.Ipv6Addr) (rhs : Std.U128) :
@@ -740,7 +740,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpBitAndU128Ipv6Addr.bitand
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpBitOr<core::net::ip_addr::Ipv6Addr, core::net::ip_addr::Ipv6Addr> for core::net::ip_addr::Ipv6Addr}::bitor]:
-    Source: '.work/source/src/ipext.rs', lines 208:12-212:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 218:0-223:1
+    Source: 'upstream/src/ipext.rs', lines 208:12-212:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 218:0-223:1
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpBitOrIpv6AddrIpv6Addr.bitor
   (self : ipnet.core.net.ip_addr.Ipv6Addr)
@@ -754,7 +754,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpBitOrIpv6AddrIpv6Addr.bitor
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpBitOr<u128, core::net::ip_addr::Ipv6Addr> for core::net::ip_addr::Ipv6Addr}::bitor]:
-    Source: '.work/source/src/ipext.rs', lines 208:12-212:13; this code is generated from a macro invocation at: '.work/source/src/ipext.rs', lines 218:0-223:1
+    Source: 'upstream/src/ipext.rs', lines 208:12-212:13; this code is generated from a macro invocation at: 'upstream/src/ipext.rs', lines 218:0-223:1
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpBitOrU128Ipv6Addr.bitor
   (self : ipnet.core.net.ip_addr.Ipv6Addr) (rhs : Std.U128) :
@@ -767,7 +767,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpBitOrU128Ipv6Addr.bitor
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpStep for core::net::ip_addr::Ipv4Addr}::replace_one]:
-    Source: '.work/source/src/ipext.rs', lines 236:4-238:5
+    Source: 'upstream/src/ipext.rs', lines 236:4-238:5
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpStep.replace_one
   (self : ipnet.core.net.ip_addr.Ipv4Addr) :
@@ -777,7 +777,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpStep.replace_one
   ok (core.mem.replace self ia)
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpStep for core::net::ip_addr::Ipv4Addr}::replace_zero]:
-    Source: '.work/source/src/ipext.rs', lines 239:4-241:5
+    Source: 'upstream/src/ipext.rs', lines 239:4-241:5
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpStep.replace_zero
   (self : ipnet.core.net.ip_addr.Ipv4Addr) :
@@ -787,7 +787,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpStep.replace_zero
   ok (core.mem.replace self ia)
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpStep for core::net::ip_addr::Ipv4Addr}::add_one]:
-    Source: '.work/source/src/ipext.rs', lines 242:4-244:5
+    Source: 'upstream/src/ipext.rs', lines 242:4-244:5
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpStep.add_one
   (self : ipnet.core.net.ip_addr.Ipv4Addr) :
@@ -797,7 +797,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpStep.add_one
     self 1#u32
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpStep for core::net::ip_addr::Ipv4Addr}::sub_one]:
-    Source: '.work/source/src/ipext.rs', lines 245:4-247:5
+    Source: 'upstream/src/ipext.rs', lines 245:4-247:5
     Visibility: public -/
 def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpStep.sub_one
   (self : ipnet.core.net.ip_addr.Ipv4Addr) :
@@ -807,7 +807,7 @@ def core.net.ip_addr.Ipv4Addr.Insts.IpnetIpextIpStep.sub_one
     self 1#u32
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpStep for core::net::ip_addr::Ipv6Addr}::replace_one]:
-    Source: '.work/source/src/ipext.rs', lines 251:4-253:5
+    Source: 'upstream/src/ipext.rs', lines 251:4-253:5
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpStep.replace_one
   (self : ipnet.core.net.ip_addr.Ipv6Addr) :
@@ -819,7 +819,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpStep.replace_one
   ok (core.mem.replace self ia)
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpStep for core::net::ip_addr::Ipv6Addr}::replace_zero]:
-    Source: '.work/source/src/ipext.rs', lines 254:4-256:5
+    Source: 'upstream/src/ipext.rs', lines 254:4-256:5
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpStep.replace_zero
   (self : ipnet.core.net.ip_addr.Ipv6Addr) :
@@ -831,7 +831,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpStep.replace_zero
   ok (core.mem.replace self ia)
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpStep for core::net::ip_addr::Ipv6Addr}::add_one]:
-    Source: '.work/source/src/ipext.rs', lines 257:4-259:5
+    Source: 'upstream/src/ipext.rs', lines 257:4-259:5
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpStep.add_one
   (self : ipnet.core.net.ip_addr.Ipv6Addr) :
@@ -841,7 +841,7 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpStep.add_one
     self 1#u128
 
 /-- [ipnet::ipext::{impl ipnet::ipext::IpStep for core::net::ip_addr::Ipv6Addr}::sub_one]:
-    Source: '.work/source/src/ipext.rs', lines 260:4-262:5
+    Source: 'upstream/src/ipext.rs', lines 260:4-262:5
     Visibility: public -/
 def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpStep.sub_one
   (self : ipnet.core.net.ip_addr.Ipv6Addr) :
@@ -851,21 +851,21 @@ def core.net.ip_addr.Ipv6Addr.Insts.IpnetIpextIpStep.sub_one
     self 1#u128
 
 /-- [ipnet::ipext::Ipv6AddrRange]
-    Source: '.work/source/src/ipext.rs', lines 356:0-359:1
+    Source: 'upstream/src/ipext.rs', lines 356:0-359:1
     Visibility: public -/
 structure ipext.Ipv6AddrRange where
   start : ipnet.core.net.ip_addr.Ipv6Addr
   «end» : ipnet.core.net.ip_addr.Ipv6Addr
 
 /-- [ipnet::ipext::Ipv4AddrRange]
-    Source: '.work/source/src/ipext.rs', lines 327:0-330:1
+    Source: 'upstream/src/ipext.rs', lines 327:0-330:1
     Visibility: public -/
 structure ipext.Ipv4AddrRange where
   start : ipnet.core.net.ip_addr.Ipv4Addr
   «end» : ipnet.core.net.ip_addr.Ipv4Addr
 
 /-- [ipnet::ipext::IpAddrRange]
-    Source: '.work/source/src/ipext.rs', lines 298:0-301:1
+    Source: 'upstream/src/ipext.rs', lines 298:0-301:1
     Visibility: public -/
 @[discriminant isize]
 inductive ipext.IpAddrRange where
@@ -873,14 +873,14 @@ inductive ipext.IpAddrRange where
 | V6 : ipext.Ipv6AddrRange → ipext.IpAddrRange
 
 /-- [ipnet::ipext::{impl core::clone::Clone for ipnet::ipext::IpAddrRange}::clone]:
-    Source: '.work/source/src/ipext.rs', lines 297:15-297:20
+    Source: 'upstream/src/ipext.rs', lines 297:15-297:20
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreCloneClone.clone
   (self : ipext.IpAddrRange) : Result ipext.IpAddrRange := do
   ok self
 
 /-- [ipnet::ipext::{impl core::cmp::PartialEq<ipnet::ipext::Ipv6AddrRange> for ipnet::ipext::Ipv6AddrRange}::eq]:
-    Source: '.work/source/src/ipext.rs', lines 355:26-355:35
+    Source: 'upstream/src/ipext.rs', lines 355:26-355:35
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreCmpPartialEqIpv6AddrRange.eq
   (self : ipext.Ipv6AddrRange) (other : ipext.Ipv6AddrRange) :
@@ -896,7 +896,7 @@ def ipext.Ipv6AddrRange.Insts.CoreCmpPartialEqIpv6AddrRange.eq
   else ok false
 
 /-- Trait implementation: [ipnet::ipext::{impl core::cmp::PartialEq<ipnet::ipext::Ipv6AddrRange> for ipnet::ipext::Ipv6AddrRange}]
-    Source: '.work/source/src/ipext.rs', lines 355:26-355:35 -/
+    Source: 'upstream/src/ipext.rs', lines 355:26-355:35 -/
 @[reducible]
 impl_def ipext.Ipv6AddrRange.Insts.CoreCmpPartialEqIpv6AddrRange :
   core.cmp.PartialEq ipext.Ipv6AddrRange ipext.Ipv6AddrRange := {
@@ -906,7 +906,7 @@ impl_def ipext.Ipv6AddrRange.Insts.CoreCmpPartialEqIpv6AddrRange :
 }
 
 /-- [ipnet::ipext::{impl core::cmp::PartialEq<ipnet::ipext::Ipv4AddrRange> for ipnet::ipext::Ipv4AddrRange}::eq]:
-    Source: '.work/source/src/ipext.rs', lines 326:26-326:35
+    Source: 'upstream/src/ipext.rs', lines 326:26-326:35
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreCmpPartialEqIpv4AddrRange.eq
   (self : ipext.Ipv4AddrRange) (other : ipext.Ipv4AddrRange) :
@@ -922,7 +922,7 @@ def ipext.Ipv4AddrRange.Insts.CoreCmpPartialEqIpv4AddrRange.eq
   else ok false
 
 /-- Trait implementation: [ipnet::ipext::{impl core::cmp::PartialEq<ipnet::ipext::Ipv4AddrRange> for ipnet::ipext::Ipv4AddrRange}]
-    Source: '.work/source/src/ipext.rs', lines 326:26-326:35 -/
+    Source: 'upstream/src/ipext.rs', lines 326:26-326:35 -/
 @[reducible]
 impl_def ipext.Ipv4AddrRange.Insts.CoreCmpPartialEqIpv4AddrRange :
   core.cmp.PartialEq ipext.Ipv4AddrRange ipext.Ipv4AddrRange := {
@@ -932,7 +932,7 @@ impl_def ipext.Ipv4AddrRange.Insts.CoreCmpPartialEqIpv4AddrRange :
 }
 
 /-- [ipnet::ipext::{impl core::cmp::PartialEq<ipnet::ipext::IpAddrRange> for ipnet::ipext::IpAddrRange}::eq]:
-    Source: '.work/source/src/ipext.rs', lines 297:26-297:35
+    Source: 'upstream/src/ipext.rs', lines 297:26-297:35
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreCmpPartialEqIpAddrRange.eq
   (self : ipext.IpAddrRange) (other : ipext.IpAddrRange) : Result Bool := do
@@ -956,7 +956,7 @@ def ipext.IpAddrRange.Insts.CoreCmpPartialEqIpAddrRange.eq
   else ok false
 
 /-- [ipnet::ipext::{impl core::cmp::Ord for ipnet::ipext::Ipv6AddrRange}::cmp]:
-    Source: '.work/source/src/ipext.rs', lines 355:37-355:40
+    Source: 'upstream/src/ipext.rs', lines 355:37-355:40
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreCmpOrd.cmp
   (self : ipext.Ipv6AddrRange) (other : ipext.Ipv6AddrRange) :
@@ -971,7 +971,7 @@ def ipext.Ipv6AddrRange.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipext::{impl core::cmp::Ord for ipnet::ipext::Ipv4AddrRange}::cmp]:
-    Source: '.work/source/src/ipext.rs', lines 326:37-326:40
+    Source: 'upstream/src/ipext.rs', lines 326:37-326:40
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreCmpOrd.cmp
   (self : ipext.Ipv4AddrRange) (other : ipext.Ipv4AddrRange) :
@@ -986,7 +986,7 @@ def ipext.Ipv4AddrRange.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipext::{impl core::cmp::Ord for ipnet::ipext::IpAddrRange}::cmp]:
-    Source: '.work/source/src/ipext.rs', lines 297:37-297:40
+    Source: 'upstream/src/ipext.rs', lines 297:37-297:40
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreCmpOrd.cmp
   (self : ipext.IpAddrRange) (other : ipext.IpAddrRange) :
@@ -1012,7 +1012,7 @@ def ipext.IpAddrRange.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipext::{impl core::cmp::PartialOrd<ipnet::ipext::IpAddrRange> for ipnet::ipext::IpAddrRange}::partial_cmp]:
-    Source: '.work/source/src/ipext.rs', lines 297:42-297:52
+    Source: 'upstream/src/ipext.rs', lines 297:42-297:52
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreCmpPartialOrdIpAddrRange.partial_cmp
   (self : ipext.IpAddrRange) (other : ipext.IpAddrRange) :
@@ -1022,14 +1022,14 @@ def ipext.IpAddrRange.Insts.CoreCmpPartialOrdIpAddrRange.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipext::{impl core::clone::Clone for ipnet::ipext::Ipv4AddrRange}::clone]:
-    Source: '.work/source/src/ipext.rs', lines 326:15-326:20
+    Source: 'upstream/src/ipext.rs', lines 326:15-326:20
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreCloneClone.clone
   (self : ipext.Ipv4AddrRange) : Result ipext.Ipv4AddrRange := do
   ok self
 
 /-- [ipnet::ipext::{impl core::cmp::PartialOrd<ipnet::ipext::Ipv4AddrRange> for ipnet::ipext::Ipv4AddrRange}::partial_cmp]:
-    Source: '.work/source/src/ipext.rs', lines 326:42-326:52
+    Source: 'upstream/src/ipext.rs', lines 326:42-326:52
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreCmpPartialOrdIpv4AddrRange.partial_cmp
   (self : ipext.Ipv4AddrRange) (other : ipext.Ipv4AddrRange) :
@@ -1039,14 +1039,14 @@ def ipext.Ipv4AddrRange.Insts.CoreCmpPartialOrdIpv4AddrRange.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipext::{impl core::clone::Clone for ipnet::ipext::Ipv6AddrRange}::clone]:
-    Source: '.work/source/src/ipext.rs', lines 355:15-355:20
+    Source: 'upstream/src/ipext.rs', lines 355:15-355:20
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreCloneClone.clone
   (self : ipext.Ipv6AddrRange) : Result ipext.Ipv6AddrRange := do
   ok self
 
 /-- [ipnet::ipext::{impl core::cmp::PartialOrd<ipnet::ipext::Ipv6AddrRange> for ipnet::ipext::Ipv6AddrRange}::partial_cmp]:
-    Source: '.work/source/src/ipext.rs', lines 355:42-355:52
+    Source: 'upstream/src/ipext.rs', lines 355:42-355:52
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreCmpPartialOrdIpv6AddrRange.partial_cmp
   (self : ipext.Ipv6AddrRange) (other : ipext.Ipv6AddrRange) :
@@ -1056,21 +1056,21 @@ def ipext.Ipv6AddrRange.Insts.CoreCmpPartialOrdIpv6AddrRange.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipext::{impl core::convert::From<ipnet::ipext::Ipv4AddrRange> for ipnet::ipext::IpAddrRange}::from]:
-    Source: '.work/source/src/ipext.rs', lines 362:4-364:5
+    Source: 'upstream/src/ipext.rs', lines 362:4-364:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreConvertFromIpv4AddrRange.from
   (i : ipext.Ipv4AddrRange) : Result ipext.IpAddrRange := do
   ok (ipext.IpAddrRange.V4 i)
 
 /-- [ipnet::ipext::{impl core::convert::From<ipnet::ipext::Ipv6AddrRange> for ipnet::ipext::IpAddrRange}::from]:
-    Source: '.work/source/src/ipext.rs', lines 368:4-370:5
+    Source: 'upstream/src/ipext.rs', lines 368:4-370:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreConvertFromIpv6AddrRange.from
   (i : ipext.Ipv6AddrRange) : Result ipext.IpAddrRange := do
   ok (ipext.IpAddrRange.V6 i)
 
 /-- [ipnet::ipext::{ipnet::ipext::Ipv4AddrRange}::new]:
-    Source: '.work/source/src/ipext.rs', lines 374:4-379:5
+    Source: 'upstream/src/ipext.rs', lines 374:4-379:5
     Visibility: public -/
 def ipext.Ipv4AddrRange.new
   (start : ipnet.core.net.ip_addr.Ipv4Addr)
@@ -1080,7 +1080,7 @@ def ipext.Ipv4AddrRange.new
   ok { start, «end» }
 
 /-- [ipnet::ipext::{ipnet::ipext::Ipv4AddrRange}::count_u64]:
-    Source: '.work/source/src/ipext.rs', lines 382:4-392:5 -/
+    Source: 'upstream/src/ipext.rs', lines 382:4-392:5 -/
 def ipext.Ipv4AddrRange.count_u64
   (self : ipext.Ipv4AddrRange) : Result Std.U64 := do
   let o ←
@@ -1100,7 +1100,7 @@ def ipext.Ipv4AddrRange.count_u64
     | Ordering.gt => ok 0#u64
 
 /-- [ipnet::ipext::{ipnet::ipext::Ipv6AddrRange}::new]:
-    Source: '.work/source/src/ipext.rs', lines 396:4-401:5
+    Source: 'upstream/src/ipext.rs', lines 396:4-401:5
     Visibility: public -/
 def ipext.Ipv6AddrRange.new
   (start : ipnet.core.net.ip_addr.Ipv6Addr)
@@ -1110,7 +1110,7 @@ def ipext.Ipv6AddrRange.new
   ok { start, «end» }
 
 /-- [ipnet::ipext::{ipnet::ipext::Ipv6AddrRange}::count_u128]:
-    Source: '.work/source/src/ipext.rs', lines 405:4-415:5 -/
+    Source: 'upstream/src/ipext.rs', lines 405:4-415:5 -/
 def ipext.Ipv6AddrRange.count_u128
   (self : ipext.Ipv6AddrRange) : Result Std.U128 := do
   let o ←
@@ -1129,7 +1129,7 @@ def ipext.Ipv6AddrRange.count_u128
     | Ordering.gt => ok 0#u128
 
 /-- [ipnet::ipext::{ipnet::ipext::Ipv6AddrRange}::can_count_u128]:
-    Source: '.work/source/src/ipext.rs', lines 417:4-420:5 -/
+    Source: 'upstream/src/ipext.rs', lines 417:4-420:5 -/
 def ipext.Ipv6AddrRange.can_count_u128
   (self : ipext.Ipv6AddrRange) : Result Bool := do
   let ia ←
@@ -1148,7 +1148,7 @@ def ipext.Ipv6AddrRange.can_count_u128
       core.net.ip_addr.Ipv6Addr.Insts.CoreCmpPartialEqIpv6Addr self.end ia1
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::next]:
-    Source: '.work/source/src/ipext.rs', lines 567:4-579:5
+    Source: 'upstream/src/ipext.rs', lines 567:4-579:5
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.next
   (self : ipext.Ipv6AddrRange) :
@@ -1175,7 +1175,7 @@ def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.next
     | Ordering.gt => ok (none, self)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::next]:
-    Source: '.work/source/src/ipext.rs', lines 479:4-491:5
+    Source: 'upstream/src/ipext.rs', lines 479:4-491:5
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.next
   (self : ipext.Ipv4AddrRange) :
@@ -1202,7 +1202,7 @@ def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.next
     | Ordering.gt => ok (none, self)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::next]:
-    Source: '.work/source/src/ipext.rs', lines 426:4-431:5
+    Source: 'upstream/src/ipext.rs', lines 426:4-431:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.next
   (self : ipext.IpAddrRange) :
@@ -1225,7 +1225,7 @@ def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.next
     ok (o1, ipext.IpAddrRange.V6 a1)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::count]:
-    Source: '.work/source/src/ipext.rs', lines 582:4-592:5
+    Source: 'upstream/src/ipext.rs', lines 582:4-592:5
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.count
   (self : ipext.Ipv6AddrRange) : Result Std.Usize := do
@@ -1239,7 +1239,7 @@ def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.count
     i1 + i2
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::count]:
-    Source: '.work/source/src/ipext.rs', lines 494:4-516:5
+    Source: 'upstream/src/ipext.rs', lines 494:4-516:5
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.count
   (self : ipext.Ipv4AddrRange) : Result Std.Usize := do
@@ -1266,7 +1266,7 @@ def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.count
     | Ordering.gt => ok 0#usize
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::count]:
-    Source: '.work/source/src/ipext.rs', lines 433:4-438:5
+    Source: 'upstream/src/ipext.rs', lines 433:4-438:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.count
   (self : ipext.IpAddrRange) : Result Std.Usize := do
@@ -1277,7 +1277,7 @@ def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.count
     ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.count a
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::last]:
-    Source: '.work/source/src/ipext.rs', lines 594:4-599:5
+    Source: 'upstream/src/ipext.rs', lines 594:4-599:5
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.last
   (self : ipext.Ipv6AddrRange) :
@@ -1295,7 +1295,7 @@ def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.last
     | Ordering.gt => ok none
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::last]:
-    Source: '.work/source/src/ipext.rs', lines 518:4-523:5
+    Source: 'upstream/src/ipext.rs', lines 518:4-523:5
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.last
   (self : ipext.Ipv4AddrRange) :
@@ -1313,7 +1313,7 @@ def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.last
     | Ordering.gt => ok none
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::last]:
-    Source: '.work/source/src/ipext.rs', lines 440:4-445:5
+    Source: 'upstream/src/ipext.rs', lines 440:4-445:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.last
   (self : ipext.IpAddrRange) : Result (Option core.net.ip_addr.IpAddr) := do
@@ -1330,7 +1330,7 @@ def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.last
       (core.net.ip_addr.IpAddr.V6.constructor)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::max]:
-    Source: '.work/source/src/ipext.rs', lines 601:4-603:5
+    Source: 'upstream/src/ipext.rs', lines 601:4-603:5
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.max
   (self : ipext.Ipv6AddrRange) :
@@ -1339,7 +1339,7 @@ def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.max
   ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.last self
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::max]:
-    Source: '.work/source/src/ipext.rs', lines 525:4-527:5
+    Source: 'upstream/src/ipext.rs', lines 525:4-527:5
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.max
   (self : ipext.Ipv4AddrRange) :
@@ -1348,7 +1348,7 @@ def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.max
   ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.last self
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::max]:
-    Source: '.work/source/src/ipext.rs', lines 447:4-452:5
+    Source: 'upstream/src/ipext.rs', lines 447:4-452:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.max
   (self : ipext.IpAddrRange) : Result (Option core.net.ip_addr.IpAddr) := do
@@ -1365,7 +1365,7 @@ def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.max
       (core.net.ip_addr.IpAddr.V6.constructor)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::min]:
-    Source: '.work/source/src/ipext.rs', lines 605:4-610:5
+    Source: 'upstream/src/ipext.rs', lines 605:4-610:5
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.min
   (self : ipext.Ipv6AddrRange) :
@@ -1383,7 +1383,7 @@ def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.min
     | Ordering.gt => ok none
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::min]:
-    Source: '.work/source/src/ipext.rs', lines 529:4-534:5
+    Source: 'upstream/src/ipext.rs', lines 529:4-534:5
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.min
   (self : ipext.Ipv4AddrRange) :
@@ -1401,7 +1401,7 @@ def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.min
     | Ordering.gt => ok none
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::min]:
-    Source: '.work/source/src/ipext.rs', lines 454:4-459:5
+    Source: 'upstream/src/ipext.rs', lines 454:4-459:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.min
   (self : ipext.IpAddrRange) : Result (Option core.net.ip_addr.IpAddr) := do
@@ -1418,7 +1418,7 @@ def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.min
       (core.net.ip_addr.IpAddr.V6.constructor)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::nth]:
-    Source: '.work/source/src/ipext.rs', lines 612:4-635:5
+    Source: 'upstream/src/ipext.rs', lines 612:4-635:5
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.nth
   (self : ipext.Ipv6AddrRange) (n : Std.Usize) :
@@ -1461,7 +1461,7 @@ def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.nth
     ok (some nth, { self with start := ia })
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::nth]:
-    Source: '.work/source/src/ipext.rs', lines 536:4-551:5
+    Source: 'upstream/src/ipext.rs', lines 536:4-551:5
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.nth
   (self : ipext.Ipv4AddrRange) (n : Std.Usize) :
@@ -1494,7 +1494,7 @@ def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.nth
       ok (some nth, { self with start := ia })
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::nth]:
-    Source: '.work/source/src/ipext.rs', lines 461:4-466:5
+    Source: 'upstream/src/ipext.rs', lines 461:4-466:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.nth
   (self : ipext.IpAddrRange) (n : Std.Usize) :
@@ -1517,7 +1517,7 @@ def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.nth
     ok (o1, ipext.IpAddrRange.V6 a1)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::size_hint]:
-    Source: '.work/source/src/ipext.rs', lines 637:4-649:5
+    Source: 'upstream/src/ipext.rs', lines 637:4-649:5
     Visibility: public -/
 def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.size_hint
   (self : ipext.Ipv6AddrRange) : Result (Std.Usize × (Option Std.Usize)) := do
@@ -1533,7 +1533,7 @@ def ipext.Ipv6AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv6Addr.size_hint
   else ok (core.legacy_int_modules.usize.MAX, none)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::size_hint]:
-    Source: '.work/source/src/ipext.rs', lines 553:4-561:5
+    Source: 'upstream/src/ipext.rs', lines 553:4-561:5
     Visibility: public -/
 def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.size_hint
   (self : ipext.Ipv4AddrRange) : Result (Std.Usize × (Option Std.Usize)) := do
@@ -1545,7 +1545,7 @@ def ipext.Ipv4AddrRange.Insts.CoreIterTraitsIteratorIteratorIpv4Addr.size_hint
        ok (count1, some count1)
 
 /-- [ipnet::ipext::{impl core::iter::traits::iterator::Iterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::size_hint]:
-    Source: '.work/source/src/ipext.rs', lines 468:4-473:5
+    Source: 'upstream/src/ipext.rs', lines 468:4-473:5
     Visibility: public -/
 def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.size_hint
   (self : ipext.IpAddrRange) : Result (Std.Usize × (Option Std.Usize)) := do
@@ -1558,7 +1558,7 @@ def ipext.IpAddrRange.Insts.CoreIterTraitsIteratorIteratorIpAddr.size_hint
       a
 
 /-- [ipnet::ipext::{impl core::iter::traits::double_ended::DoubleEndedIterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::next_back]:
-    Source: '.work/source/src/ipext.rs', lines 700:4-712:5
+    Source: 'upstream/src/ipext.rs', lines 700:4-712:5
     Visibility: public -/
 def
   ipext.Ipv6AddrRange.Insts.CoreIterTraitsDouble_endedDoubleEndedIteratorIpv6Addr.next_back
@@ -1586,7 +1586,7 @@ def
     | Ordering.gt => ok (none, self)
 
 /-- [ipnet::ipext::{impl core::iter::traits::double_ended::DoubleEndedIterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::next_back]:
-    Source: '.work/source/src/ipext.rs', lines 668:4-680:5
+    Source: 'upstream/src/ipext.rs', lines 668:4-680:5
     Visibility: public -/
 def
   ipext.Ipv4AddrRange.Insts.CoreIterTraitsDouble_endedDoubleEndedIteratorIpv4Addr.next_back
@@ -1614,7 +1614,7 @@ def
     | Ordering.gt => ok (none, self)
 
 /-- [ipnet::ipext::{impl core::iter::traits::double_ended::DoubleEndedIterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::next_back]:
-    Source: '.work/source/src/ipext.rs', lines 653:4-658:5
+    Source: 'upstream/src/ipext.rs', lines 653:4-658:5
     Visibility: public -/
 def
   ipext.IpAddrRange.Insts.CoreIterTraitsDouble_endedDoubleEndedIteratorIpAddr.next_back
@@ -1640,7 +1640,7 @@ def
     ok (o1, ipext.IpAddrRange.V6 a1)
 
 /-- [ipnet::ipext::{impl core::iter::traits::double_ended::DoubleEndedIterator<core::net::ip_addr::Ipv6Addr> for ipnet::ipext::Ipv6AddrRange}::nth_back]:
-    Source: '.work/source/src/ipext.rs', lines 713:4-737:5
+    Source: 'upstream/src/ipext.rs', lines 713:4-737:5
     Visibility: public -/
 def
   ipext.Ipv6AddrRange.Insts.CoreIterTraitsDouble_endedDoubleEndedIteratorIpv6Addr.nth_back
@@ -1685,7 +1685,7 @@ def
     ok (some nth_back, { self with «end» := ia })
 
 /-- [ipnet::ipext::{impl core::iter::traits::double_ended::DoubleEndedIterator<core::net::ip_addr::Ipv4Addr> for ipnet::ipext::Ipv4AddrRange}::nth_back]:
-    Source: '.work/source/src/ipext.rs', lines 681:4-696:5
+    Source: 'upstream/src/ipext.rs', lines 681:4-696:5
     Visibility: public -/
 def
   ipext.Ipv4AddrRange.Insts.CoreIterTraitsDouble_endedDoubleEndedIteratorIpv4Addr.nth_back
@@ -1720,7 +1720,7 @@ def
       ok (some nth_back, { self with «end» := ia })
 
 /-- [ipnet::ipext::{impl core::iter::traits::double_ended::DoubleEndedIterator<core::net::ip_addr::IpAddr> for ipnet::ipext::IpAddrRange}::nth_back]:
-    Source: '.work/source/src/ipext.rs', lines 659:4-664:5
+    Source: 'upstream/src/ipext.rs', lines 659:4-664:5
     Visibility: public -/
 def
   ipext.IpAddrRange.Insts.CoreIterTraitsDouble_endedDoubleEndedIteratorIpAddr.nth_back
@@ -1746,21 +1746,21 @@ def
     ok (o1, ipext.IpAddrRange.V6 a1)
 
 /-- [ipnet::ipnet::Ipv6Net]
-    Source: '.work/source/src/ipnet.rs', lines 114:0-117:1
+    Source: 'upstream/src/ipnet.rs', lines 114:0-117:1
     Visibility: public -/
 structure ipnet.Ipv6Net where
   addr : ipnet.core.net.ip_addr.Ipv6Addr
   prefix_len : Std.U8
 
 /-- [ipnet::ipnet::Ipv4Net]
-    Source: '.work/source/src/ipnet.rs', lines 84:0-87:1
+    Source: 'upstream/src/ipnet.rs', lines 84:0-87:1
     Visibility: public -/
 structure ipnet.Ipv4Net where
   addr : ipnet.core.net.ip_addr.Ipv4Addr
   prefix_len : Std.U8
 
 /-- [ipnet::ipnet::IpNet]
-    Source: '.work/source/src/ipnet.rs', lines 51:0-54:1
+    Source: 'upstream/src/ipnet.rs', lines 51:0-54:1
     Visibility: public -/
 @[discriminant isize]
 inductive ipnet.IpNet where
@@ -1768,14 +1768,14 @@ inductive ipnet.IpNet where
 | V6 : ipnet.Ipv6Net → ipnet.IpNet
 
 /-- [ipnet::ipnet::{impl core::clone::Clone for ipnet::ipnet::IpNet}::clone]:
-    Source: '.work/source/src/ipnet.rs', lines 50:15-50:20
+    Source: 'upstream/src/ipnet.rs', lines 50:15-50:20
     Visibility: public -/
 def ipnet.IpNet.Insts.CoreCloneClone.clone
   (self : ipnet.IpNet) : Result ipnet.IpNet := do
   ok self
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::Ipv6Net> for ipnet::ipnet::Ipv6Net}::eq]:
-    Source: '.work/source/src/ipnet.rs', lines 113:26-113:35
+    Source: 'upstream/src/ipnet.rs', lines 113:26-113:35
     Visibility: public -/
 def ipnet.Ipv6Net.Insts.CoreCmpPartialEqIpv6Net.eq
   (self : ipnet.Ipv6Net) (other : ipnet.Ipv6Net) : Result Bool := do
@@ -1786,7 +1786,7 @@ def ipnet.Ipv6Net.Insts.CoreCmpPartialEqIpv6Net.eq
   else ok false
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::Ipv6Net> for ipnet::ipnet::Ipv6Net}]
-    Source: '.work/source/src/ipnet.rs', lines 113:26-113:35 -/
+    Source: 'upstream/src/ipnet.rs', lines 113:26-113:35 -/
 @[reducible]
 impl_def ipnet.Ipv6Net.Insts.CoreCmpPartialEqIpv6Net : core.cmp.PartialEq
   ipnet.Ipv6Net ipnet.Ipv6Net := {
@@ -1796,7 +1796,7 @@ impl_def ipnet.Ipv6Net.Insts.CoreCmpPartialEqIpv6Net : core.cmp.PartialEq
 }
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::Ipv4Net> for ipnet::ipnet::Ipv4Net}::eq]:
-    Source: '.work/source/src/ipnet.rs', lines 83:26-83:35
+    Source: 'upstream/src/ipnet.rs', lines 83:26-83:35
     Visibility: public -/
 def ipnet.Ipv4Net.Insts.CoreCmpPartialEqIpv4Net.eq
   (self : ipnet.Ipv4Net) (other : ipnet.Ipv4Net) : Result Bool := do
@@ -1807,7 +1807,7 @@ def ipnet.Ipv4Net.Insts.CoreCmpPartialEqIpv4Net.eq
   else ok false
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::Ipv4Net> for ipnet::ipnet::Ipv4Net}]
-    Source: '.work/source/src/ipnet.rs', lines 83:26-83:35 -/
+    Source: 'upstream/src/ipnet.rs', lines 83:26-83:35 -/
 @[reducible]
 impl_def ipnet.Ipv4Net.Insts.CoreCmpPartialEqIpv4Net : core.cmp.PartialEq
   ipnet.Ipv4Net ipnet.Ipv4Net := {
@@ -1817,7 +1817,7 @@ impl_def ipnet.Ipv4Net.Insts.CoreCmpPartialEqIpv4Net : core.cmp.PartialEq
 }
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::IpNet> for ipnet::ipnet::IpNet}::eq]:
-    Source: '.work/source/src/ipnet.rs', lines 50:26-50:35
+    Source: 'upstream/src/ipnet.rs', lines 50:26-50:35
     Visibility: public -/
 def ipnet.IpNet.Insts.CoreCmpPartialEqIpNet.eq
   (self : ipnet.IpNet) (other : ipnet.IpNet) : Result Bool := do
@@ -1839,7 +1839,7 @@ def ipnet.IpNet.Insts.CoreCmpPartialEqIpNet.eq
   else ok false
 
 /-- [ipnet::ipnet::{impl core::cmp::Ord for ipnet::ipnet::Ipv6Net}::cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 113:37-113:40
+    Source: 'upstream/src/ipnet.rs', lines 113:37-113:40
     Visibility: public -/
 def ipnet.Ipv6Net.Insts.CoreCmpOrd.cmp
   (self : ipnet.Ipv6Net) (other : ipnet.Ipv6Net) : Result Ordering := do
@@ -1852,7 +1852,7 @@ def ipnet.Ipv6Net.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipnet::{impl core::cmp::Ord for ipnet::ipnet::Ipv4Net}::cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 83:37-83:40
+    Source: 'upstream/src/ipnet.rs', lines 83:37-83:40
     Visibility: public -/
 def ipnet.Ipv4Net.Insts.CoreCmpOrd.cmp
   (self : ipnet.Ipv4Net) (other : ipnet.Ipv4Net) : Result Ordering := do
@@ -1865,7 +1865,7 @@ def ipnet.Ipv4Net.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipnet::{impl core::cmp::Ord for ipnet::ipnet::IpNet}::cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 50:37-50:40
+    Source: 'upstream/src/ipnet.rs', lines 50:37-50:40
     Visibility: public -/
 def ipnet.IpNet.Insts.CoreCmpOrd.cmp
   (self : ipnet.IpNet) (other : ipnet.IpNet) : Result Ordering := do
@@ -1889,7 +1889,7 @@ def ipnet.IpNet.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialOrd<ipnet::ipnet::IpNet> for ipnet::ipnet::IpNet}::partial_cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 50:42-50:52
+    Source: 'upstream/src/ipnet.rs', lines 50:42-50:52
     Visibility: public -/
 def ipnet.IpNet.Insts.CoreCmpPartialOrdIpNet.partial_cmp
   (self : ipnet.IpNet) (other : ipnet.IpNet) : Result (Option Ordering) := do
@@ -1897,13 +1897,13 @@ def ipnet.IpNet.Insts.CoreCmpPartialOrdIpNet.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipnet::IpNet::V4]:
-    Source: '.work/source/src/ipnet.rs', lines 52:4-52:15 -/
+    Source: 'upstream/src/ipnet.rs', lines 52:4-52:15 -/
 def ipnet.IpNet.V4.constructor
   («in» : ipnet.Ipv4Net) : Result ipnet.IpNet := do
   ok (ipnet.IpNet.V4 «in»)
 
 /-- [ipnet::ipnet::IpNet::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv4Net,), ipnet::ipnet::IpNet> for ipnet::ipnet::IpNet::V4}::call_once]:
-    Source: '.work/source/src/ipnet.rs', lines 52:4-52:15 -/
+    Source: 'upstream/src/ipnet.rs', lines 52:4-52:15 -/
 def P.Insts.CoreOpsFunctionFnOnceTupleIpv4NetIpNet.call_once
   (state : ipnet.Ipv4Net → Result ipnet.IpNet) (args : ipnet.Ipv4Net) :
   Result ipnet.IpNet
@@ -1911,7 +1911,7 @@ def P.Insts.CoreOpsFunctionFnOnceTupleIpv4NetIpNet.call_once
   ipnet.IpNet.V4.constructor args
 
 /-- Trait implementation: [ipnet::ipnet::IpNet::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv4Net,), ipnet::ipnet::IpNet> for ipnet::ipnet::IpNet::V4}]
-    Source: '.work/source/src/ipnet.rs', lines 52:4-52:15 -/
+    Source: 'upstream/src/ipnet.rs', lines 52:4-52:15 -/
 @[reducible]
 def P.Insts.CoreOpsFunctionFnOnceTupleIpv4NetIpNet : core.ops.function.FnOnce
   (ipnet.Ipv4Net → Result ipnet.IpNet) ipnet.Ipv4Net ipnet.IpNet := {
@@ -1919,13 +1919,13 @@ def P.Insts.CoreOpsFunctionFnOnceTupleIpv4NetIpNet : core.ops.function.FnOnce
 }
 
 /-- [ipnet::ipnet::IpNet::V6]:
-    Source: '.work/source/src/ipnet.rs', lines 53:4-53:15 -/
+    Source: 'upstream/src/ipnet.rs', lines 53:4-53:15 -/
 def ipnet.IpNet.V6.constructor
   («in» : ipnet.Ipv6Net) : Result ipnet.IpNet := do
   ok (ipnet.IpNet.V6 «in»)
 
 /-- [ipnet::ipnet::IpNet::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv6Net,), ipnet::ipnet::IpNet> for ipnet::ipnet::IpNet::V6}::call_once]:
-    Source: '.work/source/src/ipnet.rs', lines 53:4-53:15 -/
+    Source: 'upstream/src/ipnet.rs', lines 53:4-53:15 -/
 def P.Insts.CoreOpsFunctionFnOnceTupleIpv6NetIpNet.call_once
   (state : ipnet.Ipv6Net → Result ipnet.IpNet) (args : ipnet.Ipv6Net) :
   Result ipnet.IpNet
@@ -1933,7 +1933,7 @@ def P.Insts.CoreOpsFunctionFnOnceTupleIpv6NetIpNet.call_once
   ipnet.IpNet.V6.constructor args
 
 /-- Trait implementation: [ipnet::ipnet::IpNet::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv6Net,), ipnet::ipnet::IpNet> for ipnet::ipnet::IpNet::V6}]
-    Source: '.work/source/src/ipnet.rs', lines 53:4-53:15 -/
+    Source: 'upstream/src/ipnet.rs', lines 53:4-53:15 -/
 @[reducible]
 def P.Insts.CoreOpsFunctionFnOnceTupleIpv6NetIpNet : core.ops.function.FnOnce
   (ipnet.Ipv6Net → Result ipnet.IpNet) ipnet.Ipv6Net ipnet.IpNet := {
@@ -1941,14 +1941,14 @@ def P.Insts.CoreOpsFunctionFnOnceTupleIpv6NetIpNet : core.ops.function.FnOnce
 }
 
 /-- [ipnet::ipnet::{impl core::clone::Clone for ipnet::ipnet::Ipv4Net}::clone]:
-    Source: '.work/source/src/ipnet.rs', lines 83:15-83:20
+    Source: 'upstream/src/ipnet.rs', lines 83:15-83:20
     Visibility: public -/
 def ipnet.Ipv4Net.Insts.CoreCloneClone.clone
   (self : ipnet.Ipv4Net) : Result ipnet.Ipv4Net := do
   ok self
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialOrd<ipnet::ipnet::Ipv4Net> for ipnet::ipnet::Ipv4Net}::partial_cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 83:42-83:52
+    Source: 'upstream/src/ipnet.rs', lines 83:42-83:52
     Visibility: public -/
 def ipnet.Ipv4Net.Insts.CoreCmpPartialOrdIpv4Net.partial_cmp
   (self : ipnet.Ipv4Net) (other : ipnet.Ipv4Net) :
@@ -1958,14 +1958,14 @@ def ipnet.Ipv4Net.Insts.CoreCmpPartialOrdIpv4Net.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipnet::{impl core::clone::Clone for ipnet::ipnet::Ipv6Net}::clone]:
-    Source: '.work/source/src/ipnet.rs', lines 113:15-113:20
+    Source: 'upstream/src/ipnet.rs', lines 113:15-113:20
     Visibility: public -/
 def ipnet.Ipv6Net.Insts.CoreCloneClone.clone
   (self : ipnet.Ipv6Net) : Result ipnet.Ipv6Net := do
   ok self
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialOrd<ipnet::ipnet::Ipv6Net> for ipnet::ipnet::Ipv6Net}::partial_cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 113:42-113:52
+    Source: 'upstream/src/ipnet.rs', lines 113:42-113:52
     Visibility: public -/
 def ipnet.Ipv6Net.Insts.CoreCmpPartialOrdIpv6Net.partial_cmp
   (self : ipnet.Ipv6Net) (other : ipnet.Ipv6Net) :
@@ -1975,13 +1975,13 @@ def ipnet.Ipv6Net.Insts.CoreCmpPartialOrdIpv6Net.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipnet::PrefixLenError]
-    Source: '.work/source/src/ipnet.rs', lines 123:0-123:26
+    Source: 'upstream/src/ipnet.rs', lines 123:0-123:26
     Visibility: public -/
 @[reducible]
 def ipnet.PrefixLenError := Unit
 
 /-- [ipnet::ipnet::{impl core::fmt::Debug for ipnet::ipnet::PrefixLenError}::fmt]:
-    Source: '.work/source/src/ipnet.rs', lines 122:9-122:14
+    Source: 'upstream/src/ipnet.rs', lines 122:9-122:14
     Visibility: public -/
 def ipnet.PrefixLenError.Insts.CoreFmtDebug.fmt
   (self : ipnet.PrefixLenError) (f : core.fmt.Formatter) :
@@ -1990,7 +1990,7 @@ def ipnet.PrefixLenError.Insts.CoreFmtDebug.fmt
   core.fmt.Formatter.write_str f (toStr "PrefixLenError")
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::fmt::Debug for ipnet::ipnet::PrefixLenError}]
-    Source: '.work/source/src/ipnet.rs', lines 122:9-122:14 -/
+    Source: 'upstream/src/ipnet.rs', lines 122:9-122:14 -/
 @[reducible]
 def ipnet.PrefixLenError.Insts.CoreFmtDebug : core.fmt.Debug
   ipnet.PrefixLenError := {
@@ -1998,14 +1998,14 @@ def ipnet.PrefixLenError.Insts.CoreFmtDebug : core.fmt.Debug
 }
 
 /-- [ipnet::ipnet::{impl core::clone::Clone for ipnet::ipnet::PrefixLenError}::clone]:
-    Source: '.work/source/src/ipnet.rs', lines 122:16-122:21
+    Source: 'upstream/src/ipnet.rs', lines 122:16-122:21
     Visibility: public -/
 def ipnet.PrefixLenError.Insts.CoreCloneClone.clone
   (self : ipnet.PrefixLenError) : Result ipnet.PrefixLenError := do
   ok ()
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::PrefixLenError> for ipnet::ipnet::PrefixLenError}::eq]:
-    Source: '.work/source/src/ipnet.rs', lines 122:23-122:32
+    Source: 'upstream/src/ipnet.rs', lines 122:23-122:32
     Visibility: public -/
 def ipnet.PrefixLenError.Insts.CoreCmpPartialEqPrefixLenError.eq
   (self : ipnet.PrefixLenError) (other : ipnet.PrefixLenError) :
@@ -2014,7 +2014,7 @@ def ipnet.PrefixLenError.Insts.CoreCmpPartialEqPrefixLenError.eq
   ok true
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::new]:
-    Source: '.work/source/src/ipnet.rs', lines 1022:4-1027:5
+    Source: 'upstream/src/ipnet.rs', lines 1022:4-1027:5
     Visibility: public -/
 def ipnet.Ipv6Net.new
   (ip : ipnet.core.net.ip_addr.Ipv6Addr) (prefix_len : Std.U8) :
@@ -2025,7 +2025,7 @@ def ipnet.Ipv6Net.new
   else ok (core.result.Result.Ok { addr := ip, prefix_len })
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::new]:
-    Source: '.work/source/src/ipnet.rs', lines 624:4-629:5
+    Source: 'upstream/src/ipnet.rs', lines 624:4-629:5
     Visibility: public -/
 def ipnet.Ipv4Net.new
   (ip : ipnet.core.net.ip_addr.Ipv4Addr) (prefix_len : Std.U8) :
@@ -2036,14 +2036,14 @@ def ipnet.Ipv4Net.new
   else ok (core.result.Result.Ok { addr := ip, prefix_len })
 
 /-- [ipnet::ipnet::{impl core::convert::From<ipnet::ipnet::Ipv6Net> for ipnet::ipnet::IpNet}::from]:
-    Source: '.work/source/src/ipnet.rs', lines 593:4-595:5
+    Source: 'upstream/src/ipnet.rs', lines 593:4-595:5
     Visibility: public -/
 def ipnet.IpNet.Insts.CoreConvertFromIpv6Net.from
   (net : ipnet.Ipv6Net) : Result ipnet.IpNet := do
   ok (ipnet.IpNet.V6 net)
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::convert::From<ipnet::ipnet::Ipv6Net> for ipnet::ipnet::IpNet}]
-    Source: '.work/source/src/ipnet.rs', lines 592:0-596:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 592:0-596:1 -/
 @[reducible]
 def ipnet.IpNet.Insts.CoreConvertFromIpv6Net : core.convert.From ipnet.IpNet
   ipnet.Ipv6Net := {
@@ -2051,14 +2051,14 @@ def ipnet.IpNet.Insts.CoreConvertFromIpv6Net : core.convert.From ipnet.IpNet
 }
 
 /-- [ipnet::ipnet::{impl core::convert::From<ipnet::ipnet::Ipv4Net> for ipnet::ipnet::IpNet}::from]:
-    Source: '.work/source/src/ipnet.rs', lines 587:4-589:5
+    Source: 'upstream/src/ipnet.rs', lines 587:4-589:5
     Visibility: public -/
 def ipnet.IpNet.Insts.CoreConvertFromIpv4Net.from
   (net : ipnet.Ipv4Net) : Result ipnet.IpNet := do
   ok (ipnet.IpNet.V4 net)
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::convert::From<ipnet::ipnet::Ipv4Net> for ipnet::ipnet::IpNet}]
-    Source: '.work/source/src/ipnet.rs', lines 586:0-590:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 586:0-590:1 -/
 @[reducible]
 def ipnet.IpNet.Insts.CoreConvertFromIpv4Net : core.convert.From ipnet.IpNet
   ipnet.Ipv4Net := {
@@ -2066,7 +2066,7 @@ def ipnet.IpNet.Insts.CoreConvertFromIpv4Net : core.convert.From ipnet.IpNet
 }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::new]:
-    Source: '.work/source/src/ipnet.rs', lines 149:4-154:5
+    Source: 'upstream/src/ipnet.rs', lines 149:4-154:5
     Visibility: public -/
 def ipnet.IpNet.new
   (ip : core.net.ip_addr.IpAddr) (prefix_len : Std.U8) :
@@ -2097,7 +2097,7 @@ def ipnet.IpNet.new
         ipnet.IpNet (core.convert.FromSame ipnet.PrefixLenError) residual
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::new_assert]:
-    Source: '.work/source/src/ipnet.rs', lines 1055:4-1058:5
+    Source: 'upstream/src/ipnet.rs', lines 1055:4-1058:5
     Visibility: public -/
 def ipnet.Ipv6Net.new_assert
   (ip : ipnet.core.net.ip_addr.Ipv6Addr) (prefix_len : Std.U8) :
@@ -2107,7 +2107,7 @@ def ipnet.Ipv6Net.new_assert
   ok { addr := ip, prefix_len }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::new_assert]:
-    Source: '.work/source/src/ipnet.rs', lines 657:4-660:5
+    Source: 'upstream/src/ipnet.rs', lines 657:4-660:5
     Visibility: public -/
 def ipnet.Ipv4Net.new_assert
   (ip : ipnet.core.net.ip_addr.Ipv4Addr) (prefix_len : Std.U8) :
@@ -2117,7 +2117,7 @@ def ipnet.Ipv4Net.new_assert
   ok { addr := ip, prefix_len }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::new_assert]:
-    Source: '.work/source/src/ipnet.rs', lines 181:4-186:5
+    Source: 'upstream/src/ipnet.rs', lines 181:4-186:5
     Visibility: public -/
 def ipnet.IpNet.new_assert
   (ip : core.net.ip_addr.IpAddr) (prefix_len : Std.U8) :
@@ -2132,7 +2132,7 @@ def ipnet.IpNet.new_assert
     ok (ipnet.IpNet.V6 «in»)
 
 /-- [ipnet::mask::ipv6_mask_to_prefix]:
-    Source: '.work/source/src/mask.rs', lines 37:0-46:1
+    Source: 'upstream/src/mask.rs', lines 37:0-46:1
     Visibility: public -/
 def mask.ipv6_mask_to_prefix
   (mask1 : ipnet.core.net.ip_addr.Ipv6Addr) :
@@ -2148,7 +2148,7 @@ def mask.ipv6_mask_to_prefix
   else ok (core.result.Result.Err ())
 
 /-- [ipnet::mask::ipv4_mask_to_prefix]:
-    Source: '.work/source/src/mask.rs', lines 22:0-31:1
+    Source: 'upstream/src/mask.rs', lines 22:0-31:1
     Visibility: public -/
 def mask.ipv4_mask_to_prefix
   (mask1 : ipnet.core.net.ip_addr.Ipv4Addr) :
@@ -2164,7 +2164,7 @@ def mask.ipv4_mask_to_prefix
   else ok (core.result.Result.Err ())
 
 /-- [ipnet::mask::ip_mask_to_prefix]:
-    Source: '.work/source/src/mask.rs', lines 11:0-16:1
+    Source: 'upstream/src/mask.rs', lines 11:0-16:1
     Visibility: public -/
 def mask.ip_mask_to_prefix
   (mask1 : core.net.ip_addr.IpAddr) :
@@ -2175,7 +2175,7 @@ def mask.ip_mask_to_prefix
   | core.net.ip_addr.IpAddr.V6 mask2 => mask.ipv6_mask_to_prefix mask2
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::with_netmask]:
-    Source: '.work/source/src/ipnet.rs', lines 202:4-205:5
+    Source: 'upstream/src/ipnet.rs', lines 202:4-205:5
     Visibility: public -/
 def ipnet.IpNet.with_netmask
   (ip : core.net.ip_addr.IpAddr) (netmask : core.net.ip_addr.IpAddr) :
@@ -2190,7 +2190,7 @@ def ipnet.IpNet.with_netmask
       ipnet.IpNet (core.convert.FromSame ipnet.PrefixLenError) residual
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::netmask_u128]:
-    Source: '.work/source/src/ipnet.rs', lines 1129:4-1131:5 -/
+    Source: 'upstream/src/ipnet.rs', lines 1129:4-1131:5 -/
 def ipnet.Ipv6Net.netmask_u128 (self : ipnet.Ipv6Net) : Result Std.U128 := do
   let i ← core.num.U128.max_value
   let i1 ← 128#u8 - self.prefix_len
@@ -2200,7 +2200,7 @@ def ipnet.Ipv6Net.netmask_u128 (self : ipnet.Ipv6Net) : Result Std.U128 := do
   ok (core.option.Option.unwrap_or o i3)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::network]:
-    Source: '.work/source/src/ipnet.rs', lines 1163:4-1165:5
+    Source: 'upstream/src/ipnet.rs', lines 1163:4-1165:5
     Visibility: public -/
 def ipnet.Ipv6Net.network
   (self : ipnet.Ipv6Net) : Result ipnet.core.net.ip_addr.Ipv6Addr := do
@@ -2211,7 +2211,7 @@ def ipnet.Ipv6Net.network
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i2
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::trunc]:
-    Source: '.work/source/src/ipnet.rs', lines 1092:4-1094:5
+    Source: 'upstream/src/ipnet.rs', lines 1092:4-1094:5
     Visibility: public -/
 def ipnet.Ipv6Net.trunc (self : ipnet.Ipv6Net) : Result ipnet.Ipv6Net := do
   let ia ← ipnet.Ipv6Net.network self
@@ -2219,7 +2219,7 @@ def ipnet.Ipv6Net.trunc (self : ipnet.Ipv6Net) : Result ipnet.Ipv6Net := do
   core.result.Result.unwrap_without_debug r
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::netmask_u32]:
-    Source: '.work/source/src/ipnet.rs', lines 731:4-733:5 -/
+    Source: 'upstream/src/ipnet.rs', lines 731:4-733:5 -/
 def ipnet.Ipv4Net.netmask_u32 (self : ipnet.Ipv4Net) : Result Std.U32 := do
   let i ← core.num.U32.max_value
   let i1 ← lift (UScalar.cast .U32 self.prefix_len)
@@ -2228,7 +2228,7 @@ def ipnet.Ipv4Net.netmask_u32 (self : ipnet.Ipv4Net) : Result Std.U32 := do
   ok (core.option.Option.unwrap_or o 0#u32)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::network]:
-    Source: '.work/source/src/ipnet.rs', lines 765:4-767:5
+    Source: 'upstream/src/ipnet.rs', lines 765:4-767:5
     Visibility: public -/
 def ipnet.Ipv4Net.network
   (self : ipnet.Ipv4Net) : Result ipnet.core.net.ip_addr.Ipv4Addr := do
@@ -2238,7 +2238,7 @@ def ipnet.Ipv4Net.network
   core.net.ip_addr.Ipv4Addr.Insts.CoreConvertFromU32.from i2
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::trunc]:
-    Source: '.work/source/src/ipnet.rs', lines 694:4-696:5
+    Source: 'upstream/src/ipnet.rs', lines 694:4-696:5
     Visibility: public -/
 def ipnet.Ipv4Net.trunc (self : ipnet.Ipv4Net) : Result ipnet.Ipv4Net := do
   let ia ← ipnet.Ipv4Net.network self
@@ -2246,7 +2246,7 @@ def ipnet.Ipv4Net.trunc (self : ipnet.Ipv4Net) : Result ipnet.Ipv4Net := do
   core.result.Result.unwrap_without_debug r
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::trunc]:
-    Source: '.work/source/src/ipnet.rs', lines 225:4-230:5
+    Source: 'upstream/src/ipnet.rs', lines 225:4-230:5
     Visibility: public -/
 def ipnet.IpNet.trunc (self : ipnet.IpNet) : Result ipnet.IpNet := do
   match self with
@@ -2258,7 +2258,7 @@ def ipnet.IpNet.trunc (self : ipnet.IpNet) : Result ipnet.IpNet := do
     ok (ipnet.IpNet.V6 «in»)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::addr]:
-    Source: '.work/source/src/ipnet.rs', lines 233:4-238:5
+    Source: 'upstream/src/ipnet.rs', lines 233:4-238:5
     Visibility: public -/
 def ipnet.IpNet.addr
   (self : ipnet.IpNet) : Result core.net.ip_addr.IpAddr := do
@@ -2267,19 +2267,19 @@ def ipnet.IpNet.addr
   | ipnet.IpNet.V6 a => ok (core.net.ip_addr.IpAddr.V6 a.addr)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::prefix_len]:
-    Source: '.work/source/src/ipnet.rs', lines 1104:4-1106:5
+    Source: 'upstream/src/ipnet.rs', lines 1104:4-1106:5
     Visibility: public -/
 def ipnet.Ipv6Net.impl.prefix_len (self : ipnet.Ipv6Net) : Result Std.U8 := do
   ok self.prefix_len
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::prefix_len]:
-    Source: '.work/source/src/ipnet.rs', lines 706:4-708:5
+    Source: 'upstream/src/ipnet.rs', lines 706:4-708:5
     Visibility: public -/
 def ipnet.Ipv4Net.impl.prefix_len (self : ipnet.Ipv4Net) : Result Std.U8 := do
   ok self.prefix_len
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::prefix_len]:
-    Source: '.work/source/src/ipnet.rs', lines 241:4-246:5
+    Source: 'upstream/src/ipnet.rs', lines 241:4-246:5
     Visibility: public -/
 def ipnet.IpNet.prefix_len (self : ipnet.IpNet) : Result Std.U8 := do
   match self with
@@ -2287,19 +2287,19 @@ def ipnet.IpNet.prefix_len (self : ipnet.IpNet) : Result Std.U8 := do
   | ipnet.IpNet.V6 a => ipnet.Ipv6Net.impl.prefix_len a
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::max_prefix_len]:
-    Source: '.work/source/src/ipnet.rs', lines 1110:4-1112:5
+    Source: 'upstream/src/ipnet.rs', lines 1110:4-1112:5
     Visibility: public -/
 def ipnet.Ipv6Net.max_prefix_len (self : ipnet.Ipv6Net) : Result Std.U8 := do
   ok 128#u8
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::max_prefix_len]:
-    Source: '.work/source/src/ipnet.rs', lines 712:4-714:5
+    Source: 'upstream/src/ipnet.rs', lines 712:4-714:5
     Visibility: public -/
 def ipnet.Ipv4Net.max_prefix_len (self : ipnet.Ipv4Net) : Result Std.U8 := do
   ok 32#u8
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::max_prefix_len]:
-    Source: '.work/source/src/ipnet.rs', lines 249:4-254:5
+    Source: 'upstream/src/ipnet.rs', lines 249:4-254:5
     Visibility: public -/
 def ipnet.IpNet.max_prefix_len (self : ipnet.IpNet) : Result Std.U8 := do
   match self with
@@ -2307,7 +2307,7 @@ def ipnet.IpNet.max_prefix_len (self : ipnet.IpNet) : Result Std.U8 := do
   | ipnet.IpNet.V6 a => ipnet.Ipv6Net.max_prefix_len a
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::netmask]:
-    Source: '.work/source/src/ipnet.rs', lines 1125:4-1127:5
+    Source: 'upstream/src/ipnet.rs', lines 1125:4-1127:5
     Visibility: public -/
 def ipnet.Ipv6Net.netmask
   (self : ipnet.Ipv6Net) : Result ipnet.core.net.ip_addr.Ipv6Addr := do
@@ -2316,7 +2316,7 @@ def ipnet.Ipv6Net.netmask
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::netmask]:
-    Source: '.work/source/src/ipnet.rs', lines 727:4-729:5
+    Source: 'upstream/src/ipnet.rs', lines 727:4-729:5
     Visibility: public -/
 def ipnet.Ipv4Net.netmask
   (self : ipnet.Ipv4Net) : Result ipnet.core.net.ip_addr.Ipv4Addr := do
@@ -2324,7 +2324,7 @@ def ipnet.Ipv4Net.netmask
   core.net.ip_addr.Ipv4Addr.Insts.CoreConvertFromU32.from i
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::netmask]:
-    Source: '.work/source/src/ipnet.rs', lines 270:4-275:5
+    Source: 'upstream/src/ipnet.rs', lines 270:4-275:5
     Visibility: public -/
 def ipnet.IpNet.netmask
   (self : ipnet.IpNet) : Result core.net.ip_addr.IpAddr := do
@@ -2337,7 +2337,7 @@ def ipnet.IpNet.netmask
     ok (core.net.ip_addr.IpAddr.V6 ia)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::hostmask_u128]:
-    Source: '.work/source/src/ipnet.rs', lines 1148:4-1150:5 -/
+    Source: 'upstream/src/ipnet.rs', lines 1148:4-1150:5 -/
 def ipnet.Ipv6Net.hostmask_u128 (self : ipnet.Ipv6Net) : Result Std.U128 := do
   let i ← core.num.U128.max_value
   let i1 ← lift (UScalar.cast .U32 self.prefix_len)
@@ -2346,7 +2346,7 @@ def ipnet.Ipv6Net.hostmask_u128 (self : ipnet.Ipv6Net) : Result Std.U128 := do
   ok (core.option.Option.unwrap_or o i2)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::hostmask]:
-    Source: '.work/source/src/ipnet.rs', lines 1144:4-1146:5
+    Source: 'upstream/src/ipnet.rs', lines 1144:4-1146:5
     Visibility: public -/
 def ipnet.Ipv6Net.hostmask
   (self : ipnet.Ipv6Net) : Result ipnet.core.net.ip_addr.Ipv6Addr := do
@@ -2355,7 +2355,7 @@ def ipnet.Ipv6Net.hostmask
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::hostmask_u32]:
-    Source: '.work/source/src/ipnet.rs', lines 750:4-752:5 -/
+    Source: 'upstream/src/ipnet.rs', lines 750:4-752:5 -/
 def ipnet.Ipv4Net.hostmask_u32 (self : ipnet.Ipv4Net) : Result Std.U32 := do
   let i ← core.num.U32.max_value
   let i1 ← lift (UScalar.cast .U32 self.prefix_len)
@@ -2363,7 +2363,7 @@ def ipnet.Ipv4Net.hostmask_u32 (self : ipnet.Ipv4Net) : Result Std.U32 := do
   ok (core.option.Option.unwrap_or o 0#u32)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::hostmask]:
-    Source: '.work/source/src/ipnet.rs', lines 746:4-748:5
+    Source: 'upstream/src/ipnet.rs', lines 746:4-748:5
     Visibility: public -/
 def ipnet.Ipv4Net.hostmask
   (self : ipnet.Ipv4Net) : Result ipnet.core.net.ip_addr.Ipv4Addr := do
@@ -2371,7 +2371,7 @@ def ipnet.Ipv4Net.hostmask
   core.net.ip_addr.Ipv4Addr.Insts.CoreConvertFromU32.from i
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::hostmask]:
-    Source: '.work/source/src/ipnet.rs', lines 291:4-296:5
+    Source: 'upstream/src/ipnet.rs', lines 291:4-296:5
     Visibility: public -/
 def ipnet.IpNet.hostmask
   (self : ipnet.IpNet) : Result core.net.ip_addr.IpAddr := do
@@ -2384,7 +2384,7 @@ def ipnet.IpNet.hostmask
     ok (core.net.ip_addr.IpAddr.V6 ia)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::network]:
-    Source: '.work/source/src/ipnet.rs', lines 312:4-317:5
+    Source: 'upstream/src/ipnet.rs', lines 312:4-317:5
     Visibility: public -/
 def ipnet.IpNet.network
   (self : ipnet.IpNet) : Result core.net.ip_addr.IpAddr := do
@@ -2397,7 +2397,7 @@ def ipnet.IpNet.network
     ok (core.net.ip_addr.IpAddr.V6 ia)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::broadcast]:
-    Source: '.work/source/src/ipnet.rs', lines 1181:4-1183:5
+    Source: 'upstream/src/ipnet.rs', lines 1181:4-1183:5
     Visibility: public -/
 def ipnet.Ipv6Net.broadcast
   (self : ipnet.Ipv6Net) : Result ipnet.core.net.ip_addr.Ipv6Addr := do
@@ -2408,7 +2408,7 @@ def ipnet.Ipv6Net.broadcast
     core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128 i2
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::broadcast]:
-    Source: '.work/source/src/ipnet.rs', lines 780:4-782:5
+    Source: 'upstream/src/ipnet.rs', lines 780:4-782:5
     Visibility: public -/
 def ipnet.Ipv4Net.broadcast
   (self : ipnet.Ipv4Net) : Result ipnet.core.net.ip_addr.Ipv4Addr := do
@@ -2418,7 +2418,7 @@ def ipnet.Ipv4Net.broadcast
   core.net.ip_addr.Ipv4Addr.Insts.CoreConvertFromU32.from i2
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::broadcast]:
-    Source: '.work/source/src/ipnet.rs', lines 333:4-338:5
+    Source: 'upstream/src/ipnet.rs', lines 333:4-338:5
     Visibility: public -/
 def ipnet.IpNet.broadcast
   (self : ipnet.IpNet) : Result core.net.ip_addr.IpAddr := do
@@ -2431,12 +2431,12 @@ def ipnet.IpNet.broadcast
     ok (core.net.ip_addr.IpAddr.V6 ia)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::supernet::{closure}]
-    Source: '.work/source/src/ipnet.rs', lines 1201:69-1201:82 -/
+    Source: 'upstream/src/ipnet.rs', lines 1201:69-1201:82 -/
 @[reducible]
 def ipnet.Ipv6Net.supernet.closure := Unit
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::supernet::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv6Net,), ipnet::ipnet::Ipv6Net> for ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::supernet::{closure}}::call_once]:
-    Source: '.work/source/src/ipnet.rs', lines 1201:69-1201:82 -/
+    Source: 'upstream/src/ipnet.rs', lines 1201:69-1201:82 -/
 def
   ipnet.Ipv6Net.supernet.closure.Insts.CoreOpsFunctionFnOnceTupleIpv6NetIpv6Net.call_once
   (c : ipnet.Ipv6Net.supernet.closure) (tupled_args : ipnet.Ipv6Net) :
@@ -2445,7 +2445,7 @@ def
   ipnet.Ipv6Net.trunc tupled_args
 
 /-- Trait implementation: [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::supernet::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv6Net,), ipnet::ipnet::Ipv6Net> for ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::supernet::{closure}}]
-    Source: '.work/source/src/ipnet.rs', lines 1201:69-1201:82 -/
+    Source: 'upstream/src/ipnet.rs', lines 1201:69-1201:82 -/
 @[reducible]
 def
   ipnet.Ipv6Net.supernet.closure.Insts.CoreOpsFunctionFnOnceTupleIpv6NetIpv6Net
@@ -2456,7 +2456,7 @@ def
 }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::supernet]:
-    Source: '.work/source/src/ipnet.rs', lines 1200:4-1202:5
+    Source: 'upstream/src/ipnet.rs', lines 1200:4-1202:5
     Visibility: public -/
 def ipnet.Ipv6Net.supernet
   (self : ipnet.Ipv6Net) : Result (Option ipnet.Ipv6Net) := do
@@ -2469,12 +2469,12 @@ def ipnet.Ipv6Net.supernet
   core.result.Result.to_option r1
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::supernet::{closure}]
-    Source: '.work/source/src/ipnet.rs', lines 799:69-799:82 -/
+    Source: 'upstream/src/ipnet.rs', lines 799:69-799:82 -/
 @[reducible]
 def ipnet.Ipv4Net.supernet.closure := Unit
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::supernet::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv4Net,), ipnet::ipnet::Ipv4Net> for ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::supernet::{closure}}::call_once]:
-    Source: '.work/source/src/ipnet.rs', lines 799:69-799:82 -/
+    Source: 'upstream/src/ipnet.rs', lines 799:69-799:82 -/
 def
   ipnet.Ipv4Net.supernet.closure.Insts.CoreOpsFunctionFnOnceTupleIpv4NetIpv4Net.call_once
   (c : ipnet.Ipv4Net.supernet.closure) (tupled_args : ipnet.Ipv4Net) :
@@ -2483,7 +2483,7 @@ def
   ipnet.Ipv4Net.trunc tupled_args
 
 /-- Trait implementation: [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::supernet::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv4Net,), ipnet::ipnet::Ipv4Net> for ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::supernet::{closure}}]
-    Source: '.work/source/src/ipnet.rs', lines 799:69-799:82 -/
+    Source: 'upstream/src/ipnet.rs', lines 799:69-799:82 -/
 @[reducible]
 def
   ipnet.Ipv4Net.supernet.closure.Insts.CoreOpsFunctionFnOnceTupleIpv4NetIpv4Net
@@ -2494,7 +2494,7 @@ def
 }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::supernet]:
-    Source: '.work/source/src/ipnet.rs', lines 798:4-800:5
+    Source: 'upstream/src/ipnet.rs', lines 798:4-800:5
     Visibility: public -/
 def ipnet.Ipv4Net.supernet
   (self : ipnet.Ipv4Net) : Result (Option ipnet.Ipv4Net) := do
@@ -2507,7 +2507,7 @@ def ipnet.Ipv4Net.supernet
   core.result.Result.to_option r1
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::supernet]:
-    Source: '.work/source/src/ipnet.rs', lines 361:4-366:5
+    Source: 'upstream/src/ipnet.rs', lines 361:4-366:5
     Visibility: public -/
 def ipnet.IpNet.supernet
   (self : ipnet.IpNet) : Result (Option ipnet.IpNet) := do
@@ -2522,7 +2522,7 @@ def ipnet.IpNet.supernet
       (ipnet.IpNet.V6.constructor)
 
 /-- [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a ipnet::ipnet::Ipv6Net> for ipnet::ipnet::Ipv6Net}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 1462:4-1464:5
+    Source: 'upstream/src/ipnet.rs', lines 1462:4-1464:5
     Visibility: public -/
 def ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Net.contains
   (self : ipnet.Ipv6Net) (other : ipnet.Ipv6Net) : Result Bool := do
@@ -2540,13 +2540,13 @@ def ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Net.contains
   else ok false
 
 /-- Trait declaration: [ipnet::ipnet::Contains]
-    Source: '.work/source/src/ipnet.rs', lines 1425:0-1427:1
+    Source: 'upstream/src/ipnet.rs', lines 1425:0-1427:1
     Visibility: public -/
 structure ipnet.Contains (Self : Type _) (T : Type _) where
   contains : Self → T → Result Bool
 
 /-- Trait implementation: [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a ipnet::ipnet::Ipv6Net> for ipnet::ipnet::Ipv6Net}]
-    Source: '.work/source/src/ipnet.rs', lines 1461:0-1465:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 1461:0-1465:1 -/
 @[reducible]
 def ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Net : ipnet.Contains
   ipnet.Ipv6Net ipnet.Ipv6Net := {
@@ -2554,7 +2554,7 @@ def ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Net : ipnet.Contains
 }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 1308:4-1310:5
+    Source: 'upstream/src/ipnet.rs', lines 1308:4-1310:5
     Visibility: public -/
 def ipnet.Ipv6Net.contains
   {T : Type _} (ContainsIpv6NetTInst : ipnet.Contains ipnet.Ipv6Net T)
@@ -2564,7 +2564,7 @@ def ipnet.Ipv6Net.contains
   ContainsIpv6NetTInst.contains self other
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::is_sibling]:
-    Source: '.work/source/src/ipnet.rs', lines 1219:4-1223:5
+    Source: 'upstream/src/ipnet.rs', lines 1219:4-1223:5
     Visibility: public -/
 def ipnet.Ipv6Net.is_sibling
   (self : ipnet.Ipv6Net) (other : ipnet.Ipv6Net) : Result Bool := do
@@ -2580,7 +2580,7 @@ def ipnet.Ipv6Net.is_sibling
   else ok false
 
 /-- [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a ipnet::ipnet::Ipv4Net> for ipnet::ipnet::Ipv4Net}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 1450:4-1452:5
+    Source: 'upstream/src/ipnet.rs', lines 1450:4-1452:5
     Visibility: public -/
 def ipnet.Ipv4Net.Insts.IpnetIpnetContainsSharedAIpv4Net.contains
   (self : ipnet.Ipv4Net) (other : ipnet.Ipv4Net) : Result Bool := do
@@ -2598,7 +2598,7 @@ def ipnet.Ipv4Net.Insts.IpnetIpnetContainsSharedAIpv4Net.contains
   else ok false
 
 /-- Trait implementation: [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a ipnet::ipnet::Ipv4Net> for ipnet::ipnet::Ipv4Net}]
-    Source: '.work/source/src/ipnet.rs', lines 1449:0-1453:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 1449:0-1453:1 -/
 @[reducible]
 def ipnet.Ipv4Net.Insts.IpnetIpnetContainsSharedAIpv4Net : ipnet.Contains
   ipnet.Ipv4Net ipnet.Ipv4Net := {
@@ -2606,7 +2606,7 @@ def ipnet.Ipv4Net.Insts.IpnetIpnetContainsSharedAIpv4Net : ipnet.Contains
 }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 922:4-924:5
+    Source: 'upstream/src/ipnet.rs', lines 922:4-924:5
     Visibility: public -/
 def ipnet.Ipv4Net.contains
   {T : Type _} (ContainsIpv4NetTInst : ipnet.Contains ipnet.Ipv4Net T)
@@ -2616,7 +2616,7 @@ def ipnet.Ipv4Net.contains
   ContainsIpv4NetTInst.contains self other
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::is_sibling]:
-    Source: '.work/source/src/ipnet.rs', lines 817:4-821:5
+    Source: 'upstream/src/ipnet.rs', lines 817:4-821:5
     Visibility: public -/
 def ipnet.Ipv4Net.is_sibling
   (self : ipnet.Ipv4Net) (other : ipnet.Ipv4Net) : Result Bool := do
@@ -2632,7 +2632,7 @@ def ipnet.Ipv4Net.is_sibling
   else ok false
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::is_sibling]:
-    Source: '.work/source/src/ipnet.rs', lines 389:4-395:5
+    Source: 'upstream/src/ipnet.rs', lines 389:4-395:5
     Visibility: public -/
 def ipnet.IpNet.is_sibling
   (self : ipnet.IpNet) (other : ipnet.IpNet) : Result Bool := do
@@ -2647,7 +2647,7 @@ def ipnet.IpNet.is_sibling
     | ipnet.IpNet.V6 b => ipnet.Ipv6Net.is_sibling a b
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::hosts]:
-    Source: '.work/source/src/ipnet.rs', lines 1241:4-1243:5
+    Source: 'upstream/src/ipnet.rs', lines 1241:4-1243:5
     Visibility: public -/
 def ipnet.Ipv6Net.hosts
   (self : ipnet.Ipv6Net) : Result ipext.Ipv6AddrRange := do
@@ -2656,7 +2656,7 @@ def ipnet.Ipv6Net.hosts
   ipext.Ipv6AddrRange.new ia ia1
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::hosts]:
-    Source: '.work/source/src/ipnet.rs', lines 847:4-857:5
+    Source: 'upstream/src/ipnet.rs', lines 847:4-857:5
     Visibility: public -/
 def ipnet.Ipv4Net.hosts
   (self : ipnet.Ipv4Net) : Result ipext.Ipv4AddrRange := do
@@ -2677,7 +2677,7 @@ def ipnet.Ipv4Net.hosts
   ipext.Ipv4AddrRange.new start1 end1
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::hosts]:
-    Source: '.work/source/src/ipnet.rs', lines 425:4-430:5
+    Source: 'upstream/src/ipnet.rs', lines 425:4-430:5
     Visibility: public -/
 def ipnet.IpNet.hosts (self : ipnet.IpNet) : Result ipext.IpAddrRange := do
   match self with
@@ -2689,7 +2689,7 @@ def ipnet.IpNet.hosts (self : ipnet.IpNet) : Result ipext.IpAddrRange := do
     ok (ipext.IpAddrRange.V6 iar)
 
 /-- [ipnet::ipnet::Ipv6Subnets]
-    Source: '.work/source/src/ipnet.rs', lines 1583:0-1587:1
+    Source: 'upstream/src/ipnet.rs', lines 1583:0-1587:1
     Visibility: public -/
 structure ipnet.Ipv6Subnets where
   start : ipnet.core.net.ip_addr.Ipv6Addr
@@ -2697,7 +2697,7 @@ structure ipnet.Ipv6Subnets where
   min_prefix_len : Std.U8
 
 /-- [ipnet::ipnet::Ipv4Subnets]
-    Source: '.work/source/src/ipnet.rs', lines 1549:0-1553:1
+    Source: 'upstream/src/ipnet.rs', lines 1549:0-1553:1
     Visibility: public -/
 structure ipnet.Ipv4Subnets where
   start : ipnet.core.net.ip_addr.Ipv4Addr
@@ -2705,7 +2705,7 @@ structure ipnet.Ipv4Subnets where
   min_prefix_len : Std.U8
 
 /-- [ipnet::ipnet::IpSubnets]
-    Source: '.work/source/src/ipnet.rs', lines 1516:0-1519:1
+    Source: 'upstream/src/ipnet.rs', lines 1516:0-1519:1
     Visibility: public -/
 @[discriminant isize]
 inductive ipnet.IpSubnets where
@@ -2713,13 +2713,13 @@ inductive ipnet.IpSubnets where
 | V6 : ipnet.Ipv6Subnets → ipnet.IpSubnets
 
 /-- [ipnet::ipnet::IpSubnets::V6]:
-    Source: '.work/source/src/ipnet.rs', lines 1518:4-1518:19 -/
+    Source: 'upstream/src/ipnet.rs', lines 1518:4-1518:19 -/
 def ipnet.IpSubnets.V6.constructor
   (is : ipnet.Ipv6Subnets) : Result ipnet.IpSubnets := do
   ok (ipnet.IpSubnets.V6 is)
 
 /-- [ipnet::ipnet::IpSubnets::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv6Subnets,), ipnet::ipnet::IpSubnets> for ipnet::ipnet::IpSubnets::V6}::call_once]:
-    Source: '.work/source/src/ipnet.rs', lines 1518:4-1518:19 -/
+    Source: 'upstream/src/ipnet.rs', lines 1518:4-1518:19 -/
 def P.Insts.CoreOpsFunctionFnOnceTupleIpv6SubnetsIpSubnets.call_once
   (state : ipnet.Ipv6Subnets → Result ipnet.IpSubnets)
   (args : ipnet.Ipv6Subnets) :
@@ -2728,7 +2728,7 @@ def P.Insts.CoreOpsFunctionFnOnceTupleIpv6SubnetsIpSubnets.call_once
   ipnet.IpSubnets.V6.constructor args
 
 /-- Trait implementation: [ipnet::ipnet::IpSubnets::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv6Subnets,), ipnet::ipnet::IpSubnets> for ipnet::ipnet::IpSubnets::V6}]
-    Source: '.work/source/src/ipnet.rs', lines 1518:4-1518:19 -/
+    Source: 'upstream/src/ipnet.rs', lines 1518:4-1518:19 -/
 @[reducible]
 def P.Insts.CoreOpsFunctionFnOnceTupleIpv6SubnetsIpSubnets :
   core.ops.function.FnOnce (ipnet.Ipv6Subnets → Result ipnet.IpSubnets)
@@ -2737,13 +2737,13 @@ def P.Insts.CoreOpsFunctionFnOnceTupleIpv6SubnetsIpSubnets :
 }
 
 /-- [ipnet::ipnet::IpSubnets::V4]:
-    Source: '.work/source/src/ipnet.rs', lines 1517:4-1517:19 -/
+    Source: 'upstream/src/ipnet.rs', lines 1517:4-1517:19 -/
 def ipnet.IpSubnets.V4.constructor
   (is : ipnet.Ipv4Subnets) : Result ipnet.IpSubnets := do
   ok (ipnet.IpSubnets.V4 is)
 
 /-- [ipnet::ipnet::IpSubnets::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv4Subnets,), ipnet::ipnet::IpSubnets> for ipnet::ipnet::IpSubnets::V4}::call_once]:
-    Source: '.work/source/src/ipnet.rs', lines 1517:4-1517:19 -/
+    Source: 'upstream/src/ipnet.rs', lines 1517:4-1517:19 -/
 def P.Insts.CoreOpsFunctionFnOnceTupleIpv4SubnetsIpSubnets.call_once
   (state : ipnet.Ipv4Subnets → Result ipnet.IpSubnets)
   (args : ipnet.Ipv4Subnets) :
@@ -2752,7 +2752,7 @@ def P.Insts.CoreOpsFunctionFnOnceTupleIpv4SubnetsIpSubnets.call_once
   ipnet.IpSubnets.V4.constructor args
 
 /-- Trait implementation: [ipnet::ipnet::IpSubnets::{impl core::ops::function::FnOnce<(ipnet::ipnet::Ipv4Subnets,), ipnet::ipnet::IpSubnets> for ipnet::ipnet::IpSubnets::V4}]
-    Source: '.work/source/src/ipnet.rs', lines 1517:4-1517:19 -/
+    Source: 'upstream/src/ipnet.rs', lines 1517:4-1517:19 -/
 @[reducible]
 def P.Insts.CoreOpsFunctionFnOnceTupleIpv4SubnetsIpSubnets :
   core.ops.function.FnOnce (ipnet.Ipv4Subnets → Result ipnet.IpSubnets)
@@ -2761,7 +2761,7 @@ def P.Insts.CoreOpsFunctionFnOnceTupleIpv4SubnetsIpSubnets :
 }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Subnets}::new]:
-    Source: '.work/source/src/ipnet.rs', lines 1600:4-1606:5
+    Source: 'upstream/src/ipnet.rs', lines 1600:4-1606:5
     Visibility: public -/
 def ipnet.Ipv6Subnets.new
   (start : ipnet.core.net.ip_addr.Ipv6Addr)
@@ -2771,7 +2771,7 @@ def ipnet.Ipv6Subnets.new
   ok { start, «end», min_prefix_len }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::subnets]:
-    Source: '.work/source/src/ipnet.rs', lines 1275:4-1285:5
+    Source: 'upstream/src/ipnet.rs', lines 1275:4-1285:5
     Visibility: public -/
 def ipnet.Ipv6Net.subnets
   (self : ipnet.Ipv6Net) (new_prefix_len : Std.U8) :
@@ -2789,7 +2789,7 @@ def ipnet.Ipv6Net.subnets
       ok (core.result.Result.Ok is)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Subnets}::new]:
-    Source: '.work/source/src/ipnet.rs', lines 1590:4-1596:5
+    Source: 'upstream/src/ipnet.rs', lines 1590:4-1596:5
     Visibility: public -/
 def ipnet.Ipv4Subnets.new
   (start : ipnet.core.net.ip_addr.Ipv4Addr)
@@ -2799,7 +2799,7 @@ def ipnet.Ipv4Subnets.new
   ok { start, «end», min_prefix_len }
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::subnets]:
-    Source: '.work/source/src/ipnet.rs', lines 889:4-899:5
+    Source: 'upstream/src/ipnet.rs', lines 889:4-899:5
     Visibility: public -/
 def ipnet.Ipv4Net.subnets
   (self : ipnet.Ipv4Net) (new_prefix_len : Std.U8) :
@@ -2817,7 +2817,7 @@ def ipnet.Ipv4Net.subnets
       ok (core.result.Result.Ok is)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::subnets]:
-    Source: '.work/source/src/ipnet.rs', lines 468:4-473:5
+    Source: 'upstream/src/ipnet.rs', lines 468:4-473:5
     Visibility: public -/
 def ipnet.IpNet.subnets
   (self : ipnet.IpNet) (new_prefix_len : Std.U8) :
@@ -2836,7 +2836,7 @@ def ipnet.IpNet.subnets
       (ipnet.IpSubnets.V6.constructor)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::IpNet}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 514:4-516:5
+    Source: 'upstream/src/ipnet.rs', lines 514:4-516:5
     Visibility: public -/
 def ipnet.IpNet.contains
   {T : Type _} (ContainsIpNetTInst : ipnet.Contains ipnet.IpNet T)
@@ -2846,28 +2846,28 @@ def ipnet.IpNet.contains
   ContainsIpNetTInst.contains self other
 
 /-- [ipnet::ipnet::{impl core::default::Default for ipnet::ipnet::Ipv4Net}::default]:
-    Source: '.work/source/src/ipnet.rs', lines 979:4-984:5
+    Source: 'upstream/src/ipnet.rs', lines 979:4-984:5
     Visibility: public -/
 def ipnet.Ipv4Net.Insts.CoreDefaultDefault.default : Result ipnet.Ipv4Net := do
   let ia ← core.net.ip_addr.Ipv4Addr.Insts.CoreConvertFromU32.from 0#u32
   ok { addr := ia, prefix_len := 0#u8 }
 
 /-- [ipnet::ipnet::{impl core::default::Default for ipnet::ipnet::IpNet}::default]:
-    Source: '.work/source/src/ipnet.rs', lines 566:4-568:5
+    Source: 'upstream/src/ipnet.rs', lines 566:4-568:5
     Visibility: public -/
 def ipnet.IpNet.Insts.CoreDefaultDefault.default : Result ipnet.IpNet := do
   let «in» ← ipnet.Ipv4Net.Insts.CoreDefaultDefault.default
   ok (ipnet.IpNet.V4 «in»)
 
 /-- [ipnet::ipnet::{impl core::convert::From<core::net::ip_addr::Ipv6Addr> for ipnet::ipnet::Ipv6Net}::from]:
-    Source: '.work/source/src/ipnet.rs', lines 1386:4-1388:5
+    Source: 'upstream/src/ipnet.rs', lines 1386:4-1388:5
     Visibility: public -/
 def ipnet.Ipv6Net.Insts.CoreConvertFromIpv6Addr.from
   (addr : ipnet.core.net.ip_addr.Ipv6Addr) : Result ipnet.Ipv6Net := do
   ok { addr, prefix_len := 128#u8 }
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::convert::From<core::net::ip_addr::Ipv6Addr> for ipnet::ipnet::Ipv6Net}]
-    Source: '.work/source/src/ipnet.rs', lines 1385:0-1389:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 1385:0-1389:1 -/
 @[reducible]
 def ipnet.Ipv6Net.Insts.CoreConvertFromIpv6Addr : core.convert.From
   ipnet.Ipv6Net ipnet.core.net.ip_addr.Ipv6Addr := {
@@ -2875,14 +2875,14 @@ def ipnet.Ipv6Net.Insts.CoreConvertFromIpv6Addr : core.convert.From
 }
 
 /-- [ipnet::ipnet::{impl core::convert::From<core::net::ip_addr::Ipv4Addr> for ipnet::ipnet::Ipv4Net}::from]:
-    Source: '.work/source/src/ipnet.rs', lines 1000:4-1002:5
+    Source: 'upstream/src/ipnet.rs', lines 1000:4-1002:5
     Visibility: public -/
 def ipnet.Ipv4Net.Insts.CoreConvertFromIpv4Addr.from
   (addr : ipnet.core.net.ip_addr.Ipv4Addr) : Result ipnet.Ipv4Net := do
   ok { addr, prefix_len := 32#u8 }
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::convert::From<core::net::ip_addr::Ipv4Addr> for ipnet::ipnet::Ipv4Net}]
-    Source: '.work/source/src/ipnet.rs', lines 999:0-1003:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 999:0-1003:1 -/
 @[reducible]
 def ipnet.Ipv4Net.Insts.CoreConvertFromIpv4Addr : core.convert.From
   ipnet.Ipv4Net ipnet.core.net.ip_addr.Ipv4Addr := {
@@ -2890,7 +2890,7 @@ def ipnet.Ipv4Net.Insts.CoreConvertFromIpv4Addr : core.convert.From
 }
 
 /-- [ipnet::ipnet::{impl core::convert::From<core::net::ip_addr::IpAddr> for ipnet::ipnet::IpNet}::from]:
-    Source: '.work/source/src/ipnet.rs', lines 599:4-604:5
+    Source: 'upstream/src/ipnet.rs', lines 599:4-604:5
     Visibility: public -/
 def ipnet.IpNet.Insts.CoreConvertFromIpAddr.from
   (addr : core.net.ip_addr.IpAddr) : Result ipnet.IpNet := do
@@ -2905,7 +2905,7 @@ def ipnet.IpNet.Insts.CoreConvertFromIpAddr.from
     ok (ipnet.IpNet.V6 «in»)
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::with_netmask]:
-    Source: '.work/source/src/ipnet.rs', lines 676:4-679:5
+    Source: 'upstream/src/ipnet.rs', lines 676:4-679:5
     Visibility: public -/
 def ipnet.Ipv4Net.with_netmask
   (ip : ipnet.core.net.ip_addr.Ipv4Addr)
@@ -2921,14 +2921,14 @@ def ipnet.Ipv4Net.with_netmask
       ipnet.Ipv4Net (core.convert.FromSame ipnet.PrefixLenError) residual
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv4Net}::addr]:
-    Source: '.work/source/src/ipnet.rs', lines 700:4-702:5
+    Source: 'upstream/src/ipnet.rs', lines 700:4-702:5
     Visibility: public -/
 def ipnet.Ipv4Net.impl.addr
   (self : ipnet.Ipv4Net) : Result ipnet.core.net.ip_addr.Ipv4Addr := do
   ok self.addr
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::with_netmask]:
-    Source: '.work/source/src/ipnet.rs', lines 1074:4-1077:5
+    Source: 'upstream/src/ipnet.rs', lines 1074:4-1077:5
     Visibility: public -/
 def ipnet.Ipv6Net.with_netmask
   (ip : ipnet.core.net.ip_addr.Ipv6Addr)
@@ -2944,21 +2944,21 @@ def ipnet.Ipv6Net.with_netmask
       ipnet.Ipv6Net (core.convert.FromSame ipnet.PrefixLenError) residual
 
 /-- [ipnet::ipnet::{ipnet::ipnet::Ipv6Net}::addr]:
-    Source: '.work/source/src/ipnet.rs', lines 1098:4-1100:5
+    Source: 'upstream/src/ipnet.rs', lines 1098:4-1100:5
     Visibility: public -/
 def ipnet.Ipv6Net.impl.addr
   (self : ipnet.Ipv6Net) : Result ipnet.core.net.ip_addr.Ipv6Addr := do
   ok self.addr
 
 /-- [ipnet::ipnet::{impl core::default::Default for ipnet::ipnet::Ipv6Net}::default]:
-    Source: '.work/source/src/ipnet.rs', lines 1365:4-1370:5
+    Source: 'upstream/src/ipnet.rs', lines 1365:4-1370:5
     Visibility: public -/
 def ipnet.Ipv6Net.Insts.CoreDefaultDefault.default : Result ipnet.Ipv6Net := do
   let ia ← core.net.ip_addr.Ipv6Addr.Insts.CoreConvertFromU128.from 0#u128
   ok { addr := ia, prefix_len := 0#u8 }
 
 /-- [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a ipnet::ipnet::IpNet> for ipnet::ipnet::IpNet}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 1430:4-1436:5
+    Source: 'upstream/src/ipnet.rs', lines 1430:4-1436:5
     Visibility: public -/
 def ipnet.IpNet.Insts.IpnetIpnetContainsSharedAIpNet.contains
   (self : ipnet.IpNet) (other : ipnet.IpNet) : Result Bool := do
@@ -2977,7 +2977,7 @@ def ipnet.IpNet.Insts.IpnetIpnetContainsSharedAIpNet.contains
         ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Net a b
 
 /-- [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a core::net::ip_addr::Ipv6Addr> for ipnet::ipnet::Ipv6Net}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 1468:4-1470:5
+    Source: 'upstream/src/ipnet.rs', lines 1468:4-1470:5
     Visibility: public -/
 def ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Addr.contains
   (self : ipnet.Ipv6Net) (other : ipnet.core.net.ip_addr.Ipv6Addr) :
@@ -2995,7 +2995,7 @@ def ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Addr.contains
   else ok false
 
 /-- Trait implementation: [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a core::net::ip_addr::Ipv6Addr> for ipnet::ipnet::Ipv6Net}]
-    Source: '.work/source/src/ipnet.rs', lines 1467:0-1471:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 1467:0-1471:1 -/
 @[reducible]
 def ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Addr : ipnet.Contains
   ipnet.Ipv6Net ipnet.core.net.ip_addr.Ipv6Addr := {
@@ -3003,7 +3003,7 @@ def ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Addr : ipnet.Contains
 }
 
 /-- [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a core::net::ip_addr::Ipv4Addr> for ipnet::ipnet::Ipv4Net}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 1456:4-1458:5
+    Source: 'upstream/src/ipnet.rs', lines 1456:4-1458:5
     Visibility: public -/
 def ipnet.Ipv4Net.Insts.IpnetIpnetContainsSharedAIpv4Addr.contains
   (self : ipnet.Ipv4Net) (other : ipnet.core.net.ip_addr.Ipv4Addr) :
@@ -3021,7 +3021,7 @@ def ipnet.Ipv4Net.Insts.IpnetIpnetContainsSharedAIpv4Addr.contains
   else ok false
 
 /-- Trait implementation: [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a core::net::ip_addr::Ipv4Addr> for ipnet::ipnet::Ipv4Net}]
-    Source: '.work/source/src/ipnet.rs', lines 1455:0-1459:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 1455:0-1459:1 -/
 @[reducible]
 def ipnet.Ipv4Net.Insts.IpnetIpnetContainsSharedAIpv4Addr : ipnet.Contains
   ipnet.Ipv4Net ipnet.core.net.ip_addr.Ipv4Addr := {
@@ -3029,7 +3029,7 @@ def ipnet.Ipv4Net.Insts.IpnetIpnetContainsSharedAIpv4Addr : ipnet.Contains
 }
 
 /-- [ipnet::ipnet::{impl ipnet::ipnet::Contains<&'a core::net::ip_addr::IpAddr> for ipnet::ipnet::IpNet}::contains]:
-    Source: '.work/source/src/ipnet.rs', lines 1440:4-1446:5
+    Source: 'upstream/src/ipnet.rs', lines 1440:4-1446:5
     Visibility: public -/
 def ipnet.IpNet.Insts.IpnetIpnetContainsSharedAIpAddr.contains
   (self : ipnet.IpNet) (other : core.net.ip_addr.IpAddr) : Result Bool := do
@@ -3048,14 +3048,14 @@ def ipnet.IpNet.Insts.IpnetIpnetContainsSharedAIpAddr.contains
         ipnet.Ipv6Net.Insts.IpnetIpnetContainsSharedAIpv6Addr a b
 
 /-- [ipnet::ipnet::{impl core::clone::Clone for ipnet::ipnet::IpSubnets}::clone]:
-    Source: '.work/source/src/ipnet.rs', lines 1515:15-1515:20
+    Source: 'upstream/src/ipnet.rs', lines 1515:15-1515:20
     Visibility: public -/
 def ipnet.IpSubnets.Insts.CoreCloneClone.clone
   (self : ipnet.IpSubnets) : Result ipnet.IpSubnets := do
   ok self
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::Ipv6Subnets> for ipnet::ipnet::Ipv6Subnets}::eq]:
-    Source: '.work/source/src/ipnet.rs', lines 1582:26-1582:35
+    Source: 'upstream/src/ipnet.rs', lines 1582:26-1582:35
     Visibility: public -/
 def ipnet.Ipv6Subnets.Insts.CoreCmpPartialEqIpv6Subnets.eq
   (self : ipnet.Ipv6Subnets) (other : ipnet.Ipv6Subnets) : Result Bool := do
@@ -3072,7 +3072,7 @@ def ipnet.Ipv6Subnets.Insts.CoreCmpPartialEqIpv6Subnets.eq
   else ok false
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::Ipv6Subnets> for ipnet::ipnet::Ipv6Subnets}]
-    Source: '.work/source/src/ipnet.rs', lines 1582:26-1582:35 -/
+    Source: 'upstream/src/ipnet.rs', lines 1582:26-1582:35 -/
 @[reducible]
 impl_def ipnet.Ipv6Subnets.Insts.CoreCmpPartialEqIpv6Subnets :
   core.cmp.PartialEq ipnet.Ipv6Subnets ipnet.Ipv6Subnets := {
@@ -3082,7 +3082,7 @@ impl_def ipnet.Ipv6Subnets.Insts.CoreCmpPartialEqIpv6Subnets :
 }
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::Ipv4Subnets> for ipnet::ipnet::Ipv4Subnets}::eq]:
-    Source: '.work/source/src/ipnet.rs', lines 1548:26-1548:35
+    Source: 'upstream/src/ipnet.rs', lines 1548:26-1548:35
     Visibility: public -/
 def ipnet.Ipv4Subnets.Insts.CoreCmpPartialEqIpv4Subnets.eq
   (self : ipnet.Ipv4Subnets) (other : ipnet.Ipv4Subnets) : Result Bool := do
@@ -3099,7 +3099,7 @@ def ipnet.Ipv4Subnets.Insts.CoreCmpPartialEqIpv4Subnets.eq
   else ok false
 
 /-- Trait implementation: [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::Ipv4Subnets> for ipnet::ipnet::Ipv4Subnets}]
-    Source: '.work/source/src/ipnet.rs', lines 1548:26-1548:35 -/
+    Source: 'upstream/src/ipnet.rs', lines 1548:26-1548:35 -/
 @[reducible]
 impl_def ipnet.Ipv4Subnets.Insts.CoreCmpPartialEqIpv4Subnets :
   core.cmp.PartialEq ipnet.Ipv4Subnets ipnet.Ipv4Subnets := {
@@ -3109,7 +3109,7 @@ impl_def ipnet.Ipv4Subnets.Insts.CoreCmpPartialEqIpv4Subnets :
 }
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialEq<ipnet::ipnet::IpSubnets> for ipnet::ipnet::IpSubnets}::eq]:
-    Source: '.work/source/src/ipnet.rs', lines 1515:26-1515:35
+    Source: 'upstream/src/ipnet.rs', lines 1515:26-1515:35
     Visibility: public -/
 def ipnet.IpSubnets.Insts.CoreCmpPartialEqIpSubnets.eq
   (self : ipnet.IpSubnets) (other : ipnet.IpSubnets) : Result Bool := do
@@ -3133,7 +3133,7 @@ def ipnet.IpSubnets.Insts.CoreCmpPartialEqIpSubnets.eq
   else ok false
 
 /-- [ipnet::ipnet::{impl core::cmp::Ord for ipnet::ipnet::Ipv6Subnets}::cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 1582:37-1582:40
+    Source: 'upstream/src/ipnet.rs', lines 1582:37-1582:40
     Visibility: public -/
 def ipnet.Ipv6Subnets.Insts.CoreCmpOrd.cmp
   (self : ipnet.Ipv6Subnets) (other : ipnet.Ipv6Subnets) :
@@ -3154,7 +3154,7 @@ def ipnet.Ipv6Subnets.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipnet::{impl core::cmp::Ord for ipnet::ipnet::Ipv4Subnets}::cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 1548:37-1548:40
+    Source: 'upstream/src/ipnet.rs', lines 1548:37-1548:40
     Visibility: public -/
 def ipnet.Ipv4Subnets.Insts.CoreCmpOrd.cmp
   (self : ipnet.Ipv4Subnets) (other : ipnet.Ipv4Subnets) :
@@ -3175,7 +3175,7 @@ def ipnet.Ipv4Subnets.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipnet::{impl core::cmp::Ord for ipnet::ipnet::IpSubnets}::cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 1515:37-1515:40
+    Source: 'upstream/src/ipnet.rs', lines 1515:37-1515:40
     Visibility: public -/
 def ipnet.IpSubnets.Insts.CoreCmpOrd.cmp
   (self : ipnet.IpSubnets) (other : ipnet.IpSubnets) : Result Ordering := do
@@ -3199,7 +3199,7 @@ def ipnet.IpSubnets.Insts.CoreCmpOrd.cmp
   | Ordering.gt => ok Ordering.gt
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialOrd<ipnet::ipnet::IpSubnets> for ipnet::ipnet::IpSubnets}::partial_cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 1515:42-1515:52
+    Source: 'upstream/src/ipnet.rs', lines 1515:42-1515:52
     Visibility: public -/
 def ipnet.IpSubnets.Insts.CoreCmpPartialOrdIpSubnets.partial_cmp
   (self : ipnet.IpSubnets) (other : ipnet.IpSubnets) :
@@ -3209,14 +3209,14 @@ def ipnet.IpSubnets.Insts.CoreCmpPartialOrdIpSubnets.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipnet::{impl core::clone::Clone for ipnet::ipnet::Ipv4Subnets}::clone]:
-    Source: '.work/source/src/ipnet.rs', lines 1548:15-1548:20
+    Source: 'upstream/src/ipnet.rs', lines 1548:15-1548:20
     Visibility: public -/
 def ipnet.Ipv4Subnets.Insts.CoreCloneClone.clone
   (self : ipnet.Ipv4Subnets) : Result ipnet.Ipv4Subnets := do
   ok self
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialOrd<ipnet::ipnet::Ipv4Subnets> for ipnet::ipnet::Ipv4Subnets}::partial_cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 1548:42-1548:52
+    Source: 'upstream/src/ipnet.rs', lines 1548:42-1548:52
     Visibility: public -/
 def ipnet.Ipv4Subnets.Insts.CoreCmpPartialOrdIpv4Subnets.partial_cmp
   (self : ipnet.Ipv4Subnets) (other : ipnet.Ipv4Subnets) :
@@ -3226,14 +3226,14 @@ def ipnet.Ipv4Subnets.Insts.CoreCmpPartialOrdIpv4Subnets.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipnet::{impl core::clone::Clone for ipnet::ipnet::Ipv6Subnets}::clone]:
-    Source: '.work/source/src/ipnet.rs', lines 1582:15-1582:20
+    Source: 'upstream/src/ipnet.rs', lines 1582:15-1582:20
     Visibility: public -/
 def ipnet.Ipv6Subnets.Insts.CoreCloneClone.clone
   (self : ipnet.Ipv6Subnets) : Result ipnet.Ipv6Subnets := do
   ok self
 
 /-- [ipnet::ipnet::{impl core::cmp::PartialOrd<ipnet::ipnet::Ipv6Subnets> for ipnet::ipnet::Ipv6Subnets}::partial_cmp]:
-    Source: '.work/source/src/ipnet.rs', lines 1582:42-1582:52
+    Source: 'upstream/src/ipnet.rs', lines 1582:42-1582:52
     Visibility: public -/
 def ipnet.Ipv6Subnets.Insts.CoreCmpPartialOrdIpv6Subnets.partial_cmp
   (self : ipnet.Ipv6Subnets) (other : ipnet.Ipv6Subnets) :
@@ -3243,21 +3243,21 @@ def ipnet.Ipv6Subnets.Insts.CoreCmpPartialOrdIpv6Subnets.partial_cmp
   ok (some o)
 
 /-- [ipnet::ipnet::{impl core::convert::From<ipnet::ipnet::Ipv4Subnets> for ipnet::ipnet::IpSubnets}::from]:
-    Source: '.work/source/src/ipnet.rs', lines 1610:4-1612:5
+    Source: 'upstream/src/ipnet.rs', lines 1610:4-1612:5
     Visibility: public -/
 def ipnet.IpSubnets.Insts.CoreConvertFromIpv4Subnets.from
   (i : ipnet.Ipv4Subnets) : Result ipnet.IpSubnets := do
   ok (ipnet.IpSubnets.V4 i)
 
 /-- [ipnet::ipnet::{impl core::convert::From<ipnet::ipnet::Ipv6Subnets> for ipnet::ipnet::IpSubnets}::from]:
-    Source: '.work/source/src/ipnet.rs', lines 1616:4-1618:5
+    Source: 'upstream/src/ipnet.rs', lines 1616:4-1618:5
     Visibility: public -/
 def ipnet.IpSubnets.Insts.CoreConvertFromIpv6Subnets.from
   (i : ipnet.Ipv6Subnets) : Result ipnet.IpSubnets := do
   ok (ipnet.IpSubnets.V6 i)
 
 /-- [ipnet::ipnet::next_ipv6_subnet]:
-    Source: '.work/source/src/ipnet.rs', lines 1641:0-1648:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 1641:0-1648:1 -/
 def ipnet.next_ipv6_subnet
   (start : ipnet.core.net.ip_addr.Ipv6Addr)
   («end» : ipnet.core.net.ip_addr.Ipv6Addr) (min_prefix_len : Std.U8) :
@@ -3283,7 +3283,7 @@ def ipnet.next_ipv6_subnet
   core.result.Result.unwrap_without_debug r
 
 /-- [ipnet::ipnet::{impl core::iter::traits::iterator::Iterator<ipnet::ipnet::Ipv6Net> for ipnet::ipnet::Ipv6Subnets}::next]:
-    Source: '.work/source/src/ipnet.rs', lines 1679:4-1699:5
+    Source: 'upstream/src/ipnet.rs', lines 1679:4-1699:5
     Visibility: public -/
 def ipnet.Ipv6Subnets.Insts.CoreIterTraitsIteratorIteratorIpv6Net.next
   (self : ipnet.Ipv6Subnets) :
@@ -3323,7 +3323,7 @@ def ipnet.Ipv6Subnets.Insts.CoreIterTraitsIteratorIteratorIpv6Net.next
     | Ordering.gt => ok (none, self)
 
 /-- [ipnet::ipnet::next_ipv4_subnet]:
-    Source: '.work/source/src/ipnet.rs', lines 1632:0-1639:1 -/
+    Source: 'upstream/src/ipnet.rs', lines 1632:0-1639:1 -/
 def ipnet.next_ipv4_subnet
   (start : ipnet.core.net.ip_addr.Ipv4Addr)
   («end» : ipnet.core.net.ip_addr.Ipv4Addr) (min_prefix_len : Std.U8) :
@@ -3349,7 +3349,7 @@ def ipnet.next_ipv4_subnet
   core.result.Result.unwrap_without_debug r
 
 /-- [ipnet::ipnet::{impl core::iter::traits::iterator::Iterator<ipnet::ipnet::Ipv4Net> for ipnet::ipnet::Ipv4Subnets}::next]:
-    Source: '.work/source/src/ipnet.rs', lines 1653:4-1673:5
+    Source: 'upstream/src/ipnet.rs', lines 1653:4-1673:5
     Visibility: public -/
 def ipnet.Ipv4Subnets.Insts.CoreIterTraitsIteratorIteratorIpv4Net.next
   (self : ipnet.Ipv4Subnets) :
@@ -3389,7 +3389,7 @@ def ipnet.Ipv4Subnets.Insts.CoreIterTraitsIteratorIteratorIpv4Net.next
     | Ordering.gt => ok (none, self)
 
 /-- [ipnet::ipnet::{impl core::iter::traits::iterator::Iterator<ipnet::ipnet::IpNet> for ipnet::ipnet::IpSubnets}::next]:
-    Source: '.work/source/src/ipnet.rs', lines 1624:4-1629:5
+    Source: 'upstream/src/ipnet.rs', lines 1624:4-1629:5
     Visibility: public -/
 def ipnet.IpSubnets.Insts.CoreIterTraitsIteratorIteratorIpNet.next
   (self : ipnet.IpSubnets) :
@@ -3412,13 +3412,13 @@ def ipnet.IpSubnets.Insts.CoreIterTraitsIteratorIteratorIpNet.next
     ok (o1, ipnet.IpSubnets.V6 a1)
 
 /-- [ipnet::parser::AddrParseError]
-    Source: '.work/source/src/parser.rs', lines 343:0-343:30
+    Source: 'upstream/src/parser.rs', lines 343:0-343:30
     Visibility: public -/
 @[reducible]
 def parser.AddrParseError := Unit
 
 /-- [ipnet::parser::{impl core::clone::Clone for ipnet::parser::AddrParseError}::clone]:
-    Source: '.work/source/src/parser.rs', lines 342:16-342:21
+    Source: 'upstream/src/parser.rs', lines 342:16-342:21
     Visibility: public -/
 def parser.AddrParseError.Insts.CoreCloneClone.clone
   (self : parser.AddrParseError) : Result parser.AddrParseError := do
@@ -3426,7 +3426,7 @@ def parser.AddrParseError.Insts.CoreCloneClone.clone
   ok ()
 
 /-- [ipnet::parser::{impl core::cmp::PartialEq<ipnet::parser::AddrParseError> for ipnet::parser::AddrParseError}::eq]:
-    Source: '.work/source/src/parser.rs', lines 342:23-342:32
+    Source: 'upstream/src/parser.rs', lines 342:23-342:32
     Visibility: public -/
 def parser.AddrParseError.Insts.CoreCmpPartialEqAddrParseError.eq
   (self : parser.AddrParseError) (other : parser.AddrParseError) :

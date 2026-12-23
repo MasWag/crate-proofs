@@ -184,6 +184,14 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(packages[0]['dir'],str(root/'.work/build/default/host/proofs'))
                 self.assertEqual(packages[1]['dir'],str(repo/'tools/aeneas/backends/lean'))
                 self.assertIn('name = "aeneas"',(built/'lakefile.toml').read_text())
+                legacy = '.proofs-toolchain/aeneas/backends/lean'
+                lake = p/'proofs/lakefile.toml'
+                lake.write_text(f'name="demo-stage3"\n[[require]]\nname="aeneas"\npath="{legacy}"\n')
+                built = runner.materialize(root,'stage3',p,repo/'tools')
+                self.assertIn(str(repo/'tools/aeneas/backends/lean'),(built/'lakefile.toml').read_text())
+                lake.write_text(lake.read_text().replace('name="aeneas"', 'name="rogue"'))
+                with self.assertRaisesRegex(ValueError,'Undeclared local'):
+                    runner.materialize(root,'stage3',p,repo/'tools')
                 (p/'proofs/lakefile.toml').write_text('name="demo-stage3"\n[[require]]\nname="rogue"\npath="/external"\n')
                 with self.assertRaisesRegex(ValueError,'Undeclared local'):
                     runner.materialize(root,'stage3',p,repo/'tools')

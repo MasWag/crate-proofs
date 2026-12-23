@@ -21,7 +21,7 @@ set_option maxRecDepth 2048
 namespace integer_encoding
 
 /-- Trait declaration: [integer_encoding::varint::VarInt]
-    Source: '.work/source/src/varint.rs', lines 34:0-53:1
+    Source: 'upstream/src/varint.rs', lines 34:0-53:1
     Visibility: public -/
 structure varint.VarInt (Self : Type _) where
   coremarkerCopyInst : core.marker.Copy Self
@@ -31,7 +31,7 @@ structure varint.VarInt (Self : Type _) where
   encode_var_vec : Self → Result (alloc.vec.Vec Std.U8)
 
 /-- [integer_encoding::varint::VarInt::encode_var_vec]:
-    Source: '.work/source/src/varint.rs', lines 48:4-52:5
+    Source: 'upstream/src/varint.rs', lines 48:4-52:5
     Visibility: public -/
 @[trait_default]
 def varint.VarInt.encode_var_vec.default
