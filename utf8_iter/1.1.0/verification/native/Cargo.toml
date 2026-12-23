@@ -1,0 +1,11 @@
+[package]
+name = "utf8-iter-native-checks"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+utf8_iter = "=1.1.0"
+utf_types = "=1.0.0"
+
+[workspace]

@@ -1,0 +1,387 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "498ce6533c812ee3a8628ac6c2187dcc44a92226301b74227553a9b11f0bb9be",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.StepSpec",
+        "name": "Utf8Iter.next_spec",
+        "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.StepSpec",
+        "name": "Utf8Iter.next_back_spec",
+        "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Indices",
+        "name": "Utf8Iter.indices_next_spec",
+        "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Indices",
+        "name": "Utf8Iter.indices_next_back_spec",
+        "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Indices",
+        "name": "Utf8Iter.chars_last_spec",
+        "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Indices",
+        "name": "Utf8Iter.indices_last_spec",
+        "precondition": "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.chars_clone_spec",
+        "precondition": "For the verified adaptation: cloning the current handler succeeds with the supplied cloned handler state.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.indices_clone_spec",
+        "precondition": "For the verified adaptation: cloning the current handler succeeds with the supplied cloned handler state.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.default_error_spec",
+        "precondition": "For the verified adaptation: for the default implementation, the three-byte callback on EF BF BD equals the supplied successful result.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.chars_new_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.chars_as_slice_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.chars_handler_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.indices_new_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.indices_as_slice_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.indices_handler_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.indices_offset_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.SizeHint",
+        "name": "Utf8Iter.chars_size_hint_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.SizeHint",
+        "name": "Utf8Iter.indices_size_hint_spec",
+        "precondition": "For the verified adaptation: no additional precondition.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Slices",
+        "name": "utf8_iter.split_first_spec",
+        "scope": "extracted-slice-helper"
+      },
+      {
+        "module": "Proofs.Slices",
+        "name": "utf8_iter.split_last_spec",
+        "scope": "extracted-slice-helper"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.ascii_is",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.ascii_new",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.cont_is",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.cont_new",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.lead2_is",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.lead2_new",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.lead3_is",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.lead3_new",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.lead4_is",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.ByteEnums",
+        "name": "Utf8Iter.lead4_new",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.lookup_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.prepared_two_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.prepared_three_with_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.prepared_three_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.prefix_two_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.prefix_four_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.ascii_try_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.two_try_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.three_try_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Validators",
+        "name": "Utf8Iter.four_try_spec",
+        "scope": "extracted-byte-validation"
+      },
+      {
+        "module": "Proofs.Grammar",
+        "name": "Utf8Iter.front_plan_correct",
+        "scope": "proof-model-link"
+      },
+      {
+        "module": "Proofs.Grammar",
+        "name": "Utf8Iter.back_plan_correct",
+        "scope": "proof-model-link"
+      },
+      {
+        "module": "Proofs.StepComposition",
+        "name": "utf8_iter.forward_fallback",
+        "scope": "extracted-step-composition"
+      },
+      {
+        "module": "Proofs.StepComposition",
+        "name": "utf8_iter.forward_fast",
+        "scope": "extracted-step-composition"
+      },
+      {
+        "module": "Proofs.StepComposition",
+        "name": "utf8_iter.backward_fallback",
+        "scope": "extracted-step-composition"
+      },
+      {
+        "module": "Proofs.StepComposition",
+        "name": "utf8_iter.backward_fast",
+        "scope": "extracted-step-composition"
+      },
+      {
+        "module": "Proofs.StepSpec",
+        "name": "Utf8Iter.forward_plan_partition",
+        "scope": "proof-model-link"
+      },
+      {
+        "module": "Proofs.StepSpec",
+        "name": "Utf8Iter.backward_plan_partition",
+        "scope": "proof-model-link"
+      },
+      {
+        "module": "Proofs.StepSpec",
+        "name": "Utf8Iter.partition_after_front",
+        "scope": "proof-model-link"
+      },
+      {
+        "module": "Proofs.StepSpec",
+        "name": "Utf8Iter.partition_after_back",
+        "scope": "proof-model-link"
+      },
+      {
+        "module": "Proofs.StepSpec",
+        "name": "Utf8Iter.next_empty",
+        "scope": "proof-model-link"
+      },
+      {
+        "module": "Proofs.StepSpec",
+        "name": "Utf8Iter.next_back_empty",
+        "scope": "proof-model-link"
+      },
+      {
+        "module": "Proofs.Indices",
+        "name": "Utf8Iter.indices_initial_bound",
+        "scope": "cursor-invariant"
+      },
+      {
+        "module": "Proofs.State",
+        "name": "Utf8Iter.replacement_bytes",
+        "scope": "extracted-byte-representation"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.width_bounds",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.continuations_prefix",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.first_bounds",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.partitionFrom_cons",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.lastShape_partition",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.first_take",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.partitionFrom_bytes",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.partitionFrom_prefix",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.partitionFrom_back",
+        "scope": "mathematical-specification"
+      },
+      {
+        "module": "Specs.Partition",
+        "name": "Utf8Iter.Spec.partitionFrom_size_hint",
+        "scope": "mathematical-specification"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "f4b349a3dbdad21792b8902d0831cc7ec534565a4f13f0950f490b0c2ffbeb5d"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "f4b349a3dbdad21792b8902d0831cc7ec534565a4f13f0950f490b0c2ffbeb5d"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "bbd10ce45d94d59f8c77b68a9791170f7194dc5fbead718e8564803c3aa21493"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "7bd5a8a119271529703ff3a346136c1e60d902ffec4166039013a3b9a9aa4162"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

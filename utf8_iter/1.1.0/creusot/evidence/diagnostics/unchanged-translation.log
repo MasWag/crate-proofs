@@ -1,0 +1,936 @@
+Probe workspace /private/tmp/utf8-iter-unchanged.ad7I5c
+cargo-creusot 0.14.0
+Rust toolchain nightly-2026-08-03
+Why3 platform, version 1.8.2+git
+why3find v1.3.0+dev
+alt-ergo 2.6.4
+z3 5.3.2 (recommended 5.1.0)
+cvc4 1.8
+cvc5 bad CVC5 version: cvc5 1.4.1 [git 2b2e844 on branch HEAD]
+compiled as a unrestricted build with GCC version Apple LLVM 17.0.0 (clang-1700.0.13.5) on Sep 25 2026 20:41:24
+
+Copyright (c) 2009-2026 by the authors and their institutional
+affiliations listed at https://cvc5.github.io/people.html
+
+This build of cvc5 uses GPLed libraries, and is thus covered by
+the GNU General Public License (GPL) version 3.  Versions of cvc5
+are available that are covered by the (modified) BSD license. If
+you want to license cvc5 under this license, please configure cvc5
+with the "--no-gpl" option before building from sources.
+
+THIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.
+USE AT YOUR OWN RISK.
+
+This version of cvc5 is linked against the following non-(L)GPL'ed
+third party libraries.
+
+  CaDiCaL - Simplified Satisfiability Solver
+  See https://github.com/arminbiere/cadical for copyright information.
+
+  Editline Library
+  See https://thrysoee.dk/editline
+  for copyright information.
+
+  SymFPU - The Symbolic Floating Point Unit
+  See https://github.com/martin-cs/symfpu/tree/main for copyright information.
+
+This version of cvc5 is linked against the following third party
+libraries covered by the LGPLv3 license.
+See licenses/lgpl-3.0.txt for more information.
+
+  LibPoly polynomial library
+  See https://github.com/SRI-CSL/libpoly for copyright and
+  licensing information.
+
+cvc5 is statically linked against these libraries. To recompile
+this version of cvc5 with different versions of these libraries
+follow the instructions on https://github.com/cvc5/cvc5/blob/main/INSTALL.md
+
+This version of cvc5 is linked against the following third party
+libraries covered by the GPLv3 license.
+See licenses/gpl-3.0.txt for more information.
+
+  CLN - Class Library for Numbers
+  See http://www.ginac.de/CLN for copyright information.
+
+  glpk-cut-log - a modified version of GPLK, the GNU Linear Programming Kit
+  See http://github.com/timothy-king/glpk-cut-log for copyright information
+
+  CoCoALib - a computer algebra library
+  See https://cocoa.dima.unige.it/cocoa/cocoalib/index.shtml for copyright information
+
+  Normaliz - a rational cones library
+  See https://github.com/Normaliz/Normaliz for copyright information
+
+See the file COPYING (distributed with the source code, and with
+all binaries) for the full cvc5 copyright, licensing, and (lack of)
+warranty information.
+
+ (recommended 1.4.1)
+     Locking 26 packages to latest compatible versions
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling getrandom v0.4.3
+   Compiling cfg-if v1.0.5
+    Checking utf_types v1.0.0
+   Compiling syn v2.0.119
+   Compiling uuid v1.29.2
+   Compiling pearlite-syn v0.14.0
+   Compiling creusot-std-proc v0.14.0
+    Checking creusot-std v0.14.0
+    Checking utf8_iter v1.1.0 (/private/tmp/utf8-iter-unchanged.ad7I5c)
+error[E0277]: the trait bound `basic::Utf8Chars<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+  --> src/macros.rs:53:13
+   |
+53 |               fn next(&mut self) -> Option<Self::Item> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+  ::: src/basic.rs:78:1
+   |
+78 | / crate::macros::named_iterators_from_no_argument_handler!(
+79 | |     DefaultHandler,
+80 | |     char,
+81 | |     /// Iterator by `char` over `&[u8]` that contains
+...  |
+88 | |     Utf8CharIndices,
+89 | | );
+   | |_- in this macro invocation
+   |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `basic::Utf8Chars<'_>`
+  --> src/macros.rs:27:9
+   |
+27 | /         pub struct $chars<'a> {
+28 | |             inner: crate::Utf8CharsWithHandler<'a, $handler>,
+29 | |         }
+   | |_________^
+   |
+  ::: src/basic.rs:78:1
+   |
+78 | / crate::macros::named_iterators_from_no_argument_handler!(
+79 | |     DefaultHandler,
+80 | |     char,
+81 | |     /// Iterator by `char` over `&[u8]` that contains
+...  |
+88 | |     Utf8CharIndices,
+89 | | );
+   | |_- in this macro invocation
+   = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+             &mut I
+             alloc::collections::vec_deque::iter::Iter<'a, T>
+             alloc::vec::into_iter::IntoIter<T, A>
+             core::array::IntoIter<T, N>
+             core::iter::Chain<A, B>
+             core::iter::Cloned<I>
+             core::iter::Copied<I>
+             core::iter::Empty<T>
+           and 28 others
+   = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `basic::Utf8Chars<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+  --> src/macros.rs:63:13
+   |
+63 |               fn size_hint(&self) -> (usize, Option<usize>) {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+  ::: src/basic.rs:78:1
+   |
+78 | / crate::macros::named_iterators_from_no_argument_handler!(
+79 | |     DefaultHandler,
+80 | |     char,
+81 | |     /// Iterator by `char` over `&[u8]` that contains
+...  |
+88 | |     Utf8CharIndices,
+89 | | );
+   | |_- in this macro invocation
+   |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `basic::Utf8Chars<'_>`
+  --> src/macros.rs:27:9
+   |
+27 | /         pub struct $chars<'a> {
+28 | |             inner: crate::Utf8CharsWithHandler<'a, $handler>,
+29 | |         }
+   | |_________^
+   |
+  ::: src/basic.rs:78:1
+   |
+78 | / crate::macros::named_iterators_from_no_argument_handler!(
+79 | |     DefaultHandler,
+80 | |     char,
+81 | |     /// Iterator by `char` over `&[u8]` that contains
+...  |
+88 | |     Utf8CharIndices,
+89 | | );
+   | |_- in this macro invocation
+   = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+             &mut I
+             alloc::collections::vec_deque::iter::Iter<'a, T>
+             alloc::vec::into_iter::IntoIter<T, A>
+             core::array::IntoIter<T, N>
+             core::iter::Chain<A, B>
+             core::iter::Cloned<I>
+             core::iter::Copied<I>
+             core::iter::Empty<T>
+           and 28 others
+   = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `basic::Utf8CharIndices<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/macros.rs:126:13
+    |
+126 |               fn next(&mut self) -> Option<Self::Item> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/basic.rs:78:1
+    |
+ 78 | / crate::macros::named_iterators_from_no_argument_handler!(
+ 79 | |     DefaultHandler,
+ 80 | |     char,
+ 81 | |     /// Iterator by `char` over `&[u8]` that contains
+...   |
+ 88 | |     Utf8CharIndices,
+ 89 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `basic::Utf8CharIndices<'_>`
+   --> src/macros.rs:93:9
+    |
+ 93 | /         pub struct $char_indices<'a> {
+ 94 | |             inner: crate::Utf8CharIndicesWithHandler<'a, $handler>,
+ 95 | |         }
+    | |_________^
+    |
+   ::: src/basic.rs:78:1
+    |
+ 78 | / crate::macros::named_iterators_from_no_argument_handler!(
+ 79 | |     DefaultHandler,
+ 80 | |     char,
+ 81 | |     /// Iterator by `char` over `&[u8]` that contains
+...   |
+ 88 | |     Utf8CharIndices,
+ 89 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `basic::Utf8CharIndices<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/macros.rs:136:13
+    |
+136 |               fn size_hint(&self) -> (usize, Option<usize>) {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/basic.rs:78:1
+    |
+ 78 | / crate::macros::named_iterators_from_no_argument_handler!(
+ 79 | |     DefaultHandler,
+ 80 | |     char,
+ 81 | |     /// Iterator by `char` over `&[u8]` that contains
+...   |
+ 88 | |     Utf8CharIndices,
+ 89 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `basic::Utf8CharIndices<'_>`
+   --> src/macros.rs:93:9
+    |
+ 93 | /         pub struct $char_indices<'a> {
+ 94 | |             inner: crate::Utf8CharIndicesWithHandler<'a, $handler>,
+ 95 | |         }
+    | |_________^
+    |
+   ::: src/basic.rs:78:1
+    |
+ 78 | / crate::macros::named_iterators_from_no_argument_handler!(
+ 79 | |     DefaultHandler,
+ 80 | |     char,
+ 81 | |     /// Iterator by `char` over `&[u8]` that contains
+...   |
+ 88 | |     Utf8CharIndices,
+ 89 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `handler::Utf8CharsWithHandler<'_, H>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/handler.rs:246:5
+    |
+246 |     fn next(&mut self) -> Option<Self::Item> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `handler::Utf8CharsWithHandler<'_, H>`
+   --> src/handler.rs:109:1
+    |
+109 | pub struct Utf8CharsWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+
+error[E0277]: the trait bound `handler::Utf8CharsWithHandler<'_, H>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/handler.rs:280:5
+    |
+280 |     fn size_hint(&self) -> (usize, Option<usize>) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `handler::Utf8CharsWithHandler<'_, H>`
+   --> src/handler.rs:109:1
+    |
+109 | pub struct Utf8CharsWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+
+error[E0277]: the trait bound `indices::Utf8CharIndicesWithHandler<'_, H>: creusot_std::prelude::IteratorSpec` is not satisfied
+  --> src/indices.rs:43:5
+   |
+43 |     fn next(&mut self) -> Option<(usize, H::Output)> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `indices::Utf8CharIndicesWithHandler<'_, H>`
+  --> src/indices.rs:28:1
+   |
+28 | pub struct Utf8CharIndicesWithHandler<'a, H>
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+             &mut I
+             alloc::collections::vec_deque::iter::Iter<'a, T>
+             alloc::vec::into_iter::IntoIter<T, A>
+             core::array::IntoIter<T, N>
+             core::iter::Chain<A, B>
+             core::iter::Cloned<I>
+             core::iter::Copied<I>
+             core::iter::Empty<T>
+           and 28 others
+
+error[E0277]: the trait bound `indices::Utf8CharIndicesWithHandler<'_, H>: creusot_std::prelude::IteratorSpec` is not satisfied
+  --> src/indices.rs:62:5
+   |
+62 |     fn size_hint(&self) -> (usize, Option<usize>) {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `indices::Utf8CharIndicesWithHandler<'_, H>`
+  --> src/indices.rs:28:1
+   |
+28 | pub struct Utf8CharIndicesWithHandler<'a, H>
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+             &mut I
+             alloc::collections::vec_deque::iter::Iter<'a, T>
+             alloc::vec::into_iter::IntoIter<T, A>
+             core::array::IntoIter<T, N>
+             core::iter::Chain<A, B>
+             core::iter::Cloned<I>
+             core::iter::Copied<I>
+             core::iter::Empty<T>
+           and 28 others
+
+error[E0277]: the trait bound `indices::CharIndicesWithHandler<'_, H>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/indices.rs:158:5
+    |
+158 |     fn next(&mut self) -> Option<(usize, H::Output)> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `indices::CharIndicesWithHandler<'_, H>`
+   --> src/indices.rs:143:1
+    |
+143 | pub struct CharIndicesWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+
+error[E0277]: the trait bound `indices::CharIndicesWithHandler<'_, H>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/indices.rs:177:5
+    |
+177 |     fn size_hint(&self) -> (usize, Option<usize>) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `indices::CharIndicesWithHandler<'_, H>`
+   --> src/indices.rs:143:1
+    |
+143 | pub struct CharIndicesWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+
+error[E0277]: the trait bound `report::ErrorReportingUtf8Chars<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/macros.rs:53:13
+    |
+ 53 |               fn next(&mut self) -> Option<Self::Item> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `report::ErrorReportingUtf8Chars<'_>`
+   --> src/macros.rs:27:9
+    |
+ 27 | /         pub struct $chars<'a> {
+ 28 | |             inner: crate::Utf8CharsWithHandler<'a, $handler>,
+ 29 | |         }
+    | |_________^
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `report::ErrorReportingUtf8Chars<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/macros.rs:63:13
+    |
+ 63 |               fn size_hint(&self) -> (usize, Option<usize>) {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `report::ErrorReportingUtf8Chars<'_>`
+   --> src/macros.rs:27:9
+    |
+ 27 | /         pub struct $chars<'a> {
+ 28 | |             inner: crate::Utf8CharsWithHandler<'a, $handler>,
+ 29 | |         }
+    | |_________^
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `report::ErrorReportingUtf8CharIndices<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/macros.rs:126:13
+    |
+126 |               fn next(&mut self) -> Option<Self::Item> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `report::ErrorReportingUtf8CharIndices<'_>`
+   --> src/macros.rs:93:9
+    |
+ 93 | /         pub struct $char_indices<'a> {
+ 94 | |             inner: crate::Utf8CharIndicesWithHandler<'a, $handler>,
+ 95 | |         }
+    | |_________^
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `report::ErrorReportingUtf8CharIndices<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/macros.rs:136:13
+    |
+136 |               fn size_hint(&self) -> (usize, Option<usize>) {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `report::ErrorReportingUtf8CharIndices<'_>`
+   --> src/macros.rs:93:9
+    |
+ 93 | /         pub struct $char_indices<'a> {
+ 94 | |             inner: crate::Utf8CharIndicesWithHandler<'a, $handler>,
+ 95 | |         }
+    | |_________^
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `str::CharsWithHandler<'_, H>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/str.rs:231:5
+    |
+231 |     fn next(&mut self) -> Option<H::Output> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `str::CharsWithHandler<'_, H>`
+   --> src/str.rs:33:1
+    |
+ 33 | pub struct CharsWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+
+error[E0277]: the trait bound `str::CharsWithHandler<'_, H>: creusot_std::prelude::IteratorSpec` is not satisfied
+   --> src/str.rs:254:5
+    |
+254 |     fn size_hint(&self) -> (usize, Option<usize>) {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::IteratorSpec` is not implemented for `str::CharsWithHandler<'_, H>`
+   --> src/str.rs:33:1
+    |
+ 33 | pub struct CharsWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+              &mut I
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Cloned<I>
+              core::iter::Copied<I>
+              core::iter::Empty<T>
+            and 28 others
+
+error[E0277]: the trait bound `basic::Utf8Chars<'_>: creusot_std::prelude::DoubleEndedIteratorSpec` is not satisfied
+  --> src/macros.rs:76:13
+   |
+76 |               fn next_back(&mut self) -> Option<Self::Item> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+  ::: src/basic.rs:78:1
+   |
+78 | / crate::macros::named_iterators_from_no_argument_handler!(
+79 | |     DefaultHandler,
+80 | |     char,
+81 | |     /// Iterator by `char` over `&[u8]` that contains
+...  |
+88 | |     Utf8CharIndices,
+89 | | );
+   | |_- in this macro invocation
+   |
+help: the trait `creusot_std::prelude::DoubleEndedIteratorSpec` is not implemented for `basic::Utf8Chars<'_>`
+  --> src/macros.rs:27:9
+   |
+27 | /         pub struct $chars<'a> {
+28 | |             inner: crate::Utf8CharsWithHandler<'a, $handler>,
+29 | |         }
+   | |_________^
+   |
+  ::: src/basic.rs:78:1
+   |
+78 | / crate::macros::named_iterators_from_no_argument_handler!(
+79 | |     DefaultHandler,
+80 | |     char,
+81 | |     /// Iterator by `char` over `&[u8]` that contains
+...  |
+88 | |     Utf8CharIndices,
+89 | | );
+   | |_- in this macro invocation
+   = help: the following other types implement trait `creusot_std::prelude::DoubleEndedIteratorSpec`:
+             alloc::collections::vec_deque::iter::Iter<'a, T>
+             alloc::vec::into_iter::IntoIter<T, A>
+             core::array::IntoIter<T, N>
+             core::iter::Chain<A, B>
+             core::iter::Rev<I>
+             core::ops::Range<Idx>
+             core::ops::RangeInclusive<Idx>
+             core::slice::Iter<'a, T>
+             core::slice::IterMut<'a, T>
+   = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `basic::Utf8CharIndices<'_>: creusot_std::prelude::DoubleEndedIteratorSpec` is not satisfied
+   --> src/macros.rs:149:13
+    |
+149 |               fn next_back(&mut self) -> Option<Self::Item> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/basic.rs:78:1
+    |
+ 78 | / crate::macros::named_iterators_from_no_argument_handler!(
+ 79 | |     DefaultHandler,
+ 80 | |     char,
+ 81 | |     /// Iterator by `char` over `&[u8]` that contains
+...   |
+ 88 | |     Utf8CharIndices,
+ 89 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::DoubleEndedIteratorSpec` is not implemented for `basic::Utf8CharIndices<'_>`
+   --> src/macros.rs:93:9
+    |
+ 93 | /         pub struct $char_indices<'a> {
+ 94 | |             inner: crate::Utf8CharIndicesWithHandler<'a, $handler>,
+ 95 | |         }
+    | |_________^
+    |
+   ::: src/basic.rs:78:1
+    |
+ 78 | / crate::macros::named_iterators_from_no_argument_handler!(
+ 79 | |     DefaultHandler,
+ 80 | |     char,
+ 81 | |     /// Iterator by `char` over `&[u8]` that contains
+...   |
+ 88 | |     Utf8CharIndices,
+ 89 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::DoubleEndedIteratorSpec`:
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Rev<I>
+              core::ops::Range<Idx>
+              core::ops::RangeInclusive<Idx>
+              core::slice::Iter<'a, T>
+              core::slice::IterMut<'a, T>
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `handler::Utf8CharsWithHandler<'_, H>: creusot_std::prelude::DoubleEndedIteratorSpec` is not satisfied
+   --> src/handler.rs:297:5
+    |
+297 |     fn next_back(&mut self) -> Option<H::Output> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::DoubleEndedIteratorSpec` is not implemented for `handler::Utf8CharsWithHandler<'_, H>`
+   --> src/handler.rs:109:1
+    |
+109 | pub struct Utf8CharsWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::DoubleEndedIteratorSpec`:
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Rev<I>
+              core::ops::Range<Idx>
+              core::ops::RangeInclusive<Idx>
+              core::slice::Iter<'a, T>
+              core::slice::IterMut<'a, T>
+
+error[E0277]: the trait bound `indices::Utf8CharIndicesWithHandler<'_, H>: creusot_std::prelude::DoubleEndedIteratorSpec` is not satisfied
+  --> src/indices.rs:78:5
+   |
+78 |     fn next_back(&mut self) -> Option<(usize, H::Output)> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `creusot_std::prelude::DoubleEndedIteratorSpec` is not implemented for `indices::Utf8CharIndicesWithHandler<'_, H>`
+  --> src/indices.rs:28:1
+   |
+28 | pub struct Utf8CharIndicesWithHandler<'a, H>
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: the following other types implement trait `creusot_std::prelude::DoubleEndedIteratorSpec`:
+             alloc::collections::vec_deque::iter::Iter<'a, T>
+             alloc::vec::into_iter::IntoIter<T, A>
+             core::array::IntoIter<T, N>
+             core::iter::Chain<A, B>
+             core::iter::Rev<I>
+             core::ops::Range<Idx>
+             core::ops::RangeInclusive<Idx>
+             core::slice::Iter<'a, T>
+             core::slice::IterMut<'a, T>
+
+error[E0277]: the trait bound `indices::CharIndicesWithHandler<'_, H>: creusot_std::prelude::DoubleEndedIteratorSpec` is not satisfied
+   --> src/indices.rs:193:5
+    |
+193 |     fn next_back(&mut self) -> Option<(usize, H::Output)> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::DoubleEndedIteratorSpec` is not implemented for `indices::CharIndicesWithHandler<'_, H>`
+   --> src/indices.rs:143:1
+    |
+143 | pub struct CharIndicesWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::DoubleEndedIteratorSpec`:
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Rev<I>
+              core::ops::Range<Idx>
+              core::ops::RangeInclusive<Idx>
+              core::slice::Iter<'a, T>
+              core::slice::IterMut<'a, T>
+
+error[E0277]: the trait bound `report::ErrorReportingUtf8Chars<'_>: creusot_std::prelude::DoubleEndedIteratorSpec` is not satisfied
+   --> src/macros.rs:76:13
+    |
+ 76 |               fn next_back(&mut self) -> Option<Self::Item> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::DoubleEndedIteratorSpec` is not implemented for `report::ErrorReportingUtf8Chars<'_>`
+   --> src/macros.rs:27:9
+    |
+ 27 | /         pub struct $chars<'a> {
+ 28 | |             inner: crate::Utf8CharsWithHandler<'a, $handler>,
+ 29 | |         }
+    | |_________^
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::DoubleEndedIteratorSpec`:
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Rev<I>
+              core::ops::Range<Idx>
+              core::ops::RangeInclusive<Idx>
+              core::slice::Iter<'a, T>
+              core::slice::IterMut<'a, T>
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `report::ErrorReportingUtf8CharIndices<'_>: creusot_std::prelude::DoubleEndedIteratorSpec` is not satisfied
+   --> src/macros.rs:149:13
+    |
+149 |               fn next_back(&mut self) -> Option<Self::Item> {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    |
+help: the trait `creusot_std::prelude::DoubleEndedIteratorSpec` is not implemented for `report::ErrorReportingUtf8CharIndices<'_>`
+   --> src/macros.rs:93:9
+    |
+ 93 | /         pub struct $char_indices<'a> {
+ 94 | |             inner: crate::Utf8CharIndicesWithHandler<'a, $handler>,
+ 95 | |         }
+    | |_________^
+    |
+   ::: src/report.rs:116:1
+    |
+116 | / crate::macros::named_iterators_from_no_argument_handler!(
+117 | |     ErrorReportingHandler,
+118 | |     Result<char, Utf8CharsError>,
+119 | |     /// Iterator by `Result<char,Utf8CharsError>` over `&[u8]` that contains
+...   |
+135 | |     ErrorReportingUtf8CharIndices,
+136 | | );
+    | |_- in this macro invocation
+    = help: the following other types implement trait `creusot_std::prelude::DoubleEndedIteratorSpec`:
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Rev<I>
+              core::ops::Range<Idx>
+              core::ops::RangeInclusive<Idx>
+              core::slice::Iter<'a, T>
+              core::slice::IterMut<'a, T>
+    = note: this error originates in the macro `crate::macros::named_iterators_from_no_argument_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `str::CharsWithHandler<'_, H>: creusot_std::prelude::DoubleEndedIteratorSpec` is not satisfied
+   --> src/str.rs:271:5
+    |
+271 |     fn next_back(&mut self) -> Option<H::Output> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `creusot_std::prelude::DoubleEndedIteratorSpec` is not implemented for `str::CharsWithHandler<'_, H>`
+   --> src/str.rs:33:1
+    |
+ 33 | pub struct CharsWithHandler<'a, H>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: the following other types implement trait `creusot_std::prelude::DoubleEndedIteratorSpec`:
+              alloc::collections::vec_deque::iter::Iter<'a, T>
+              alloc::vec::into_iter::IntoIter<T, A>
+              core::array::IntoIter<T, N>
+              core::iter::Chain<A, B>
+              core::iter::Rev<I>
+              core::ops::Range<Idx>
+              core::ops::RangeInclusive<Idx>
+              core::slice::Iter<'a, T>
+              core::slice::IterMut<'a, T>
+
+error[E0277]: the trait bound `report::Utf8CharsError: creusot_std::model::DeepModel` is not satisfied
+  --> src/report.rs:26:17
+   |
+26 | #[derive(Debug, PartialEq, Clone, Copy, Eq, Hash)]
+   |                 ^^^^^^^^^ unsatisfied trait bound
+   |
+help: the trait `creusot_std::model::DeepModel` is not implemented for `report::Utf8CharsError`
+  --> src/report.rs:28:1
+   |
+28 | pub struct Utf8CharsError;
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^
+   = help: the following other types implement trait `creusot_std::model::DeepModel`:
+             &T
+             &mut T
+             ()
+             (T,)
+             (U, T)
+             (V, U, T)
+             (W, V, U, T)
+             (X, W, V, U, T)
+           and 46 others
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `utf8_iter` (lib) due to 25 previous errors
+Error: Compilation failed

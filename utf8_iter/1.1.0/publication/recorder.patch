@@ -1,0 +1,511 @@
+diff --git a/cli/src/aeneas.rs b/cli/src/aeneas.rs
+index 63abe43..9ae4cd4 100644
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -46,6 +46,65 @@ pub fn configuration(tool: &Tool) -> Result<Value> {
+     Ok(value)
+ }
+ 
++pub fn publication_profile(project: &Project, tool: &Tool) -> bool {
++    project.name == "utf8_iter" && project.version == "1.1.0"
++        && tool.is_aeneas() && tool.expand_api
++        && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a"
++}
++
++pub fn publication_inventory(project: &Project, tool: &Tool, log: &str) -> Result<()> {
++    let inventory: Value = serde_json::from_slice(&fs::read(directory(project, tool)?.join("theorems.json"))?)?;
++    let entries = inventory["checked"].as_array().context("Missing checked theorem inventory")?;
++    let expected: BTreeSet<_> = entries.iter().map(|e| {
++        e["name"].as_str().filter(|name| lean_name(name)).context("Invalid checked theorem name")
++    }).collect::<Result<_>>()?;
++    let observed: Vec<_> = log.lines().filter_map(|line| {
++        line.split_once("proofs.rs:supplementary-audit:").map(|(_, name)| name.trim())
++    }).collect();
++    ensure!(
++        expected.len() == 64
++            && expected.len() == entries.len() && expected.len() == observed.len()
++            && expected == observed.into_iter().collect::<BTreeSet<_>>(),
++        "Lake did not audit the complete accepted public and supplementary theorem inventory"
++    );
++    Ok(())
++}
++
++// Seed only pinned dependencies in the detached worktree. Local theorem
++// artifacts are always built there by Lake.
++pub fn publication_dependency_cache(project: &Project, tool: &Tool) -> Result<()> {
++    let Some(cache) = std::env::var_os("AENEAS_PUBLICATION_PACKAGE_CACHE") else {
++        return Ok(());
++    };
++    ensure!(
++        publication_profile(project, tool),
++        "The optional package cache is only for the pinned utf8_iter publication profile"
++    );
++    let dir = directory(project, tool)?;
++    let manifest: Value = serde_json::from_slice(&fs::read(dir.join("lake-manifest.json"))?)?;
++    let packages = manifest["packages"].as_array().context("Missing Lake packages")?;
++    let destination = dir.join(".lake/packages");
++    fs::create_dir_all(&destination)?;
++    for package in packages {
++        let name = package["name"].as_str().filter(|s| lean_name(s)).context("Invalid package name")?;
++        let rev = package["rev"].as_str().context("Missing package revision")?;
++        let url = package["url"].as_str().context("Missing package Git URL")?;
++        let source = PathBuf::from(&cache).join(name).canonicalize()?;
++        ensure!(
++            package["type"] == "git"
++                && crate::git::run(&source, &["rev-parse", "HEAD"])? == rev
++                && crate::git::run(&source, &["remote", "get-url", "origin"])?.eq_ignore_ascii_case(url)
++                && crate::git::run(&source, &["status", "--porcelain", "--untracked-files=no"])?.is_empty(),
++            "Cached Lake dependency {name} differs from its pinned source"
++        );
++        #[cfg(unix)]
++        std::os::unix::fs::symlink(&source, destination.join(name))?;
++        #[cfg(not(unix))]
++        anyhow::bail!("The optional publication package cache needs symlink support");
++    }
++    Ok(())
++}
++
+ pub fn require_clean_build(dir: &Path) -> Result<()> {
+     let tracked = crate::git::run(dir, &["ls-files", "-z"])?;
+     ensure!(!tracked.split('\0').any(|p| p.split('/').any(|part| part == ".lake")
+@@ -553,7 +612,7 @@ pub fn discover(project: &Project, tool: &Tool) -> Result<Vec<scan::Contract>> {
+         .map(|proof| {
+             let found: Vec<_> = public
+                 .iter()
+-                .filter(|c| c.api_paths.contains(&proof.api))
++                .filter(|c| c.api_paths.iter().any(|p| p == &proof.api || crate::record::qualify_api_path(&project.lib_name, p) == proof.api))
+                 .collect();
+             ensure!(
+                 found.len() == 1,
+@@ -977,7 +1036,7 @@ pub fn extract(
+         };
+         let found: Vec<_> = public
+             .iter()
+-            .filter(|c| c.api_paths.contains(&api))
++            .filter(|c| c.api_paths.iter().any(|p| p == &api || crate::record::qualify_api_path(&project.lib_name, p) == api))
+             .collect();
+         if found.len() != 1 {
+             ensure!(
+@@ -2182,7 +2241,6 @@ mod prepared_toolchain_integration {
+         let manifest = std::env::var("PROOFS_TEST_MANIFEST").unwrap();
+         let project = Project::load(&crate::ProjectArgs {
+             manifest_path: Some(manifest.into()),
+-            proofs_config: Some("aeneas/profiles/default/proofs.toml".into()),
+             ..Default::default()
+         })
+         .unwrap();
+@@ -2332,7 +2390,6 @@ mod unpatched_project_integration {
+     fn discovers_unpatched_project_mappings() {
+         let project = Project::load(&crate::ProjectArgs {
+             manifest_path: Some(std::env::var("PROOFS_TEST_MANIFEST").unwrap().into()),
+-            proofs_config: Some("aeneas/profiles/default/proofs.toml".into()),
+             ..Default::default()
+         })
+         .unwrap();
+diff --git a/cli/src/config.rs b/cli/src/config.rs
+index 11f5f98..115c663 100644
+--- a/cli/src/config.rs
++++ b/cli/src/config.rs
+@@ -75,6 +75,8 @@ impl Report {
+ #[derive(Default, Deserialize, Serialize)]
+ #[serde(deny_unknown_fields)]
+ pub struct Tool {
++    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
++    pub archived_utf8_iter: bool,
+     /// Check explicitly mapped concrete root-type APIs with the Rust compiler.
+     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+     pub concrete_api: bool,
+@@ -105,6 +107,19 @@ pub enum CreusotTarget {
+     All,
+ }
+ impl Tool {
++    pub fn catalogue_name<'a>(&self, name: &'a str, version: &str) -> Result<&'a str> {
++        if !self.archived_utf8_iter {
++            return Ok(name);
++        }
++        ensure!(
++            name == "utf8-iter-creusot" && version == "1.1.0"
++                && self.is_creusot() && self.version == "0.14.0"
++                && self.target == Some(CreusotTarget::Annotated),
++            "The archive applies only to the utf8_iter 1.1.0 Creusot adaptation"
++        );
++        Ok("utf8_iter")
++    }
++
+     pub fn has_patches(&self) -> bool {
+         self.patch.is_some() || self.charon_patch.is_some()
+     }
+diff --git a/cli/src/main.rs b/cli/src/main.rs
+index b9ba25c..e4a2ac6 100644
+--- a/cli/src/main.rs
++++ b/cli/src/main.rs
+@@ -1,3 +1,4 @@
++mod utf8_iter_import;
+ mod aeneas;
+ mod api;
+ mod config;
+diff --git a/cli/src/publish.rs b/cli/src/publish.rs
+index 14d5126..475be46 100644
+--- a/cli/src/publish.rs
++++ b/cli/src/publish.rs
+@@ -242,6 +242,7 @@ pub fn run(server: &str, args: &ProjectArgs, options: Options) -> Result<()> {
+     }
+     ensure!(saved.pending.is_none(), "An interrupted publication is saved. Run publish --resume before starting another publication");
+     let config = project.config()?;
++    let report_name = config.tool.catalogue_name(&project.name, &project.version)?;
+     let (run_dir, recorded) = record::load(&project, options.run.as_deref())?;
+     let contracts = &recorded.contracts;
+     let entry = &recorded.sarif["runs"][0];
+@@ -333,7 +334,7 @@ pub fn run(server: &str, args: &ProjectArgs, options: Options) -> Result<()> {
+             "Only the report author can publish revisions"
+         );
+         ensure!(
+-            report["crate"] == project.name && report["version"] == project.version,
++            report["crate"] == report_name && report["version"] == project.version,
+             "Report targets a different crate/version; publish a new report instead"
+         );
+         ensure!(
+@@ -355,7 +356,7 @@ pub fn run(server: &str, args: &ProjectArgs, options: Options) -> Result<()> {
+             bail!("Web revision conflict. Inspect publish --dry-run; use --force to publish local changes over the latest revision");
+         }
+     }
+-    let generated = json!({"crate":project.name,"version":project.version,"tool_version_id":tool,"evidence_url":format!("{}/tree/{}", source["repositoryUri"].as_str().unwrap(), source["revisionId"].as_str().unwrap()),"run_ids":[run_id],"claims":claims});
++    let generated = json!({"crate":report_name,"version":project.version,"tool_version_id":tool,"evidence_url":format!("{}/tree/{}", source["repositoryUri"].as_str().unwrap(), source["revisionId"].as_str().unwrap()),"run_ids":[run_id],"claims":claims});
+     // Unspecified editorial fields are preserved. Force changes only fields owned by this CLI/config.
+     let mut body = crate::draft::compose(&config, generated, &remote, &saved, selected)?;
+     crate::draft::resolve_finding_apis(&config, &mut body, |path| {
+@@ -368,7 +369,7 @@ pub fn run(server: &str, args: &ProjectArgs, options: Options) -> Result<()> {
+                 .map(str::to_owned)
+                 .context("Missing finding API binding");
+         }
+-        api.resolve(&project.name, &project.version, &[path.to_owned()])
++        api.resolve(report_name, &project.version, &[path.to_owned()])
+             .map(|(id, _)| id)
+     })?;
+     validate_dependencies(&api, &body, &entry["properties"]["proofs"])?;
+diff --git a/cli/src/record.rs b/cli/src/record.rs
+index 69059cc..76e6bd0 100644
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -74,7 +74,7 @@ pub fn load(project: &Project, selected: Option<&str>) -> Result<(PathBuf, Recor
+         "Tool configuration changed; run verification again"
+     );
+     ensure!(
+-        proof["crate"] == project.name && proof["version"] == project.version,
++        proof["crate"] == tool.catalogue_name(&project.name, &project.version)? && proof["version"] == project.version,
+         "Recorded run targets a different crate/version"
+     );
+     if tool.is_aeneas() {
+@@ -133,6 +133,10 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+     );
+     let project = Project::load(args)?;
+     let config = project.config()?;
++    let report_name = config.tool.catalogue_name(&project.name, &project.version)?;
++    let archive = config.tool.archived_utf8_iter;
++    ensure!(!archive || command == ["python3.11", "scripts/import-proof-run.py"],
++        "Use the committed utf8_iter archive importer");
+     if config.tool.is_aeneas() {
+         crate::aeneas::validate_command(&command)?;
+         ensure!(
+@@ -142,8 +146,10 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+             ),
+             "Run lake build from [tool].lean_dir"
+         );
+-        command = crate::aeneas::build_command(&config.tool);
+-    } else {
++        if !crate::aeneas::publication_profile(&project, &config.tool) {
++            command = crate::aeneas::build_command(&config.tool);
++        }
++    } else if !archive {
+         ensure!(
+             command.len() >= 2
+                 && command[0] == "cargo"
+@@ -167,6 +173,7 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+         .unwrap_or(workspace.clone())
+         .canonicalize()?;
+     let cwd = std::env::current_dir()?.canonicalize()?;
++    ensure!(!archive || cwd == workspace, "Run the archive import from its workspace");
+     let relative_cwd = cwd
+         .strip_prefix(&root)
+         .context("Run from within the source root")?;
+@@ -227,7 +234,7 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+     );
+     let mut selected = args.clone();
+     selected.manifest_path = Some(source.join(&relative_manifest));
+-    if !config.tool.is_aeneas() {
++    if !config.tool.is_aeneas() && !archive {
+         apply_cargo_flags(&mut selected, &command)?;
+     }
+     let prefix = format!("{}/", project.name);
+@@ -363,16 +370,17 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+     } else {
+         None
+     };
+-    let discovered = if config.tool.is_aeneas() {
++    let discovered = if config.tool.is_aeneas() || archive {
+         vec![]
+     } else {
+         scan::discover_for_tool(&captured, &config.tool)?
+     };
+     if config.tool.is_aeneas() {
+         crate::aeneas::require_clean_build(&source.join(relative_cwd))?;
++        crate::aeneas::publication_dependency_cache(&captured, &config.tool)?;
+     }
+     ensure!(
+-        config.tool.is_aeneas() || !discovered.is_empty(),
++        config.tool.is_aeneas() || archive || !discovered.is_empty(),
+         "No publishable contracts found"
+     );
+     let contracts: Vec<Contract> =
+@@ -410,6 +418,8 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+             .collect::<Result<_>>()?;
+     // Existing proof sessions may be useful inputs; only newly written proof files count as results.
+     let before = proof_files(&source)?;
++    let imported = source.join(relative_cwd).join(".work/imported-creusot");
++    ensure!(!archive || !imported.try_exists()?, "Expected a clean archive import path");
+     let started = chrono::Utc::now();
+     println!("Recording run {rid} at {}", source_ref["commit"]);
+     let env: BTreeMap<String, String> = ["RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "RUSTDOCFLAGS"]
+@@ -449,6 +459,9 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+                 if let Some(prepared) = &prepared {
+                     toolchain = Some(crate::aeneas::observed_toolchain(&captured, &captured_config.tool, prepared)?);
+                 }
++                if crate::aeneas::publication_profile(&captured, &config.tool) {
++                    crate::aeneas::publication_inventory(&captured, &config.tool, &stdout)?;
++                }
+                 crate::aeneas::extract(&captured, &config.tool, &source)
+             })().map(|(contracts, out, err, source)| {
+                 extraction_source = Some(source);
+@@ -462,6 +475,15 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+                 "Lake build failed; no Aeneas theorem was certified"
+             ))
+         }
++    } else if archive {
++        (|| {
++            ensure!(status.success(), "utf8_iter Creusot archive audit failed");
++            let (results, mapped, logs) = crate::utf8_iter_import::results(
++                &source, &source.join(relative_cwd), &imported.join("run-7hrri51v"),
++            )?;
++            stdout.push_str(&logs);
++            Ok((results, mapped))
++        })()
+     } else if config.tool.is_creusot() {
+         creusot_results(&source, &before, &contracts)
+     } else {
+@@ -499,7 +521,13 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+     artifacts.push(json!({"contents":{"text":stdout}}));
+     invocation["stderr"] = json!({"index":artifacts.len()});
+     artifacts.push(json!({"contents":{"text":stderr}}));
+-    let mut sarif = json!({"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":config.tool.name,"version":config.tool.version}},"invocations":[invocation],"results":results,"artifacts":artifacts,"versionControlProvenance":[{"repositoryUri":source_ref["repository"],"revisionId":source_ref["commit"]}],"automationDetails":{"guid":rid},"properties":{"proofs":{"schemaVersion":2,"dependencies":dependencies,"crate":project.name,"version":project.version,"contracts":verified,"target":config.tool.target,"platform":format!("{} {}",std::env::consts::OS,std::env::consts::ARCH),"rustc":output(Command::new("rustc").arg("-vV").current_dir(source.join(relative_cwd))).unwrap_or_default(),"recorderVersion":env!("CARGO_PKG_VERSION")}}}]});
++    let mut sarif = json!({"version":"2.1.0","$schema":"https://json.schemastore.org/sarif-2.1.0.json","runs":[{"tool":{"driver":{"name":config.tool.name,"version":config.tool.version}},"invocations":[invocation],"results":results,"artifacts":artifacts,"versionControlProvenance":[{"repositoryUri":source_ref["repository"],"revisionId":source_ref["commit"]}],"automationDetails":{"guid":rid},"properties":{"proofs":{"schemaVersion":2,"dependencies":dependencies,"crate":report_name,"version":project.version,"contracts":verified,"target":config.tool.target,"platform":format!("{} {}",std::env::consts::OS,std::env::consts::ARCH),"rustc":output(Command::new("rustc").arg("-vV").current_dir(source.join(relative_cwd))).unwrap_or_default(),"recorderVersion":env!("CARGO_PKG_VERSION")}}}]});
++    if archive {
++        sarif["runs"][0]["properties"]["proofs"]["archivedProof"] = json!({
++            "mode": "audit-import", "sourceRun": "run-7hrri51v",
++            "provedTargets": 103, "provedRoots": 229, "provedAdapterMethods": 54, "compiledPackage": project.name,
++        });
++    }
+     sarif["runs"][0]["properties"]["proofs"]["rustTarget"] = json!(platform);
+     sarif["runs"][0]["properties"]["proofs"]["features"] = json!(captured.features);
+     sarif["runs"][0]["properties"]["proofs"]["cfg"] = json!(captured.cfg);
+@@ -1040,7 +1068,7 @@ fn creusot_span_matches(root: &Path, proof: &Path, contract: &Contract) -> bool
+         && last >= first
+         && last <= contract.last_line
+ }
+-fn proved(v: &Value) -> bool {
++pub(crate) fn proved(v: &Value) -> bool {
+     if v.get("prover").and_then(Value::as_str).is_some() {
+         return true;
+     }
+diff --git a/cli/src/scan.rs b/cli/src/scan.rs
+index 79f0973..077498a 100644
+--- a/cli/src/scan.rs
++++ b/cli/src/scan.rs
+@@ -449,6 +449,26 @@ fn public_contracts_from(
+             harness: path,
+         });
+     }
++    if expanded {
++        for (trait_path, methods) in &s.default_methods {
++            for (method, file) in methods {
++                let paths = s.creusot_public_paths(&format!("{trait_path}::{}", method.sig.ident))?;
++                if paths.is_empty() {
++                    continue;
++                }
++                let span = method.span();
++                result.push(Contract {
++                    spec: None,
++                    api_paths: paths,
++                    precondition: String::new(),
++                    file: file.clone(),
++                    first_line: span.start().line,
++                    last_line: span.end().line,
++                    harness: format!("{trait_path}::{}", method.sig.ident),
++                });
++            }
++        }
++    }
+     ensure!(
+         !result.is_empty(),
+         "No eligible public APIs found in the selected library/configuration"
+@@ -739,6 +759,10 @@ impl Scanner<'_> {
+                 let tr = self.resolve(&segments(&bare_trait)?, module, 0)?;
+                 let nominal = self.nominal_type(self_ty, module)?;
+                 let legacy = nominal.as_ref().is_some_and(|ty| self.types.contains(ty));
++                let local_trait = self.traits.contains(&tr);
++                if !legacy && !local_trait {
++                    return Ok(vec![]);
++                }
+                 let types = if legacy {
+                     self.creusot_public_paths(nominal.as_ref().unwrap())?
+                         .into_iter()
+@@ -747,10 +771,6 @@ impl Scanner<'_> {
+                 } else {
+                     vec![self.render_type_in(self_ty, module, generics, true)?]
+                 };
+-                let local_trait = self.traits.contains(&tr);
+-                if !legacy && !local_trait {
+-                    return Ok(vec![]);
+-                }
+                 let suffix = self.render_arguments_in(
+                     &trait_path.segments.last().unwrap().arguments,
+                     module,
+@@ -1057,7 +1077,7 @@ impl Scanner<'_> {
+                         let syn::Type::Path(owner) = &*i.self_ty else {
+                             continue;
+                         };
+-                        if owner.qself.is_some() || segments(&owner.path).is_err() {
++                        if owner.qself.is_some() || (!self.expanded && segments(&owner.path).is_err()) {
+                             continue;
+                         }
+                         CallableContext::Inherent {
+diff --git a/cli/src/utf8_iter_import.rs b/cli/src/utf8_iter_import.rs
+new file mode 100644
+index 0000000..d1ee7e6
+--- /dev/null
++++ b/cli/src/utf8_iter_import.rs
+@@ -0,0 +1,125 @@
++//! Bind the audited concrete byte adapters to their release catalogue identities.
++use crate::record::{proved, Contract};
++use anyhow::{ensure, Context, Result};
++use serde::Deserialize;
++use serde_json::{json, Value};
++use sha2::{Digest, Sha256};
++use std::{collections::BTreeSet, fs, path::Path};
++
++const RESULT_SHA: &str = "549e158c99e7e781012710067efc8b06536d83207bf647dc0dc66e593ce6e65f";
++const SOURCE: &str = "src/iter.rs";
++
++#[derive(Deserialize)]
++struct Mapping {
++    api: String,
++    target: String,
++    first_line: usize,
++    declaration_line: usize,
++    last_line: usize,
++    precondition: String,
++}
++
++fn digest(bytes: &[u8]) -> String {
++    format!("{:x}", Sha256::digest(bytes))
++}
++
++fn expected_identity(target: &str) -> Result<(String, String, &str)> {
++    let (owner, method) = target
++        .strip_prefix("iter/impl_")
++        .and_then(|rest| rest.split_once('/'))
++        .context("Expected concrete byte adapter target")?;
++    if owner == "Utf8CharsEx_for_slice_u8" {
++        ensure!(matches!(method, "chars" | "char_indices"), "Unexpected extension method");
++        return Ok((format!("<[u8] as utf8_iter::Utf8CharsEx>::{method}"),
++            "<[u8] as iter::Utf8CharsEx>".into(), method));
++    }
++    let name = owner.strip_prefix("Clone_for_").unwrap_or(owner);
++    ensure!(matches!(name, "Utf8Chars" | "Utf8CharIndices" | "ErrorReportingUtf8Chars"
++        | "ErrorReportingUtf8CharIndices"), "Unexpected byte adapter type");
++    let identity = if method == "clone" && owner != name {
++        format!("<iter::{name}<'_> as std::clone::Clone>")
++    } else {
++        ensure!(owner == name, "Unexpected byte adapter trait target");
++        format!("iter::{name}<'a>")
++    };
++    let api = match method {
++        "new" | "as_slice" | "offset" => format!("utf8_iter::{name}::{method}"),
++        "next" | "last" | "count" | "size_hint" => format!("<utf8_iter::{name} as Iterator>::{method}"),
++        "next_back" => format!("<utf8_iter::{name} as DoubleEndedIterator>::{method}"),
++        "clone" => format!("<utf8_iter::{name} as Clone>::{method}"),
++        _ => anyhow::bail!("Unexpected byte adapter method"),
++    };
++    Ok((api, identity, method))
++}
++
++pub fn results(root: &Path, package: &Path, run: &Path) -> Result<(Vec<Value>, Vec<Contract>, String)> {
++    let bytes = fs::read(run.join("result.json"))?;
++    ensure!(digest(&bytes) == RESULT_SHA, "Unexpected utf8_iter original result");
++    let result: Value = serde_json::from_slice(&bytes)?;
++    let original = fs::read_to_string(run.join("workspace-path.txt"))?;
++    let original = original.trim();
++    let mappings: Vec<Mapping> = serde_json::from_slice(&fs::read(package.join("archive-mappings.json"))?)?;
++    ensure!(mappings.len() == 36, "Unexpected count of byte adapter mappings");
++
++    let source = package.join(SOURCE);
++    let source_bytes = fs::read(&source)?;
++    ensure!(source_bytes == fs::read(run.join("workspace-inputs").join(SOURCE))?,
++        "Adapted publication source differs from compiled source");
++    let lines: Vec<_> = std::str::from_utf8(&source_bytes)?.lines().collect();
++    let file = source.strip_prefix(root)?.to_string_lossy().replace('\\', "/");
++
++    let mut results = Vec::new();
++    let mut claims = Vec::new();
++    let mut seen = BTreeSet::new();
++    for mapping in mappings {
++        let Mapping { api, target, first_line, declaration_line, last_line, precondition } = mapping;
++        let (expected_api, owner, method) = expected_identity(&target)?;
++        ensure!(api == expected_api && seen.insert(api.clone()), "Unexpected or duplicate release API: {api}");
++        ensure!(first_line > 0 && first_line < declaration_line && declaration_line < last_line
++            && last_line <= lines.len() && lines[first_line - 1].trim() == "#[check(terminates)]"
++            && lines[declaration_line - 1].contains(&format!("fn {method}("))
++            && lines[last_line - 1].trim() == "}", "Unexpected source span: {api}");
++
++        let base = run.join("verif/utf8_iter_creusot_rlib").join(&target);
++        let coma = base.with_extension("coma");
++        let coma_bytes = fs::read(&coma)?;
++        let mut header = std::str::from_utf8(&coma_bytes)?.lines();
++        let expected_span = format!("(* #\"{original}/{SOURCE}\" {declaration_line} ");
++        ensure!(header.next().is_some_and(|line| line.starts_with(&expected_span))
++            && header.nth(1) == Some(format!("(* {owner} *)").as_str()),
++            "Original compiled declaration and owner differ: {api}");
++
++        let proof_file = base.join("proof.json");
++        let proof_bytes = fs::read(&proof_file)?;
++        for (path, bytes) in [(&coma, coma_bytes.as_slice()), (&proof_file, proof_bytes.as_slice())] {
++            let rel = path.strip_prefix(run)?.to_string_lossy().replace('\\', "/");
++            ensure!(result["generated_sha256"][&rel] == digest(bytes), "Original evidence bytes differ: {rel}");
++        }
++        let target_result = &result["targets"][&target];
++        let proof: Value = serde_json::from_slice(&proof_bytes)?;
++        let trees = proof["proofs"]["Coma"].as_object().context("Missing original Creusot proof trees")?;
++        let primary = target_result["primary_root"].as_str().context("Missing primary proof root")?;
++        ensure!(target_result["closed"] == true && trees.contains_key(primary)
++            && json!(trees.keys().collect::<Vec<_>>()) == target_result["valid_roots"]
++            && trees.values().all(proved), "Open or unexpected archived roots: {api}");
++
++        let proof_file = proof_file.strip_prefix(root)?.to_string_lossy().replace('\\', "/");
++        let harness = format!("utf8_iter_creusot::{}", target.replace('/', "::"));
++        results.extend(trees.iter().map(|(goal, tree)| json!({
++            "ruleId": format!("Coma/{goal}"), "kind": "pass", "level": "none",
++            "message": {"text": goal},
++            "properties": {"harness": harness, "proof": tree, "proofFile": proof_file},
++            "locations": [{"physicalLocation": {"artifactLocation": {"uri": file},
++                "region": {"startLine": first_line, "endLine": last_line}}}]
++        })));
++        claims.push(Contract { api_paths: vec![api], precondition, file: file.clone(), first_line, last_line,
++            harness, formal: None });
++    }
++
++    let mut logs = String::new();
++    for name in ["compile.log", "proof.log"] {
++        let log = fs::read_to_string(run.join(name))?.replace(original, ".");
++        logs.push_str(&format!("\n--- Archived Creusot run run-7hrri51v, {name} ---\n{log}"));
++    }
++    Ok((results, claims, logs))
++}

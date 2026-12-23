@@ -1,0 +1,16 @@
+name = "utf8_iter_proofs"
+defaultTargets = ["Proofs", "Specs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "Core"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Specs"

@@ -1,0 +1,30 @@
+--- a/src/handler.rs
++++ b/src/handler.rs
+@@ -140,10 +140,10 @@
+ {
+     #[inline(always)]
+     /// Creates the iterator from a byte slice and handler.
+-    pub fn new(bytes: &'a [u8], handler: H) -> Self {
++    pub fn new(bytes: &'a [u8], initial_handler: H) -> Self {
+         Utf8CharsWithHandler::<'a, H> {
+             remaining: bytes,
+-            handler,
++            handler: initial_handler,
+         }
+     }
+ 
+--- a/src/indices.rs
++++ b/src/indices.rs
+@@ -103,10 +103,10 @@
+ {
+     #[inline(always)]
+     /// Creates the iterator from a byte slice and handler.
+-    pub fn new(bytes: &'a [u8], handler: H) -> Self {
++    pub fn new(bytes: &'a [u8], initial_handler: H) -> Self {
+         Utf8CharIndicesWithHandler::<'a> {
+             front_offset: 0,
+-            iter: Utf8CharsWithHandler::new(bytes, handler),
++            iter: Utf8CharsWithHandler::new(bytes, initial_handler),
+         }
+     }
+ 

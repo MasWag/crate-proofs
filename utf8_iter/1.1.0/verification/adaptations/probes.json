@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "host_target": "aarch64-apple-darwin",
+  "aeneas": "be86ab0f1989d04944292b345b24c435be3ad10a",
+  "charon": "08d7c9d50144bd84848212c24701253585e90d1f",
+  "extraction_rust": "nightly-2026-09-17",
+  "lean": "leanprover/lean4:v4.35.0",
+  "probes": [
+    {
+      "id": "release-core-opaque-dependency",
+      "local_work_dir": ".work/probe-impl.XgNr6rHr",
+      "observation": "Aeneas crashes on opaque ThreeByteSequence aggregate",
+      "archived_member_directory": "payload/release-core-opaque-dependency/",
+      "files_sha256": {
+        "Core.llbc": "72847e74687d1051e208604017ffee25ec7c1efdc55c9426f999bb002ae5c895",
+        "aeneas.log": "ab2eae923d357bd9bd357dfc056a3221af04bdbab9124215fc9d5fc63ecde2c3",
+        "charon.log": "a979de776551bb20a11e1a189af0d1e432be90517a024cfe0029bf854431139d"
+      },
+      "project": "version directory",
+      "commands": [
+        [
+          "charon",
+          "cargo",
+          "--preset=aeneas",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::handler::Utf8CharsWithHandler}::next",
+          "--start-from",
+          "{impl core::iter::traits::double_ended::DoubleEndedIterator for crate::handler::Utf8CharsWithHandler}::next_back",
+          "--dest-file",
+          "<probe-output>/Core.llbc",
+          "--",
+          "--lib",
+          "--locked"
+        ],
+        [
+          "aeneas",
+          "-backend",
+          "lean",
+          "-dest",
+          "<probe-output>",
+          "<probe-output>/Core.llbc"
+        ]
+      ]
+    },
+    {
+      "id": "release-core-dependency-bodies",
+      "local_work_dir": ".work/probe-impl-dep.tSfepiDB",
+      "observation": "Aeneas rejects Rust byte-to-enum transmutes",
+      "archived_member_directory": "payload/release-core-dependency-bodies/",
+      "files_sha256": {
+        "Core.lean": "f7a04262e00f34148ab11b6c39066f09d91bf3a37ff48df5910f68bc2a1bb193",
+        "Core.llbc": "322e969d59c102b47908d2e5ef2d8bb57b55d76ba9ee30c172b8ca208f0a688e",
+        "aeneas.log": "e26ee4d494000516d98df3d8d929f6ef0a0dae41033eeac158aee7bf235a1d78",
+        "charon.log": "228f5b19596ef9d8e4be5b825fca3cc4295fe142fbf06bbf4367f049e16062d5"
+      },
+      "project": "version directory",
+      "commands": [
+        [
+          "charon",
+          "cargo",
+          "--preset=aeneas",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::handler::Utf8CharsWithHandler}::next",
+          "--start-from",
+          "{impl core::iter::traits::double_ended::DoubleEndedIterator for crate::handler::Utf8CharsWithHandler}::next_back",
+          "--include",
+          "utf_types",
+          "--dest-file",
+          "<probe-output>/Core.llbc",
+          "--",
+          "--lib",
+          "--locked"
+        ],
+        [
+          "aeneas",
+          "-backend",
+          "lean",
+          "-dest",
+          "<probe-output>",
+          "<probe-output>/Core.llbc"
+        ]
+      ]
+    },
+    {
+      "id": "concrete-wrapper-char-bodies",
+      "local_work_dir": ".work/probe-char-bodies.7tUlsSsc",
+      "observation": "Aeneas rejects u32-to-char transmute and non-ASCII replacement constant",
+      "archived_member_directory": "payload/concrete-wrapper-char-bodies/",
+      "files_sha256": {
+        "Wrappers.lean": "76382ac1abbc15a3823a935e8ae9d224eb118b24ac10472d68476b6c5f326d00",
+        "Wrappers.llbc": "199988511d78d4a8288950cbee6343f2b42cad410d4f3cf4b2911fda309e00c5",
+        "aeneas.log": "2830b74cc262836948e36a8e2cff69e4f207fa05dfe6a4e4306d7b2048546515",
+        "charon.log": "be23fd4121715f9b6731021c708a8b1e0a7c34eb2c9aa3d0a78b9977cd802b35"
+      },
+      "project": ".work/adapted",
+      "commands": [
+        [
+          "charon",
+          "cargo",
+          "--preset=aeneas",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::basic::Utf8Chars}::next",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::report::ErrorReportingUtf8Chars}::next",
+          "--include",
+          "utf_types::utf8",
+          "--include",
+          "core::char::methods",
+          "--include",
+          "core::char::convert",
+          "--dest-file",
+          "<probe-output>/Wrappers.llbc",
+          "--",
+          "--lib",
+          "--locked"
+        ],
+        [
+          "aeneas",
+          "-backend",
+          "lean",
+          "-dest",
+          "<probe-output>",
+          "<probe-output>/Wrappers.llbc"
+        ]
+      ]
+    },
+    {
+      "id": "indexed-default-count-bodies",
+      "local_work_dir": ".work/probe-count-bodies.nJmOAAZZ",
+      "observation": "Aeneas rejects mixed trait/function declaration cycles and a pattern type",
+      "archived_member_directory": "payload/indexed-default-count-bodies/",
+      "files_sha256": {
+        "Count.llbc": "6d378429d4b620469c11273bbebecabca3afc08d3f8344acde9b7392f0c6def6",
+        "aeneas.log": "f5fbdfea90a3a5e3b74ad87930f187ddce761981d7099f4447daab024a321d2f",
+        "charon.log": "b62053275e41154ec17d661b5dc14202b1fb6d74bf28a3671dab35600e01037b"
+      },
+      "project": ".work/adapted",
+      "commands": [
+        [
+          "charon",
+          "cargo",
+          "--preset=aeneas",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::indices::Utf8CharIndicesWithHandler}::count",
+          "--include",
+          "utf_types::utf8",
+          "--include",
+          "core::iter::traits::iterator",
+          "--include",
+          "core::num",
+          "--dest-file",
+          "<probe-output>/Count.llbc",
+          "--",
+          "--lib",
+          "--locked"
+        ],
+        [
+          "aeneas",
+          "-backend",
+          "lean",
+          "-dest",
+          "<probe-output>",
+          "<probe-output>/Count.llbc"
+        ]
+      ]
+    },
+    {
+      "id": "valid-string-iterator",
+      "local_work_dir": ".work/probe-string.3zkQhgi3",
+      "observation": "Generated Lean has unknown standard library models",
+      "archived_member_directory": "payload/valid-string-iterator/",
+      "files_sha256": {
+        "StringPaths.lean": "3b84ace18e4d0e0f22c2d971a944067cd0bda7a82962ebe0439d43ba99ca7fb8",
+        "StringPaths.llbc": "2dec68af933375b5827086c3970ccf5a028e0a5224212b3f1ec57551a8b02c98",
+        "aeneas.log": "8ae91e41912cfb949b7ea4d81670e2763d122b9ae7dce6d3919aa7c9b2921f52",
+        "charon.log": "45744823a79404b23263dc3b5c24e213a9b8a4800c8726f365a252480b4bcfa1"
+      },
+      "project": ".work/adapted",
+      "commands": [
+        [
+          "charon",
+          "cargo",
+          "--preset=aeneas",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::str::CharsWithHandler}::next",
+          "--start-from",
+          "{impl core::iter::traits::double_ended::DoubleEndedIterator for crate::str::CharsWithHandler}::next_back",
+          "--start-from",
+          "crate::str::CharsWithHandler::next_with_minimum_lead",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::indices::CharIndicesWithHandler}::next",
+          "--include",
+          "utf_types::utf8",
+          "--dest-file",
+          "<probe-output>/StringPaths.llbc",
+          "--",
+          "--lib",
+          "--locked"
+        ],
+        [
+          "aeneas",
+          "-backend",
+          "lean",
+          "-dest",
+          "<probe-output>",
+          "<probe-output>/StringPaths.llbc"
+        ]
+      ]
+    },
+    {
+      "id": "size-hint-stdlib-body",
+      "local_work_dir": ".work/probe-size_hint.357HQVdr",
+      "observation": "Aeneas emits unknown Lean constants for Usize.div and Usize.rem",
+      "archived_member_directory": "payload/size-hint-stdlib-body/",
+      "files_sha256": {
+        "Probe.lean": "823af5e038962f1e5c65ce8120d6bde5a8657642513112f9a32020bb229c50d9",
+        "Probe.llbc": "8d2042253f24fbbec50aa0f9dea3d1df368261476e2bbbd157c54e6d6949bc25",
+        "aeneas.log": "d8eb72142a641be0a40e4668760f2084f7d609d3fc446f5cf1a3746cbf77d879",
+        "charon.log": "7c81cb1ee2e3ec271dd676e467e477fa648544f5ef4aa3be33191fbbcdeb3a90"
+      },
+      "project": ".work/adapted",
+      "commands": [
+        [
+          "charon",
+          "cargo",
+          "--preset=aeneas",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::handler::Utf8CharsWithHandler}::size_hint",
+          "--start-from",
+          "{impl core::iter::traits::iterator::Iterator for crate::indices::Utf8CharIndicesWithHandler}::size_hint",
+          "--include",
+          "core::num",
+          "--include",
+          "utf_types::utf8",
+          "--dest-file",
+          "<probe-output>/Probe.llbc",
+          "--",
+          "--lib",
+          "--locked"
+        ],
+        [
+          "aeneas",
+          "-backend",
+          "lean",
+          "-dest",
+          "<probe-output>",
+          "<probe-output>/Probe.llbc"
+        ]
+      ]
+    },
+    {
+      "id": "size-hint-join-internal",
+      "local_work_dir": ".work/probe-managed-full.RVso1uUg",
+      "observation": "Aeneas rejects symbolic join in first quotient/remainder rewrite",
+      "archived_member_directory": "payload/size-hint-join-internal/",
+      "files_sha256": {
+        "generated/Core.lean": "8efc24d4f6b00ef5b9e1ef4e3a0079d3221243ffdaa5581e9dc3626f42863409",
+        "generated/Core.llbc": "fb5afc90754092c8dc2da8ff64185e9c386a6b9e5907c5aaaa3762e9b19d5607",
+        "generated/aeneas.log": "3910d2af0f5bc432d867387186d9d2d5325b8ead2dfd262fd0b65f1bfc6897a3",
+        "generated/charon.log": "bfc2be825279a101256dc99e4609d26860892d9ea249bcdfd76cc7d5d72837ed"
+      },
+      "source_note": "First quotient/remainder adaptation with a shared integer-branch join.",
+      "command_note": "Same selected roots and dependency includes as the final extraction.json."
+    }
+  ]
+}

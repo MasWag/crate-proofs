@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "bash",
+      "scripts/native-tests.sh"
+    ],
+    [
+      "python3.11",
+      "scripts/native-comparisons.py"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".work/adapted",
+      "models": {
+        "Core.lean": "proofs/Generated/@TARGET@/Core.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "additional_checks": [
+    [
+      "python3.11",
+      "scripts/derive.py",
+      "--check"
+    ]
+  ],
+  "post_checks": [
+    [
+      "python3.11",
+      "scripts/derive.py",
+      "--check"
+    ]
+  ]
+}

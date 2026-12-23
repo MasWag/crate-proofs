@@ -1,0 +1,16 @@
+--- a/src/handler.rs
++++ b/src/handler.rs
+@@ -303,7 +303,12 @@
+     #[inline(always)]
+     fn size_hint(&self) -> (usize, Option<usize>) {
+         let len = self.remaining.len();
+-        (len.div_ceil(4), Some(len))
++        let groups = len / 4;
++        if len % 4 == 0 {
++            (groups, Some(len))
++        } else {
++            (groups + 1, Some(len))
++        }
+     }
+ 
+     #[inline(always)]

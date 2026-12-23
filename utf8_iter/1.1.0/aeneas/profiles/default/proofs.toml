@@ -1,0 +1,133 @@
+[report]
+title = "utf8_iter 1.1.0: adapted generic UTF-8 byte iteration"
+explanation = '''
+The selected generic byte-slice iterator steps decode arbitrary bytes from either end. Their contracts describe a partition of the original input into valid UTF-8 words and malformed tokens: a step selects the first or last pending token and returns the value given by a pure handler interpretation of its exact validated bytes or its error case. It leaves the bytes between the remaining boundaries. An empty step returns `None` and leaves the remaining bytes unchanged. Indexed steps also return the selected token's original byte index, provided the front offset plus the remaining byte length fits in `usize`. A forward step advances the front offset by the number of bytes consumed. A backward step leaves that offset unchanged.
+
+The selected contracts also cover generic constructors, remaining-slice and handler accessors, cloning, `last`, and size hints, as well as the indexed offset accessor. For `n` remaining bytes, the size hint is `(ceil(n/4), Some(n))`; the checked partition count lies within these bounds. Cloning assumes the handler's clone succeeds and returns the supplied cloned handler. The provided default `Utf8Handler::error` passes the replacement bytes `EF BF BD` to the three-byte handler; overrides are outside that contract.
+
+These are total-success contracts for adapted bodies under a pure, successful handler interpretation. They describe returned values and remaining state, without a callback effect count or order trace. They do not cover recovery after a callback panics.
+'''
+trusted_assumptions = '''
+The results depend on the Rust-to-Lean translation, Lean and the selected standard-library models. Handler callbacks must terminate successfully and implement the pure interpretation supplied to the theorem. A callback may have side effects, panic or diverge in Rust; those behaviors do not automatically satisfy this premise. The checked validator observations retain the original byte values in order, but do not establish the behavior of concrete conversion to `char`.
+'''
+limitations = '''
+The verified Rust is adapted from the release. Slice splitting is rewritten using checked indexing and explicit option branches. In the `utf_types` 1.0.0 dependency, a byte-to-enum transmute is replaced by explicit matches over the release discriminants, with invalid values taking a panic branch; the checked constructor calls avoid that branch. The size-hint calculation expresses division rounding up using quotient and remainder, and constructor parameter names are changed to avoid a generated Lean name collision. Source comparison and native tests support the relationship to release operations, but all-input equivalence to release Rust has not been formally proved.
+
+The built-in character wrappers, valid-string iterator family, concrete character conversion, generic `count`, and behavior after unwinding are outside these guarantees. The version-local findings separately document stale indices after a caller catches a handler panic and a generic offset documentation mismatch after reverse exhaustion, which does not require a panic. Native comparisons over 1,661,733 inputs of the original release found no ordinary forward, backward or mixed decoding mismatch; those finite checks are separate from formal proof.
+'''
+environment = '''
+The managed profile targets `utf8_iter` 1.1.0 and `utf_types` 1.0.0, with registered unmodified Aeneas revision `be86ab0f1989d04944292b345b24c435be3ad10a` and Lean 4.35.0. The profile's specification, theorem inventory and final results identify the selected source, target, assumptions and retained evidence. The cargo-proofs preparation patch is recorded separately.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharsWithHandler as Iterator>::next"
+module = "Proofs.StepSpec"
+theorem = "Utf8Iter.next_spec"
+precondition = "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharsWithHandler as DoubleEndedIterator>::next_back"
+module = "Proofs.StepSpec"
+theorem = "Utf8Iter.next_back_spec"
+precondition = "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharIndicesWithHandler as Iterator>::next"
+module = "Proofs.Indices"
+theorem = "Utf8Iter.indices_next_spec"
+precondition = "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharIndicesWithHandler as DoubleEndedIterator>::next_back"
+module = "Proofs.Indices"
+theorem = "Utf8Iter.indices_next_back_spec"
+precondition = "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharsWithHandler as Iterator>::last"
+module = "Proofs.Indices"
+theorem = "Utf8Iter.chars_last_spec"
+precondition = "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharIndicesWithHandler as Iterator>::last"
+module = "Proofs.Indices"
+theorem = "Utf8Iter.indices_last_spec"
+precondition = "For the verified adaptation: the handler callbacks succeed and implement the supplied pure interpretation of exact validated bytes or a malformed token. The front offset plus the length of the remaining slice fits in usize."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharsWithHandler as Clone>::clone"
+module = "Proofs.State"
+theorem = "Utf8Iter.chars_clone_spec"
+precondition = "For the verified adaptation: cloning the current handler succeeds with the supplied cloned handler state."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharIndicesWithHandler as Clone>::clone"
+module = "Proofs.State"
+theorem = "Utf8Iter.indices_clone_spec"
+precondition = "For the verified adaptation: cloning the current handler succeeds with the supplied cloned handler state."
+
+[[tool.proofs]]
+api = "utf8_iter::Utf8Handler::error"
+module = "Proofs.State"
+theorem = "Utf8Iter.default_error_spec"
+precondition = "For the verified adaptation: for the default implementation, the three-byte callback on EF BF BD equals the supplied successful result."
+
+[[tool.proofs]]
+api = "utf8_iter::Utf8CharsWithHandler::new"
+module = "Proofs.State"
+theorem = "Utf8Iter.chars_new_spec"
+precondition = "For the verified adaptation: no additional precondition."
+
+[[tool.proofs]]
+api = "utf8_iter::Utf8CharsWithHandler::as_slice"
+module = "Proofs.State"
+theorem = "Utf8Iter.chars_as_slice_spec"
+precondition = "For the verified adaptation: no additional precondition."
+
+[[tool.proofs]]
+api = "utf8_iter::Utf8CharsWithHandler::handler"
+module = "Proofs.State"
+theorem = "Utf8Iter.chars_handler_spec"
+precondition = "For the verified adaptation: no additional precondition."
+
+[[tool.proofs]]
+api = "utf8_iter::Utf8CharIndicesWithHandler::new"
+module = "Proofs.State"
+theorem = "Utf8Iter.indices_new_spec"
+precondition = "For the verified adaptation: no additional precondition."
+
+[[tool.proofs]]
+api = "utf8_iter::Utf8CharIndicesWithHandler::as_slice"
+module = "Proofs.State"
+theorem = "Utf8Iter.indices_as_slice_spec"
+precondition = "For the verified adaptation: no additional precondition."
+
+[[tool.proofs]]
+api = "utf8_iter::Utf8CharIndicesWithHandler::handler"
+module = "Proofs.State"
+theorem = "Utf8Iter.indices_handler_spec"
+precondition = "For the verified adaptation: no additional precondition."
+
+[[tool.proofs]]
+api = "utf8_iter::Utf8CharIndicesWithHandler::offset"
+module = "Proofs.State"
+theorem = "Utf8Iter.indices_offset_spec"
+precondition = "For the verified adaptation: no additional precondition."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharsWithHandler as Iterator>::size_hint"
+module = "Proofs.SizeHint"
+theorem = "Utf8Iter.chars_size_hint_spec"
+precondition = "For the verified adaptation: no additional precondition."
+
+[[tool.proofs]]
+api = "<utf8_iter::Utf8CharIndicesWithHandler as Iterator>::size_hint"
+module = "Proofs.SizeHint"
+theorem = "Utf8Iter.indices_size_hint_spec"
+precondition = "For the verified adaptation: no additional precondition."

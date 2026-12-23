@@ -1,0 +1,9 @@
+   Compiling utf8-iter-native-checks v0.1.0 (/private/tmp/utf8-report-repros-nk0dched)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running `target/debug/finding2`
+
+thread 'main' (25129240) panicked at src/bin/finding2.rs:7:1:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
