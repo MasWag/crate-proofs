@@ -1,0 +1,86 @@
+{
+  "collections/impl_CollectionWriter/emit": [
+    "vc_emit",
+    "vc_eq_Option_usize",
+    "vc_len_CollectionEvent",
+    "vc_push_CollectionEvent"
+  ],
+  "collections/write_inline_table": [
+    "vc_emit",
+    "vc_write_inline_table"
+  ],
+  "collections/write_slice": [
+    "vc_emit",
+    "vc_write_slice"
+  ],
+  "numbers/emit_integer": [
+    "vc_emit_integer",
+    "vc_new_u8",
+    "vc_push_digits",
+    "vc_push_u8"
+  ],
+  "numbers/float_dispatch": [
+    "vc_float_dispatch"
+  ],
+  "numbers/impl_Clone_for_FloatRequest/clone": [
+    "vc_clone_FloatRequest"
+  ],
+  "numbers/impl_Clone_for_IntegerFormat/clone": [
+    "vc_clone_IntegerFormat"
+  ],
+  "numbers/impl_Debug_for_FloatRequest/fmt": [
+    "vc_fmt_FloatRequest",
+    "vc_write_str"
+  ],
+  "numbers/impl_Debug_for_IntegerFormat/fmt": [
+    "vc_fmt_IntegerFormat",
+    "vc_write_str"
+  ],
+  "numbers/magnitude_digits": [
+    "vc_magnitude_digits"
+  ],
+  "numbers/push_digits": [
+    "vc_push_digits",
+    "vc_push_digits'0",
+    "vc_push_u8"
+  ],
+  "render/escaped_prefix": [
+    "vc_escaped_prefix"
+  ],
+  "render/hex_digit": [
+    "vc_hex_digit"
+  ],
+  "render/impl_Clone_for_Encoding/clone": [
+    "vc_clone_Encoding"
+  ],
+  "render/push_byte": [
+    "vc_push_byte",
+    "vc_push_escape",
+    "vc_push_u8",
+    "vc_push_unicode"
+  ],
+  "render/push_delimiter": [
+    "vc_push_delimiter",
+    "vc_push_u8"
+  ],
+  "render/push_escape": [
+    "vc_push_escape",
+    "vc_push_u8"
+  ],
+  "render/push_unicode": [
+    "vc_hex_digit",
+    "vc_push_u8",
+    "vc_push_unicode"
+  ],
+  "render/quote_run": [
+    "vc_quote_run"
+  ],
+  "render/render": [
+    "vc_len_u8",
+    "vc_new_u8",
+    "vc_push_byte",
+    "vc_push_delimiter",
+    "vc_push_u8",
+    "vc_render"
+  ]
+}

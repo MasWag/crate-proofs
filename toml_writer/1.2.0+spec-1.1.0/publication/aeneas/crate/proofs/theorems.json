@@ -1,0 +1,339 @@
+{
+  "checked": [
+    {
+      "name": "WriterProofs.Integer.format_new",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterProofs.Integer.format_default",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterProofs.Integer.as_decimal",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterProofs.Integer.as_hex_upper",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterProofs.Integer.as_hex_lower",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterProofs.Integer.as_octal",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterProofs.Integer.as_binary",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterProofs.Integer.integer_new",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterProofs.Integer.format_correct",
+      "module": "Proofs.Integer",
+      "scope": "selected-public-contract",
+      "precondition": "For a nondecimal radix, the supplied less-than comparison with zero returns successfully with the indicated Boolean."
+    },
+    {
+      "name": "WriterProofs.Integer.format_i32_correct",
+      "module": "Proofs.Integer",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Integer.dispatch_integer_correct",
+      "module": "Proofs.Integer",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterStringProof.short_escape_correct",
+      "module": "Proofs.ShortEscape",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterStringProof.string_as_basic",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.string_as_ml_basic",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.string_as_literal",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.string_as_ml_literal",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.string_as_basic_pretty",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.string_as_ml_basic_pretty",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.string_as_default",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.key_as_basic",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.key_as_unquoted",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.key_as_literal",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.key_as_basic_pretty",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.key_as_default",
+      "module": "Proofs.String",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "WriterStringProof.key_calculate_bytes",
+      "module": "Proofs.String",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterStringProof.value_calculate_bytes",
+      "module": "Proofs.String",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterStringProof.escape_byte",
+      "module": "Proofs.String",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterStringProof.scan_escaped_chunk",
+      "module": "Proofs.String",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterStringProof.key_default_bytes",
+      "module": "Proofs.String",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterStringProof.string_default_bytes",
+      "module": "Proofs.String",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.open_table_header",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.close_table_header",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.open_array_of_tables_header",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.close_array_of_tables_header",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.open_inline_table",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.close_inline_table",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.open_array",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.close_array",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.key_sep",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.keyval_sep",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.val_sep",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.space",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.open_comment",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterProofs.Tokens.newline",
+      "module": "Proofs.Tokens",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "WriterSpec.keyFold",
+      "module": "Specs.Writer",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "WriterSpec.valueFold",
+      "module": "Specs.Writer",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "WriterSpec.scanChunk_maximal",
+      "module": "Specs.Writer",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "WriterSpec.bareFastPath",
+      "module": "Specs.Writer",
+      "scope": "model-lemma"
+    },
+    {
+      "name": "WriterSpec.subsetFastPath",
+      "module": "Specs.Writer",
+      "scope": "model-lemma"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "TomlIntegerFormat::new",
+      "theorem": "WriterProofs.Integer.format_new"
+    },
+    {
+      "api": "<toml_writer::TomlIntegerFormat as Default>::default",
+      "theorem": "WriterProofs.Integer.format_default"
+    },
+    {
+      "api": "TomlIntegerFormat::as_decimal",
+      "theorem": "WriterProofs.Integer.as_decimal"
+    },
+    {
+      "api": "TomlIntegerFormat::as_hex_upper",
+      "theorem": "WriterProofs.Integer.as_hex_upper"
+    },
+    {
+      "api": "TomlIntegerFormat::as_hex_lower",
+      "theorem": "WriterProofs.Integer.as_hex_lower"
+    },
+    {
+      "api": "TomlIntegerFormat::as_octal",
+      "theorem": "WriterProofs.Integer.as_octal"
+    },
+    {
+      "api": "TomlIntegerFormat::as_binary",
+      "theorem": "WriterProofs.Integer.as_binary"
+    },
+    {
+      "api": "TomlInteger::new",
+      "theorem": "WriterProofs.Integer.integer_new"
+    },
+    {
+      "api": "TomlIntegerFormat::format",
+      "theorem": "WriterProofs.Integer.format_correct"
+    },
+    {
+      "api": "TomlStringBuilder::as_basic",
+      "theorem": "WriterStringProof.string_as_basic"
+    },
+    {
+      "api": "TomlStringBuilder::as_ml_basic",
+      "theorem": "WriterStringProof.string_as_ml_basic"
+    },
+    {
+      "api": "TomlStringBuilder::as_literal",
+      "theorem": "WriterStringProof.string_as_literal"
+    },
+    {
+      "api": "TomlStringBuilder::as_ml_literal",
+      "theorem": "WriterStringProof.string_as_ml_literal"
+    },
+    {
+      "api": "TomlStringBuilder::as_basic_pretty",
+      "theorem": "WriterStringProof.string_as_basic_pretty"
+    },
+    {
+      "api": "TomlStringBuilder::as_ml_basic_pretty",
+      "theorem": "WriterStringProof.string_as_ml_basic_pretty"
+    },
+    {
+      "api": "TomlStringBuilder::as_default",
+      "theorem": "WriterStringProof.string_as_default"
+    },
+    {
+      "api": "TomlKeyBuilder::as_basic",
+      "theorem": "WriterStringProof.key_as_basic"
+    },
+    {
+      "api": "TomlKeyBuilder::as_unquoted",
+      "theorem": "WriterStringProof.key_as_unquoted"
+    },
+    {
+      "api": "TomlKeyBuilder::as_literal",
+      "theorem": "WriterStringProof.key_as_literal"
+    },
+    {
+      "api": "TomlKeyBuilder::as_basic_pretty",
+      "theorem": "WriterStringProof.key_as_basic_pretty"
+    },
+    {
+      "api": "TomlKeyBuilder::as_default",
+      "theorem": "WriterStringProof.key_as_default"
+    }
+  ],
+  "extracted_but_unproved": [
+    "Generated loop bodies and auxiliary definitions have no separate public contracts. See specification.md for the selected entry points."
+  ]
+}

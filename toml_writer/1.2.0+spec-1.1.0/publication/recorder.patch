@@ -1,0 +1,115 @@
+diff --git a/cli/src/aeneas.rs b/cli/src/aeneas.rs
+index 63abe43..b4a7563 100644
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -46,6 +46,65 @@ pub fn configuration(tool: &Tool) -> Result<Value> {
+     Ok(value)
+ }
+ 
++pub fn publication_profile(project: &Project, tool: &Tool) -> bool {
++    project.name == "toml_writer" && project.version == "1.2.0+spec-1.1.0"
++        && tool.is_aeneas() && tool.expand_api
++        && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a"
++}
++
++pub fn publication_inventory(project: &Project, tool: &Tool, log: &str) -> Result<()> {
++    let inventory: Value = serde_json::from_slice(&fs::read(directory(project, tool)?.join("theorems.json"))?)?;
++    let entries = inventory["checked"].as_array().context("Missing checked theorem inventory")?;
++    let expected: BTreeSet<_> = entries.iter().map(|e| {
++        e["name"].as_str().filter(|name| lean_name(name)).context("Invalid checked theorem name")
++    }).collect::<Result<_>>()?;
++    let observed: Vec<_> = log.lines().filter_map(|line| {
++        line.split_once("proofs.rs:supplementary-audit:").map(|(_, name)| name.trim())
++    }).collect();
++    ensure!(
++        expected.len() == 49
++            && expected.len() == entries.len() && expected.len() == observed.len()
++            && expected == observed.into_iter().collect::<BTreeSet<_>>(),
++        "Lake did not audit the complete accepted public and supplementary theorem inventory"
++    );
++    Ok(())
++}
++
++// Seed only pinned dependencies in the detached worktree. Local theorem
++// artifacts are always built there by Lake.
++pub fn publication_dependency_cache(project: &Project, tool: &Tool) -> Result<()> {
++    let Some(cache) = std::env::var_os("AENEAS_PUBLICATION_PACKAGE_CACHE") else {
++        return Ok(());
++    };
++    ensure!(
++        publication_profile(project, tool),
++        "The optional package cache is only for the pinned toml_writer publication profile"
++    );
++    let dir = directory(project, tool)?;
++    let manifest: Value = serde_json::from_slice(&fs::read(dir.join("lake-manifest.json"))?)?;
++    let packages = manifest["packages"].as_array().context("Missing Lake packages")?;
++    let destination = dir.join(".lake/packages");
++    fs::create_dir_all(&destination)?;
++    for package in packages {
++        let name = package["name"].as_str().filter(|s| lean_name(s)).context("Invalid package name")?;
++        let rev = package["rev"].as_str().context("Missing package revision")?;
++        let url = package["url"].as_str().context("Missing package Git URL")?;
++        let source = PathBuf::from(&cache).join(name).canonicalize()?;
++        ensure!(
++            package["type"] == "git"
++                && crate::git::run(&source, &["rev-parse", "HEAD"])? == rev
++                && crate::git::run(&source, &["remote", "get-url", "origin"])?.eq_ignore_ascii_case(url)
++                && crate::git::run(&source, &["status", "--porcelain", "--untracked-files=no"])?.is_empty(),
++            "Cached Lake dependency {name} differs from its pinned source"
++        );
++        #[cfg(unix)]
++        std::os::unix::fs::symlink(&source, destination.join(name))?;
++        #[cfg(not(unix))]
++        anyhow::bail!("The optional publication package cache needs symlink support");
++    }
++    Ok(())
++}
++
+ pub fn require_clean_build(dir: &Path) -> Result<()> {
+     let tracked = crate::git::run(dir, &["ls-files", "-z"])?;
+     ensure!(!tracked.split('\0').any(|p| p.split('/').any(|part| part == ".lake")
+diff --git a/cli/src/record.rs b/cli/src/record.rs
+index 69059cc..997f7ff 100644
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -143,6 +143,9 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+             "Run lake build from [tool].lean_dir"
+         );
+         command = crate::aeneas::build_command(&config.tool);
++        if crate::aeneas::publication_profile(&project, &config.tool) {
++            command.push("PublicationAudit".to_owned());
++        }
+     } else {
+         ensure!(
+             command.len() >= 2
+@@ -370,6 +373,7 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+     };
+     if config.tool.is_aeneas() {
+         crate::aeneas::require_clean_build(&source.join(relative_cwd))?;
++        crate::aeneas::publication_dependency_cache(&captured, &config.tool)?;
+     }
+     ensure!(
+         config.tool.is_aeneas() || !discovered.is_empty(),
+@@ -449,6 +453,9 @@ pub fn run(args: &ProjectArgs, mut command: Vec<String>) -> Result<()> {
+                 if let Some(prepared) = &prepared {
+                     toolchain = Some(crate::aeneas::observed_toolchain(&captured, &captured_config.tool, prepared)?);
+                 }
++                if crate::aeneas::publication_profile(&captured, &config.tool) {
++                    crate::aeneas::publication_inventory(&captured, &config.tool, &stdout)?;
++                }
+                 crate::aeneas::extract(&captured, &config.tool, &source)
+             })().map(|(contracts, out, err, source)| {
+                 extraction_source = Some(source);
+diff --git a/cli/src/scan.rs b/cli/src/scan.rs
+index 79f0973..a11adc0 100644
+--- a/cli/src/scan.rs
++++ b/cli/src/scan.rs
+@@ -1057,7 +1057,7 @@ impl Scanner<'_> {
+                         let syn::Type::Path(owner) = &*i.self_ty else {
+                             continue;
+                         };
+-                        if owner.qself.is_some() || segments(&owner.path).is_err() {
++                        if owner.qself.is_some() || (!self.expanded && segments(&owner.path).is_err()) {
+                             continue;
+                         }
+                         CallableContext::Inherent {

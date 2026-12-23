@@ -1,0 +1,151 @@
+[report]
+title = "String and integer formatting choices"
+explanation = """
+This profile specifies 21 public formatting-choice contracts covering 12 raw string and key builder choices and 9 integer construction and format methods. Successful string and key choices preserve the decoded input. Value choices also preserve the stored subset and newline flags. Optional choices use stored control, quote, backslash and newline metrics to accept or reject a style. Default selection tries the styles in the specified order. Applying these choices to actual input requires the stored metrics to describe those same bytes. The `key_default_bytes` and `string_default_bytes` helper theorems compose metric calculation with default selection at the modeled string-byte level. They do not cover the public constructors or their `as_bytes` conversion.
+
+Integer constructors choose decimal, and the five selectors replace the previous radix or hexadecimal case. Decimal format preserves any supplied value. For another radix, a successful comparison of the value with zero using `< 0` determines the result. True returns Rust `None`, while false returns the value and selected format. Both outcomes are successful computations. For standard `i32` comparison this means negative values are rejected for non-decimal formats. The generic contract makes no total-order assumption about other types and Rust's declared trait bounds still apply.
+
+Separate helper goals cover byte metrics for arbitrary representable byte slices, a single maximal escaped-chunk scan, short escape byte mapping, integer renderer dispatch and fixed-token writes. These helper goals do not establish complete rendering or add public API coverage. Fixed-token results match the supplied writer's full result, including errors and resulting state. Success depends on the writer.
+"""
+trusted_assumptions = """
+The claims rely on Charon and Aeneas translation and their models of Rust integers, bounded slices, indexing, options, results and trait calls, as well as the Lean kernel. Strings are modeled as byte slices. Fixed token literals use their UTF-8 bytes and are ASCII. Generic integer selection depends on the supplied comparison returning successfully for non-decimal formats. Writer effects are relative to the supplied sink, whose behavior is not constrained to succeed or roll back on error.
+"""
+limitations = """
+Extraction uses adapted source to make the selected Rust behavior available to the translation and proof workflow. Iterator scans, short-circuit choices and trait methods are expressed as indexed scans, explicit branches and helpers. Source review, specific model lemmas and finite native comparisons support this correspondence, but do not formally prove equivalence to the published release. The public string and key builder constructors and their `as_bytes` conversion are outside the modeled composition.
+
+The outer string renderer, UTF-8 slicing, short escape UTF-8 conversion and `expect`, Unicode escape emission, integer digit emission, floating-point and collection formatting, general key and value dispatch, concrete sinks, complete document validity and parser round trips are outside scope. A table requires unique decoded key names across quoting styles. For example, an inline table containing both `a` and `'a'` as keys is invalid even though the map can contain both representations. Explicit integer formatting has a `PartialOrd<i32>` bound. Native type probes found that only `i32` of the twelve primitive integer types meets it. Native comparisons and parser readback are finite tests, separate from the formal contracts.
+"""
+environment = """
+toml_writer 1.2.0+spec-1.1.0 uses default std and alloc features on aarch64-apple-darwin. The managed specification and proof sources are in aeneas/profiles/default. The toolchain lock records unmodified pinned Aeneas and Charon sources and a pinned proofs-rs preparation patch for tool and source preparation and managed verification. Native comparison inputs and results are documented in verification/native/README.md. The source adaptation is in verification/adaptation/extraction.patch.
+"""
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::new"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.format_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<toml_writer::TomlIntegerFormat as Default>::default"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.format_default"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_decimal"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_decimal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_hex_upper"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_hex_upper"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_hex_lower"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_hex_lower"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_octal"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_octal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::as_binary"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.as_binary"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlInteger::new"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.integer_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlIntegerFormat::format"
+module = "Proofs.Integer"
+theorem = "WriterProofs.Integer.format_correct"
+precondition = "For a nondecimal radix, the supplied less-than comparison with zero returns successfully with the indicated Boolean."
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_basic"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_basic"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_ml_basic"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_ml_basic"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_literal"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_literal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_ml_literal"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_ml_literal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_basic_pretty"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_basic_pretty"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_ml_basic_pretty"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_ml_basic_pretty"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlStringBuilder::as_default"
+module = "Proofs.String"
+theorem = "WriterStringProof.string_as_default"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_basic"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_basic"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_unquoted"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_unquoted"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_literal"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_literal"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_basic_pretty"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_basic_pretty"
+precondition = "true"
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::as_default"
+module = "Proofs.String"
+theorem = "WriterStringProof.key_as_default"
+precondition = "true"
