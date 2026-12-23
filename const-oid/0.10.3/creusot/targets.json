@@ -1,0 +1,232 @@
+{
+  "decoder/decode_tail": [
+    "vc_decode_tail",
+    "vc_len_u8"
+  ],
+  "decoder/encode_parent_tails": [
+    "vc_arc",
+    "vc_decode_tail",
+    "vc_elim_Ok",
+    "vc_elim_Ok'0",
+    "vc_elim_Ok'1",
+    "vc_elim_Some",
+    "vc_encode_parent_tails",
+    "vc_finish"
+  ],
+  "decoder/encode_prefix": [
+    "vc_encode_prefix"
+  ],
+  "decoder/impl_ObjectIdentifier/from_bytes": [
+    "vc_from_bytes",
+    "vc_from_bytes_sized"
+  ],
+  "decoder/impl_ObjectIdentifier_0/from_bytes_sized": [
+    "vc_as_bytes",
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_from_bytes",
+    "vc_from_bytes_sized",
+    "vc_len_u8"
+  ],
+  "decoder/impl_ObjectIdentifier_1/parent": [
+    "vc_arc",
+    "vc_as_bytes",
+    "vc_elim_Ok",
+    "vc_encode_parent_tails",
+    "vc_from_str",
+    "vc_len",
+    "vc_new",
+    "vc_parent"
+  ],
+  "decoder/impl_ValidatedBytes/as_bytes": [
+    "vc_as_bytes"
+  ],
+  "decoder/impl_ValidatedBytes/from_bytes": [
+    "vc_decode_tail",
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_elim_Some",
+    "vc_from_bytes",
+    "vc_is_empty_u8"
+  ],
+  "decoder/impl_ValidatedBytes_0/arc": [
+    "vc_arc",
+    "vc_decode_tail",
+    "vc_elim_Ok",
+    "vc_elim_Some"
+  ],
+  "decoder/impl_ValidatedBytes_0/len": [
+    "vc_decode_tail",
+    "vc_elim_Ok",
+    "vc_elim_Some",
+    "vc_len"
+  ],
+  "decoder/tail_at": [
+    "vc_tail_at"
+  ],
+  "decoder/tail_values": [
+    "vc_tail_values"
+  ],
+  "decoder/tails_status": [
+    "vc_tails_status"
+  ],
+  "encoder/base128_byte": [
+    "vc_base128_byte",
+    "vc_checked_add",
+    "vc_checked_sub",
+    "vc_elim_Some"
+  ],
+  "encoder/base128_len": [
+    "vc_base128_len"
+  ],
+  "encoder/impl_Clone_for_Encoder/clone": [
+    "vc_clone_Encoder"
+  ],
+  "encoder/impl_Clone_for_Encoder/clone__refines": [
+    "refines"
+  ],
+  "encoder/impl_Clone_for_State/clone": [
+    "vc_clone_State"
+  ],
+  "encoder/impl_Encoder/arc": [
+    "vc_arc",
+    "vc_checked_add",
+    "vc_checked_mul",
+    "vc_elim_FirstArc",
+    "vc_elim_Some",
+    "vc_encode_base128"
+  ],
+  "encoder/impl_Encoder/encode_base128": [
+    "vc_base128_byte",
+    "vc_base128_len",
+    "vc_checked_add",
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_elim_Some",
+    "vc_encode_base128"
+  ],
+  "encoder/impl_Encoder/extend": [
+    "vc_extend"
+  ],
+  "encoder/impl_Encoder/finish": [
+    "vc_finish"
+  ],
+  "encoder/impl_Encoder/new": [
+    "vc_new"
+  ],
+  "error/impl_Clone_for_Error/clone": [
+    "vc_clone_Error"
+  ],
+  "error/impl_Debug_for_Error/fmt": [
+    "vc_debug_struct_field1_finish",
+    "vc_elim_ArcInvalid",
+    "vc_elim_DigitExpected",
+    "vc_fmt_Error",
+    "vc_write_str"
+  ],
+  "impl_Clone_for_Buffer/clone": [
+    "vc_clone_Buffer"
+  ],
+  "impl_Clone_for_Buffer/clone__refines": [
+    "refines"
+  ],
+  "impl_Clone_for_ObjectIdentifier/clone": [
+    "vc_clone_ObjectIdentifier"
+  ],
+  "impl_Clone_for_ObjectIdentifier/clone__refines": [
+    "refines"
+  ],
+  "impl_ObjectIdentifier/as_bytes": [
+    "vc_as_bytes",
+    "vc_as_slice_u8",
+    "vc_split_at_u8"
+  ],
+  "parser/dotted": [
+    "vc_dotted"
+  ],
+  "parser/encode_arcs": [
+    "vc_arc",
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_encode_arcs",
+    "vc_encode_arcs'0",
+    "vc_finish",
+    "vc_len_u32"
+  ],
+  "parser/from_sequence": [
+    "vc_from_sequence"
+  ],
+  "parser/impl_FromStr_for_ObjectIdentifier/from_str": [
+    "vc_from_str_ObjectIdentifier",
+    "vc_new"
+  ],
+  "parser/impl_ObjectIdentifier/new": [
+    "vc_as_bytes",
+    "vc_is_empty_u8",
+    "vc_new",
+    "vc_new'0",
+    "vc_parse_bytes"
+  ],
+  "parser/impl_ObjectIdentifier_0/push_arc": [
+    "vc_extend",
+    "vc_push_arc",
+    "vc_submit_arc"
+  ],
+  "parser/impl_ObjectIdentifier_1/from_arc_slice": [
+    "vc_encode_arcs",
+    "vc_from_arc_slice",
+    "vc_new"
+  ],
+  "parser/impl_ObjectIdentifier_2/new_unwrap": [
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_new",
+    "vc_new_unwrap"
+  ],
+  "parser/parse_bytes": [
+    "vc_arc",
+    "vc_checked_add",
+    "vc_checked_mul",
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_elim_Some",
+    "vc_len_u8",
+    "vc_parse_bytes",
+    "vc_parse_bytes'0",
+    "vc_saturating_sub",
+    "vc_submit_arc"
+  ],
+  "parser/submit_arc": [
+    "vc_arc",
+    "vc_elim_Err",
+    "vc_elim_Ok",
+    "vc_finish",
+    "vc_submit_arc"
+  ],
+  "traits/impl_AsRef_for_ObjectIdentifier/as_ref": [
+    "vc_as_bytes",
+    "vc_as_ref_ObjectIdentifier"
+  ],
+  "traits/impl_AsRef_for_ObjectIdentifier/as_ref__refines": [
+    "refines"
+  ],
+  "traits/impl_AsRef_for_ValidatedBytes/as_ref": [
+    "vc_as_bytes",
+    "vc_as_ref_ValidatedBytes"
+  ],
+  "traits/impl_AsRef_for_ValidatedBytes/as_ref__refines": [
+    "refines"
+  ],
+  "traits/impl_TryFrom_for_ObjectIdentifier/try_from": [
+    "vc_from_bytes",
+    "vc_try_from_ObjectIdentifier"
+  ],
+  "traits/impl_TryFrom_for_ValidatedBytes/try_from": [
+    "vc_from_bytes",
+    "vc_try_from_ValidatedBytes"
+  ],
+  "witnesses/accepts_nonminimal_zero": [
+    "vc_accepts_nonminimal_zero",
+    "vc_from_bytes"
+  ]
+}

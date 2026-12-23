@@ -1,0 +1,138 @@
+--- a/src/arcs.rs
++++ b/src/arcs.rs
+@@ -52,7 +52,10 @@
+         match self.cursor {
+             // Indicates we're on the root arc
+             None => {
+-                let root_byte = *self.bytes.first().ok_or(Error::Empty)?;
++                if self.bytes.is_empty() {
++                    return Err(Error::Empty);
++                }
++                let root_byte = self.bytes[0];
+                 let root = RootArcs::try_from(root_byte)?;
+                 self.cursor = Some(0);
+                 Ok(Some(root.first_arc()))
+@@ -69,22 +72,22 @@
+                 loop {
+                     let len = checked_add!(offset, arc_bytes);
+ 
+-                    match self.bytes.get(len).cloned() {
++                    match self.bytes.get(len) {
+                         Some(byte) => {
+                             arc_bytes = checked_add!(arc_bytes, 1);
+ 
+                             // A five byte arc can still exceed `Arc`, so the digits are
+                             // accumulated with overflow checking rather than by counting
+                             // bytes.
+-                            result = match result
+-                                .checked_mul(0x80)
+-                                .and_then(|result| result.checked_add((byte & 0b0111_1111) as Arc))
+-                            {
+-                                Some(result) => result,
++                            result = match result.checked_mul(0x80) {
++                                Some(product) => match product.checked_add((*byte & 0b0111_1111) as Arc) {
++                                    Some(result) => result,
++                                    None => return Err(Error::ArcTooBig),
++                                },
+                                 None => return Err(Error::ArcTooBig),
+                             };
+ 
+-                            if byte & 0b1000_0000 == 0 {
++                            if *byte & 0b1000_0000 == 0 {
+                                 self.cursor = Some(checked_add!(offset, arc_bytes));
+                                 return Ok(Some(result));
+                             }
+@@ -108,7 +111,10 @@
+ 
+     fn next(&mut self) -> Option<Arc> {
+         // ObjectIdentifier constructors should ensure the OID is well-formed
+-        self.try_next().expect("OID malformed")
++        match self.try_next() {
++            Ok(value) => value,
++            Err(_) => panic!("OID malformed"),
++        }
+     }
+ }
+ 
+--- a/src/encoder.rs
++++ b/src/encoder.rs
+@@ -93,7 +93,7 @@
+     }
+ 
+     /// Encode base 128.
+-    const fn encode_base128(mut self, arc: Arc) -> Result<Self> {
++    const fn encode_base128(self, arc: Arc) -> Result<Self> {
+         let nbytes = base128_len(arc);
+         let end_pos = checked_add!(self.cursor, nbytes);
+ 
+@@ -101,18 +101,21 @@
+             return Err(Error::Length);
+         }
+ 
+-        let mut i = 0;
+-        while i < nbytes {
+-            // TODO(tarcieri): use `?` when stable in `const fn`
+-            self.bytes[self.cursor] = match base128_byte(arc, i, nbytes) {
+-                Ok(byte) => byte,
+-                Err(e) => return Err(e),
+-            };
+-            self.cursor = checked_add!(self.cursor, 1);
+-            i = checked_add!(i, 1);
++        self.write_base128(arc, 0, nbytes)
++    }
++
++    const fn write_base128(mut self, arc: Arc, i: usize, nbytes: usize) -> Result<Self> {
++        if i >= nbytes {
++            return Ok(self);
+         }
+ 
+-        Ok(self)
++        self.bytes[self.cursor] = match base128_byte(arc, i, nbytes) {
++            Ok(byte) => byte,
++            Err(e) => return Err(e),
++        };
++        self.cursor = checked_add!(self.cursor, 1);
++        let next_i = checked_add!(i, 1);
++        self.write_base128(arc, next_i, nbytes)
+     }
+ }
+ 
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -160,7 +160,7 @@
+     pub const fn push_arc(self, arc: Arc) -> Result<Self> {
+         // TODO(tarcieri): use `?` when stable in `const fn`
+         match Encoder::extend(self).arc(arc) {
+-            Ok(encoder) => encoder.finish(),
++            Ok(updated) => updated.finish(),
+             Err(err) => Err(err),
+         }
+     }
+@@ -174,18 +174,19 @@
+         }
+ 
+         let mut i = 0;
+-        while i < len {
++        let mut matches = true;
++        while i < len && matches {
+             if self.as_bytes()[i] != other.as_bytes()[i] {
+-                return false;
+-            }
+-
+-            match i.checked_add(1) {
+-                Some(succ) => i = succ,
+-                None => return false,
++                matches = false;
++            } else {
++                match i.checked_add(1) {
++                    Some(succ) => i = succ,
++                    None => matches = false,
++                }
+             }
+         }
+ 
+-        true
++        matches
+     }
+ }
+ 

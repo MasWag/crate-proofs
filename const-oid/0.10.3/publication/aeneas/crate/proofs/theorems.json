@@ -1,0 +1,146 @@
+{
+  "checked": [
+    {
+      "name": "OidProof.push_arc_total",
+      "module": "Proofs.Encoding",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "OidProof.push_arc_length_wrap",
+      "module": "Proofs.Encoding",
+      "scope": "checked-counterexample"
+    },
+    {
+      "name": "OidProof.base128_len_spec",
+      "module": "Proofs.Encoding",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "OidProof.base128_byte_spec",
+      "module": "Proofs.Digit",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "OidProofs.try_next",
+      "module": "Proofs.Decoder",
+      "scope": "extracted-core-contract"
+    },
+    {
+      "name": "OidProofs.try_next_tail_loop",
+      "module": "Proofs.Decoder",
+      "scope": "extracted-core-loop"
+    },
+    {
+      "name": "OidProofs.scanTail_item_iff",
+      "module": "Proofs.Decoder",
+      "scope": "model-grammar-equivalence"
+    },
+    {
+      "name": "OidProofs.root_new",
+      "module": "Proofs.Decoder",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "OidProofs.root_try_from",
+      "module": "Proofs.Decoder",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "OidProofs.root_first_arc",
+      "module": "Proofs.Decoder",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "OidProofs.root_second_arc",
+      "module": "Proofs.Decoder",
+      "scope": "extracted-core-helper"
+    },
+    {
+      "name": "OidSpec.subidentifier_fold",
+      "module": "Specs.Oid",
+      "scope": "model-only"
+    },
+    {
+      "name": "OidSpec.der_append",
+      "module": "Specs.Oid",
+      "scope": "model-only"
+    },
+    {
+      "name": "OidProof.buffer_len_spec",
+      "module": "Proofs.Buffer",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "OidProof.buffer_eq_spec",
+      "module": "Proofs.Buffer",
+      "scope": "selected-public-contract",
+      "precondition": "Both stored byte lengths fit the backing capacity."
+    },
+    {
+      "name": "OidProof.buffer_as_bytes_spec",
+      "module": "Proofs.Buffer",
+      "scope": "selected-public-contract",
+      "precondition": "The stored byte length fits the backing capacity."
+    },
+    {
+      "name": "OidProof.oid_as_bytes_spec",
+      "module": "Proofs.Buffer",
+      "scope": "selected-public-contract",
+      "precondition": "The stored byte length fits the backing capacity."
+    },
+    {
+      "name": "OidProofs.try_next_nonminimal_zero",
+      "module": "Proofs.Decoder",
+      "scope": "checked-counterexample"
+    },
+    {
+      "name": "OidProofs.arcs_next",
+      "module": "Proofs.Decoder",
+      "scope": "selected-public-contract"
+    },
+    {
+      "name": "OidProofs.try_next_tail_item_iff",
+      "module": "Proofs.Decoder",
+      "scope": "extracted-core-model-bridge"
+    },
+    {
+      "name": "OidProof.oid_starts_with_spec",
+      "module": "Proofs.Buffer",
+      "scope": "selected-public-contract",
+      "precondition": "Both stored byte lengths fit their respective backing capacities."
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "ObjectIdentifier::push_arc",
+      "theorem": "OidProof.push_arc_total"
+    },
+    {
+      "api": "Buffer::len",
+      "theorem": "OidProof.buffer_len_spec"
+    },
+    {
+      "api": "Buffer::eq",
+      "theorem": "OidProof.buffer_eq_spec"
+    },
+    {
+      "api": "Buffer::as_bytes",
+      "theorem": "OidProof.buffer_as_bytes_spec"
+    },
+    {
+      "api": "ObjectIdentifier::as_bytes",
+      "theorem": "OidProof.oid_as_bytes_spec"
+    },
+    {
+      "api": "<const_oid::Arcs as Iterator>::next",
+      "theorem": "OidProofs.arcs_next"
+    },
+    {
+      "api": "ObjectIdentifier::starts_with",
+      "theorem": "OidProof.oid_starts_with_spec"
+    }
+  ],
+  "extracted_but_unproved": [
+    "Arbitrary raw calls to Encoder::arc in its Initial or FirstArc state are not a separate audited contract."
+  ]
+}

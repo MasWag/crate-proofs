@@ -1,0 +1,18 @@
+[report]
+title = "Adapted OID parsing and encoding in const-oid 0.10.3"
+explanation = '''
+The checked adapted dotted parser returns the specified first error or encoded OID. `new_unwrap` requires successful parsing. The adapted encoder handles finite arc slices, root bounds, canonical base-128 tail bytes and capacity errors. Append requires positive capacity and an in-bounds stored length. Its successful length is stored modulo 256.
+
+The adapted byte validator checks the whole input and preserves accepted bytes, including non-minimal tail encodings. Owned constructors validate before checking capacity. On success they retain the input with zero padding but store its length modulo 256, so the occupied byte view can be shorter than the validated input. For validated bytes, lookup returns the indexed arc or absence, and counting requires the byte length to be below `usize::MAX`. On a valid occupied prefix, parent returns none for a root pair and otherwise re-encodes all but the last arc, normalizing retained tails. Byte views and selected conversions are also covered by their contracts.
+'''
+trusted_assumptions = '''
+An external contract assumes `str::as_bytes` returns the UTF-8 encoding without side effects. The byte parser itself is checked. The proof relies on the compiler, Creusot translation and standard models, Why3 transformations and configured SMT solvers. The relationship of the checked Pearlite relations to the mathematical description is reviewed, and formal equivalence to the Lean specifications remains open.
+'''
+limitations = '''
+The checked bodies are a separately maintained adaptation of the release. The parser uses indexed traversal, encoding uses arithmetic in place of bit operations, validation uses a sized slice wrapper instead of the unsafe reference cast, and lookup and parent replace iterator consumers with direct scans. Finite native comparisons support these adaptations but do not prove all-input equivalence to the published implementation.
+
+Generic iterator behavior, the original unsafe cast, formatting, ordering, hashing, optional features, invalid-input panic behavior and bounded-stack safety are outside this run. Parent requires a valid occupied prefix, which a length wrap alone does not guarantee. The supported root grammar restricts the second arc to below 40 even when the first is 2. The companion Aeneas report covers five independently reproduced release findings. They include behavior outside its mapped methods.
+'''
+environment = '''
+Creusot 0.14.0 run `run-yf4nnjm0` on aarch64-apple-darwin closed 136 of 136 root obligations in 47 generated modules for the adapted core, with no optional features and no proof cache. The [API mapping](https://github.com/MasWag/crate-proofs/blob/e163e57a90a6ffb4044b5a73d2f590a26176415b/const-oid/0.10.3/publication/creusot/crate/archive-mappings.json) selects 17 adapted entry points. The publication recorder imports the [archived run](https://github.com/MasWag/crate-proofs/blob/e163e57a90a6ffb4044b5a73d2f590a26176415b/const-oid/0.10.3/publication/evidence/213caf903af8570a9e07bd6fb49cb3f6f6d44841c9c9b013601d869e22451b41.tar.gz) and rechecks its compiled inputs, proof trees and Why3 sessions without rerunning the solvers. See [release correspondence](https://github.com/MasWag/crate-proofs/blob/e163e57a90a6ffb4044b5a73d2f590a26176415b/const-oid/0.10.3/creusot/correspondence.md). Rust 1.94.1 separately passed 30 upstream tests including doctests, and finite differential comparisons in debug and optimized builds.
+'''

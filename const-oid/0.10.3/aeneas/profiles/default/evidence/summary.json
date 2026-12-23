@@ -1,0 +1,158 @@
+{
+  "acceptance_basis": "Original archived inputs; packaging does not rerun verification.",
+  "archive_sha256": "b0b71adcce91352c363ee651c3bb6baebf1df670cdaf4819baeca05f16f0261e",
+  "audit": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "checked": [
+      {
+        "module": "Proofs.Encoding",
+        "name": "OidProof.push_arc_total",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Encoding",
+        "name": "OidProof.push_arc_length_wrap",
+        "scope": "checked-counterexample"
+      },
+      {
+        "module": "Proofs.Encoding",
+        "name": "OidProof.base128_len_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Digit",
+        "name": "OidProof.base128_byte_spec",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.try_next",
+        "scope": "extracted-core-contract"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.try_next_tail_loop",
+        "scope": "extracted-core-loop"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.scanTail_item_iff",
+        "scope": "model-grammar-equivalence"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.root_new",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.root_try_from",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.root_first_arc",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.root_second_arc",
+        "scope": "extracted-core-helper"
+      },
+      {
+        "module": "Specs.Oid",
+        "name": "OidSpec.subidentifier_fold",
+        "scope": "model-only"
+      },
+      {
+        "module": "Specs.Oid",
+        "name": "OidSpec.der_append",
+        "scope": "model-only"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "OidProof.buffer_len_spec",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "OidProof.buffer_eq_spec",
+        "precondition": "Both stored byte lengths fit the backing capacity.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "OidProof.buffer_as_bytes_spec",
+        "precondition": "The stored byte length fits the backing capacity.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "OidProof.oid_as_bytes_spec",
+        "precondition": "The stored byte length fits the backing capacity.",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.try_next_nonminimal_zero",
+        "scope": "checked-counterexample"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.arcs_next",
+        "scope": "selected-public-contract"
+      },
+      {
+        "module": "Proofs.Decoder",
+        "name": "OidProofs.try_next_tail_item_iff",
+        "scope": "extracted-core-model-bridge"
+      },
+      {
+        "module": "Proofs.Buffer",
+        "name": "OidProof.oid_starts_with_spec",
+        "precondition": "Both stored byte lengths fit their respective backing capacities.",
+        "scope": "selected-public-contract"
+      }
+    ],
+    "mapping_metadata_checked": true,
+    "scope": "named Lean theorem and transitive axiom audit only",
+    "status": "passed"
+  },
+  "host": "aarch64-apple-darwin",
+  "input_fingerprints": {
+    "after": {
+      "member": "payload/inputs-after.json",
+      "sha256": "4985064e29e701f522c10aa1db97f74cd59f8088b588484f6834af491a95bf5a"
+    },
+    "before": {
+      "member": "payload/inputs-before.json",
+      "sha256": "4985064e29e701f522c10aa1db97f74cd59f8088b588484f6834af491a95bf5a"
+    },
+    "equal": true
+  },
+  "kind": "archived-managed-run-summary",
+  "original_audit": {
+    "member": "payload/audit/result.json",
+    "sha256": "9caadf08def26d540c869199e3d9c467f7a95d2c55c03a500cefd357e227af06"
+  },
+  "original_result": {
+    "member": "payload/result.json",
+    "sha256": "4ba033091bd9d5c3ffe16f962f2ab6d522115170a0c9cdc5af4aafc6a1aa8919"
+  },
+  "profile": "default",
+  "reported_status": "passed",
+  "sarif": "Not a cargo-proofs recording result.",
+  "schema_version": 1,
+  "scope": "Configured extraction comparisons and named theorem audit; native observations are separate",
+  "stages": {
+    "before_after_fingerprints": "equal",
+    "extraction_and_profile_checks": "See original pipeline receipt and profile configuration.",
+    "lean_build_and_axiom_audit": "passed",
+    "native_tests": "Separate observations in original run; not formal proof."
+  },
+  "target": "aarch64-apple-darwin"
+}

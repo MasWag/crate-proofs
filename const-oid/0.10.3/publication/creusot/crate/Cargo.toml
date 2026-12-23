@@ -1,0 +1,13 @@
+[workspace]
+
+[package]
+name = "const-oid-creusot"
+version = "0.10.3"
+edition = "2024"
+publish = false
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

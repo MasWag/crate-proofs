@@ -1,0 +1,16 @@
+name = "const_oid_proofs"
+defaultTargets = ["Proofs", "Specs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "OidCore"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Specs"

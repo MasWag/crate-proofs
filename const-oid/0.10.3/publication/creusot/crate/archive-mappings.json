@@ -1,0 +1,172 @@
+[
+  {
+    "api": "const_oid::ObjectIdentifier::new",
+    "target": "parser/impl_ObjectIdentifier/new",
+    "source": "src/parser.rs",
+    "owner": "ObjectIdentifier",
+    "first_line": 158,
+    "declaration_line": 160,
+    "last_line": 175,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "const_oid::ObjectIdentifier::new_unwrap",
+    "target": "parser/impl_ObjectIdentifier_2/new_unwrap",
+    "source": "src/parser.rs",
+    "owner": "ObjectIdentifier",
+    "first_line": 272,
+    "declaration_line": 274,
+    "last_line": 287,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The input must satisfy the modeled dotted-string parsing relation without error."
+  },
+  {
+    "api": "const_oid::ObjectIdentifier::push_arc",
+    "target": "parser/impl_ObjectIdentifier_0/push_arc",
+    "source": "src/parser.rs",
+    "owner": "ObjectIdentifier<N>",
+    "first_line": 189,
+    "declaration_line": 192,
+    "last_line": 198,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. Storage capacity must be positive. The stored length must fit the backing array."
+  },
+  {
+    "api": "const_oid::ObjectIdentifier::from_arcs",
+    "target": "parser/impl_ObjectIdentifier_1/from_arc_slice",
+    "source": "src/parser.rs",
+    "owner": "ObjectIdentifier",
+    "first_line": 251,
+    "declaration_line": 253,
+    "last_line": 259,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The checked adapter takes a finite slice of arcs."
+  },
+  {
+    "api": "const_oid::ObjectIdentifier::from_bytes",
+    "target": "decoder/impl_ObjectIdentifier/from_bytes",
+    "source": "src/decoder.rs",
+    "owner": "ObjectIdentifier",
+    "first_line": 305,
+    "declaration_line": 307,
+    "last_line": 309,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "const_oid::ObjectIdentifier::from_bytes_sized",
+    "target": "decoder/impl_ObjectIdentifier_0/from_bytes_sized",
+    "source": "src/decoder.rs",
+    "owner": "ObjectIdentifier<N>",
+    "first_line": 313,
+    "declaration_line": 315,
+    "last_line": 341,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "const_oid::ObjectIdentifier::as_bytes",
+    "target": "impl_ObjectIdentifier/as_bytes",
+    "source": "src/lib.rs",
+    "owner": "ObjectIdentifier<N>",
+    "first_line": 37,
+    "declaration_line": 39,
+    "last_line": 41,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The stored length must fit the backing array."
+  },
+  {
+    "api": "const_oid::ObjectIdentifier::parent",
+    "target": "decoder/impl_ObjectIdentifier_1/parent",
+    "source": "src/decoder.rs",
+    "owner": "ObjectIdentifier<N>",
+    "first_line": 448,
+    "declaration_line": 452,
+    "last_line": 481,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The stored length must fit the backing array. The occupied prefix must pass the modeled binary validation."
+  },
+  {
+    "api": "const_oid::ObjectIdentifierRef::from_bytes",
+    "target": "decoder/impl_ValidatedBytes/from_bytes",
+    "source": "src/decoder.rs",
+    "owner": "decoder::ValidatedBytes<'a>",
+    "first_line": 175,
+    "declaration_line": 180,
+    "last_line": 202,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The checked borrowed representation is a sized slice wrapper."
+  },
+  {
+    "api": "const_oid::ObjectIdentifierRef::as_bytes",
+    "target": "decoder/impl_ValidatedBytes/as_bytes",
+    "source": "src/decoder.rs",
+    "owner": "decoder::ValidatedBytes<'a>",
+    "first_line": 204,
+    "declaration_line": 206,
+    "last_line": 208,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The checked borrowed representation is a sized slice wrapper."
+  },
+  {
+    "api": "const_oid::ObjectIdentifierRef::arc",
+    "target": "decoder/impl_ValidatedBytes_0/arc",
+    "source": "src/decoder.rs",
+    "owner": "decoder::ValidatedBytes<'_>",
+    "first_line": 238,
+    "declaration_line": 251,
+    "last_line": 283,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The checked borrowed representation is a sized slice wrapper. The borrowed bytes must pass the modeled binary validation."
+  },
+  {
+    "api": "const_oid::ObjectIdentifierRef::len",
+    "target": "decoder/impl_ValidatedBytes_0/len",
+    "source": "src/decoder.rs",
+    "owner": "decoder::ValidatedBytes<'_>",
+    "first_line": 212,
+    "declaration_line": 216,
+    "last_line": 236,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The checked borrowed representation is a sized slice wrapper. The borrowed bytes must pass the modeled binary validation. The byte length must be below usize::MAX."
+  },
+  {
+    "api": "<const_oid::ObjectIdentifier as FromStr>::from_str",
+    "target": "parser/impl_FromStr_for_ObjectIdentifier/from_str",
+    "source": "src/parser.rs",
+    "owner": "<ObjectIdentifier as std::str::FromStr>",
+    "first_line": 265,
+    "declaration_line": 266,
+    "last_line": 268,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<const_oid::ObjectIdentifier as TryFrom<&[u8]>>::try_from",
+    "target": "traits/impl_TryFrom_for_ObjectIdentifier/try_from",
+    "source": "src/traits.rs",
+    "owner": "<ObjectIdentifier as std::convert::TryFrom<&[u8]>>",
+    "first_line": 13,
+    "declaration_line": 14,
+    "last_line": 16,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models."
+  },
+  {
+    "api": "<&const_oid::ObjectIdentifierRef as TryFrom<&[u8]>>::try_from",
+    "target": "traits/impl_TryFrom_for_ValidatedBytes/try_from",
+    "source": "src/traits.rs",
+    "owner": "<decoder::ValidatedBytes<'a> as std::convert::TryFrom<&'a [u8]>>",
+    "first_line": 22,
+    "declaration_line": 26,
+    "last_line": 28,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The checked borrowed representation is a sized slice wrapper."
+  },
+  {
+    "api": "<const_oid::ObjectIdentifier as AsRef<[u8]>>::as_ref",
+    "target": "traits/impl_AsRef_for_ObjectIdentifier/as_ref",
+    "source": "src/traits.rs",
+    "owner": "<ObjectIdentifier<N> as std::convert::AsRef<[u8]>>",
+    "first_line": 32,
+    "declaration_line": 33,
+    "last_line": 35,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The stored length must fit the backing array."
+  },
+  {
+    "api": "<const_oid::ObjectIdentifierRef as AsRef<[u8]>>::as_ref",
+    "target": "traits/impl_AsRef_for_ValidatedBytes/as_ref",
+    "source": "src/traits.rs",
+    "owner": "<decoder::ValidatedBytes<'_> as std::convert::AsRef<[u8]>>",
+    "first_line": 39,
+    "declaration_line": 40,
+    "last_line": 42,
+    "precondition": "For the checked Creusot adaptation under the report’s standard-library models. The checked borrowed representation is a sized slice wrapper."
+  }
+]

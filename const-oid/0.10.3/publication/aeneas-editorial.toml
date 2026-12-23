@@ -1,0 +1,97 @@
+[report]
+title = "Selected OID encoding and iterator steps in const-oid 0.10.3"
+explanation = '''
+In the adapted extraction source, the checked `ObjectIdentifier::push_arc` writes the canonical base-128 encoding of a u32 arc when it fits, leaves other storage slots unchanged and stores the resulting length modulo 256. Otherwise it returns a length error. A single `Arcs::next` step follows the checked root and tail decoder, including its error panic path. Tail decoding accepts leading zero base-128 digits, so acceptance is not a shortest-encoding guarantee.
+
+The byte views return the occupied prefix when the stored length fits the backing capacity. `starts_with` tests the occupied-byte prefix relation when both lengths fit. `Buffer::len` widens the stored length and `Buffer::eq` compares occupied bytes when both lengths fit. These are seven mapped method contracts. One iterator step does not establish a whole-iterator law.
+'''
+trusted_assumptions = '''
+The result relies on Rust-to-Lean translation and its standard-library models, and on Lean's kernel. The named theorem audit permits `propext`, `Classical.choice` and `Quot.sound`. The independent mathematical specifications and their relationship to the release are reviewed boundaries, not a proof of equivalence to the original code.
+'''
+limitations = '''
+The checked extraction source is derived from the release with a patch: recursive encoding replaces a loop, direct indexing and matches replace decoder combinators, and a prefix loop and iterator error panic are adapted. The iterator's panic payload differs from the release. Finite native comparisons support correspondence but do not prove equivalence for all inputs.
+
+The dotted parser, constructors, parent, borrowed casts, formatting, ordering, whole-input validation and optional features are outside these contracts. Root decoding covers bytes below 120, corresponding to first arc at most 2 and second arc below 40. This is a subset of general ASN.1 root rules. The findings describe separately reproduced release behavior, including APIs outside the mapped proof.
+'''
+environment = '''
+The managed default run `default-da5cy701` passed on aarch64-apple-darwin with no optional crate features, using unmodified Aeneas and Charon and Lean 4.35.0. It audited 21 named theorems, including seven public method contracts. The remaining theorems cover helpers and mathematical properties. Separate Rust 1.94.1 native comparisons passed in debug and optimized builds for both release and derived sources. The publication recorder rebuilds the committed Lean modules and audits the seven mapped contracts and all 21 named theorems. See the [managed results](https://github.com/MasWag/crate-proofs/blob/e163e57a90a6ffb4044b5a73d2f590a26176415b/const-oid/0.10.3/aeneas/profiles/default/results.md) and [extraction and proof archive](https://github.com/MasWag/crate-proofs/blob/e163e57a90a6ffb4044b5a73d2f590a26176415b/const-oid/0.10.3/publication/evidence/b0b71adcce91352c363ee651c3bb6baebf1df670cdaf4819baeca05f16f0261e.tar.gz).
+'''
+
+[[report.findings]]
+title = "BER decoder accepts a non-minimal base-128 subidentifier"
+body = '''
+`ObjectIdentifierRef::from_bytes` accepts a leading zero base-128 digit in a later subidentifier. `ObjectIdentifier::from_bytes` and `from_bytes_sized` also accept and retain the padding.
+
+```rust
+use const_oid::ObjectIdentifierRef;
+assert!(ObjectIdentifierRef::from_bytes(&[0x2a, 0x80, 0x00]).is_err());
+```
+
+On const-oid 0.10.3 the assertion fails: the result is `Ok` and displays as `1.2.0`. X.690 §8.19.2 requires the shortest encoding. The contents octets are `2A 00`. See [ITU-T X.690](https://www.itu.int/rec/T-REC-X.690/en) and the [prior fix proposal](https://github.com/RustCrypto/formats/pull/2441).
+'''
+
+[[report.findings]]
+title = "Owned OID construction loses the length at 256 octets"
+body = '''
+`ObjectIdentifier::<256>::from_bytes_sized`, conversion from a borrowed OID, and `push_arc` can return an owned value with an empty encoding when the result uses exactly 256 octets.
+
+```rust
+use const_oid::ObjectIdentifier;
+let mut bytes = [0; 256];
+bytes[0] = 0x2a;
+let oid = ObjectIdentifier::<256>::from_bytes_sized(&bytes).unwrap();
+assert_eq!(oid.as_bytes(), &bytes);
+```
+
+On const-oid 0.10.3 the constructor returns `Ok` and `as_bytes()` returns `[]`. The contents are valid and fit the declared capacity. Successful construction should preserve them.
+'''
+
+[[report.findings]]
+title = "Borrowed lookup can miss a stored ObjectIdentifier"
+body = '''
+`ObjectIdentifier` implements `Borrow<ObjectIdentifierRef>`, but its ordering and hash differ from those of the reference. Borrowed lookup can therefore miss keys in a collection of owned OIDs.
+
+```rust
+use const_oid::ObjectIdentifier;
+use std::collections::BTreeSet;
+let a = ObjectIdentifier::new("1.2.1").unwrap();
+let b = ObjectIdentifier::new("1.1.1.1").unwrap();
+let keys = BTreeSet::from([a, b]);
+assert!(keys.contains(&b));
+assert!(keys.contains(b.as_oid_ref()));
+```
+
+On const-oid 0.10.3 the final assertion fails. Owned comparison orders this pair by storage length first, while borrowed comparison orders by contents bytes. The [Rust `Borrow` contract](https://doc.rust-lang.org/std/borrow/trait.Borrow.html) requires matching equality, ordering and hashing.
+'''
+
+[[report.findings]]
+title = "Decimal parser exhausts a bounded thread stack in an unoptimized build"
+body = '''
+`ObjectIdentifier::new` can abort instead of returning a result on a decimal arc with many leading zeros. Shorter zero-padded spellings of the same value are accepted.
+
+```rust
+use const_oid::ObjectIdentifier;
+std::thread::Builder::new().stack_size(256 * 1024).spawn(|| {
+    let input = format!("1.2.{}1", "0".repeat(65_536));
+    assert_eq!(ObjectIdentifier::new(&input), ObjectIdentifier::new("1.2.1"));
+}).unwrap().join().unwrap();
+```
+
+With const-oid 0.10.3 and Rust 1.94.1 on aarch64-apple-darwin, the unoptimized program aborts with a stack-overflow diagnostic. The optimized program completes successfully. No platform-independent threshold is established.
+'''
+
+[[report.findings]]
+title = "ObjectIdentifier validity docs misstate minimum arc count and length limit"
+body = '''
+The `ObjectIdentifier` validity section says an OID must contain at least three arcs and its encoding must be shorter than `MAX_SIZE`. The release accepts two arcs and exactly `MAX_SIZE` contents octets.
+
+```rust
+use const_oid::ObjectIdentifier;
+assert_eq!(ObjectIdentifier::new("1.2").unwrap().len(), 2);
+let mut bytes = [0; ObjectIdentifier::MAX_SIZE];
+bytes[0] = 0x2a;
+assert_eq!(ObjectIdentifier::from_bytes(&bytes).unwrap().as_bytes(), &bytes);
+```
+
+Both assertions pass on const-oid 0.10.3. Could the validity section describe the two-arc minimum and inclusive capacity?
+'''

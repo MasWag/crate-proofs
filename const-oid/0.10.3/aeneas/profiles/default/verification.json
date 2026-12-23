@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "bash",
+      "scripts/native-comparisons.sh",
+      ".work/cache/be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a.crate",
+      "--compare-adapted"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".work/extract",
+      "models": {
+        "OidCore.lean": "proofs/Generated/@TARGET@/OidCore.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "additional_checks": [
+    [
+      "python3.11",
+      "scripts/derive.py",
+      "--check"
+    ]
+  ],
+  "post_checks": [
+    [
+      "python3.11",
+      "scripts/derive.py",
+      "--check"
+    ]
+  ]
+}
