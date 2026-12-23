@@ -1,0 +1,10 @@
+[package]
+name = "bitflags-native-findings"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+bitflags = { version = "=2.13.2", path = "../../.work/source" }

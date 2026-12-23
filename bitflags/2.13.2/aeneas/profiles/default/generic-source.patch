@@ -1,0 +1,13 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -276,7 +276,9 @@
+ #[doc(inline)]
+ pub use traits::{Bits, Flag, Flags};
+ 
+-pub mod iter;
++#[path = "iter.rs"]
++pub mod flag_iteration;
++pub use flag_iteration as iter;
+ pub mod parser;
+ 
+ mod traits;

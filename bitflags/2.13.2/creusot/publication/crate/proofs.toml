@@ -1,0 +1,28 @@
+[report]
+title = "Declaration scans, iteration and parsing for bitflags 2.13.2"
+explanation = '''
+For finite ordered flag declarations, the selected adapted algorithms compute the union of all declared masks, the union of named masks, and the first exact name match. Empty queries return no match. Their contracts allow empty and duplicate names, overlapping and zero masks, and unknown input bits, subject to the stated laws for flag operations.
+
+The four iterator implementations have checked step and sequence properties. Named iteration visits eligible declarations in order and removes their bits from the remaining word; value iteration also emits a nonempty residual once. Under normal construction, a checked consumer reconstructs the source bits by unioning all emitted values. Hidden constructors admit independent source and remaining words, for which reconstruction of the source is not claimed.
+
+Under the stated string models, the generic strict parser processes Unicode-trimmed tokens in order, rejects tokens with a lowercase `0x` prefix, and specifies first-error behavior and successful named-mask union. The normal and truncating parsers have corresponding contracts for `u32`, including hexadecimal conversion and retention or truncation of unknown bits. These results observe the no-std error kind, and depend on the specified standard string and radix models and lawful flag dispatch.
+'''
+trusted_assumptions = '''
+Generic results require the called flag operations to terminate and satisfy the stated bit-set equations; arbitrary trait overrides need not do so. A checked `u32` representation and trait refinements connect these equations to word positions for an arbitrary ordered declaration table. Bitvector reasoning uses the pinned Why3 BV32 model and a checked bridge from equal bit-position sets to equal `u32` words.
+
+Standard-library boundaries are modeled: string emptiness and equality use scalar views, and parsing assumes the pinned library's Unicode trimming, literal prefix and delimiter behavior and `u32` radix-16 conversion. UTF-8's unique encoding relates scalar observations to string equality. These contracts, together with Creusot translation, Why3, the provers and Rust's compilation model, are part of the trust boundary; the models are not proofs of the standard-library implementations.
+'''
+limitations = '''
+These results concern an adapted implementation. Declaration folds and iterator scans use explicit indexing in place of release combinators; generic operations use a lawful interface, and parser modes share a loop and specialized standard-library wrappers. The correspondence record compares those executable bodies with the release. Native comparisons passed for selected declaration and text cases, but all-input equivalence between the adaptation and release remains open.
+
+The results do not establish arbitrary macro-generated bodies, release collection trait implementations, signed or other-width normal and truncating parsing, owned error text, formatting, writing or text roundtrips. The iterator reconstruction result is for the checked consumer, not the release's `Extend`, `FromIterator` or `IntoIterator` implementations. Existing reproduced discrepancies in signed text roundtrips and empty-name lookup, and a question about matching-macro evaluation, are documented separately.
+'''
+environment = '''
+The selected Creusot 0.14.0 run targets `aarch64-apple-darwin`. The crate-local Creusot results, specification, assumptions, correspondence and retained evidence identify the source, models, proof inputs and reproduction procedure. The original run closed 232 Why3 roots across 100 generated files. For publication, the recorder reaudited the original evidence hashes, roots and proof sessions and imported their results without rerunning SMT. Native comparisons are separate execution evidence.
+'''
+
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+archived_bitflags = true

@@ -1,0 +1,584 @@
+[
+  {
+    "apis": [
+      "bitflags::Flag::new"
+    ],
+    "target": "impl_Flag_B_0/new",
+    "root": "vc_new_B",
+    "refinement": null,
+    "precondition": "true",
+    "file": "src/lib.rs",
+    "first_line": 251,
+    "last_line": 251,
+    "signature": "pub const fn new(name: &'static str, value: B) -> Self",
+    "ensures": [
+      "result.name_model() == name@ && result.value_model() == value"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flag::name"
+    ],
+    "target": "impl_Flag_B_0/name",
+    "root": "vc_name_B",
+    "refinement": null,
+    "precondition": "true",
+    "file": "src/lib.rs",
+    "first_line": 257,
+    "last_line": 257,
+    "signature": "pub const fn name(&self) -> &'static str",
+    "ensures": [
+      "result@ == self.name_model()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flag::value"
+    ],
+    "target": "impl_Flag_B_0/value",
+    "root": "vc_value_B",
+    "refinement": null,
+    "precondition": "true",
+    "file": "src/lib.rs",
+    "first_line": 264,
+    "last_line": 264,
+    "signature": "pub const fn value(&self) -> &B",
+    "ensures": [
+      "result == &self.value",
+      "*result == self.value_model()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flag::is_named"
+    ],
+    "target": "impl_Flag_B_0/is_named",
+    "root": "vc_is_named_B",
+    "refinement": null,
+    "precondition": "true",
+    "file": "src/lib.rs",
+    "first_line": 270,
+    "last_line": 270,
+    "signature": "pub const fn is_named(&self) -> bool",
+    "ensures": [
+      "result == (self.name_model().len() != 0)"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flag::is_unnamed"
+    ],
+    "target": "impl_Flag_B_0/is_unnamed",
+    "root": "vc_is_unnamed_B",
+    "refinement": null,
+    "precondition": "true",
+    "file": "src/lib.rs",
+    "first_line": 276,
+    "last_line": 276,
+    "signature": "pub const fn is_unnamed(&self) -> bool",
+    "ensures": [
+      "result == (self.name_model().len() == 0)"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::all"
+    ],
+    "target": "trait_Flags/all",
+    "root": "vc_all_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 71,
+    "last_line": 71,
+    "signature": "fn all() -> Self",
+    "ensures": [
+      "union_of(Self::FLAGS@, Self::FLAGS@.len(), false, result.mask())"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::all_named"
+    ],
+    "target": "trait_Flags/all_named",
+    "root": "vc_all_named_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 87,
+    "last_line": 87,
+    "signature": "fn all_named() -> Self",
+    "ensures": [
+      "union_of(Self::FLAGS@, Self::FLAGS@.len(), true, result.mask())"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::contains"
+    ],
+    "target": "trait_Flags/contains",
+    "root": "vc_contains_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 35,
+    "last_line": 35,
+    "signature": "fn contains(&self, other: Self) -> bool",
+    "ensures": [
+      "result == subset(other.mask(), self.mask())"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::difference"
+    ],
+    "target": "trait_Flags/difference",
+    "root": "vc_difference_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 47,
+    "last_line": 47,
+    "signature": "fn difference(self, other: Self) -> Self",
+    "ensures": [
+      "result.mask() == difference(self.mask(), other.mask())"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::empty"
+    ],
+    "target": "trait_Flags/empty",
+    "root": "vc_empty_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 23,
+    "last_line": 23,
+    "signature": "fn empty() -> Self",
+    "ensures": [
+      "result.mask().is_empty()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::from_name"
+    ],
+    "target": "trait_Flags/from_name",
+    "root": "vc_from_name_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 105,
+    "last_line": 105,
+    "signature": "fn from_name(name: &str) -> Option<Self>",
+    "ensures": [
+      "lookup(Self::FLAGS@, name@, result)"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::insert"
+    ],
+    "target": "trait_Flags/insert",
+    "root": "vc_insert_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 59,
+    "last_line": 59,
+    "signature": "fn insert(&mut self, other: Self)",
+    "ensures": [
+      "(^self).mask() == (*self).mask().union(other.mask())"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::intersects"
+    ],
+    "target": "trait_Flags/intersects",
+    "root": "vc_intersects_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 41,
+    "last_line": 41,
+    "signature": "fn intersects(&self, other: Self) -> bool",
+    "ensures": [
+      "result == intersects(self.mask(), other.mask())"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::is_empty"
+    ],
+    "target": "trait_Flags/is_empty",
+    "root": "vc_is_empty_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 29,
+    "last_line": 29,
+    "signature": "fn is_empty(&self) -> bool",
+    "ensures": [
+      "result == self.mask().is_empty()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::iter"
+    ],
+    "target": "trait_Flags/iter",
+    "root": "vc_iter_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 128,
+    "last_line": 128,
+    "signature": "fn iter(&self) -> Iter<Self>",
+    "ensures": [
+      "result.named().catalogue() == Self::FLAGS@",
+      "result.named().cursor() == 0 && !result.done()",
+      "result.named().source() == self.mask() && result.named().remainder() == self.mask()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::iter_defined_names"
+    ],
+    "target": "trait_Flags/iter_defined_names",
+    "root": "vc_iter_defined_names_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 142,
+    "last_line": 142,
+    "signature": "fn iter_defined_names() -> IterDefinedNames<Self>",
+    "ensures": [
+      "result.catalogue() == Self::FLAGS@ && result.cursor() == 0"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::iter_equal_names"
+    ],
+    "target": "trait_Flags/iter_equal_names",
+    "root": "vc_iter_equal_names_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface. The dispatched defined-name constructor starts at index zero of the associated table, and dispatched word equality is exact represented bit-set equality.",
+    "file": "src/lib.rs",
+    "first_line": 149,
+    "last_line": 149,
+    "signature": "fn iter_equal_names(&self) -> IterEqualNames<Self>",
+    "ensures": [
+      "result.catalogue() == Self::FLAGS@ && result.cursor() == 0",
+      "result.query() == self.mask()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::iter_names"
+    ],
+    "target": "trait_Flags/iter_names",
+    "root": "vc_iter_names_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 136,
+    "last_line": 136,
+    "signature": "fn iter_names(&self) -> IterNames<Self>",
+    "ensures": [
+      "result.catalogue() == Self::FLAGS@",
+      "result.cursor() == 0",
+      "result.source() == self.mask() && result.remainder() == self.mask()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::remove"
+    ],
+    "target": "trait_Flags/remove",
+    "root": "vc_remove_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 65,
+    "last_line": 65,
+    "signature": "fn remove(&mut self, other: Self)",
+    "ensures": [
+      "(^self).mask() == difference((*self).mask(), other.mask())"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::Flags::union"
+    ],
+    "target": "trait_Flags/union",
+    "root": "vc_union_Self",
+    "refinement": null,
+    "precondition": "For the adapted default body, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 53,
+    "last_line": 53,
+    "signature": "fn union(self, other: Self) -> Self",
+    "ensures": [
+      "result.mask() == self.mask().union(other.mask())"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::iter::Iter::__private_const_new"
+    ],
+    "target": "impl_Iter_B/private_const_new",
+    "root": "vc___private_const_new_B'0",
+    "refinement": null,
+    "precondition": "B supplies the adapted Flags interface and its lawful bit representation.",
+    "file": "src/lib.rs",
+    "first_line": 520,
+    "last_line": 520,
+    "signature": "pub const fn __private_const_new(flags: &'static [Flag<B>], source: B, remaining: B) -> Self",
+    "ensures": [
+      "result.named().catalogue() == flags@",
+      "result.named().cursor() == 0 && !result.done()",
+      "result.named().source() == source.mask() && result.named().remainder() == remaining.mask()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::iter::IterNames::__private_const_new"
+    ],
+    "target": "impl_IterNames_B/private_const_new",
+    "root": "vc___private_const_new_B",
+    "refinement": null,
+    "precondition": "B supplies the adapted Flags interface and its lawful bit representation.",
+    "file": "src/lib.rs",
+    "first_line": 367,
+    "last_line": 367,
+    "signature": "pub const fn __private_const_new(flags: &'static [Flag<B>], source: B, remaining: B) -> Self",
+    "ensures": [
+      "result.catalogue() == flags@ && result.cursor() == 0",
+      "result.source() == source.mask() && result.remainder() == remaining.mask()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::iter::IterNames::remaining"
+    ],
+    "target": "impl_IterNames_B/remaining",
+    "root": "vc_remaining_B",
+    "refinement": null,
+    "precondition": "B supplies the adapted Flags interface and its lawful bit representation.",
+    "file": "src/lib.rs",
+    "first_line": 378,
+    "last_line": 378,
+    "signature": "pub fn remaining(&self) -> &B",
+    "ensures": [
+      "result.mask() == self.remainder()"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "<bitflags::iter::Iter as Iterator>::next",
+      "<bitflags::iter::Iter as core::iter::Iterator>::next",
+      "<bitflags::iter::Iter as std::iter::Iterator>::next"
+    ],
+    "target": "impl_Iterator_for_Iter_B/next",
+    "root": "vc_next_Iter_B",
+    "refinement": "impl_Iterator_for_Iter_B/next__refines",
+    "precondition": "For an adapted iterator state, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 305,
+    "last_line": 305,
+    "signature": "fn next(&mut self) -> Option<Self::Item>",
+    "ensures": [
+      "(*self).step(^self, result)",
+      "match result {\n                Some(value) => (*self).produces(Seq::singleton(value), ^self),\n                None => self.completed(),\n            }"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "<bitflags::iter::IterNames as Iterator>::next",
+      "<bitflags::iter::IterNames as core::iter::Iterator>::next",
+      "<bitflags::iter::IterNames as std::iter::Iterator>::next"
+    ],
+    "target": "impl_Iterator_for_IterNames_B/next",
+    "root": "vc_next_IterNames_B",
+    "refinement": "impl_Iterator_for_IterNames_B/next__refines",
+    "precondition": "For an adapted iterator state, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 305,
+    "last_line": 305,
+    "signature": "fn next(&mut self) -> Option<Self::Item>",
+    "ensures": [
+      "(*self).step(^self, result)",
+      "match result {\n                Some(value) => (*self).produces(Seq::singleton(value), ^self),\n                None => self.completed(),\n            }"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "<bitflags::iter::IterDefinedNames as Iterator>::next",
+      "<bitflags::iter::IterDefinedNames as core::iter::Iterator>::next",
+      "<bitflags::iter::IterDefinedNames as std::iter::Iterator>::next"
+    ],
+    "target": "impl_Iterator_for_IterDefinedNames_B/next",
+    "root": "vc_next_IterDefinedNames_B",
+    "refinement": "impl_Iterator_for_IterDefinedNames_B/next__refines",
+    "precondition": "For an adapted iterator state, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/lib.rs",
+    "first_line": 305,
+    "last_line": 305,
+    "signature": "fn next(&mut self) -> Option<Self::Item>",
+    "ensures": [
+      "(*self).step(^self, result)",
+      "match result {\n                Some(value) => (*self).produces(Seq::singleton(value), ^self),\n                None => self.completed(),\n            }"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "<bitflags::iter::IterEqualNames as Iterator>::next",
+      "<bitflags::iter::IterEqualNames as core::iter::Iterator>::next",
+      "<bitflags::iter::IterEqualNames as std::iter::Iterator>::next"
+    ],
+    "target": "impl_Iterator_for_IterEqualNames_B/next",
+    "root": "vc_next_IterEqualNames_B",
+    "refinement": "impl_Iterator_for_IterEqualNames_B/next__refines",
+    "precondition": "For an adapted iterator state, dispatched flag and bit operations must terminate and satisfy the checked bit-set interface. The dispatched defined-name constructor starts at index zero of the associated table, and dispatched word equality is exact represented bit-set equality.",
+    "file": "src/lib.rs",
+    "first_line": 305,
+    "last_line": 305,
+    "signature": "fn next(&mut self) -> Option<Self::Item>",
+    "ensures": [
+      "(*self).step(^self, result)",
+      "match result {\n                Some(value) => (*self).produces(Seq::singleton(value), ^self),\n                None => self.completed(),\n            }"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::parser::from_str"
+    ],
+    "target": "parser/from_str",
+    "root": "vc_from_str_B",
+    "refinement": null,
+    "precondition": "The adapted parser observes no-std error kinds. Dispatched flag and bit operations must terminate and satisfy the checked bit-set interface. The backing word is u32.",
+    "file": "src/parser.rs",
+    "first_line": 501,
+    "last_line": 501,
+    "signature": "pub fn from_str<B: Flags<Bits = u32>>(input: &str) -> Result<B, ParseError>",
+    "ensures": [
+      "parse_result::<B, Unsigned32>(input@, observation(result))"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::parser::from_str_strict"
+    ],
+    "target": "parser/from_str_strict",
+    "root": "vc_from_str_strict_B",
+    "refinement": null,
+    "precondition": "The adapted parser observes no-std error kinds. Dispatched flag and bit operations must terminate and satisfy the checked bit-set interface.",
+    "file": "src/parser.rs",
+    "first_line": 494,
+    "last_line": 494,
+    "signature": "pub fn from_str_strict<B: Flags>(input: &str) -> Result<B, ParseError>",
+    "ensures": [
+      "parse_result::<B, Strict>(input@, observation(result))"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::parser::from_str_truncate"
+    ],
+    "target": "parser/from_str_truncate",
+    "root": "vc_from_str_truncate_B",
+    "refinement": null,
+    "precondition": "The adapted parser observes no-std error kinds. Dispatched flag and bit operations must terminate and satisfy the checked bit-set interface. The backing word is u32. Truncation is intersection with the union of all declarations.",
+    "file": "src/parser.rs",
+    "first_line": 527,
+    "last_line": 527,
+    "signature": "pub fn from_str_truncate<B: Flags<Bits = u32>>(input: &str) -> Result<B, ParseError>",
+    "ensures": [
+      "truncated_result::<B>(input@, observation(result))"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::parser::ParseError::empty_flag"
+    ],
+    "target": "parser/impl_ParseError/empty_flag",
+    "root": "vc_empty_flag",
+    "refinement": null,
+    "precondition": "Only the error kind in the adapted no-std parser is observed.",
+    "file": "src/parser.rs",
+    "first_line": 46,
+    "last_line": 46,
+    "signature": "pub const fn empty_flag() -> Self",
+    "ensures": [
+      "result.kind() == ParseErrorKind::EmptyFlag"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::parser::ParseError::invalid_hex_flag"
+    ],
+    "target": "parser/impl_ParseError/invalid_hex_flag",
+    "root": "vc_invalid_hex_flag_impl_32_core_58__58_fmt_58__58_Display",
+    "refinement": null,
+    "precondition": "Only the error kind in the adapted no-std parser is observed.",
+    "file": "src/parser.rs",
+    "first_line": 30,
+    "last_line": 30,
+    "signature": "pub fn invalid_hex_flag(flag: impl core::fmt::Display) -> Self",
+    "ensures": [
+      "result.kind() == ParseErrorKind::InvalidHexFlag { got: () }"
+    ],
+    "requires": []
+  },
+  {
+    "apis": [
+      "bitflags::parser::ParseError::invalid_named_flag"
+    ],
+    "target": "parser/impl_ParseError/invalid_named_flag",
+    "root": "vc_invalid_named_flag_impl_32_core_58__58_fmt_58__58_Display",
+    "refinement": null,
+    "precondition": "Only the error kind in the adapted no-std parser is observed.",
+    "file": "src/parser.rs",
+    "first_line": 38,
+    "last_line": 38,
+    "signature": "pub fn invalid_named_flag(flag: impl core::fmt::Display) -> Self",
+    "ensures": [
+      "result.kind() == ParseErrorKind::InvalidNamedFlag { got: () }"
+    ],
+    "requires": []
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "python3.11",
+      "scripts/check-cargo-context.py"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--lib",
+      "--features",
+      "example_generated"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--doc",
+      "--features",
+      "example_generated"
+    ],
+    [
+      "python3.11",
+      "scripts/check-generic-input.py"
+    ],
+    {
+      "cwd": ".work/generic-input",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib",
+        "--features",
+        "example_generated"
+      ]
+    }
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "models": {
+        "Bitflags.lean": "proofs/Generated/@TARGET@/Bitflags.lean"
+      }
+    },
+    {
+      "config": "extraction-generic.json",
+      "cwd": ".work/generic-input",
+      "models": {
+        "BitflagsGeneric.lean": "proofs/Generated/@TARGET@/BitflagsGeneric.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs",
+  "post_checks": [
+    [
+      "python3.11",
+      "scripts/check-generic-input.py",
+      "--check"
+    ],
+    [
+      "python3.11",
+      "scripts/check-cargo-context.py",
+      "--check"
+    ]
+  ]
+}

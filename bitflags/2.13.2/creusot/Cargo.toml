@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "bitflags-creusot"
+version = "2.13.2"
+edition = "2021"
+publish = false
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(creusot)"] }
+
+[dev-dependencies]
+bitflags = "=2.13.2"

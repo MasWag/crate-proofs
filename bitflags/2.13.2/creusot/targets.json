@@ -1,0 +1,834 @@
+{
+  "impl_Flag_B_0/is_named": {
+    "role": "checked implementation",
+    "primary_root": "vc_is_named_B",
+    "expected_roots": [
+      "vc_is_empty",
+      "vc_is_named_B"
+    ]
+  },
+  "impl_Flag_B_0/is_unnamed": {
+    "role": "checked implementation",
+    "primary_root": "vc_is_unnamed_B",
+    "expected_roots": [
+      "vc_is_empty",
+      "vc_is_unnamed_B"
+    ]
+  },
+  "impl_Flag_B_0/name": {
+    "role": "checked implementation",
+    "primary_root": "vc_name_B",
+    "expected_roots": [
+      "vc_name_B"
+    ]
+  },
+  "impl_Flag_B_0/new": {
+    "role": "checked implementation",
+    "primary_root": "vc_new_B",
+    "expected_roots": [
+      "vc_new_B"
+    ]
+  },
+  "impl_Flag_B_0/value": {
+    "role": "checked implementation",
+    "primary_root": "vc_value_B",
+    "expected_roots": [
+      "vc_value_B"
+    ]
+  },
+  "impl_Flags_for_U32Flags_D/bits": {
+    "role": "checked implementation",
+    "primary_root": "vc_bits_U32Flags_D",
+    "expected_roots": [
+      "vc_bits_U32Flags_D"
+    ]
+  },
+  "impl_Flags_for_U32Flags_D/bits__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_Flags_for_U32Flags_D/from_bits_retain": {
+    "role": "checked implementation",
+    "primary_root": "vc_from_bits_retain_U32Flags_D",
+    "expected_roots": [
+      "vc_from_bits_retain_U32Flags_D"
+    ]
+  },
+  "impl_Flags_for_U32Flags_D/from_bits_retain__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_IterDefinedNames_B/new": {
+    "role": "checked implementation",
+    "primary_root": "vc_new_B",
+    "expected_roots": [
+      "vc_new_B"
+    ]
+  },
+  "impl_IterDefinedNames_B/next_core": {
+    "role": "checked implementation",
+    "primary_root": "vc_next_core_B",
+    "expected_roots": [
+      "vc_bits_B",
+      "vc_from_bits_retain_B",
+      "vc_is_named_B",
+      "vc_len_Flag_B",
+      "vc_name_B",
+      "vc_next_core_B",
+      "vc_value_B"
+    ]
+  },
+  "impl_IterEqualNames_B/new": {
+    "role": "checked implementation",
+    "primary_root": "vc_new_B",
+    "expected_roots": [
+      "vc_bits_B",
+      "vc_iter_defined_names_B",
+      "vc_new_B"
+    ]
+  },
+  "impl_IterEqualNames_B/next_core": {
+    "role": "checked implementation",
+    "primary_root": "vc_next_core_B",
+    "expected_roots": [
+      "vc_bits_B",
+      "vc_elim_Some",
+      "vc_equal_Bits",
+      "vc_next_IterDefinedNames_B",
+      "vc_next_core_B"
+    ]
+  },
+  "impl_IterNames_B/new": {
+    "role": "checked implementation",
+    "primary_root": "vc_new_B",
+    "expected_roots": [
+      "vc_bits_B",
+      "vc_from_bits_retain_B",
+      "vc_new_B"
+    ]
+  },
+  "impl_IterNames_B/private_const_new": {
+    "role": "checked implementation",
+    "primary_root": "vc___private_const_new_B",
+    "expected_roots": [
+      "vc___private_const_new_B"
+    ]
+  },
+  "impl_IterNames_B/remaining": {
+    "role": "checked implementation",
+    "primary_root": "vc_remaining_B",
+    "expected_roots": [
+      "vc_remaining_B"
+    ]
+  },
+  "impl_IterNames_B_0/next_core": {
+    "role": "checked implementation",
+    "primary_root": "vc_next_core_B",
+    "expected_roots": [
+      "vc_bits_B",
+      "vc_contains_B",
+      "vc_from_bits_retain_B",
+      "vc_intersects_B",
+      "vc_is_empty",
+      "vc_is_empty_B",
+      "vc_len_Flag_B",
+      "vc_name_B",
+      "vc_next_core_B",
+      "vc_remove_B",
+      "vc_value_B"
+    ]
+  },
+  "impl_IterNames_B_1/trace_invariants": {
+    "role": "checked bridge",
+    "primary_root": "vc_trace_invariants_B",
+    "expected_roots": [
+      "vc_trace_invariants_B"
+    ]
+  },
+  "impl_Iter_B/new": {
+    "role": "checked implementation",
+    "primary_root": "vc_new_B'0",
+    "expected_roots": [
+      "vc_new_B",
+      "vc_new_B'0"
+    ]
+  },
+  "impl_Iter_B/private_const_new": {
+    "role": "checked implementation",
+    "primary_root": "vc___private_const_new_B'0",
+    "expected_roots": [
+      "vc___private_const_new_B",
+      "vc___private_const_new_B'0"
+    ]
+  },
+  "impl_Iter_B_0/next_core": {
+    "role": "checked implementation",
+    "primary_root": "vc_next_core_B",
+    "expected_roots": [
+      "vc_bits_B",
+      "vc_elim_Some",
+      "vc_from_bits_retain_B",
+      "vc_is_empty_B",
+      "vc_next_IterNames_B",
+      "vc_next_core_B",
+      "vc_remaining_B"
+    ]
+  },
+  "impl_Iter_B_1/progress": {
+    "role": "checked bridge",
+    "primary_root": "vc_progress_B",
+    "expected_roots": [
+      "vc_progress_B"
+    ]
+  },
+  "impl_IteratorSpec_for_IterDefinedNames_B/produces_refl": {
+    "role": "iterator sequence law",
+    "primary_root": "vc_produces_refl_IterDefinedNames_B",
+    "expected_roots": [
+      "vc_produces_refl_IterDefinedNames_B"
+    ]
+  },
+  "impl_IteratorSpec_for_IterDefinedNames_B/produces_refl__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_IteratorSpec_for_IterDefinedNames_B/produces_trans": {
+    "role": "iterator sequence law",
+    "primary_root": "vc_produces_trans_IterDefinedNames_B",
+    "expected_roots": [
+      "vc_produces_trans_IterDefinedNames_B"
+    ]
+  },
+  "impl_IteratorSpec_for_IterDefinedNames_B/produces_trans__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_IteratorSpec_for_IterEqualNames_B/produces_refl": {
+    "role": "iterator sequence law",
+    "primary_root": "vc_produces_refl_IterEqualNames_B",
+    "expected_roots": [
+      "vc_produces_refl_IterEqualNames_B"
+    ]
+  },
+  "impl_IteratorSpec_for_IterEqualNames_B/produces_refl__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_IteratorSpec_for_IterEqualNames_B/produces_trans": {
+    "role": "iterator sequence law",
+    "primary_root": "vc_produces_trans_IterEqualNames_B",
+    "expected_roots": [
+      "vc_produces_trans_IterEqualNames_B"
+    ]
+  },
+  "impl_IteratorSpec_for_IterEqualNames_B/produces_trans__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_IteratorSpec_for_IterNames_B/produces_refl": {
+    "role": "iterator sequence law",
+    "primary_root": "vc_produces_refl_IterNames_B",
+    "expected_roots": [
+      "vc_produces_refl_IterNames_B"
+    ]
+  },
+  "impl_IteratorSpec_for_IterNames_B/produces_refl__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_IteratorSpec_for_IterNames_B/produces_trans": {
+    "role": "iterator sequence law",
+    "primary_root": "vc_produces_trans_IterNames_B",
+    "expected_roots": [
+      "vc_produces_trans_IterNames_B"
+    ]
+  },
+  "impl_IteratorSpec_for_IterNames_B/produces_trans__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_IteratorSpec_for_Iter_B/produces_refl": {
+    "role": "iterator sequence law",
+    "primary_root": "vc_produces_refl_Iter_B",
+    "expected_roots": [
+      "vc_produces_refl_Iter_B"
+    ]
+  },
+  "impl_IteratorSpec_for_Iter_B/produces_refl__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_IteratorSpec_for_Iter_B/produces_trans": {
+    "role": "iterator sequence law",
+    "primary_root": "vc_produces_trans_Iter_B",
+    "expected_roots": [
+      "vc_produces_trans_Iter_B"
+    ]
+  },
+  "impl_IteratorSpec_for_Iter_B/produces_trans__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_Iterator_for_IterDefinedNames_B/next": {
+    "role": "checked implementation",
+    "primary_root": "vc_next_IterDefinedNames_B",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_next_IterDefinedNames_B",
+      "vc_next_core_B"
+    ]
+  },
+  "impl_Iterator_for_IterDefinedNames_B/next__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_Iterator_for_IterEqualNames_B/next": {
+    "role": "checked implementation",
+    "primary_root": "vc_next_IterEqualNames_B",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_next_IterEqualNames_B",
+      "vc_next_core_B"
+    ]
+  },
+  "impl_Iterator_for_IterEqualNames_B/next__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_Iterator_for_IterNames_B/next": {
+    "role": "checked implementation",
+    "primary_root": "vc_next_IterNames_B",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_next_IterNames_B",
+      "vc_next_core_B"
+    ]
+  },
+  "impl_Iterator_for_IterNames_B/next__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_Iterator_for_Iter_B/next": {
+    "role": "checked implementation",
+    "primary_root": "vc_next_Iter_B",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_next_Iter_B",
+      "vc_next_core_B"
+    ]
+  },
+  "impl_Iterator_for_Iter_B/next__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_LawfulBits_for_u32/contains": {
+    "role": "checked implementation",
+    "primary_root": "vc_contains_u32",
+    "expected_roots": [
+      "vc_contains_u32"
+    ]
+  },
+  "impl_LawfulBits_for_u32/contains__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_LawfulBits_for_u32/difference": {
+    "role": "checked implementation",
+    "primary_root": "vc_difference_u32",
+    "expected_roots": [
+      "vc_difference_u32"
+    ]
+  },
+  "impl_LawfulBits_for_u32/difference__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_LawfulBits_for_u32/empty": {
+    "role": "checked implementation",
+    "primary_root": "vc_empty_u32",
+    "expected_roots": [
+      "vc_empty_u32"
+    ]
+  },
+  "impl_LawfulBits_for_u32/empty__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_LawfulBits_for_u32/equal": {
+    "role": "checked implementation",
+    "primary_root": "vc_equal_u32",
+    "expected_roots": [
+      "vc_equal_u32"
+    ]
+  },
+  "impl_LawfulBits_for_u32/equal__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_LawfulBits_for_u32/intersects": {
+    "role": "checked implementation",
+    "primary_root": "vc_intersects_u32",
+    "expected_roots": [
+      "vc_intersects_u32"
+    ]
+  },
+  "impl_LawfulBits_for_u32/intersects__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_LawfulBits_for_u32/is_empty": {
+    "role": "checked implementation",
+    "primary_root": "vc_is_empty_u32",
+    "expected_roots": [
+      "vc_is_empty_u32"
+    ]
+  },
+  "impl_LawfulBits_for_u32/is_empty__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_LawfulBits_for_u32/union": {
+    "role": "checked implementation",
+    "primary_root": "vc_union_u32",
+    "expected_roots": [
+      "vc_union_u32"
+    ]
+  },
+  "impl_LawfulBits_for_u32/union__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "impl_U32Flags_D/from_word": {
+    "role": "checked implementation",
+    "primary_root": "vc_from_word_D",
+    "expected_roots": [
+      "vc_from_word_D"
+    ]
+  },
+  "parser/empty_prefix": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_empty_prefix_B",
+    "expected_roots": [
+      "vc_empty_prefix_B"
+    ]
+  },
+  "parser/finished_success": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_finished_success_B",
+    "expected_roots": [
+      "vc_finished_success_B"
+    ]
+  },
+  "parser/first_error": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_first_error_B",
+    "expected_roots": [
+      "vc_first_error_B"
+    ]
+  },
+  "parser/from_str": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_from_str_B",
+    "expected_roots": [
+      "vc_from_str_B",
+      "vc_parse_from_str_B"
+    ]
+  },
+  "parser/from_str_strict": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_from_str_strict_B",
+    "expected_roots": [
+      "vc_from_str_strict_B",
+      "vc_parse_from_str_B"
+    ]
+  },
+  "parser/from_str_truncate": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_from_str_truncate_B",
+    "expected_roots": [
+      "vc_all_B",
+      "vc_bits_B",
+      "vc_elim_Err",
+      "vc_elim_Ok",
+      "vc_from_bits_retain_B",
+      "vc_from_str_B",
+      "vc_from_str_truncate_B",
+      "vc_intersection"
+    ]
+  },
+  "parser/impl_ParseError/empty_flag": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_empty_flag",
+    "expected_roots": [
+      "vc_empty_flag"
+    ]
+  },
+  "parser/impl_ParseError/invalid_hex_flag": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_invalid_hex_flag_impl_32_core_58__58_fmt_58__58_Display",
+    "expected_roots": [
+      "vc_invalid_hex_flag_impl_32_core_58__58_fmt_58__58_Display"
+    ]
+  },
+  "parser/impl_ParseError/invalid_named_flag": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_invalid_named_flag_impl_32_core_58__58_fmt_58__58_Display",
+    "expected_roots": [
+      "vc_invalid_named_flag_impl_32_core_58__58_fmt_58__58_Display"
+    ]
+  },
+  "parser/intersection": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_intersection",
+    "expected_roots": [
+      "vc_intersection"
+    ]
+  },
+  "parser/parse_from_str": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_parse_from_str_B",
+    "expected_roots": [
+      "vc_elim_Err",
+      "vc_elim_Ok",
+      "vc_elim_Some",
+      "vc_empty_B",
+      "vc_insert_B",
+      "vc_is_empty",
+      "vc_next",
+      "vc_parse_from_str_B",
+      "vc_parse_token_B",
+      "vc_std_split",
+      "vc_trim"
+    ]
+  },
+  "parser/parse_hex": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_parse_hex",
+    "expected_roots": [
+      "vc_elim_Ok",
+      "vc_invalid_hex_flag_ref_str",
+      "vc_parse_hex",
+      "vc_std_u32_radix16"
+    ]
+  },
+  "parser/prefix_step": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_prefix_step_B",
+    "expected_roots": [
+      "vc_prefix_step_B"
+    ]
+  },
+  "parser/suffix_step": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_suffix_step",
+    "expected_roots": [
+      "vc_suffix_step"
+    ]
+  },
+  "parser/token/impl_HexSyntax_for_Strict/prefixed": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_prefixed_Strict",
+    "expected_roots": [
+      "vc_invalid_hex_flag_ref_str",
+      "vc_prefixed_Strict",
+      "vc_std_starts_with_hex"
+    ]
+  },
+  "parser/token/impl_HexSyntax_for_Strict/prefixed__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "parser/token/impl_HexSyntax_for_Unsigned32/prefixed": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_prefixed_Unsigned32",
+    "expected_roots": [
+      "vc_elim_Ok",
+      "vc_elim_Some",
+      "vc_from_bits_retain_B",
+      "vc_invalid_hex_flag_ref_str",
+      "vc_parse_hex",
+      "vc_prefixed_Unsigned32",
+      "vc_std_strip_hex_prefix"
+    ]
+  },
+  "parser/token/impl_HexSyntax_for_Unsigned32/prefixed__refines": {
+    "role": "trait refinement",
+    "primary_root": "refines",
+    "expected_roots": [
+      "refines"
+    ]
+  },
+  "parser/token/parse_token": {
+    "role": "parser body or composition obligation",
+    "primary_root": "vc_parse_token_B",
+    "expected_roots": [
+      "vc_elim_Some",
+      "vc_elim_Some'0",
+      "vc_empty_flag",
+      "vc_from_name_B",
+      "vc_invalid_named_flag_ref_str",
+      "vc_is_empty",
+      "vc_parse_token_B",
+      "vc_prefixed_H",
+      "vc_trim"
+    ]
+  },
+  "rebuild": {
+    "role": "checked implementation",
+    "primary_root": "vc_rebuild_B",
+    "expected_roots": [
+      "vc_bits_B",
+      "vc_elim_Some",
+      "vc_empty_Bits",
+      "vc_from_bits_retain_B",
+      "vc_new_B",
+      "vc_next_Iter_B",
+      "vc_rebuild_B",
+      "vc_union_Bits"
+    ]
+  },
+  "trace_one": {
+    "role": "checked bridge",
+    "primary_root": "vc_trace_one_S",
+    "expected_roots": [
+      "vc_trace_one_S"
+    ]
+  },
+  "trace_refl": {
+    "role": "checked bridge",
+    "primary_root": "vc_trace_refl_S",
+    "expected_roots": [
+      "vc_trace_refl_S"
+    ]
+  },
+  "trace_trans": {
+    "role": "checked bridge",
+    "primary_root": "vc_trace_trans_S",
+    "expected_roots": [
+      "vc_trace_trans_S"
+    ]
+  },
+  "trait_Flags/all": {
+    "role": "checked implementation",
+    "primary_root": "vc_all_Self",
+    "expected_roots": [
+      "vc_all_Self",
+      "vc_bits_Self",
+      "vc_empty_Bits",
+      "vc_from_bits_retain_Self",
+      "vc_len_Flag_Self",
+      "vc_union_Bits",
+      "vc_value_Self"
+    ]
+  },
+  "trait_Flags/all_named": {
+    "role": "checked implementation",
+    "primary_root": "vc_all_named_Self",
+    "expected_roots": [
+      "vc_all_named_Self",
+      "vc_bits_Self",
+      "vc_empty_Self",
+      "vc_from_bits_retain_Self",
+      "vc_is_empty",
+      "vc_len_Flag_Self",
+      "vc_name_Self",
+      "vc_union_Bits",
+      "vc_value_Self"
+    ]
+  },
+  "trait_Flags/contains": {
+    "role": "checked implementation",
+    "primary_root": "vc_contains_Self",
+    "expected_roots": [
+      "vc_bits_Self",
+      "vc_contains_Bits",
+      "vc_contains_Self"
+    ]
+  },
+  "trait_Flags/difference": {
+    "role": "checked implementation",
+    "primary_root": "vc_difference_Self",
+    "expected_roots": [
+      "vc_bits_Self",
+      "vc_difference_Bits",
+      "vc_difference_Self",
+      "vc_from_bits_retain_Self"
+    ]
+  },
+  "trait_Flags/empty": {
+    "role": "checked implementation",
+    "primary_root": "vc_empty_Self",
+    "expected_roots": [
+      "vc_empty_Bits",
+      "vc_empty_Self",
+      "vc_from_bits_retain_Self"
+    ]
+  },
+  "trait_Flags/from_name": {
+    "role": "checked implementation",
+    "primary_root": "vc_from_name_Self",
+    "expected_roots": [
+      "vc_bits_Self",
+      "vc_eq_str",
+      "vc_from_bits_retain_Self",
+      "vc_from_name_Self",
+      "vc_is_empty",
+      "vc_len_Flag_Self",
+      "vc_name_Self",
+      "vc_value_Self"
+    ]
+  },
+  "trait_Flags/insert": {
+    "role": "checked implementation",
+    "primary_root": "vc_insert_Self",
+    "expected_roots": [
+      "vc_bits_Self",
+      "vc_from_bits_retain_Self",
+      "vc_insert_Self",
+      "vc_union_Self"
+    ]
+  },
+  "trait_Flags/intersects": {
+    "role": "checked implementation",
+    "primary_root": "vc_intersects_Self",
+    "expected_roots": [
+      "vc_bits_Self",
+      "vc_intersects_Bits",
+      "vc_intersects_Self"
+    ]
+  },
+  "trait_Flags/is_empty": {
+    "role": "checked implementation",
+    "primary_root": "vc_is_empty_Self",
+    "expected_roots": [
+      "vc_bits_Self",
+      "vc_is_empty_Bits",
+      "vc_is_empty_Self"
+    ]
+  },
+  "trait_Flags/iter": {
+    "role": "checked implementation",
+    "primary_root": "vc_iter_Self",
+    "expected_roots": [
+      "vc_iter_Self",
+      "vc_new_Self"
+    ]
+  },
+  "trait_Flags/iter_defined_names": {
+    "role": "checked implementation",
+    "primary_root": "vc_iter_defined_names_Self",
+    "expected_roots": [
+      "vc_iter_defined_names_Self",
+      "vc_new_Self"
+    ]
+  },
+  "trait_Flags/iter_equal_names": {
+    "role": "checked implementation",
+    "primary_root": "vc_iter_equal_names_Self",
+    "expected_roots": [
+      "vc_iter_equal_names_Self",
+      "vc_new_Self"
+    ]
+  },
+  "trait_Flags/iter_names": {
+    "role": "checked implementation",
+    "primary_root": "vc_iter_names_Self",
+    "expected_roots": [
+      "vc_iter_names_Self",
+      "vc_new_Self"
+    ]
+  },
+  "trait_Flags/remove": {
+    "role": "checked implementation",
+    "primary_root": "vc_remove_Self",
+    "expected_roots": [
+      "vc_bits_Self",
+      "vc_difference_Self",
+      "vc_from_bits_retain_Self",
+      "vc_remove_Self"
+    ]
+  },
+  "trait_Flags/union": {
+    "role": "checked implementation",
+    "primary_root": "vc_union_Self",
+    "expected_roots": [
+      "vc_bits_Self",
+      "vc_from_bits_retain_Self",
+      "vc_union_Bits",
+      "vc_union_Self"
+    ]
+  },
+  "u32_mask_injective": {
+    "role": "checked bridge",
+    "primary_root": "vc_u32_mask_injective",
+    "expected_roots": [
+      "vc_u32_mask_injective"
+    ]
+  }
+}
