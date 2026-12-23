@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "bash",
+      "scripts/native.sh"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "cwd": ".",
+      "models": {
+        "Ipnetwork.lean": "proofs/Generated/@TARGET@/Ipnetwork.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs"
+}

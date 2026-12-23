@@ -1,0 +1,21 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Duration and timestamp wrappers in humantime 2.4.0"
+explanation = '''
+The format_duration constructor stores the supplied standard-library duration unchanged. FormattedDuration::get_ref exposes that value. Each of the five format_rfc3339 constructors stores the supplied SystemTime, including times before the Unix epoch, with the requested precision. The unsuffixed constructor selects Smart precision. Rfc3339Timestamp::get_ref exposes the stored time.
+
+Duration::new and the From conversions into humantime’s Duration and Timestamp wrappers preserve the standard-library value. Calling AsRef on either wrapper returns the stored value. The reverse From conversions and Deref methods are checked separately in the same run but have no individual recorder entries. These contracts apply to every input without a caller precondition. They concern the values held by the wrappers before any formatting occurs.
+'''
+trusted_assumptions = '''
+The checks rely on Creusot’s Rust translation, the standard-library models in creusot-std, Why3 and the SMT solvers. The Duration model measures total nanoseconds. SystemTime is treated as an opaque value. Reference contracts establish equality of the values read through references. No address identity, clock arithmetic or conversion between time zones is assumed. A private digit helper uses a separately trusted contract for char::to_digit in radix ten. The wrapper methods do not call that helper.
+'''
+limitations = '''
+The selected release method bodies and signatures are unchanged. The annotated copy adds proof-only models and excludes parsers and Display bodies. The proof build uses a declaration of Timestamp with the same single SystemTime field and fewer derived traits, because Creusot lacks the model needed by the comparison derives. These proofs do not cover derived traits, parsing, output text, formatting success or round trips. They make no unconditional claim about the parser’s private arithmetic helpers. No hand-written replacement for a derived implementation is included.
+'''
+environment = '''
+The release selection uses humantime 2.4.0 with default features on aarch64-apple-darwin, Creusot and creusot-std 0.14.0 and Rust nightly-2026-08-03. Run python3.11 scripts/verify.py from the version’s creusot directory after restoring the pinned release. The release selection is listed in targets.json. The adapted-derive experiment is separate.
+'''

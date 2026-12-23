@@ -1,0 +1,264 @@
+{
+  "checked": "2026-12-23",
+  "release_candidates": [
+    {
+      "api": "humantime::Duration::new",
+      "lines": [
+        88,
+        97
+      ],
+      "modules": [
+        "wrapper/impl_Duration/new"
+      ],
+      "precondition": "true",
+      "source": "src/wrapper.rs"
+    },
+    {
+      "api": "<humantime::Duration as AsRef<std::time::Duration>>::as_ref",
+      "lines": [
+        101,
+        104
+      ],
+      "modules": [
+        "wrapper/impl_AsRef_for_Duration/as_ref",
+        "wrapper/impl_AsRef_for_Duration/as_ref__refines"
+      ],
+      "precondition": "true",
+      "source": "src/wrapper.rs"
+    },
+    {
+      "api": "<humantime::Duration as From<std::time::Duration>>::from",
+      "lines": [
+        124,
+        127
+      ],
+      "modules": [
+        "wrapper/impl_From_for_Duration_0/from",
+        "wrapper/impl_From_for_Duration_0/from__refines"
+      ],
+      "precondition": "true",
+      "source": "src/wrapper.rs"
+    },
+    {
+      "api": "<humantime::Timestamp as AsRef<std::time::SystemTime>>::as_ref",
+      "lines": [
+        146,
+        149
+      ],
+      "modules": [
+        "wrapper/impl_AsRef_for_Timestamp/as_ref",
+        "wrapper/impl_AsRef_for_Timestamp/as_ref__refines"
+      ],
+      "precondition": "true",
+      "source": "src/wrapper.rs"
+    },
+    {
+      "api": "<humantime::Timestamp as From<std::time::SystemTime>>::from",
+      "lines": [
+        169,
+        172
+      ],
+      "modules": [
+        "wrapper/impl_From_for_Timestamp/from",
+        "wrapper/impl_From_for_Timestamp/from__refines"
+      ],
+      "precondition": "true",
+      "source": "src/wrapper.rs"
+    },
+    {
+      "api": "humantime::format_rfc3339",
+      "lines": [
+        216,
+        226
+      ],
+      "modules": [
+        "date/format_rfc3339"
+      ],
+      "precondition": "true",
+      "source": "src/date.rs"
+    },
+    {
+      "api": "humantime::format_rfc3339_seconds",
+      "lines": [
+        228,
+        236
+      ],
+      "modules": [
+        "date/format_rfc3339_seconds"
+      ],
+      "precondition": "true",
+      "source": "src/date.rs"
+    },
+    {
+      "api": "humantime::format_rfc3339_millis",
+      "lines": [
+        238,
+        246
+      ],
+      "modules": [
+        "date/format_rfc3339_millis"
+      ],
+      "precondition": "true",
+      "source": "src/date.rs"
+    },
+    {
+      "api": "humantime::format_rfc3339_micros",
+      "lines": [
+        248,
+        256
+      ],
+      "modules": [
+        "date/format_rfc3339_micros"
+      ],
+      "precondition": "true",
+      "source": "src/date.rs"
+    },
+    {
+      "api": "humantime::format_rfc3339_nanos",
+      "lines": [
+        258,
+        266
+      ],
+      "modules": [
+        "date/format_rfc3339_nanos"
+      ],
+      "precondition": "true",
+      "source": "src/date.rs"
+    },
+    {
+      "api": "humantime::Rfc3339Timestamp::get_ref",
+      "lines": [
+        269,
+        273
+      ],
+      "modules": [
+        "date/impl_Rfc3339Timestamp/get_ref"
+      ],
+      "precondition": "true",
+      "source": "src/date.rs"
+    },
+    {
+      "api": "humantime::format_duration",
+      "lines": [
+        460,
+        480
+      ],
+      "modules": [
+        "duration/format_duration"
+      ],
+      "precondition": "true",
+      "source": "src/duration.rs"
+    },
+    {
+      "api": "humantime::FormattedDuration::get_ref",
+      "lines": [
+        509,
+        513
+      ],
+      "modules": [
+        "duration/impl_FormattedDuration/get_ref"
+      ],
+      "precondition": "true",
+      "source": "src/duration.rs"
+    }
+  ],
+  "release_inputs": {
+    "Cargo.lock": "0571daeb3098450cb905b96ace03905d7c8ed47194eb09af3856e02ca3cad98b",
+    "Cargo.toml": "74bc8cdd3328d37a51376190fe02fb3b4168655888960ff350fcfcf1ebb02e03",
+    "proofs.toml": "fcdd0b03a8aef6de8308cc3abe00e04c1c1421d6fea8b00df8e73da22e959be3",
+    "scripts/adapt_derives.py": "f13d2ee7932fa572a8458a8c01503b49a52fd77483f619ad2edead6aa598f502",
+    "scripts/native-comparison.sh": "821f75963141c4a430ea3dcc3a406abdfa38ddaf23660519bb67fc3f3a0ff913",
+    "scripts/record.sh": "dab021a671655ad7ba8649e067e29e83eda73b1a7ba143e09b2bb8fb0cbe3b80",
+    "scripts/unconditional_add_current.py": "97d473d87b5aecdce3b881b2ae5626f169061645c8541f28424276dc4a9508f6",
+    "scripts/verify.py": "db7bc1527a30e209c07a5c369dc5df0a9f20ac3c091d9886d337ee0f5a4ebf9a",
+    "src/date.rs": "2ba219ecd5650d34bc7eac692a72806b5a4668d42875446c6ab3c9d53522b97b",
+    "src/duration.rs": "4a5e2796efe59f3376e023c431834efdca8d8f3b67d7a07e1545e3a60a7bad9a",
+    "src/lib.rs": "a03be63044037572fd6401566bdfd47b79ac685191c4ea89d4fbfa8543fd5a3e",
+    "src/std_model.rs": "614c4155d69d37234cf9461d1dec856c065b0a6889ccc02fb3726e9f0b627586",
+    "src/wrapper.rs": "0ddd97ed79db8869886c33977f8622954bef55dbf1989e985d35d54d9d2547a2",
+    "targets.json": "0e5490077352f4af7c95aab341edf8a02113e1b8cb461a245fbb8669605f3f4c",
+    "toolchain.lock.json": "0bcad51ee8b688546a0d7ace9ee2cc3c789fb3e399d56544093701d28903d234",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "runs": {
+    "adapted-derive": {
+      "closed_root_count": 118,
+      "generated_module_count": 73,
+      "generated_root_count": 124,
+      "hashes": {
+        "compile.log": "481fbbc929273ae87abcd2a848f5fe6c9ed15b6167139973391f438a7a27aa13",
+        "inputs-after.json": "74611d2bc4caaed46f1279a9eea5c38cf0a52bd50adb17e77c039eacc17ba23d",
+        "inputs-before.json": "74611d2bc4caaed46f1279a9eea5c38cf0a52bd50adb17e77c039eacc17ba23d",
+        "proof.log": "3366d871a6f78a3f047f675c08ca224d600f0007a4fa6084fc574bafd7f0412a",
+        "result.json": "e3811dffa81a65e0974cf38d7def256c7bfe26b084d636443ecc0cd7fc685cd9"
+      },
+      "inputs_unchanged": true,
+      "local_run": "run-xvfvomj3",
+      "native_status": "separate",
+      "prove_exit": 0,
+      "prover_cache": false,
+      "root_count": 118,
+      "selected_module_count": 67,
+      "unselected": [
+        "date/impl_PartialEq_for_Error/eq",
+        "date/impl_PartialEq_for_Error/eq__refines",
+        "date/impl_PartialEq_for_Precision/eq",
+        "date/impl_PartialEq_for_Precision/eq__refines",
+        "duration/impl_OverflowOp_for_u64/div",
+        "wrapper/impl_Hash_for_Duration/hash"
+      ],
+      "versions": {
+        "alt-ergo": "v2.6.4",
+        "cargo-creusot": "cargo-creusot 0.14.0",
+        "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+        "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+        "why3": "Why3 platform, version 1.8.2+git",
+        "why3find": "why3find v1.3.0+dev",
+        "z3": "Z3 version 5.1.0 - 64 bit"
+      }
+    },
+    "release": {
+      "closed_root_count": 107,
+      "generated_module_count": 73,
+      "generated_root_count": 118,
+      "hashes": {
+        "compile.log": "e4969e66a49dadf0bea77a8a6db5c6027b114bad595ba114e1479bb54016f7f2",
+        "inputs-after.json": "ea34bbd16080b8f46b42682f9f4a03f3bf96ac5769803f074b08878d99dffee4",
+        "inputs-before.json": "ea34bbd16080b8f46b42682f9f4a03f3bf96ac5769803f074b08878d99dffee4",
+        "native-tests.log": "53a0a0fedee53583a3671052b39dc8eeac9233cf5334b1c1e475af6c894e8188",
+        "proof.log": "3a295cde1ca7ad5442b4718319a2bd6b79c52fbae23bedcbb5ae1548063029fc",
+        "result.json": "33476355a5e8117f7217188dc837cbfaec176097c238b5bbf004379e62891739"
+      },
+      "inputs_unchanged": true,
+      "local_run": "run-zlt7qnih",
+      "native_status": "passed",
+      "prove_exit": 0,
+      "prover_cache": false,
+      "root_count": 107,
+      "selected_module_count": 62,
+      "unselected": [
+        "date/impl_PartialEq_for_Error/eq",
+        "date/impl_PartialEq_for_Error/eq__refines",
+        "date/impl_PartialEq_for_Precision/eq",
+        "date/impl_PartialEq_for_Precision/eq__refines",
+        "duration/impl_OverflowOp_for_u64/div",
+        "duration/impl_PartialEq_for_Error/eq",
+        "duration/impl_PartialEq_for_Error/eq__refines",
+        "wrapper/impl_Hash_for_Duration/hash",
+        "wrapper/impl_Ord_for_Duration/cmp__refines",
+        "wrapper/impl_PartialEq_for_Duration/eq__refines",
+        "wrapper/impl_PartialOrd_for_Duration/partial_cmp__refines"
+      ],
+      "versions": {
+        "alt-ergo": "v2.6.4",
+        "cargo-creusot": "cargo-creusot 0.14.0",
+        "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+        "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+        "why3": "Why3 platform, version 1.8.2+git",
+        "why3find": "why3find v1.3.0+dev",
+        "z3": "Z3 version 5.1.0 - 64 bit"
+      }
+    }
+  },
+  "target": "aarch64-apple-darwin"
+}

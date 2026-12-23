@@ -1,0 +1,167 @@
+{
+  "claims": [
+    "impl_Default_for_RenameRule/default"
+  ],
+  "compile_exit": 0,
+  "inputs_unchanged": true,
+  "native_exit": 0,
+  "probe_logs_sha256": {
+    "apply-to-field.log": "4b4969a15a443653dba202277737849e5ba49b52dcf55044a876de623ee97f42",
+    "apply-to-variant.log": "df3c8a10a3c87093c1600d12e2ca8e1993b831e8826cf06f057ac336eda5d7a5",
+    "from-str.log": "81370d11dc6eb3bdd92a52abb76b40f690f27b7c43afa092a474b27ced28fe18"
+  },
+  "probe_results": {
+    "apply-to-field": {
+      "exit": 1,
+      "expected_message": "the trait bound `std::str::Chars<'_>: creusot_std::prelude::IteratorSpec` is not satisfied",
+      "reproduces": true
+    },
+    "apply-to-variant": {
+      "exit": 1,
+      "expected_message": "the trait bound `std::str::CharIndices<'_>: creusot_std::prelude::IteratorSpec` is not satisfied",
+      "reproduces": true
+    },
+    "from-str": {
+      "exit": 1,
+      "expected_message": "Unsupported constant expression: \"lowercase\"",
+      "reproduces": true
+    }
+  },
+  "probe_run": "probe-uep8fejb",
+  "profile_inputs_sha256": {
+    "Cargo.lock": "dd418ac753389a513619b08c8cdf9aa409774095c8691c0d23bae771a5315191",
+    "Cargo.toml": "35fbe464fbae89cdb3792f1f25d1713569f5dfde036713618fe353eb47efd506",
+    "probes/apply-to-field.patch": "50d92ea7eb2ed57fbb4f705a0441bbb74550c68798efb5f5c11f9b66e95074b3",
+    "probes/apply-to-variant.patch": "16b6fa18fb33fc610c9912b7aa387a25e5befc6f3f6461a377564ba1a759cd64",
+    "probes/from-str.patch": "77227a88e8b90b324fe889232e1b1d06a4aa68931f996ff8c38c62d5a2131fec",
+    "scripts/probe-blockers.py": "94dff6eaded02268ec21ca1ae5f17640490bf5cd5c3b49ff1e45e2539ef99f9b",
+    "scripts/verify.py": "2162b8f3eedb37ed9d2b3ee4d86ba5f83132f995609bd5974049a4d4bf300775",
+    "source.patch": "e0fc5026aba79998965d4fe03db7f5b60085b11328e49d37d50235dcde7d1249",
+    "specification.md": "6d311a0399befeb027e5878b29bcecf28a191850badaffbc74320239396da523",
+    "targets.json": "505ddc5e3556b6b918d1a96b02ccaa0a7672e0c6ae238404eaa7705909fbe20a",
+    "toolchain.lock.json": "0bcad51ee8b688546a0d7ace9ee2cc3c789fb3e399d56544093701d28903d234",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "profile_logs_sha256": {
+    "cargo-metadata.json": "7281bc4cd33bb0cd213e38b179fffe89eddc0e350dd500e9892a02bbeae97776",
+    "compile.log": "a909102c00831cf5fa61471ea88d7ffbc30ba3e45252f60c69fa130c9d7c7d7a",
+    "inputs-after.json": "0f742f7fd26175d8df6a456222eb8c09569f746a2ebb67ef72b3a991e5afe63f",
+    "inputs-before.json": "0f742f7fd26175d8df6a456222eb8c09569f746a2ebb67ef72b3a991e5afe63f",
+    "manifest.json": "46c0be8d1fe5ac004a2849a3a2d43091210a1e7db8b78be19a6eee106a900c3c",
+    "native-debug.log": "0a1a48fc3ab3c7106065a422cf9417e2aebd75de035027c78edbdd05da2126b0",
+    "native-release.log": "d5066f7e8a84fa9e9b3f1b1f3ca6770951dc1a2d6dde29d8ebb034a6e4dd0c48",
+    "proof.log": "6aeb7f027b8fca92495322329fcd8dd982d60ddb19fa38562a4d7854ebf8c787"
+  },
+  "prover_cache": false,
+  "prover_exit": 1,
+  "run": "run-hoogvf3f",
+  "rust_toolchain": "nightly-2026-08-03",
+  "scoped_log_sha256": "79127f2f0c42ea1ea38d264b1562ddf21a44f2a5b9d769246ebb7047ecff1de1",
+  "scoped_proof_sha256": "3ea2af6aaf1617ca14a670095750d9f5b93d316534b427afd89ea8e026ef1083",
+  "scoped_roots": [
+    "vc_default_RenameRule"
+  ],
+  "scoped_session_sha256": "a6d62aa87a4e8780753a423a0f164de6f93970aa19851e03c87754f0f35201fe",
+  "source_sha256": "f89025693d332f6962b7a0e5c6288123719bbe3885f674b02d08e0a31221a03a",
+  "success": true,
+  "target": "aarch64-apple-darwin",
+  "targets": {
+    "impl_Clone_for_RenameRule/clone": {
+      "api": "<RenameRule as Clone>::clone",
+      "closed": true,
+      "coma_sha256": "50192ecf5e334a12103d8984982f92b67a945069c4bdb7b68b9bd01d4c02333d",
+      "expect": "no-claim",
+      "meets_expectation": true,
+      "reason": "std-derived body without a contract; its goals close but establish no clone semantics. Proved with Aeneas (clone_id).",
+      "roots": [
+        "vc_clone_RenameRule"
+      ],
+      "valid_roots": [
+        "vc_clone_RenameRule"
+      ]
+    },
+    "impl_Debug_for_RenameRule/fmt": {
+      "api": "<RenameRule as Debug>::fmt",
+      "closed": true,
+      "coma_sha256": "4c9d00613cd71cd27567a52ddf5ae5d31fc02f9588d44b429bc164ea85790fd7",
+      "expect": "no-claim",
+      "meets_expectation": true,
+      "reason": "Formatter output is not modelled; no contract and no claim.",
+      "roots": [
+        "vc_fmt_RenameRule",
+        "vc_write_str"
+      ],
+      "valid_roots": [
+        "vc_fmt_RenameRule",
+        "vc_write_str"
+      ]
+    },
+    "impl_Default_for_RenameRule/default": {
+      "api": "<RenameRule as Default>::default",
+      "closed": true,
+      "coma_sha256": "e95d35bb9bc6eb773e6c7eb4c43a57eb388e9b16e257441c9f1a8334a9468f83",
+      "contract": "check(terminates) and ensures(result == RenameRule::None) on the unchanged release body (D1)",
+      "expect": "closed",
+      "meets_expectation": true,
+      "roots": [
+        "vc_default_RenameRule"
+      ],
+      "valid_roots": [
+        "vc_default_RenameRule"
+      ]
+    },
+    "impl_Eq_for_RenameRule/assert_fields_are_eq": {
+      "api": "derive(Eq) helper",
+      "closed": true,
+      "coma_sha256": "ca9604b049b6e4bea6e7325beeb1337cc76bf6738729a8fc179909d279b3ed26",
+      "expect": "no-claim",
+      "meets_expectation": true,
+      "reason": "Compiler-generated marker helper; no contract and no claim.",
+      "roots": [
+        "vc_assert_fields_are_eq_RenameRule"
+      ],
+      "valid_roots": [
+        "vc_assert_fields_are_eq_RenameRule"
+      ]
+    },
+    "impl_PartialEq_for_RenameRule/eq": {
+      "api": "<RenameRule as PartialEq>::eq",
+      "closed": false,
+      "coma_sha256": "054426ecf13fe8afcdf0faa5ed75add6916e26a75a616c04010409bc7fc60f7d",
+      "expect": "open",
+      "failing_roots": [
+        "vc_eq_RenameRule"
+      ],
+      "meets_expectation": true,
+      "reason": "The std-derived body reads the enum discriminants through a call that has no creusot-std contract, so Creusot emits an impossible precondition and the body goal fails; the body also has no postcondition. A meaningful claim would need creusot_std's derive, which replaces the release derive. Proved on the release body with Aeneas (eq_iff).",
+      "roots": [
+        "vc_eq_RenameRule"
+      ],
+      "valid_roots": []
+    },
+    "impl_PartialEq_for_RenameRule/eq__refines": {
+      "api": "<RenameRule as PartialEq>::eq (trait refinement)",
+      "closed": false,
+      "coma_sha256": "acc82acf5e6e09bf0b9fc6409bf9883a82cbd4bf2618b8d3a664ed438046b087",
+      "expect": "open",
+      "failing_roots": [
+        "refines"
+      ],
+      "meets_expectation": true,
+      "reason": "Refinement of creusot_std's PartialEq specification (result == deep-model equality): the std-derived body constrains no result, so the refinement cannot be shown.",
+      "roots": [
+        "refines"
+      ],
+      "valid_roots": []
+    }
+  },
+  "tools_unchanged": true,
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

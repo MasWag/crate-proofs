@@ -1,0 +1,24 @@
+
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "utf16_iter::Utf16CharsWithHandler::handler"
+theorem = "Utf16Proofs.handler_spec"
+module = "Proofs"
+precondition = "true"
+
+[[tool.proofs]]
+api = "utf16_iter::Utf16CharIndicesWithHandler::handler"
+theorem = "Utf16Proofs.indexed_handler_spec"
+module = "Proofs"
+precondition = "true"
+
+[[tool.proofs]]
+api = "utf16_iter::Utf16CharIndicesWithHandler::offset"
+theorem = "Utf16Proofs.offset_spec"
+module = "Proofs"
+precondition = "true"

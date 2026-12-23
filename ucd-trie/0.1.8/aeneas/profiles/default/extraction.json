@@ -1,0 +1,22 @@
+{
+  "entries": [
+    "crate::TrieSetSlice::contains_u32",
+    "crate::owned::TrieSetOwned::contains_u32",
+    "crate::owned::TrieSetOwned::as_slice"
+  ],
+  "llbc": "Core.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "models": {
+    "Core.lean": [
+      "CHUNK_SIZE",
+      "TrieSetSlice.chunk_contains",
+      "TrieSetSlice.contains",
+      "TrieSetSlice.contains_u32",
+      "owned.TrieSetOwned.as_slice",
+      "owned.TrieSetOwned.contains_u32"
+    ]
+  }
+}

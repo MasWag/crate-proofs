@@ -1,0 +1,36 @@
+
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "lru_slab::LruSlab::len"
+theorem = "SlabProofs.len_spec"
+module = "Proofs"
+precondition = "The stored count equals the number of occupied slots."
+
+[[tool.proofs]]
+api = "lru_slab::LruSlab::is_empty"
+theorem = "SlabProofs.is_empty_spec"
+module = "Proofs"
+precondition = "The stored count equals the number of occupied slots."
+
+[[tool.proofs]]
+api = "lru_slab::LruSlab::capacity"
+theorem = "SlabProofs.capacity_spec"
+module = "Proofs"
+precondition = "The number of slots fits in u32."
+
+[[tool.proofs]]
+api = "lru_slab::LruSlab::lru"
+theorem = "SlabProofs.lru_spec"
+module = "Proofs"
+precondition = "The stored head and tail encode the supplied recency order, whose keys exclude the sentinel."
+
+[[tool.proofs]]
+api = "lru_slab::LruSlab::vacant_key"
+theorem = "SlabProofs.vacant_key_spec"
+module = "Proofs"
+precondition = "The stored free pointer encodes the first key in the supplied free list, whose keys exclude the sentinel, and the capacity fits in u32."

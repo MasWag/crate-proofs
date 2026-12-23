@@ -1,0 +1,30 @@
+{
+  "entries": [
+    "crate::LruSlab::len",
+    "crate::LruSlab::capacity",
+    "crate::LruSlab::is_empty",
+    "crate::LruSlab::vacant_key",
+    "crate::LruSlab::lru",
+    "crate::LruSlab::alloc",
+    "crate::LruSlab::unlink",
+    "crate::LruSlab::link_at_head"
+  ],
+  "llbc": "Core.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "models": {
+    "Core.lean": [
+      "LruSlab.is_empty",
+      "LruSlab.impl.len",
+      "LruSlab.capacity",
+      "LruSlab.vacant_key",
+      "NONE",
+      "LruSlab.lru",
+      "LruSlab.alloc",
+      "LruSlab.link_at_head",
+      "LruSlab.unlink"
+    ]
+  }
+}

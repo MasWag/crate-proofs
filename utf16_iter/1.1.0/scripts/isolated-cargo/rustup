@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${CHARON_USING_CARGO:-}" == 1 && "${1:-}" == run &&
+      "${3:-}" == cargo && "${4:-}" == build &&
+      ( "$PWD" == "$VERIFY_ROOT" ) ]]; then
+    manifest="$PWD/Cargo.toml"
+    cd "$VERIFY_NEUTRAL_CWD"
+    exec "$VERIFY_REAL_RUSTUP" "$@" --manifest-path "$manifest"
+fi
+exec "$VERIFY_REAL_RUSTUP" "$@"

@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "mime-creusot"
+version = "0.3.18"
+edition = "2021"
+publish = false
+
+[lib]
+name = "mime"
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

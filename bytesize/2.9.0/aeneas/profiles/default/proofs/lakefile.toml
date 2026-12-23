@@ -1,0 +1,13 @@
+name = "bytesize_proofs"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "Bytesize"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"

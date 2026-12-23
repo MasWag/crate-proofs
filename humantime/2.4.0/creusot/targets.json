@@ -1,0 +1,995 @@
+{
+  "adapted-derive": {
+    "date/format_rfc3339": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339"
+      ]
+    },
+    "date/format_rfc3339_micros": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339_micros"
+      ]
+    },
+    "date/format_rfc3339_millis": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339_millis"
+      ]
+    },
+    "date/format_rfc3339_nanos": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339_nanos"
+      ]
+    },
+    "date/format_rfc3339_seconds": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339_seconds"
+      ]
+    },
+    "date/impl_Clone_for_Error/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Error"
+      ]
+    },
+    "date/impl_Clone_for_Precision/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Precision"
+      ]
+    },
+    "date/impl_Clone_for_Rfc3339Timestamp/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Precision",
+        "vc_clone_Rfc3339Timestamp",
+        "vc_clone_SystemTime"
+      ]
+    },
+    "date/impl_Clone_for_Rfc3339Timestamp/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "date/impl_Debug_for_Error/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_fmt_Error",
+        "vc_write_str"
+      ]
+    },
+    "date/impl_Debug_for_Precision/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_fmt_Precision",
+        "vc_write_str"
+      ]
+    },
+    "date/impl_Debug_for_Rfc3339Timestamp/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_tuple_field2_finish",
+        "vc_fmt_Rfc3339Timestamp"
+      ]
+    },
+    "date/impl_Eq_for_Precision/assert_fields_are_eq": {
+      "expect": "proved",
+      "roots": [
+        "vc_assert_fields_are_eq_Precision"
+      ]
+    },
+    "date/impl_PartialEq_for_Error/eq": {
+      "expect": "open",
+      "reason": "derived enum PartialEq body uses `core::intrinsics::discriminant_value`, which Creusot 0.14.0 translates as `assert false`",
+      "roots": [
+        "vc_eq_Error"
+      ]
+    },
+    "date/impl_PartialEq_for_Error/eq__refines": {
+      "expect": "open",
+      "reason": "derived impl carries no contract: the trait-model refinement `result = (deep_model self = deep_model other)` (or the ordering analogue) is not implied by the implicit `ensures true`",
+      "roots": [
+        "refines"
+      ]
+    },
+    "date/impl_PartialEq_for_Precision/eq": {
+      "expect": "open",
+      "reason": "derived enum PartialEq body uses `core::intrinsics::discriminant_value`, which Creusot 0.14.0 translates as `assert false`",
+      "roots": [
+        "vc_eq_Precision"
+      ]
+    },
+    "date/impl_PartialEq_for_Precision/eq__refines": {
+      "expect": "open",
+      "reason": "derived impl carries no contract: the trait-model refinement `result = (deep_model self = deep_model other)` (or the ordering analogue) is not implied by the implicit `ensures true`",
+      "roots": [
+        "refines"
+      ]
+    },
+    "date/impl_Rfc3339Timestamp/get_ref": {
+      "expect": "proved",
+      "roots": [
+        "vc_get_ref"
+      ]
+    },
+    "date/is_leap_year": {
+      "expect": "proved",
+      "roots": [
+        "vc_is_leap_year"
+      ]
+    },
+    "date/two_digits": {
+      "expect": "proved",
+      "roots": [
+        "vc_ok_or_u64",
+        "vc_two_digits",
+        "vc_two_digits_inner"
+      ]
+    },
+    "date/two_digits/two_digits_inner": {
+      "expect": "proved",
+      "roots": [
+        "vc_branch_Option_u32",
+        "vc_elim_Break",
+        "vc_elim_Continue",
+        "vc_from_residual_Option_u64",
+        "vc_to_digit",
+        "vc_two_digits_inner"
+      ]
+    },
+    "duration/add_current": {
+      "expect": "proved",
+      "roots": [
+        "vc_add_current",
+        "vc_add_u64",
+        "vc_as_secs",
+        "vc_branch_Result_u64_Error",
+        "vc_elim_Break",
+        "vc_elim_Continue",
+        "vc_from_Error",
+        "vc_from_residual_Result_unit_Error",
+        "vc_new",
+        "vc_subsec_nanos"
+      ]
+    },
+    "duration/fmt_parts_decomposes": {
+      "expect": "proved",
+      "roots": [
+        "vc_fmt_parts_decomposes"
+      ]
+    },
+    "duration/fmt_parts_unique": {
+      "expect": "proved",
+      "roots": [
+        "vc_fmt_parts_unique"
+      ]
+    },
+    "duration/format_duration": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_duration"
+      ]
+    },
+    "duration/h1_reaches_add_current_panic": {
+      "expect": "proved",
+      "roots": [
+        "vc_h1_reaches_add_current_panic"
+      ]
+    },
+    "duration/impl_Clone_for_Error/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Error",
+        "vc_clone_String",
+        "vc_clone_u64",
+        "vc_clone_usize",
+        "vc_elim_InvalidCharacter",
+        "vc_elim_NumberExpected",
+        "vc_elim_UnknownUnit"
+      ]
+    },
+    "duration/impl_Clone_for_Error/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_Clone_for_FormattedDuration/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Duration",
+        "vc_clone_FormattedDuration"
+      ]
+    },
+    "duration/impl_Clone_for_FormattedDuration/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_Clone_for_Fraction/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Fraction"
+      ]
+    },
+    "duration/impl_Debug_for_Error/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_struct_field4_finish",
+        "vc_debug_tuple_field1_finish",
+        "vc_elim_InvalidCharacter",
+        "vc_elim_NumberExpected",
+        "vc_elim_UnknownUnit",
+        "vc_fmt_Error",
+        "vc_write_str"
+      ]
+    },
+    "duration/impl_Debug_for_FormattedDuration/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_tuple_field1_finish",
+        "vc_fmt_FormattedDuration"
+      ]
+    },
+    "duration/impl_Debug_for_Fraction/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_struct_field2_finish",
+        "vc_fmt_Fraction"
+      ]
+    },
+    "duration/impl_FormattedDuration/get_ref": {
+      "expect": "proved",
+      "roots": [
+        "vc_get_ref"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/add": {
+      "expect": "proved",
+      "roots": [
+        "vc_add_u64",
+        "vc_checked_add",
+        "vc_ok_or_u64"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/add__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/div": {
+      "expect": "open",
+      "reason": "`self % other` panics for `other == 0`; the private generic trait gives no place for a nonzero-divisor precondition (its only caller, `parse_unit`, is not translated)",
+      "roots": [
+        "vc_div_u64"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/div__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/mul": {
+      "expect": "proved",
+      "roots": [
+        "vc_checked_mul",
+        "vc_mul_u64",
+        "vc_ok_or_u64"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/mul__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_PartialEq_for_Error/eq": {
+      "expect": "proved",
+      "roots": [
+        "vc_elim_InvalidCharacter",
+        "vc_elim_NumberExpected",
+        "vc_elim_UnknownUnit",
+        "vc_eq_Error",
+        "vc_eq_ref_String",
+        "vc_eq_ref_u64",
+        "vc_eq_ref_usize"
+      ]
+    },
+    "duration/impl_PartialEq_for_Error/eq__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_AsRef_for_Duration/as_ref": {
+      "expect": "proved",
+      "roots": [
+        "vc_as_ref_Duration"
+      ]
+    },
+    "wrapper/impl_AsRef_for_Duration/as_ref__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_AsRef_for_Timestamp/as_ref": {
+      "expect": "proved",
+      "roots": [
+        "vc_as_ref_Timestamp"
+      ]
+    },
+    "wrapper/impl_AsRef_for_Timestamp/as_ref__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Clone_for_Duration/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Duration"
+      ]
+    },
+    "wrapper/impl_Clone_for_Duration/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Clone_for_Timestamp/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Timestamp"
+      ]
+    },
+    "wrapper/impl_Clone_for_Timestamp/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Debug_for_Duration/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_tuple_field1_finish",
+        "vc_fmt_Duration"
+      ]
+    },
+    "wrapper/impl_Default_for_Duration/default": {
+      "expect": "proved",
+      "roots": [
+        "vc_default_Duration",
+        "vc_default_Duration'0"
+      ]
+    },
+    "wrapper/impl_Default_for_Duration/default__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Deref_for_Duration/deref": {
+      "expect": "proved",
+      "roots": [
+        "vc_deref_Duration"
+      ]
+    },
+    "wrapper/impl_Deref_for_Timestamp/deref": {
+      "expect": "proved",
+      "roots": [
+        "vc_deref_Timestamp"
+      ]
+    },
+    "wrapper/impl_Duration/new": {
+      "expect": "proved",
+      "roots": [
+        "vc_new"
+      ]
+    },
+    "wrapper/impl_Eq_for_Duration/assert_fields_are_eq": {
+      "expect": "proved",
+      "roots": [
+        "vc_assert_fields_are_eq_Duration"
+      ]
+    },
+    "wrapper/impl_From_for_Duration/from": {
+      "expect": "proved",
+      "roots": [
+        "vc_from_Duration"
+      ]
+    },
+    "wrapper/impl_From_for_Duration/from__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_From_for_Duration_0/from": {
+      "expect": "proved",
+      "roots": [
+        "vc_from_Duration"
+      ]
+    },
+    "wrapper/impl_From_for_Duration_0/from__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_From_for_SystemTime/from": {
+      "expect": "proved",
+      "roots": [
+        "vc_from_SystemTime"
+      ]
+    },
+    "wrapper/impl_From_for_SystemTime/from__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_From_for_Timestamp/from": {
+      "expect": "proved",
+      "roots": [
+        "vc_from_Timestamp"
+      ]
+    },
+    "wrapper/impl_From_for_Timestamp/from__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Hash_for_Duration/hash": {
+      "expect": "open",
+      "reason": "derived Hash calls `<std::time::Duration as Hash>::hash`, which has no contract (impossible precondition); Hash is excluded",
+      "roots": [
+        "vc_hash_Duration"
+      ]
+    },
+    "wrapper/impl_Ord_for_Duration/cmp": {
+      "expect": "proved",
+      "roots": [
+        "vc_cmp_Duration",
+        "vc_cmp_Duration'0"
+      ]
+    },
+    "wrapper/impl_Ord_for_Duration/cmp__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_PartialEq_for_Duration/eq": {
+      "expect": "proved",
+      "roots": [
+        "vc_eq_Duration",
+        "vc_eq_Duration'0"
+      ]
+    },
+    "wrapper/impl_PartialEq_for_Duration/eq__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_PartialOrd_for_Duration/partial_cmp": {
+      "expect": "proved",
+      "roots": [
+        "vc_partial_cmp_Duration",
+        "vc_partial_cmp_Duration'0"
+      ]
+    },
+    "wrapper/impl_PartialOrd_for_Duration/partial_cmp__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    }
+  },
+  "release": {
+    "date/format_rfc3339": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339"
+      ]
+    },
+    "date/format_rfc3339_micros": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339_micros"
+      ]
+    },
+    "date/format_rfc3339_millis": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339_millis"
+      ]
+    },
+    "date/format_rfc3339_nanos": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339_nanos"
+      ]
+    },
+    "date/format_rfc3339_seconds": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_rfc3339_seconds"
+      ]
+    },
+    "date/impl_Clone_for_Error/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Error"
+      ]
+    },
+    "date/impl_Clone_for_Precision/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Precision"
+      ]
+    },
+    "date/impl_Clone_for_Rfc3339Timestamp/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Precision",
+        "vc_clone_Rfc3339Timestamp",
+        "vc_clone_SystemTime"
+      ]
+    },
+    "date/impl_Clone_for_Rfc3339Timestamp/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "date/impl_Debug_for_Error/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_fmt_Error",
+        "vc_write_str"
+      ]
+    },
+    "date/impl_Debug_for_Precision/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_fmt_Precision",
+        "vc_write_str"
+      ]
+    },
+    "date/impl_Debug_for_Rfc3339Timestamp/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_tuple_field2_finish",
+        "vc_fmt_Rfc3339Timestamp"
+      ]
+    },
+    "date/impl_Eq_for_Precision/assert_fields_are_eq": {
+      "expect": "proved",
+      "roots": [
+        "vc_assert_fields_are_eq_Precision"
+      ]
+    },
+    "date/impl_PartialEq_for_Error/eq": {
+      "expect": "open",
+      "reason": "derived enum PartialEq body uses `core::intrinsics::discriminant_value`, which Creusot 0.14.0 translates as `assert false`",
+      "roots": [
+        "vc_eq_Error"
+      ]
+    },
+    "date/impl_PartialEq_for_Error/eq__refines": {
+      "expect": "open",
+      "reason": "derived impl carries no contract: the trait-model refinement `result = (deep_model self = deep_model other)` (or the ordering analogue) is not implied by the implicit `ensures true`",
+      "roots": [
+        "refines"
+      ]
+    },
+    "date/impl_PartialEq_for_Precision/eq": {
+      "expect": "open",
+      "reason": "derived enum PartialEq body uses `core::intrinsics::discriminant_value`, which Creusot 0.14.0 translates as `assert false`",
+      "roots": [
+        "vc_eq_Precision"
+      ]
+    },
+    "date/impl_PartialEq_for_Precision/eq__refines": {
+      "expect": "open",
+      "reason": "derived impl carries no contract: the trait-model refinement `result = (deep_model self = deep_model other)` (or the ordering analogue) is not implied by the implicit `ensures true`",
+      "roots": [
+        "refines"
+      ]
+    },
+    "date/impl_Rfc3339Timestamp/get_ref": {
+      "expect": "proved",
+      "roots": [
+        "vc_get_ref"
+      ]
+    },
+    "date/is_leap_year": {
+      "expect": "proved",
+      "roots": [
+        "vc_is_leap_year"
+      ]
+    },
+    "date/two_digits": {
+      "expect": "proved",
+      "roots": [
+        "vc_ok_or_u64",
+        "vc_two_digits",
+        "vc_two_digits_inner"
+      ]
+    },
+    "date/two_digits/two_digits_inner": {
+      "expect": "proved",
+      "roots": [
+        "vc_branch_Option_u32",
+        "vc_elim_Break",
+        "vc_elim_Continue",
+        "vc_from_residual_Option_u64",
+        "vc_to_digit",
+        "vc_two_digits_inner"
+      ]
+    },
+    "duration/add_current": {
+      "expect": "proved",
+      "roots": [
+        "vc_add_current",
+        "vc_add_u64",
+        "vc_as_secs",
+        "vc_branch_Result_u64_Error",
+        "vc_elim_Break",
+        "vc_elim_Continue",
+        "vc_from_Error",
+        "vc_from_residual_Result_unit_Error",
+        "vc_new",
+        "vc_subsec_nanos"
+      ]
+    },
+    "duration/fmt_parts_decomposes": {
+      "expect": "proved",
+      "roots": [
+        "vc_fmt_parts_decomposes"
+      ]
+    },
+    "duration/fmt_parts_unique": {
+      "expect": "proved",
+      "roots": [
+        "vc_fmt_parts_unique"
+      ]
+    },
+    "duration/format_duration": {
+      "expect": "proved",
+      "roots": [
+        "vc_format_duration"
+      ]
+    },
+    "duration/h1_reaches_add_current_panic": {
+      "expect": "proved",
+      "roots": [
+        "vc_h1_reaches_add_current_panic"
+      ]
+    },
+    "duration/impl_Clone_for_Error/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Error",
+        "vc_clone_String",
+        "vc_clone_u64",
+        "vc_clone_usize",
+        "vc_elim_InvalidCharacter",
+        "vc_elim_NumberExpected",
+        "vc_elim_UnknownUnit"
+      ]
+    },
+    "duration/impl_Clone_for_Error/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_Clone_for_FormattedDuration/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Duration",
+        "vc_clone_FormattedDuration"
+      ]
+    },
+    "duration/impl_Clone_for_FormattedDuration/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_Clone_for_Fraction/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Fraction"
+      ]
+    },
+    "duration/impl_Debug_for_Error/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_struct_field4_finish",
+        "vc_debug_tuple_field1_finish",
+        "vc_elim_InvalidCharacter",
+        "vc_elim_NumberExpected",
+        "vc_elim_UnknownUnit",
+        "vc_fmt_Error",
+        "vc_write_str"
+      ]
+    },
+    "duration/impl_Debug_for_FormattedDuration/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_tuple_field1_finish",
+        "vc_fmt_FormattedDuration"
+      ]
+    },
+    "duration/impl_Debug_for_Fraction/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_struct_field2_finish",
+        "vc_fmt_Fraction"
+      ]
+    },
+    "duration/impl_FormattedDuration/get_ref": {
+      "expect": "proved",
+      "roots": [
+        "vc_get_ref"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/add": {
+      "expect": "proved",
+      "roots": [
+        "vc_add_u64",
+        "vc_checked_add",
+        "vc_ok_or_u64"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/add__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/div": {
+      "expect": "open",
+      "reason": "`self % other` panics for `other == 0`; the private generic trait gives no place for a nonzero-divisor precondition (its only caller, `parse_unit`, is not translated)",
+      "roots": [
+        "vc_div_u64"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/div__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/mul": {
+      "expect": "proved",
+      "roots": [
+        "vc_checked_mul",
+        "vc_mul_u64",
+        "vc_ok_or_u64"
+      ]
+    },
+    "duration/impl_OverflowOp_for_u64/mul__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "duration/impl_PartialEq_for_Error/eq": {
+      "expect": "open",
+      "reason": "derived enum PartialEq body uses `core::intrinsics::discriminant_value`, which Creusot 0.14.0 translates as `assert false`",
+      "roots": [
+        "vc_eq_Error"
+      ]
+    },
+    "duration/impl_PartialEq_for_Error/eq__refines": {
+      "expect": "open",
+      "reason": "derived impl carries no contract: the trait-model refinement `result = (deep_model self = deep_model other)` (or the ordering analogue) is not implied by the implicit `ensures true`",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_AsRef_for_Duration/as_ref": {
+      "expect": "proved",
+      "roots": [
+        "vc_as_ref_Duration"
+      ]
+    },
+    "wrapper/impl_AsRef_for_Duration/as_ref__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_AsRef_for_Timestamp/as_ref": {
+      "expect": "proved",
+      "roots": [
+        "vc_as_ref_Timestamp"
+      ]
+    },
+    "wrapper/impl_AsRef_for_Timestamp/as_ref__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Clone_for_Duration/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Duration"
+      ]
+    },
+    "wrapper/impl_Clone_for_Duration/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Clone_for_Timestamp/clone": {
+      "expect": "proved",
+      "roots": [
+        "vc_clone_Timestamp"
+      ]
+    },
+    "wrapper/impl_Clone_for_Timestamp/clone__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Debug_for_Duration/fmt": {
+      "expect": "proved",
+      "roots": [
+        "vc_debug_tuple_field1_finish",
+        "vc_fmt_Duration"
+      ]
+    },
+    "wrapper/impl_Default_for_Duration/default": {
+      "expect": "proved",
+      "roots": [
+        "vc_default_Duration",
+        "vc_default_Duration'0"
+      ]
+    },
+    "wrapper/impl_Default_for_Duration/default__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Deref_for_Duration/deref": {
+      "expect": "proved",
+      "roots": [
+        "vc_deref_Duration"
+      ]
+    },
+    "wrapper/impl_Deref_for_Timestamp/deref": {
+      "expect": "proved",
+      "roots": [
+        "vc_deref_Timestamp"
+      ]
+    },
+    "wrapper/impl_Duration/new": {
+      "expect": "proved",
+      "roots": [
+        "vc_new"
+      ]
+    },
+    "wrapper/impl_Eq_for_Duration/assert_fields_are_eq": {
+      "expect": "proved",
+      "roots": [
+        "vc_assert_fields_are_eq_Duration"
+      ]
+    },
+    "wrapper/impl_From_for_Duration/from": {
+      "expect": "proved",
+      "roots": [
+        "vc_from_Duration"
+      ]
+    },
+    "wrapper/impl_From_for_Duration/from__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_From_for_Duration_0/from": {
+      "expect": "proved",
+      "roots": [
+        "vc_from_Duration"
+      ]
+    },
+    "wrapper/impl_From_for_Duration_0/from__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_From_for_SystemTime/from": {
+      "expect": "proved",
+      "roots": [
+        "vc_from_SystemTime"
+      ]
+    },
+    "wrapper/impl_From_for_SystemTime/from__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_From_for_Timestamp/from": {
+      "expect": "proved",
+      "roots": [
+        "vc_from_Timestamp"
+      ]
+    },
+    "wrapper/impl_From_for_Timestamp/from__refines": {
+      "expect": "proved",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_Hash_for_Duration/hash": {
+      "expect": "open",
+      "reason": "derived Hash calls `<std::time::Duration as Hash>::hash`, which has no contract (impossible precondition); Hash is excluded",
+      "roots": [
+        "vc_hash_Duration"
+      ]
+    },
+    "wrapper/impl_Ord_for_Duration/cmp": {
+      "expect": "proved",
+      "roots": [
+        "vc_cmp_Duration",
+        "vc_cmp_Duration'0"
+      ]
+    },
+    "wrapper/impl_Ord_for_Duration/cmp__refines": {
+      "expect": "open",
+      "reason": "derived impl carries no contract: the trait-model refinement `result = (deep_model self = deep_model other)` (or the ordering analogue) is not implied by the implicit `ensures true`",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_PartialEq_for_Duration/eq": {
+      "expect": "proved",
+      "roots": [
+        "vc_eq_Duration",
+        "vc_eq_Duration'0"
+      ]
+    },
+    "wrapper/impl_PartialEq_for_Duration/eq__refines": {
+      "expect": "open",
+      "reason": "derived impl carries no contract: the trait-model refinement `result = (deep_model self = deep_model other)` (or the ordering analogue) is not implied by the implicit `ensures true`",
+      "roots": [
+        "refines"
+      ]
+    },
+    "wrapper/impl_PartialOrd_for_Duration/partial_cmp": {
+      "expect": "proved",
+      "roots": [
+        "vc_cmp_Duration",
+        "vc_partial_cmp_Duration"
+      ]
+    },
+    "wrapper/impl_PartialOrd_for_Duration/partial_cmp__refines": {
+      "expect": "open",
+      "reason": "derived impl carries no contract: the trait-model refinement `result = (deep_model self = deep_model other)` (or the ordering analogue) is not implied by the implicit `ensures true`",
+      "roots": [
+        "refines"
+      ]
+    }
+  }
+}

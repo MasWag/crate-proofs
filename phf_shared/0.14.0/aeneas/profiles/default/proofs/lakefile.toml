@@ -1,0 +1,13 @@
+name = "phf_shared_proofs"
+defaultTargets = ["Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "PhfShared"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"

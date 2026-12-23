@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "humantime"
+version = "2.4.0"
+edition = "2021"
+publish = false
+
+[features]
+mu = []
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(creusot)"] }

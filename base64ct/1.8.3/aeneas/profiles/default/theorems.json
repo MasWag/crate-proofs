@@ -1,0 +1,35 @@
+{
+  "checked": [
+    {
+      "name": "Base64Proofs.line_bytes_spec",
+      "module": "Proofs",
+      "scope": "public-model"
+    },
+    {
+      "name": "Base64Proofs.line_len_spec",
+      "module": "Proofs",
+      "scope": "public-model"
+    },
+    {
+      "name": "Base64Proofs.decoded_len_spec",
+      "module": "Proofs",
+      "scope": "supporting"
+    },
+    {
+      "name": "Base64Proofs.encoded_len_inner_spec",
+      "module": "Proofs",
+      "scope": "supporting"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "base64ct::LineEnding::as_bytes",
+      "theorem": "Base64Proofs.line_bytes_spec"
+    },
+    {
+      "api": "base64ct::LineEnding::len",
+      "theorem": "Base64Proofs.line_len_spec"
+    }
+  ],
+  "extracted_but_unproved": []
+}

@@ -135,10 +135,11 @@ def extract(root, config_path, output):
         raise ValueError(f'generated model inventory mismatch: {actual} != {set(models)}')
     for filename, definitions in models.items():
         source = (output / filename).read_text()
-        if re.search(r'(?m)^\s*(?:axiom|opaque|partial\s+def)\b|\b(?:sorry|admit)\b', source):
+        # Aeneas emits constants with attributes on the declaration line.
+        if re.search(r'(?m)^\s*(?:@\[[^\]\n]*\]\s*)*(?:axiom|opaque|partial\s+def)\b|\b(?:sorry|admit)\b', source):
             raise ValueError(f'unsupported or incomplete generated model: {filename}')
         for name in definitions:
-            if not re.search(rf'(?m)^\s*def\s+{re.escape(name)}(?=\s|\(|:)', source):
+            if not re.search(rf'(?m)^\s*(?:@\[global_simps,\s*irreducible\]\s*)?def\s+{re.escape(name)}(?=\s|\(|:)', source):
                 raise ValueError(f'missing definition {name} in {filename}')
     if config_path.read_bytes() != raw:
         raise ValueError('extraction config changed during execution')

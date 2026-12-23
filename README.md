@@ -12,11 +12,12 @@ in the [consolidation review](verification/consolidation.md).
 
 <!-- publications:start -->
 
-**59 reports across 42 crate versions** with 746 recorded claims and 53 findings.
+**60 reports across 43 crate versions** with 751 recorded claims and 53 findings.
 
 | Crate version | Reports by tool and revision | Claims | Findings |
 |---|---|---:|---:|
 | [adler 1.0.2](adler/1.0.2/) | [aeneas #49 v1](https://proofs.rs/report/49), [aeneas #50 v1](https://proofs.rs/report/50) | 22 | 0 |
+| [adler2 2.0.1](adler2/2.0.1/) | [aeneas #85 v1](https://proofs.rs/report/85) | 5 | 0 |
 | [adler32 1.2.0](adler32/1.2.0/) | [creusot #54 v1](https://proofs.rs/report/54), [aeneas #55 v1](https://proofs.rs/report/55) | 11 | 1 |
 | [anstyle-parse 1.0.1](anstyle-parse/1.0.1/) | [creusot #73 v1](https://proofs.rs/report/73), [aeneas #78 v1](https://proofs.rs/report/78) | 21 | 0 |
 | [bit-set 0.11.1](bit-set/0.11.1/) | [aeneas #79 v1](https://proofs.rs/report/79), [creusot #81 v1](https://proofs.rs/report/81) | 13 | 0 |

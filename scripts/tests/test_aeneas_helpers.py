@@ -133,6 +133,14 @@ class ExtractionValidation(unittest.TestCase):
     def test_multiline_generated_definition_name(self):
         self.run_extract('def\n  update : Nat := 0\n')
 
+    def test_generated_constant_attributes(self):
+        self.run_extract('@[global_simps, irreducible] def update : Nat := 0\n')
+        for decl in ('def update_extra := 0', 'axiom other : Nat', 'opaque other : Nat',
+                     'partial def other := other'):
+            prefix = '' if decl.startswith('def') else 'def update := 0\n'
+            with self.subTest(decl=decl), self.assertRaises(ValueError):
+                self.run_extract(prefix + '@[global_simps, irreducible] ' + decl + '\n')
+
     def test_reject_partial_or_missing_body(self):
         for content in ('axiom update : Nat\n', 'def update : Nat := by sorry\n', 'def other := 0\n'):
             with self.subTest(content=content), self.assertRaises(ValueError):

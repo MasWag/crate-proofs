@@ -1,0 +1,236 @@
+{
+  "checked": [
+    {
+      "name": "ByteSizeProofs.b_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.as_u64_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.is_zero_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.kb_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1000 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.kib_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1024 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.mb_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1000000 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.mib_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1048576 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.gb_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1000000000 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.gib_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1073741824 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.tb_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1000000000000 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.tib_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1099511627776 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.pb_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1000000000000000 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.pib_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1125899906842624 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.eb_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1000000000000000000 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.eib_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "count * 1152921504606846976 <= u64::MAX (as mathematical integers)"
+    },
+    {
+      "name": "ByteSizeProofs.from_unit_checked_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.checked_add_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.checked_sub_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.checked_mul_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.checked_div_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.saturating_add_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.saturating_sub_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "ByteSizeProofs.unit_bytes_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "bytesize::ByteSize::b",
+      "theorem": "ByteSizeProofs.b_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::as_u64",
+      "theorem": "ByteSizeProofs.as_u64_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::is_zero",
+      "theorem": "ByteSizeProofs.is_zero_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::kb",
+      "theorem": "ByteSizeProofs.kb_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::kib",
+      "theorem": "ByteSizeProofs.kib_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::mb",
+      "theorem": "ByteSizeProofs.mb_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::mib",
+      "theorem": "ByteSizeProofs.mib_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::gb",
+      "theorem": "ByteSizeProofs.gb_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::gib",
+      "theorem": "ByteSizeProofs.gib_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::tb",
+      "theorem": "ByteSizeProofs.tb_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::tib",
+      "theorem": "ByteSizeProofs.tib_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::pb",
+      "theorem": "ByteSizeProofs.pb_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::pib",
+      "theorem": "ByteSizeProofs.pib_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::eb",
+      "theorem": "ByteSizeProofs.eb_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::eib",
+      "theorem": "ByteSizeProofs.eib_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::from_unit_checked",
+      "theorem": "ByteSizeProofs.from_unit_checked_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::checked_add",
+      "theorem": "ByteSizeProofs.checked_add_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::checked_sub",
+      "theorem": "ByteSizeProofs.checked_sub_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::checked_mul",
+      "theorem": "ByteSizeProofs.checked_mul_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::checked_div",
+      "theorem": "ByteSizeProofs.checked_div_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::saturating_add",
+      "theorem": "ByteSizeProofs.saturating_add_spec"
+    },
+    {
+      "api": "bytesize::ByteSize::saturating_sub",
+      "theorem": "ByteSizeProofs.saturating_sub_spec"
+    },
+    {
+      "api": "bytesize::Unit::bytes",
+      "theorem": "ByteSizeProofs.unit_bytes_spec"
+    }
+  ]
+}

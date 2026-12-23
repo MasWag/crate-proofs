@@ -1,0 +1,57 @@
+{
+  "impl_Default_for_RenameRule/default": {
+    "expect": "closed",
+    "api": "<RenameRule as Default>::default",
+    "contract": "check(terminates) and ensures(result == RenameRule::None) on the unchanged release body (D1)",
+    "roots": [
+      "vc_default_RenameRule"
+    ]
+  },
+  "impl_PartialEq_for_RenameRule/eq": {
+    "expect": "open",
+    "api": "<RenameRule as PartialEq>::eq",
+    "reason": "The std-derived body reads the enum discriminants through a call that has no creusot-std contract, so Creusot emits an impossible precondition and the body goal fails; the body also has no postcondition. A meaningful claim would need creusot_std's derive, which replaces the release derive. Proved on the release body with Aeneas (eq_iff).",
+    "failing_roots": [
+      "vc_eq_RenameRule"
+    ],
+    "roots": [
+      "vc_eq_RenameRule"
+    ]
+  },
+  "impl_PartialEq_for_RenameRule/eq__refines": {
+    "expect": "open",
+    "api": "<RenameRule as PartialEq>::eq (trait refinement)",
+    "reason": "Refinement of creusot_std's PartialEq specification (result == deep-model equality): the std-derived body constrains no result, so the refinement cannot be shown.",
+    "failing_roots": [
+      "refines"
+    ],
+    "roots": [
+      "refines"
+    ]
+  },
+  "impl_Clone_for_RenameRule/clone": {
+    "expect": "no-claim",
+    "api": "<RenameRule as Clone>::clone",
+    "reason": "std-derived body without a contract; its goals close but establish no clone semantics. Proved with Aeneas (clone_id).",
+    "roots": [
+      "vc_clone_RenameRule"
+    ]
+  },
+  "impl_Debug_for_RenameRule/fmt": {
+    "expect": "no-claim",
+    "api": "<RenameRule as Debug>::fmt",
+    "reason": "Formatter output is not modelled; no contract and no claim.",
+    "roots": [
+      "vc_fmt_RenameRule",
+      "vc_write_str"
+    ]
+  },
+  "impl_Eq_for_RenameRule/assert_fields_are_eq": {
+    "expect": "no-claim",
+    "api": "derive(Eq) helper",
+    "reason": "Compiler-generated marker helper; no contract and no claim.",
+    "roots": [
+      "vc_assert_fields_are_eq_RenameRule"
+    ]
+  }
+}

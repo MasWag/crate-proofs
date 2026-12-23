@@ -1,0 +1,134 @@
+{
+  "claimed": {
+    "impl_AsRef_for_Mime/as_ref": [
+      "vc_as_ref",
+      "vc_as_ref_Mime"
+    ],
+    "impl_AsRef_for_Mime/as_ref__refines": [
+      "refines"
+    ],
+    "impl_From_for_ref_str/from": [
+      "vc_from_ref_str"
+    ],
+    "impl_Mime/essence_str": [
+      "vc_as_ref",
+      "vc_essence_str",
+      "vc_index_str",
+      "vc_len",
+      "vc_semicolon",
+      "vc_unwrap_or_usize"
+    ],
+    "impl_Mime/semicolon": [
+      "vc_elim_Custom",
+      "vc_elim_Utf8",
+      "vc_semicolon"
+    ],
+    "impl_Mime/subtype": [
+      "vc_as_ref",
+      "vc_closure0",
+      "vc_index_str",
+      "vc_len",
+      "vc_semicolon",
+      "vc_subtype",
+      "vc_unwrap_or_else_usize",
+      "vc_unwrap_or_usize"
+    ],
+    "impl_Mime/suffix": [
+      "vc_as_ref",
+      "vc_closure0",
+      "vc_index_str",
+      "vc_len",
+      "vc_map_usize",
+      "vc_semicolon",
+      "vc_suffix",
+      "vc_unwrap_or_usize"
+    ],
+    "impl_Mime/type": [
+      "vc_as_ref",
+      "vc_index_str",
+      "vc_type_"
+    ],
+    "impl_Name/as_str": [
+      "vc_as_str"
+    ],
+    "impl_Source/as_ref": [
+      "vc_as_ref",
+      "vc_deref_String",
+      "vc_elim_Atom",
+      "vc_elim_Dynamic"
+    ],
+    "parse/impl_MimeIter/new": [
+      "vc_new"
+    ]
+  },
+  "unclaimed": [
+    "eq_ascii",
+    "impl_AsRef_for_Name/as_ref",
+    "impl_Clone_for_Indexed/clone",
+    "impl_Clone_for_Mime/clone",
+    "impl_Clone_for_Mime/clone__refines",
+    "impl_Clone_for_MimeIter/clone",
+    "impl_Clone_for_Name/clone",
+    "impl_Clone_for_ParamSource/clone",
+    "impl_Clone_for_Source/clone",
+    "impl_Clone_for_Source/clone__refines",
+    "impl_Debug_for_FromStrError/fmt",
+    "impl_Debug_for_Mime/fmt",
+    "impl_Debug_for_MimeIter/fmt",
+    "impl_Debug_for_Name/fmt",
+    "impl_Debug_for_Params/fmt",
+    "impl_Display_for_FromStrError/fmt",
+    "impl_Display_for_Mime/fmt",
+    "impl_Display_for_Name/fmt",
+    "impl_Eq_for_Name/assert_fields_are_eq",
+    "impl_Error_for_FromStrError/description",
+    "impl_FromStrError/s",
+    "impl_FromStr_for_Mime/from_str",
+    "impl_Hash_for_Mime/hash",
+    "impl_Hash_for_Name/hash",
+    "impl_IteratorSpec_for_MimeIter/produces_refl",
+    "impl_IteratorSpec_for_MimeIter/produces_refl__refines",
+    "impl_IteratorSpec_for_MimeIter/produces_trans",
+    "impl_IteratorSpec_for_MimeIter/produces_trans__refines",
+    "impl_IteratorSpec_for_Params/produces_refl",
+    "impl_IteratorSpec_for_Params/produces_refl__refines",
+    "impl_IteratorSpec_for_Params/produces_trans",
+    "impl_IteratorSpec_for_Params/produces_trans__refines",
+    "impl_Iterator_for_Params/next",
+    "impl_Iterator_for_Params/next__refines",
+    "impl_Iterator_for_Params/size_hint",
+    "impl_Iterator_for_Params/size_hint__refines",
+    "impl_Mime/atom",
+    "impl_Mime/get_param",
+    "impl_Mime/params",
+    "impl_Ord_for_Mime/cmp",
+    "impl_Ord_for_Mime/cmp__refines",
+    "impl_Ord_for_Name/cmp",
+    "impl_Ord_for_Name/cmp__refines",
+    "impl_PartialEq_for_Mime/eq",
+    "impl_PartialEq_for_Mime/eq__refines",
+    "impl_PartialEq_for_Mime_0/eq",
+    "impl_PartialEq_for_Mime_0/eq__refines",
+    "impl_PartialEq_for_Name/eq",
+    "impl_PartialEq_for_Name/eq__refines",
+    "impl_PartialEq_for_Name_0/eq",
+    "impl_PartialEq_for_Name_0/eq__refines",
+    "impl_PartialEq_for_ref_str/eq",
+    "impl_PartialEq_for_ref_str/eq__refines",
+    "impl_PartialEq_for_ref_str_0/eq",
+    "impl_PartialEq_for_ref_str_0/eq__refines",
+    "impl_PartialOrd_for_Mime/partial_cmp",
+    "impl_PartialOrd_for_Mime/partial_cmp__refines",
+    "impl_PartialOrd_for_Name/partial_cmp",
+    "impl_PartialOrd_for_Name/partial_cmp__refines",
+    "mime_eq_str",
+    "name_eq_str",
+    "parse/TOKEN_MAP",
+    "parse/impl_Debug_for_ParseError/fmt",
+    "parse/impl_Display_for_ParseError/fmt",
+    "parse/impl_Error_for_ParseError/description",
+    "parse/impl_Iterator_for_MimeIter/next__refines",
+    "parse/impl_ParseError/s",
+    "parse/is_restricted_quoted_char"
+  ]
+}

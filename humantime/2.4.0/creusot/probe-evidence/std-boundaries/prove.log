@@ -1,0 +1,57 @@
+Warning, file "/Users/mwaga/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 158, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "/Users/mwaga/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 462, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "/Users/mwaga/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 766, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "/Users/mwaga/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 1070, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "/Users/mwaga/.local/share/creusot-v0.14.0/data/share/why3find/packages/creusot/creusot/int.coma", line 1374, characters 8-22: axiom extensionality does not contain any local abstract symbol (contains: int, (=), t, to_int)
+Warning, file "verif/humantime_probe_rlib/derives/impl_Clone_for_E/clone__refines.coma", line 20, characters 10-12: unused variable f0
+Warning, file "verif/humantime_probe_rlib/derives/impl_Clone_for_E/clone__refines.coma", line 21, characters 10-15: unused variable start
+Warning, file "verif/humantime_probe_rlib/derives/impl_Clone_for_E/clone__refines.coma", line 21, characters 22-27: unused variable value
+Warning, file "verif/humantime_probe_rlib/derives/impl_Clone_for_E/clone.coma", line 64, characters 10-12: unused variable f0
+Warning, file "verif/humantime_probe_rlib/derives/impl_Clone_for_E/clone.coma", line 65, characters 10-15: unused variable start
+Warning, file "verif/humantime_probe_rlib/derives/impl_Clone_for_E/clone.coma", line 65, characters 22-27: unused variable value
+Warning, file "verif/humantime_probe_rlib/derives/impl_Debug_for_E/fmt.coma", line 86, characters 10-12: unused variable f0
+Warning, file "verif/humantime_probe_rlib/derives/impl_Debug_for_E/fmt.coma", line 87, characters 10-15: unused variable start
+Warning, file "verif/humantime_probe_rlib/derives/impl_Debug_for_E/fmt.coma", line 87, characters 22-27: unused variable value
+Warning, file "verif/humantime_probe_rlib/derives/impl_PartialEq_for_E/eq__refines.coma", line 27, characters 10-12: unused variable f0
+Warning, file "verif/humantime_probe_rlib/derives/impl_PartialEq_for_E/eq__refines.coma", line 28, characters 10-15: unused variable start
+Warning, file "verif/humantime_probe_rlib/derives/impl_PartialEq_for_E/eq__refines.coma", line 28, characters 22-27: unused variable value
+Warning, file "verif/humantime_probe_rlib/derives/impl_PartialEq_for_E/eq.coma", line 24, characters 10-14: unused variable f0'0
+Warning, file "verif/humantime_probe_rlib/derives/impl_PartialEq_for_E/eq.coma", line 25, characters 10-15: unused variable start
+Warning, file "verif/humantime_probe_rlib/derives/impl_PartialEq_for_E/eq.coma", line 25, characters 22-27: unused variable value
+File "ht-probe/src/lib.rs", line 113, characters 1-47: proof failed
+Goal Coma.vc_p_duration_since: ✘
+File "ht-probe/src/lib.rs", line 25, characters 1-44: proof failed
+Goal Coma.vc_p_systime: ✘
+File "ht-probe/src/lib.rs", line 40, characters 5-17: proof failed
+Goal Coma.vc_p_as_bytes: ✘
+File "ht-probe/src/lib.rs", line 107, characters 14-23: proof failed
+Goal Coma.vc_p_chars_as_str: ✘
+File "ht-probe/src/lib.rs", line 101, characters 7-13: proof failed
+Goal Coma.vc_p_str_slice: ✘
+File "verif/humantime_probe_rlib/derives/impl_Ord_for_W/cmp__refines.coma", lines 63-67: proof failed
+Goal Coma.refines: ✘ (2/3)
+File "verif/humantime_probe_rlib/derives/impl_PartialEq_for_E/eq__refines.coma", lines 67-71: proof failed
+Goal Coma.refines: ✘ (2/4)
+File "verif/humantime_probe_rlib/derives/impl_PartialEq_for_W/eq__refines.coma", lines 59-63: proof failed
+Goal Coma.refines: ✘ (2/4)
+File "ht-probe/src/lib.rs", line 46, characters 5-26: proof failed
+Goal Coma.vc_p_ends_with: ✘
+File "verif/humantime_probe_rlib/derives/impl_PartialOrd_for_W/partial_cmp__refines.coma", lines 65-70: proof failed
+Goal Coma.refines: ✘ (2/3)
+File "ht-probe/src/lib.rs", line 32, characters 14-23: proof failed
+Goal Coma.vc_p_chars: ✘
+File "ht-probe/src/lib.rs", line 119, characters 1-28: proof failed
+Goal Coma.vc_p_lit_len: ✘
+File "ht-probe/src/lib.rs", line 58, characters 5-22: proof failed
+Goal Coma.vc_p_is_whitespace: ✘
+File "ht-probe/src/lib.rs", line 52, characters 5-19: proof failed
+Goal Coma.vc_p_to_digit: ✘
+File "ht-probe/src/lib.rs", line 156, characters 62-66: proof failed
+Goal Coma.vc_hash_W: ✘ (1/2)
+File "ht-probe/src/lib.rs", line 148, characters 17-26: proof failed
+Goal Coma.vc_eq_E: ✘
+File "ht-probe/src/lib.rs", line 75, characters 1-44: proof failed
+Goal Coma.vc_p_string_clone: ✘ (2/3)
+File "ht-probe/src/lib.rs", line 69, characters 1-51: proof failed
+Goal Coma.vc_p_string_eq: ✘ (1/2)
+Error: 18 unproved files

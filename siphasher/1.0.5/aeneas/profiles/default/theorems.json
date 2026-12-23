@@ -1,0 +1,236 @@
+{
+  "checked": [
+    {
+      "name": "SipHashProofs.sip_siphasher_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip_siphasher_new_with_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip_siphasher_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip_siphasher13_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip_siphasher13_new_with_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip_siphasher13_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip_siphasher24_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip_siphasher24_new_with_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip_siphasher24_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher_new_with_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher13_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher13_new_with_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher13_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher24_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher24_new_with_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher24_keys",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.hash128_as_u64",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.hash128_as_u128",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher_finish128",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher13_finish128",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "SipHashProofs.sip128_siphasher24_finish128",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "siphasher::sip::SipHasher::new",
+      "theorem": "SipHashProofs.sip_siphasher_new"
+    },
+    {
+      "api": "siphasher::sip::SipHasher::new_with_keys",
+      "theorem": "SipHashProofs.sip_siphasher_new_with_keys"
+    },
+    {
+      "api": "siphasher::sip::SipHasher::keys",
+      "theorem": "SipHashProofs.sip_siphasher_keys"
+    },
+    {
+      "api": "siphasher::sip::SipHasher13::new",
+      "theorem": "SipHashProofs.sip_siphasher13_new"
+    },
+    {
+      "api": "siphasher::sip::SipHasher13::new_with_keys",
+      "theorem": "SipHashProofs.sip_siphasher13_new_with_keys"
+    },
+    {
+      "api": "siphasher::sip::SipHasher13::keys",
+      "theorem": "SipHashProofs.sip_siphasher13_keys"
+    },
+    {
+      "api": "siphasher::sip::SipHasher24::new",
+      "theorem": "SipHashProofs.sip_siphasher24_new"
+    },
+    {
+      "api": "siphasher::sip::SipHasher24::new_with_keys",
+      "theorem": "SipHashProofs.sip_siphasher24_new_with_keys"
+    },
+    {
+      "api": "siphasher::sip::SipHasher24::keys",
+      "theorem": "SipHashProofs.sip_siphasher24_keys"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher::new",
+      "theorem": "SipHashProofs.sip128_siphasher_new"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher::new_with_keys",
+      "theorem": "SipHashProofs.sip128_siphasher_new_with_keys"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher::keys",
+      "theorem": "SipHashProofs.sip128_siphasher_keys"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher13::new",
+      "theorem": "SipHashProofs.sip128_siphasher13_new"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher13::new_with_keys",
+      "theorem": "SipHashProofs.sip128_siphasher13_new_with_keys"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher13::keys",
+      "theorem": "SipHashProofs.sip128_siphasher13_keys"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher24::new",
+      "theorem": "SipHashProofs.sip128_siphasher24_new"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher24::new_with_keys",
+      "theorem": "SipHashProofs.sip128_siphasher24_new_with_keys"
+    },
+    {
+      "api": "siphasher::sip128::SipHasher24::keys",
+      "theorem": "SipHashProofs.sip128_siphasher24_keys"
+    },
+    {
+      "api": "siphasher::sip128::Hash128::as_u64",
+      "theorem": "SipHashProofs.hash128_as_u64"
+    },
+    {
+      "api": "siphasher::sip128::Hash128::as_u128",
+      "theorem": "SipHashProofs.hash128_as_u128"
+    },
+    {
+      "api": "<siphasher::sip128::SipHasher as siphasher::sip128::Hasher128>::finish128",
+      "theorem": "SipHashProofs.sip128_siphasher_finish128"
+    },
+    {
+      "api": "<siphasher::sip128::SipHasher13 as siphasher::sip128::Hasher128>::finish128",
+      "theorem": "SipHashProofs.sip128_siphasher13_finish128"
+    },
+    {
+      "api": "<siphasher::sip128::SipHasher24 as siphasher::sip128::Hasher128>::finish128",
+      "theorem": "SipHashProofs.sip128_siphasher24_finish128"
+    }
+  ]
+}

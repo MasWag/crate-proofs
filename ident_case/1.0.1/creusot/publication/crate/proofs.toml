@@ -1,0 +1,19 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "The default RenameRule in ident_case 1.0.1"
+explanation = '''
+`RenameRule::default()` terminates without panicking and returns exactly `RenameRule::None`. It takes no inputs and requires no preconditions. This independently checks the same default value covered by the Aeneas release proof.
+'''
+trusted_assumptions = '''
+The result relies on Creusot’s Rust translation and termination check, Why3 and the solver. The method returns a constant enum variant and calls no string-processing code. The proof adds no trusted function contracts.
+'''
+limitations = '''
+Only `<RenameRule as Default>::default` is covered. This result establishes which rule is selected. It leaves the behavior of applying that rule, parsing rule names, equality and cloning outside the claim. The proof build excludes the three string methods. The release method body is unchanged.
+'''
+environment = '''
+Creusot 0.14.0, Rust nightly-2026-08-03, `aarch64-apple-darwin`. The verification crate uses Rust 2015 and the release source with proof annotations. The pinned release has no feature flags.
+'''

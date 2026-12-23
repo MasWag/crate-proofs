@@ -1,0 +1,34 @@
+{
+  "checked": [
+    {
+      "name": "Utf16Proofs.handler_spec",
+      "module": "Proofs",
+      "scope": "public-model"
+    },
+    {
+      "name": "Utf16Proofs.indexed_handler_spec",
+      "module": "Proofs",
+      "scope": "public-model"
+    },
+    {
+      "name": "Utf16Proofs.offset_spec",
+      "module": "Proofs",
+      "scope": "public-model"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "utf16_iter::Utf16CharsWithHandler::handler",
+      "theorem": "Utf16Proofs.handler_spec"
+    },
+    {
+      "api": "utf16_iter::Utf16CharIndicesWithHandler::handler",
+      "theorem": "Utf16Proofs.indexed_handler_spec"
+    },
+    {
+      "api": "utf16_iter::Utf16CharIndicesWithHandler::offset",
+      "theorem": "Utf16Proofs.offset_spec"
+    }
+  ],
+  "extracted_but_unproved": []
+}

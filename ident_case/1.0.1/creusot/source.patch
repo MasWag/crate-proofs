@@ -1,0 +1,59 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -22,6 +22,12 @@
+ // option. This file may not be copied, modified, or distributed
+ // except according to those terms.
+ 
++// Creusot annotations (added; proof build only).
++#[cfg(creusot)]
++extern crate creusot_std;
++#[cfg(creusot)]
++use creusot_std::prelude::{check, ensures, DeepModel};
++
+ use std::ascii::AsciiExt;
+ use std::str::FromStr;
+ 
+@@ -29,6 +35,7 @@
+ 
+ /// A casing rule for renaming Rust identifiers.
+ #[derive(Debug, PartialEq, Eq, Clone, Copy)]
++#[cfg_attr(creusot, derive(DeepModel))]
+ pub enum RenameRule {
+     /// No-op rename rule.
+     None,
+@@ -48,6 +55,8 @@
+ 
+ impl RenameRule {
+     /// Change case of a `PascalCase` variant.
++    // Blocked in Creusot 0.14: `CharIndices` has no `IteratorSpec` model (see ../probes).
++    #[cfg(not(creusot))]
+     pub fn apply_to_variant<S: AsRef<str>>(&self, variant: S) -> String {
+         
+         let variant = variant.as_ref();
+@@ -71,6 +80,8 @@
+     }
+ 
+     /// Change case of a `snake_case` field.
++    // Blocked in Creusot 0.14: `Chars` has no `IteratorSpec` model (see ../probes).
++    #[cfg(not(creusot))]
+     pub fn apply_to_field<S: AsRef<str>>(&self, field: S) -> String {
+         
+         let field = field.as_ref();
+@@ -101,6 +112,8 @@
+     }
+ }
+ 
++// Blocked in Creusot 0.14: string-literal patterns are unsupported constants (see ../probes).
++#[cfg(not(creusot))]
+ impl FromStr for RenameRule {
+     type Err = ();
+ 
+@@ -118,6 +131,8 @@
+ }
+ 
+ impl Default for RenameRule {
++    #[cfg_attr(creusot, check(terminates))]
++    #[cfg_attr(creusot, ensures(result == RenameRule::None))]
+     fn default() -> Self {
+         RenameRule::None
+     }

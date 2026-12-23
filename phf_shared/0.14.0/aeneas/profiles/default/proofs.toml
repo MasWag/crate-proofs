@@ -1,0 +1,37 @@
+[report]
+title = "phf_shared 0.14.0 selected API contracts"
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "phf_shared::displace"
+module = "Proofs"
+theorem = "PhfProofs.displace_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "phf_shared::get_index"
+module = "Proofs"
+theorem = "PhfProofs.get_index_spec"
+precondition = "0 < disps.len() <= u32::MAX and 0 < len <= u32::MAX"
+
+[[tool.proofs]]
+api = "phf_shared::ptrhash::hash_pilot"
+module = "Proofs"
+theorem = "PhfProofs.hash_pilot_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "phf_shared::ptrhash::fast_reduct32"
+module = "Proofs"
+theorem = "PhfProofs.fast_reduct32_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "phf_shared::ptrhash::get_index"
+module = "Proofs"
+theorem = "PhfProofs.ptr_get_index_spec"
+precondition = "0 < pilots.len() <= u32::MAX, 0 < len + remap.len() <= u32::MAX, and every remap entry is less than len"

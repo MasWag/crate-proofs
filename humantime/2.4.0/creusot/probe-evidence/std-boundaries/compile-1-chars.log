@@ -1,0 +1,35 @@
+warning: calling external function `add` with no contract will yield an impossible precondition
+  --> src/lib.rs:26:5
+   |
+26 |     UNIX_EPOCH + d
+   |     ^^^^^^^^^^^^^^ function called here
+   |
+   = note: `#[warn(creusot::contractless_external_function)]` on by default
+
+warning: calling external function `chars` with no contract will yield an impossible precondition
+  --> src/lib.rs:32:18
+   |
+32 |     let mut it = s.chars();
+   |                  ^^^^^^^^^ function called here
+
+error[E0277]: the trait bound `std::str::Chars<'_>: creusot_std::prelude::IteratorSpec` is not satisfied
+  --> src/lib.rs:33:5
+   |
+33 |     it.next()
+   |     ^^^^^^^^^ the trait `creusot_std::prelude::IteratorSpec` is not implemented for `std::str::Chars<'_>`
+   |
+   = help: the following other types implement trait `creusot_std::prelude::IteratorSpec`:
+             &mut I
+             creusot_std::logic::fmap::Iter<K, V>
+             creusot_std::logic::seq::Iter<T>
+             creusot_std::std::iter::MapInv<I, F>
+             std::array::IntoIter<T, N>
+             std::collections::hash_map::IntoIter<K, V, A>
+             std::collections::hash_map::Iter<'a, K, V>
+             std::collections::hash_map::IterMut<'a, K, V>
+           and 28 others
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `humantime-probe` (lib) generated 2 warnings
+error: could not compile `humantime-probe` (lib) due to 1 previous error; 2 warnings emitted
+Error: Compilation failed

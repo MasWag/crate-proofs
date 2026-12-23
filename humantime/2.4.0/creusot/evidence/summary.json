@@ -1,0 +1,1639 @@
+{
+  "annotation_only_added_lines": {
+    "date.rs": 21,
+    "duration.rs": 23,
+    "lib.rs": 4,
+    "wrapper.rs": 54
+  },
+  "archive_sha256": "bafd3234ab0982fa43031589fb08b81c25b2aad2920b51f4eecc154e19a066a8",
+  "error": null,
+  "inputs_unchanged": true,
+  "logs_and_fingerprints_sha256": {
+    "adapted-derive-compile.log": "e28aa0c6a6b50eba6a431131a7a56a7b939364df717e40229db256156c3f9387",
+    "adapted-derive-proof.log": "daa73c261d0a1719d351852947efc17dfc5315a2d5a6eb2c8555f57e14d84a09",
+    "inputs-after.json": "bc854de8404beb1018e8a51ca75fe1bc29da3426e75d65bc28fbad14e81aa3f7",
+    "inputs-before.json": "bc854de8404beb1018e8a51ca75fe1bc29da3426e75d65bc28fbad14e81aa3f7",
+    "metadata.json": "a7f55687814546c65fe16593bdb6f714d2aad457c5a0b6a8c219f917c0fec70a",
+    "native-comparison.log": "c4e4542935a3885709a2335e0d34e64d48f2b937ced5583b7e70a96ec1aabffc",
+    "release-compile.log": "d5af1f392a2d29341fa574bb97266375bf5a4a3cf0bbda1053ad68655b7bba01",
+    "release-proof.log": "a574d8af5c85eb906b660bbc56c303c76c30f1f044fe4f7e1b1e676b1d60326e",
+    "workspace-paths.json": "afa612862ca1aaac75b0b4344a2770542279bb8f59065a75a7e5f0e2b86cbcec"
+  },
+  "native_status": "passed",
+  "prover_cache": false,
+  "release_lock_sha256": "0312c956c32966b69ec14d9e6c5f0deb19daa713cea7cb0f087d7f070c649734",
+  "result_sha256": "9ae0e8baeb339d4fb54228235f0755fd844b8df7d14125178b247a1ce9af6939",
+  "run_id": "run-yryz9lpj",
+  "status": "passed",
+  "target": "aarch64-apple-darwin",
+  "variants": {
+    "adapted-derive": {
+      "closed_root_count": 115,
+      "compile_exit": 0,
+      "expected_open_targets": [
+        "date/impl_PartialEq_for_Error/eq",
+        "date/impl_PartialEq_for_Error/eq__refines",
+        "date/impl_PartialEq_for_Precision/eq",
+        "date/impl_PartialEq_for_Precision/eq__refines",
+        "duration/impl_OverflowOp_for_u64/div",
+        "wrapper/impl_Hash_for_Duration/hash"
+      ],
+      "expected_proved_root_count": 115,
+      "modules": 70,
+      "prove_exit": 1,
+      "root_count": 121,
+      "targets": {
+        "date/format_rfc3339": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339"
+          ]
+        },
+        "date/format_rfc3339_micros": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339_micros"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339_micros"
+          ]
+        },
+        "date/format_rfc3339_millis": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339_millis"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339_millis"
+          ]
+        },
+        "date/format_rfc3339_nanos": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339_nanos"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339_nanos"
+          ]
+        },
+        "date/format_rfc3339_seconds": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339_seconds"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339_seconds"
+          ]
+        },
+        "date/impl_Clone_for_Error/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Error"
+          ],
+          "valid_roots": [
+            "vc_clone_Error"
+          ]
+        },
+        "date/impl_Clone_for_Precision/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Precision"
+          ],
+          "valid_roots": [
+            "vc_clone_Precision"
+          ]
+        },
+        "date/impl_Clone_for_Rfc3339Timestamp/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Precision",
+            "vc_clone_Rfc3339Timestamp",
+            "vc_clone_SystemTime"
+          ],
+          "valid_roots": [
+            "vc_clone_Precision",
+            "vc_clone_Rfc3339Timestamp",
+            "vc_clone_SystemTime"
+          ]
+        },
+        "date/impl_Clone_for_Rfc3339Timestamp/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "date/impl_Debug_for_Error/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_fmt_Error",
+            "vc_write_str"
+          ],
+          "valid_roots": [
+            "vc_fmt_Error",
+            "vc_write_str"
+          ]
+        },
+        "date/impl_Debug_for_Precision/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_fmt_Precision",
+            "vc_write_str"
+          ],
+          "valid_roots": [
+            "vc_fmt_Precision",
+            "vc_write_str"
+          ]
+        },
+        "date/impl_Debug_for_Rfc3339Timestamp/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_tuple_field2_finish",
+            "vc_fmt_Rfc3339Timestamp"
+          ],
+          "valid_roots": [
+            "vc_debug_tuple_field2_finish",
+            "vc_fmt_Rfc3339Timestamp"
+          ]
+        },
+        "date/impl_Eq_for_Precision/assert_fields_are_eq": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_assert_fields_are_eq_Precision"
+          ],
+          "valid_roots": [
+            "vc_assert_fields_are_eq_Precision"
+          ]
+        },
+        "date/impl_PartialEq_for_Error/eq": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_eq_Error"
+          ],
+          "valid_roots": []
+        },
+        "date/impl_PartialEq_for_Error/eq__refines": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": []
+        },
+        "date/impl_PartialEq_for_Precision/eq": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_eq_Precision"
+          ],
+          "valid_roots": []
+        },
+        "date/impl_PartialEq_for_Precision/eq__refines": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": []
+        },
+        "date/impl_Rfc3339Timestamp/get_ref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_get_ref"
+          ],
+          "valid_roots": [
+            "vc_get_ref"
+          ]
+        },
+        "date/is_leap_year": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_is_leap_year"
+          ],
+          "valid_roots": [
+            "vc_is_leap_year"
+          ]
+        },
+        "date/two_digits": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_ok_or_u64",
+            "vc_two_digits",
+            "vc_two_digits_inner"
+          ],
+          "valid_roots": [
+            "vc_ok_or_u64",
+            "vc_two_digits",
+            "vc_two_digits_inner"
+          ]
+        },
+        "date/two_digits/two_digits_inner": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_branch_Option_u32",
+            "vc_elim_Break",
+            "vc_elim_Continue",
+            "vc_from_residual_Option_u64",
+            "vc_to_digit",
+            "vc_two_digits_inner"
+          ],
+          "valid_roots": [
+            "vc_branch_Option_u32",
+            "vc_elim_Break",
+            "vc_elim_Continue",
+            "vc_from_residual_Option_u64",
+            "vc_to_digit",
+            "vc_two_digits_inner"
+          ]
+        },
+        "duration/add_current": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_add_current",
+            "vc_add_u64",
+            "vc_as_secs",
+            "vc_branch_Result_u64_Error",
+            "vc_elim_Break",
+            "vc_elim_Continue",
+            "vc_from_Error",
+            "vc_from_residual_Result_unit_Error",
+            "vc_new",
+            "vc_subsec_nanos"
+          ],
+          "valid_roots": [
+            "vc_add_current",
+            "vc_add_u64",
+            "vc_as_secs",
+            "vc_branch_Result_u64_Error",
+            "vc_elim_Break",
+            "vc_elim_Continue",
+            "vc_from_Error",
+            "vc_from_residual_Result_unit_Error",
+            "vc_new",
+            "vc_subsec_nanos"
+          ]
+        },
+        "duration/format_duration": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_duration"
+          ],
+          "valid_roots": [
+            "vc_format_duration"
+          ]
+        },
+        "duration/impl_Clone_for_Error/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Error",
+            "vc_clone_String",
+            "vc_clone_u64",
+            "vc_clone_usize",
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit"
+          ],
+          "valid_roots": [
+            "vc_clone_Error",
+            "vc_clone_String",
+            "vc_clone_u64",
+            "vc_clone_usize",
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit"
+          ]
+        },
+        "duration/impl_Clone_for_Error/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_Clone_for_FormattedDuration/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Duration",
+            "vc_clone_FormattedDuration"
+          ],
+          "valid_roots": [
+            "vc_clone_Duration",
+            "vc_clone_FormattedDuration"
+          ]
+        },
+        "duration/impl_Clone_for_FormattedDuration/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_Clone_for_Fraction/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Fraction"
+          ],
+          "valid_roots": [
+            "vc_clone_Fraction"
+          ]
+        },
+        "duration/impl_Debug_for_Error/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_struct_field4_finish",
+            "vc_debug_tuple_field1_finish",
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit",
+            "vc_fmt_Error",
+            "vc_write_str"
+          ],
+          "valid_roots": [
+            "vc_debug_struct_field4_finish",
+            "vc_debug_tuple_field1_finish",
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit",
+            "vc_fmt_Error",
+            "vc_write_str"
+          ]
+        },
+        "duration/impl_Debug_for_FormattedDuration/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_tuple_field1_finish",
+            "vc_fmt_FormattedDuration"
+          ],
+          "valid_roots": [
+            "vc_debug_tuple_field1_finish",
+            "vc_fmt_FormattedDuration"
+          ]
+        },
+        "duration/impl_Debug_for_Fraction/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_struct_field2_finish",
+            "vc_fmt_Fraction"
+          ],
+          "valid_roots": [
+            "vc_debug_struct_field2_finish",
+            "vc_fmt_Fraction"
+          ]
+        },
+        "duration/impl_FormattedDuration/get_ref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_get_ref"
+          ],
+          "valid_roots": [
+            "vc_get_ref"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/add": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_add_u64",
+            "vc_checked_add",
+            "vc_ok_or_u64"
+          ],
+          "valid_roots": [
+            "vc_add_u64",
+            "vc_checked_add",
+            "vc_ok_or_u64"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/add__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/div": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_div_u64"
+          ],
+          "valid_roots": []
+        },
+        "duration/impl_OverflowOp_for_u64/div__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/mul": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_checked_mul",
+            "vc_mul_u64",
+            "vc_ok_or_u64"
+          ],
+          "valid_roots": [
+            "vc_checked_mul",
+            "vc_mul_u64",
+            "vc_ok_or_u64"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/mul__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_PartialEq_for_Error/eq": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit",
+            "vc_eq_Error",
+            "vc_eq_ref_String",
+            "vc_eq_ref_u64",
+            "vc_eq_ref_usize"
+          ],
+          "valid_roots": [
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit",
+            "vc_eq_Error",
+            "vc_eq_ref_String",
+            "vc_eq_ref_u64",
+            "vc_eq_ref_usize"
+          ]
+        },
+        "duration/impl_PartialEq_for_Error/eq__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_AsRef_for_Duration/as_ref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_as_ref_Duration"
+          ],
+          "valid_roots": [
+            "vc_as_ref_Duration"
+          ]
+        },
+        "wrapper/impl_AsRef_for_Duration/as_ref__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_AsRef_for_Timestamp/as_ref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_as_ref_Timestamp"
+          ],
+          "valid_roots": [
+            "vc_as_ref_Timestamp"
+          ]
+        },
+        "wrapper/impl_AsRef_for_Timestamp/as_ref__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Clone_for_Duration/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Duration"
+          ],
+          "valid_roots": [
+            "vc_clone_Duration"
+          ]
+        },
+        "wrapper/impl_Clone_for_Duration/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Clone_for_Timestamp/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Timestamp"
+          ],
+          "valid_roots": [
+            "vc_clone_Timestamp"
+          ]
+        },
+        "wrapper/impl_Clone_for_Timestamp/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Debug_for_Duration/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_tuple_field1_finish",
+            "vc_fmt_Duration"
+          ],
+          "valid_roots": [
+            "vc_debug_tuple_field1_finish",
+            "vc_fmt_Duration"
+          ]
+        },
+        "wrapper/impl_Default_for_Duration/default": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_default_Duration",
+            "vc_default_Duration'0"
+          ],
+          "valid_roots": [
+            "vc_default_Duration",
+            "vc_default_Duration'0"
+          ]
+        },
+        "wrapper/impl_Default_for_Duration/default__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Deref_for_Duration/deref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_deref_Duration"
+          ],
+          "valid_roots": [
+            "vc_deref_Duration"
+          ]
+        },
+        "wrapper/impl_Deref_for_Timestamp/deref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_deref_Timestamp"
+          ],
+          "valid_roots": [
+            "vc_deref_Timestamp"
+          ]
+        },
+        "wrapper/impl_Duration/new": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_new"
+          ],
+          "valid_roots": [
+            "vc_new"
+          ]
+        },
+        "wrapper/impl_Eq_for_Duration/assert_fields_are_eq": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_assert_fields_are_eq_Duration"
+          ],
+          "valid_roots": [
+            "vc_assert_fields_are_eq_Duration"
+          ]
+        },
+        "wrapper/impl_From_for_Duration/from": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_from_Duration"
+          ],
+          "valid_roots": [
+            "vc_from_Duration"
+          ]
+        },
+        "wrapper/impl_From_for_Duration/from__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_From_for_Duration_0/from": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_from_Duration"
+          ],
+          "valid_roots": [
+            "vc_from_Duration"
+          ]
+        },
+        "wrapper/impl_From_for_Duration_0/from__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_From_for_SystemTime/from": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_from_SystemTime"
+          ],
+          "valid_roots": [
+            "vc_from_SystemTime"
+          ]
+        },
+        "wrapper/impl_From_for_SystemTime/from__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_From_for_Timestamp/from": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_from_Timestamp"
+          ],
+          "valid_roots": [
+            "vc_from_Timestamp"
+          ]
+        },
+        "wrapper/impl_From_for_Timestamp/from__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Hash_for_Duration/hash": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_hash_Duration"
+          ],
+          "valid_roots": []
+        },
+        "wrapper/impl_Ord_for_Duration/cmp": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_cmp_Duration",
+            "vc_cmp_Duration'0"
+          ],
+          "valid_roots": [
+            "vc_cmp_Duration",
+            "vc_cmp_Duration'0"
+          ]
+        },
+        "wrapper/impl_Ord_for_Duration/cmp__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_PartialEq_for_Duration/eq": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_eq_Duration",
+            "vc_eq_Duration'0"
+          ],
+          "valid_roots": [
+            "vc_eq_Duration",
+            "vc_eq_Duration'0"
+          ]
+        },
+        "wrapper/impl_PartialEq_for_Duration/eq__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_PartialOrd_for_Duration/partial_cmp": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_partial_cmp_Duration",
+            "vc_partial_cmp_Duration'0"
+          ],
+          "valid_roots": [
+            "vc_partial_cmp_Duration",
+            "vc_partial_cmp_Duration'0"
+          ]
+        },
+        "wrapper/impl_PartialOrd_for_Duration/partial_cmp__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        }
+      }
+    },
+    "release": {
+      "closed_root_count": 104,
+      "compile_exit": 0,
+      "expected_open_targets": [
+        "date/impl_PartialEq_for_Error/eq",
+        "date/impl_PartialEq_for_Error/eq__refines",
+        "date/impl_PartialEq_for_Precision/eq",
+        "date/impl_PartialEq_for_Precision/eq__refines",
+        "duration/impl_OverflowOp_for_u64/div",
+        "duration/impl_PartialEq_for_Error/eq",
+        "duration/impl_PartialEq_for_Error/eq__refines",
+        "wrapper/impl_Hash_for_Duration/hash",
+        "wrapper/impl_Ord_for_Duration/cmp__refines",
+        "wrapper/impl_PartialEq_for_Duration/eq__refines",
+        "wrapper/impl_PartialOrd_for_Duration/partial_cmp__refines"
+      ],
+      "expected_proved_root_count": 104,
+      "modules": 70,
+      "prove_exit": 1,
+      "root_count": 115,
+      "targets": {
+        "date/format_rfc3339": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339"
+          ]
+        },
+        "date/format_rfc3339_micros": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339_micros"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339_micros"
+          ]
+        },
+        "date/format_rfc3339_millis": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339_millis"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339_millis"
+          ]
+        },
+        "date/format_rfc3339_nanos": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339_nanos"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339_nanos"
+          ]
+        },
+        "date/format_rfc3339_seconds": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_rfc3339_seconds"
+          ],
+          "valid_roots": [
+            "vc_format_rfc3339_seconds"
+          ]
+        },
+        "date/impl_Clone_for_Error/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Error"
+          ],
+          "valid_roots": [
+            "vc_clone_Error"
+          ]
+        },
+        "date/impl_Clone_for_Precision/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Precision"
+          ],
+          "valid_roots": [
+            "vc_clone_Precision"
+          ]
+        },
+        "date/impl_Clone_for_Rfc3339Timestamp/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Precision",
+            "vc_clone_Rfc3339Timestamp",
+            "vc_clone_SystemTime"
+          ],
+          "valid_roots": [
+            "vc_clone_Precision",
+            "vc_clone_Rfc3339Timestamp",
+            "vc_clone_SystemTime"
+          ]
+        },
+        "date/impl_Clone_for_Rfc3339Timestamp/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "date/impl_Debug_for_Error/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_fmt_Error",
+            "vc_write_str"
+          ],
+          "valid_roots": [
+            "vc_fmt_Error",
+            "vc_write_str"
+          ]
+        },
+        "date/impl_Debug_for_Precision/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_fmt_Precision",
+            "vc_write_str"
+          ],
+          "valid_roots": [
+            "vc_fmt_Precision",
+            "vc_write_str"
+          ]
+        },
+        "date/impl_Debug_for_Rfc3339Timestamp/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_tuple_field2_finish",
+            "vc_fmt_Rfc3339Timestamp"
+          ],
+          "valid_roots": [
+            "vc_debug_tuple_field2_finish",
+            "vc_fmt_Rfc3339Timestamp"
+          ]
+        },
+        "date/impl_Eq_for_Precision/assert_fields_are_eq": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_assert_fields_are_eq_Precision"
+          ],
+          "valid_roots": [
+            "vc_assert_fields_are_eq_Precision"
+          ]
+        },
+        "date/impl_PartialEq_for_Error/eq": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_eq_Error"
+          ],
+          "valid_roots": []
+        },
+        "date/impl_PartialEq_for_Error/eq__refines": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": []
+        },
+        "date/impl_PartialEq_for_Precision/eq": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_eq_Precision"
+          ],
+          "valid_roots": []
+        },
+        "date/impl_PartialEq_for_Precision/eq__refines": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": []
+        },
+        "date/impl_Rfc3339Timestamp/get_ref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_get_ref"
+          ],
+          "valid_roots": [
+            "vc_get_ref"
+          ]
+        },
+        "date/is_leap_year": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_is_leap_year"
+          ],
+          "valid_roots": [
+            "vc_is_leap_year"
+          ]
+        },
+        "date/two_digits": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_ok_or_u64",
+            "vc_two_digits",
+            "vc_two_digits_inner"
+          ],
+          "valid_roots": [
+            "vc_ok_or_u64",
+            "vc_two_digits",
+            "vc_two_digits_inner"
+          ]
+        },
+        "date/two_digits/two_digits_inner": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_branch_Option_u32",
+            "vc_elim_Break",
+            "vc_elim_Continue",
+            "vc_from_residual_Option_u64",
+            "vc_to_digit",
+            "vc_two_digits_inner"
+          ],
+          "valid_roots": [
+            "vc_branch_Option_u32",
+            "vc_elim_Break",
+            "vc_elim_Continue",
+            "vc_from_residual_Option_u64",
+            "vc_to_digit",
+            "vc_two_digits_inner"
+          ]
+        },
+        "duration/add_current": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_add_current",
+            "vc_add_u64",
+            "vc_as_secs",
+            "vc_branch_Result_u64_Error",
+            "vc_elim_Break",
+            "vc_elim_Continue",
+            "vc_from_Error",
+            "vc_from_residual_Result_unit_Error",
+            "vc_new",
+            "vc_subsec_nanos"
+          ],
+          "valid_roots": [
+            "vc_add_current",
+            "vc_add_u64",
+            "vc_as_secs",
+            "vc_branch_Result_u64_Error",
+            "vc_elim_Break",
+            "vc_elim_Continue",
+            "vc_from_Error",
+            "vc_from_residual_Result_unit_Error",
+            "vc_new",
+            "vc_subsec_nanos"
+          ]
+        },
+        "duration/format_duration": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_format_duration"
+          ],
+          "valid_roots": [
+            "vc_format_duration"
+          ]
+        },
+        "duration/impl_Clone_for_Error/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Error",
+            "vc_clone_String",
+            "vc_clone_u64",
+            "vc_clone_usize",
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit"
+          ],
+          "valid_roots": [
+            "vc_clone_Error",
+            "vc_clone_String",
+            "vc_clone_u64",
+            "vc_clone_usize",
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit"
+          ]
+        },
+        "duration/impl_Clone_for_Error/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_Clone_for_FormattedDuration/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Duration",
+            "vc_clone_FormattedDuration"
+          ],
+          "valid_roots": [
+            "vc_clone_Duration",
+            "vc_clone_FormattedDuration"
+          ]
+        },
+        "duration/impl_Clone_for_FormattedDuration/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_Clone_for_Fraction/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Fraction"
+          ],
+          "valid_roots": [
+            "vc_clone_Fraction"
+          ]
+        },
+        "duration/impl_Debug_for_Error/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_struct_field4_finish",
+            "vc_debug_tuple_field1_finish",
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit",
+            "vc_fmt_Error",
+            "vc_write_str"
+          ],
+          "valid_roots": [
+            "vc_debug_struct_field4_finish",
+            "vc_debug_tuple_field1_finish",
+            "vc_elim_InvalidCharacter",
+            "vc_elim_NumberExpected",
+            "vc_elim_UnknownUnit",
+            "vc_fmt_Error",
+            "vc_write_str"
+          ]
+        },
+        "duration/impl_Debug_for_FormattedDuration/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_tuple_field1_finish",
+            "vc_fmt_FormattedDuration"
+          ],
+          "valid_roots": [
+            "vc_debug_tuple_field1_finish",
+            "vc_fmt_FormattedDuration"
+          ]
+        },
+        "duration/impl_Debug_for_Fraction/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_struct_field2_finish",
+            "vc_fmt_Fraction"
+          ],
+          "valid_roots": [
+            "vc_debug_struct_field2_finish",
+            "vc_fmt_Fraction"
+          ]
+        },
+        "duration/impl_FormattedDuration/get_ref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_get_ref"
+          ],
+          "valid_roots": [
+            "vc_get_ref"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/add": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_add_u64",
+            "vc_checked_add",
+            "vc_ok_or_u64"
+          ],
+          "valid_roots": [
+            "vc_add_u64",
+            "vc_checked_add",
+            "vc_ok_or_u64"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/add__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/div": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_div_u64"
+          ],
+          "valid_roots": []
+        },
+        "duration/impl_OverflowOp_for_u64/div__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/mul": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_checked_mul",
+            "vc_mul_u64",
+            "vc_ok_or_u64"
+          ],
+          "valid_roots": [
+            "vc_checked_mul",
+            "vc_mul_u64",
+            "vc_ok_or_u64"
+          ]
+        },
+        "duration/impl_OverflowOp_for_u64/mul__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "duration/impl_PartialEq_for_Error/eq": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_eq_Error"
+          ],
+          "valid_roots": []
+        },
+        "duration/impl_PartialEq_for_Error/eq__refines": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": []
+        },
+        "wrapper/impl_AsRef_for_Duration/as_ref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_as_ref_Duration"
+          ],
+          "valid_roots": [
+            "vc_as_ref_Duration"
+          ]
+        },
+        "wrapper/impl_AsRef_for_Duration/as_ref__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_AsRef_for_Timestamp/as_ref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_as_ref_Timestamp"
+          ],
+          "valid_roots": [
+            "vc_as_ref_Timestamp"
+          ]
+        },
+        "wrapper/impl_AsRef_for_Timestamp/as_ref__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Clone_for_Duration/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Duration"
+          ],
+          "valid_roots": [
+            "vc_clone_Duration"
+          ]
+        },
+        "wrapper/impl_Clone_for_Duration/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Clone_for_Timestamp/clone": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_clone_Timestamp"
+          ],
+          "valid_roots": [
+            "vc_clone_Timestamp"
+          ]
+        },
+        "wrapper/impl_Clone_for_Timestamp/clone__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Debug_for_Duration/fmt": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_debug_tuple_field1_finish",
+            "vc_fmt_Duration"
+          ],
+          "valid_roots": [
+            "vc_debug_tuple_field1_finish",
+            "vc_fmt_Duration"
+          ]
+        },
+        "wrapper/impl_Default_for_Duration/default": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_default_Duration",
+            "vc_default_Duration'0"
+          ],
+          "valid_roots": [
+            "vc_default_Duration",
+            "vc_default_Duration'0"
+          ]
+        },
+        "wrapper/impl_Default_for_Duration/default__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Deref_for_Duration/deref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_deref_Duration"
+          ],
+          "valid_roots": [
+            "vc_deref_Duration"
+          ]
+        },
+        "wrapper/impl_Deref_for_Timestamp/deref": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_deref_Timestamp"
+          ],
+          "valid_roots": [
+            "vc_deref_Timestamp"
+          ]
+        },
+        "wrapper/impl_Duration/new": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_new"
+          ],
+          "valid_roots": [
+            "vc_new"
+          ]
+        },
+        "wrapper/impl_Eq_for_Duration/assert_fields_are_eq": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_assert_fields_are_eq_Duration"
+          ],
+          "valid_roots": [
+            "vc_assert_fields_are_eq_Duration"
+          ]
+        },
+        "wrapper/impl_From_for_Duration/from": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_from_Duration"
+          ],
+          "valid_roots": [
+            "vc_from_Duration"
+          ]
+        },
+        "wrapper/impl_From_for_Duration/from__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_From_for_Duration_0/from": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_from_Duration"
+          ],
+          "valid_roots": [
+            "vc_from_Duration"
+          ]
+        },
+        "wrapper/impl_From_for_Duration_0/from__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_From_for_SystemTime/from": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_from_SystemTime"
+          ],
+          "valid_roots": [
+            "vc_from_SystemTime"
+          ]
+        },
+        "wrapper/impl_From_for_SystemTime/from__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_From_for_Timestamp/from": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_from_Timestamp"
+          ],
+          "valid_roots": [
+            "vc_from_Timestamp"
+          ]
+        },
+        "wrapper/impl_From_for_Timestamp/from__refines": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": [
+            "refines"
+          ]
+        },
+        "wrapper/impl_Hash_for_Duration/hash": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "vc_hash_Duration"
+          ],
+          "valid_roots": []
+        },
+        "wrapper/impl_Ord_for_Duration/cmp": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_cmp_Duration",
+            "vc_cmp_Duration'0"
+          ],
+          "valid_roots": [
+            "vc_cmp_Duration",
+            "vc_cmp_Duration'0"
+          ]
+        },
+        "wrapper/impl_Ord_for_Duration/cmp__refines": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": []
+        },
+        "wrapper/impl_PartialEq_for_Duration/eq": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_eq_Duration",
+            "vc_eq_Duration'0"
+          ],
+          "valid_roots": [
+            "vc_eq_Duration",
+            "vc_eq_Duration'0"
+          ]
+        },
+        "wrapper/impl_PartialEq_for_Duration/eq__refines": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": []
+        },
+        "wrapper/impl_PartialOrd_for_Duration/partial_cmp": {
+          "as_expected": true,
+          "expect": "proved",
+          "roots": [
+            "vc_cmp_Duration",
+            "vc_partial_cmp_Duration"
+          ],
+          "valid_roots": [
+            "vc_cmp_Duration",
+            "vc_partial_cmp_Duration"
+          ]
+        },
+        "wrapper/impl_PartialOrd_for_Duration/partial_cmp__refines": {
+          "as_expected": true,
+          "expect": "open",
+          "roots": [
+            "refines"
+          ],
+          "valid_roots": []
+        }
+      }
+    }
+  },
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

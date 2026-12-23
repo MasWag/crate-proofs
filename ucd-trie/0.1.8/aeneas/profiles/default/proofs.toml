@@ -1,0 +1,24 @@
+
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "ucd_trie::TrieSetSlice::contains_u32"
+theorem = "TrieProofs.contains_u32_spec"
+module = "Proofs"
+precondition = "The first table contains at least 32 words. Present middle root entries name existing words. Present upper root entries name complete 64-entry pages whose entries name existing words."
+
+[[tool.proofs]]
+api = "ucd_trie::TrieSetOwned::as_slice"
+theorem = "TrieProofs.owned_as_slice"
+module = "Proofs"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ucd_trie::TrieSetOwned::contains_u32"
+theorem = "TrieProofs.owned_contains_u32"
+module = "Proofs"
+precondition = "The first table contains at least 32 words. Present middle root entries name existing words. Present upper root entries name complete 64-entry pages whose entries name existing words."

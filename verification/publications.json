@@ -825,6 +825,20 @@
       "run": "d7e75fa3-75f1-4c55-ae2a-61d3f4b85a70",
       "profile": "state",
       "scope": "Initialization, reset, digest bytes and derived traits"
+    },
+    {
+      "id": 85,
+      "revision": 1,
+      "date": "2026-12-23",
+      "target": "adler2/2.0.1",
+      "tool": "aeneas",
+      "tool_version": "be86ab0f1989d04944292b345b24c435be3ad10a",
+      "claims": 5,
+      "findings": 0,
+      "source": "e73dd07841b0cd97207f61b2e4c4ddd62bad2af8",
+      "run": "b7d1ac2f-f77d-4941-a39f-7655b69ba649",
+      "profile": "default",
+      "scope": "Adler-32 state, slice update and one-shot checksum"
     }
   ]
 }

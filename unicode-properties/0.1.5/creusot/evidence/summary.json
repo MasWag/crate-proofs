@@ -1,0 +1,100 @@
+{
+  "closed_root_count": 5,
+  "date": "2026-12-23",
+  "inputs_unchanged": true,
+  "modules": {
+    "emoji/is_emoji_presentation_selector": {
+      "coma_sha256": "34fbe6a404a292797c94407df4fa988ef86c63bc8cef3c6f2b76062f235ab92a",
+      "proof": {
+        "prover": "z3",
+        "time": 0.004
+      },
+      "proof_sha256": "353259a71a681a34970c039cb0966cf2b9c666e84808121def8ba42567b6b928",
+      "root": "vc_is_emoji_presentation_selector",
+      "session_sha256": "6dc14cb48ae82d929e4f554672825f793eeb4a1cf0aa6c1bd1d19f14926da71d",
+      "session_status": "valid"
+    },
+    "emoji/is_regional_indicator": {
+      "coma_sha256": "59101a368350f29debab27c6100400009f74e9fdc28e8bfc7c8de635b6f2959a",
+      "proof": {
+        "prover": "z3",
+        "time": 0.004
+      },
+      "proof_sha256": "0afcd64fb7d2828492618c811ef5f3a9024e58b7eeedb99946660b9f50d6306a",
+      "root": "vc_is_regional_indicator",
+      "session_sha256": "4fb0acddeec84b458b10aa425c163cadcf716d7a2e1c63d337527b2a5a020193",
+      "session_status": "valid"
+    },
+    "emoji/is_tag_character": {
+      "coma_sha256": "637a04bb6fab085c8bb88d6f74b2638aca490b40a06710b4320ac38bb2352288",
+      "proof": {
+        "prover": "z3",
+        "time": 0.004
+      },
+      "proof_sha256": "7021fff3dd0650a28757cd98c0be9d482e4ae696e1074770ed21f67aeb1ebfd6",
+      "root": "vc_is_tag_character",
+      "session_sha256": "dce706b33cbbbab854b5d8d85617d45180db8c445717fa53043d5e4652dc11ee",
+      "session_status": "valid"
+    },
+    "emoji/is_text_presentation_selector": {
+      "coma_sha256": "c75cbbba1f0a9c1a790b6e7920322c18cccbfefcd29f26a711025d3b648788e1",
+      "proof": {
+        "prover": "z3",
+        "time": 0.003
+      },
+      "proof_sha256": "b689fb0396bbb91eae49f3b12b8e2dc4278ade6c301c80cc034d2e87d7de501d",
+      "root": "vc_is_text_presentation_selector",
+      "session_sha256": "32d60333106a9965d424dfc7703e0bb0345ceef3bb21cfc9f35b5d1be3232397",
+      "session_status": "valid"
+    },
+    "emoji/is_zwj": {
+      "coma_sha256": "de397e69d60d283c015e77be2fe9dcf9e2018d9b23f1868d7fa4634e438586a6",
+      "proof": {
+        "prover": "z3",
+        "time": 0.004
+      },
+      "proof_sha256": "5e789e9ae329ba7b1b2b2cd69dad7bf77e6fff0d406fe4644fd90917b65c2f72",
+      "root": "vc_is_zwj",
+      "session_sha256": "796bdbc347b04092ff6081ba20576d04e15dc39b3e0af774c0e9e1fbd306277a",
+      "session_status": "valid"
+    }
+  },
+  "native_log_sha256": "4110994e3f1823166ca971d86a3422416fb500635afd5aaad028a72c472c1b91",
+  "native_status": "passed",
+  "native_tests": {
+    "doctests": 1,
+    "integration": 3
+  },
+  "profile_inputs_sha256": {
+    "../SPEC.md": "d280fe5d7df2aac55fb665f36e8a59fe2dc1d922fb4181435b855793ae7c0392",
+    "../source.lock.json": "67a06344b0065485982eb15c162f28ad603dc1a498a38b2e71966941fafc5439",
+    "Cargo.lock": "c100274c19e68f1cc95e0bf62b529edf6b61dc6ae5c0fba810a82fc6b570442b",
+    "Cargo.toml": "f79ef564f9c7d31bfc84f32690c7b6a37afe38d6c341c67be13e023d0e19ac4a",
+    "proofs.toml": "1f1c54582752704f6ca5a3a5cf03aeb449602830b03bb4f217716fe572bc4aa6",
+    "scripts/env.sh": "225cdd9b0d5bbf0cf2317dd3b0d436a4a19ac8ee47e7181cf6a578d32fbf7c90",
+    "scripts/record.sh": "3446733932be765bcbe59bed3f6d4405f4ec97269588fad04d522dccd027d098",
+    "scripts/verify.py": "789a566fcc7906cb98bbd6ef2b2332ba7a456ee571751cbc9ffdc5a3f559f7a8",
+    "src/lib.rs": "cd5f93a73871b93df72c89f2d5fc52442d47d6188971e0cc9308598103c19c55",
+    "src/tables.rs": "1205723bde4a07cbf643795f5123a35d0e6363dd9540d12fc7c60946cfc97dce",
+    "targets.json": "89199d6180dcc2b78584c4676bda2fdf68b13963bb0751e959c490aff5c29c80",
+    "toolchain.lock.json": "0bcad51ee8b688546a0d7ace9ee2cc3c789fb3e399d56544093701d28903d234",
+    "why3find.json": "5e6959aacca83244426a162060b14fb08473fdc6a245efadad3691f22b286f4a"
+  },
+  "prover_cache": false,
+  "receipt_sha256": "17ee6aa12a8fa4dc035bae2100db14f44afbbbc898f19f1244500fb18c796f42",
+  "release_archive_sha256": "993ad287eb20e8ba755312801cfe1413e0f25d604075863acaddca10b04c1833",
+  "root_count": 5,
+  "run": "run-q45fex0t",
+  "source_correspondence": "passed",
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

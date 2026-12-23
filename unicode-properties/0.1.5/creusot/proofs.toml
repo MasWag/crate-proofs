@@ -1,0 +1,29 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Five emoji character predicates in unicode-properties 0.1.5"
+explanation = '''
+For every Rust `char`, each of these functions terminates without panicking and returns `true` exactly for the indicated Unicode scalar values. It returns `false` everywhere else. No prior emoji classification is needed.
+
+| Function in `unicode_properties::emoji` | Accepted scalar values |
+| --- | --- |
+| `is_zwj` | U+200D |
+| `is_emoji_presentation_selector` | U+FE0F |
+| `is_text_presentation_selector` | U+FE0E |
+| `is_regional_indicator` | U+1F1E6 through U+1F1FF inclusive |
+| `is_tag_character` | U+E0020 through U+E007F inclusive |
+
+The tag range includes CANCEL TAG and excludes LANGUAGE TAG. The claims describe individual characters. They give no guarantee that a sequence containing those characters forms an emoji.
+'''
+trusted_assumptions = '''
+The results depend on Creusot’s translation of Rust character literals, equality and range patterns, its scalar-value model of `char` and its termination checks, together with Why3 and the automated solvers. Each predicate compares its argument directly with constants. There is no added trusted function contract or assumption about a Unicode lookup table.
+'''
+limitations = '''
+The annotated crate retains the release bodies of all five predicates. Conditional compilation excludes the unrelated tables, general-category code and table-based emoji classification during verification. The proofs do not validate these tables, verify an entire Unicode release or establish properties of the other APIs.
+'''
+environment = '''
+Creusot and creusot-std 0.14.0 with Rust nightly-2026-08-03 on `aarch64-apple-darwin`. The default Cargo features include `emoji` and `general-category`. The prover cache is disabled. The source derives from the checksum-pinned crates.io release of unicode-properties 0.1.5.
+'''

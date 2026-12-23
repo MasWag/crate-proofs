@@ -1,0 +1,55 @@
+warning: unused import: `pearlite`
+   --> src/lib.rs:163:39
+    |
+163 |     use creusot_std::prelude::{logic, pearlite, DeepModel, Int};
+    |                                       ^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: calling external function `add` with no contract will yield an impossible precondition
+  --> src/lib.rs:26:5
+   |
+26 |     UNIX_EPOCH + d
+   |     ^^^^^^^^^^^^^^ function called here
+   |
+   = note: `#[warn(creusot::contractless_external_function)]` on by default
+
+warning: calling external function `chars` with no contract will yield an impossible precondition
+  --> src/lib.rs:32:14
+   |
+32 |     let it = s.chars();
+   |              ^^^^^^^^^ function called here
+
+warning: calling external function `as_bytes` with no contract will yield an impossible precondition
+  --> src/lib.rs:40:5
+   |
+40 |     s.as_bytes().len()
+   |     ^^^^^^^^^^^^ function called here
+
+warning: calling external function `ends_with` with no contract will yield an impossible precondition
+  --> src/lib.rs:46:5
+   |
+46 |     s.ends_with("+00:00")
+   |     ^^^^^^^^^^^^^^^^^^^^^ function called here
+
+warning: calling external function `to_digit` with no contract will yield an impossible precondition
+  --> src/lib.rs:52:5
+   |
+52 |     c.to_digit(10)
+   |     ^^^^^^^^^^^^^^ function called here
+
+warning: calling external function `is_whitespace` with no contract will yield an impossible precondition
+  --> src/lib.rs:58:5
+   |
+58 |     c.is_whitespace()
+   |     ^^^^^^^^^^^^^^^^^ function called here
+
+error: Unsupported constant expression: "ns"
+  --> src/lib.rs:89:9
+   |
+89 |         "ns" => 1,
+   |         ^^^^
+
+warning: `humantime-probe` (lib) generated 7 warnings
+error: could not compile `humantime-probe` (lib) due to 1 previous error; 7 warnings emitted
+Error: Compilation failed

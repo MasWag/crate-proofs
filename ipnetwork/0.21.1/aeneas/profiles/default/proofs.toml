@@ -1,0 +1,103 @@
+[report]
+title = "ipnetwork 0.21.1 selected API contracts"
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv4Network::new_checked"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_new_checked"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv4Network::new"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv4Network::ip"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_ip"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv4Network::prefix"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_prefix"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv4Network::size"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv4_size"
+precondition = "prefix <= 32"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv6Network::new_checked"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_new_checked"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv6Network::new"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv6Network::ip"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_ip"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv6Network::prefix"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_prefix"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::Ipv6Network::size"
+module = "Proofs"
+theorem = "IpNetworkProofs.ipv6_size"
+precondition = "prefix <= 128"
+
+[[tool.proofs]]
+api = "ipnetwork::IpNetwork::new"
+module = "Proofs"
+theorem = "IpNetworkProofs.ip_new"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::IpNetwork::ip"
+module = "Proofs"
+theorem = "IpNetworkProofs.ip_ip"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::IpNetwork::prefix"
+module = "Proofs"
+theorem = "IpNetworkProofs.ip_prefix"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::IpNetwork::size"
+module = "Proofs"
+theorem = "IpNetworkProofs.ip_size"
+precondition = "prefix <= 32 for IPv4 and prefix <= 128 for IPv6"
+
+[[tool.proofs]]
+api = "ipnetwork::IpNetwork::is_ipv4"
+module = "Proofs"
+theorem = "IpNetworkProofs.is_ipv4"
+precondition = "true"
+
+[[tool.proofs]]
+api = "ipnetwork::IpNetwork::is_ipv6"
+module = "Proofs"
+theorem = "IpNetworkProofs.is_ipv6"
+precondition = "true"

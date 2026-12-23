@@ -1,0 +1,20 @@
+{
+  "entries": [
+    "crate::indices::Utf16CharIndicesWithHandler::offset",
+    "crate::indices::Utf16CharIndicesWithHandler::handler",
+    "crate::handler::Utf16CharsWithHandler::handler"
+  ],
+  "llbc": "Core.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "models": {
+    "Core.lean": [
+      "handler.Utf16CharsWithHandler.impl.handler",
+      "indices.Utf16CharIndicesWithHandler.handler",
+      "indices.Utf16CharIndicesWithHandler.offset"
+    ]
+  },
+  "remove_unused_clauses": true
+}

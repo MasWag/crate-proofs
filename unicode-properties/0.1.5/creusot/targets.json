@@ -1,0 +1,17 @@
+{
+  "emoji/is_emoji_presentation_selector": [
+    "vc_is_emoji_presentation_selector"
+  ],
+  "emoji/is_regional_indicator": [
+    "vc_is_regional_indicator"
+  ],
+  "emoji/is_tag_character": [
+    "vc_is_tag_character"
+  ],
+  "emoji/is_text_presentation_selector": [
+    "vc_is_text_presentation_selector"
+  ],
+  "emoji/is_zwj": [
+    "vc_is_zwj"
+  ]
+}

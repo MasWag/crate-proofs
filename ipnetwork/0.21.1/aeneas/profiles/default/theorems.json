@@ -1,0 +1,166 @@
+{
+  "checked": [
+    {
+      "name": "IpNetworkProofs.ipv4_new_checked",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ipv4_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ipv4_ip",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ipv4_prefix",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ipv4_size",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "prefix <= 32"
+    },
+    {
+      "name": "IpNetworkProofs.ipv6_new_checked",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ipv6_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ipv6_ip",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ipv6_prefix",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ipv6_size",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "prefix <= 128"
+    },
+    {
+      "name": "IpNetworkProofs.ip_new",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ip_ip",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ip_prefix",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.ip_size",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "prefix <= 32 for IPv4 and prefix <= 128 for IPv6"
+    },
+    {
+      "name": "IpNetworkProofs.is_ipv4",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "IpNetworkProofs.is_ipv6",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "ipnetwork::Ipv4Network::new_checked",
+      "theorem": "IpNetworkProofs.ipv4_new_checked"
+    },
+    {
+      "api": "ipnetwork::Ipv4Network::new",
+      "theorem": "IpNetworkProofs.ipv4_new"
+    },
+    {
+      "api": "ipnetwork::Ipv4Network::ip",
+      "theorem": "IpNetworkProofs.ipv4_ip"
+    },
+    {
+      "api": "ipnetwork::Ipv4Network::prefix",
+      "theorem": "IpNetworkProofs.ipv4_prefix"
+    },
+    {
+      "api": "ipnetwork::Ipv4Network::size",
+      "theorem": "IpNetworkProofs.ipv4_size"
+    },
+    {
+      "api": "ipnetwork::Ipv6Network::new_checked",
+      "theorem": "IpNetworkProofs.ipv6_new_checked"
+    },
+    {
+      "api": "ipnetwork::Ipv6Network::new",
+      "theorem": "IpNetworkProofs.ipv6_new"
+    },
+    {
+      "api": "ipnetwork::Ipv6Network::ip",
+      "theorem": "IpNetworkProofs.ipv6_ip"
+    },
+    {
+      "api": "ipnetwork::Ipv6Network::prefix",
+      "theorem": "IpNetworkProofs.ipv6_prefix"
+    },
+    {
+      "api": "ipnetwork::Ipv6Network::size",
+      "theorem": "IpNetworkProofs.ipv6_size"
+    },
+    {
+      "api": "ipnetwork::IpNetwork::new",
+      "theorem": "IpNetworkProofs.ip_new"
+    },
+    {
+      "api": "ipnetwork::IpNetwork::ip",
+      "theorem": "IpNetworkProofs.ip_ip"
+    },
+    {
+      "api": "ipnetwork::IpNetwork::prefix",
+      "theorem": "IpNetworkProofs.ip_prefix"
+    },
+    {
+      "api": "ipnetwork::IpNetwork::size",
+      "theorem": "IpNetworkProofs.ip_size"
+    },
+    {
+      "api": "ipnetwork::IpNetwork::is_ipv4",
+      "theorem": "IpNetworkProofs.is_ipv4"
+    },
+    {
+      "api": "ipnetwork::IpNetwork::is_ipv6",
+      "theorem": "IpNetworkProofs.is_ipv6"
+    }
+  ]
+}

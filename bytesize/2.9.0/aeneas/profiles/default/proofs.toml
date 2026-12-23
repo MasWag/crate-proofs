@@ -1,0 +1,145 @@
+[report]
+title = "bytesize 2.9.0 selected API contracts"
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::b"
+module = "Proofs"
+theorem = "ByteSizeProofs.b_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::as_u64"
+module = "Proofs"
+theorem = "ByteSizeProofs.as_u64_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::is_zero"
+module = "Proofs"
+theorem = "ByteSizeProofs.is_zero_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::kb"
+module = "Proofs"
+theorem = "ByteSizeProofs.kb_spec"
+precondition = "count * 1000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::kib"
+module = "Proofs"
+theorem = "ByteSizeProofs.kib_spec"
+precondition = "count * 1024 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::mb"
+module = "Proofs"
+theorem = "ByteSizeProofs.mb_spec"
+precondition = "count * 1000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::mib"
+module = "Proofs"
+theorem = "ByteSizeProofs.mib_spec"
+precondition = "count * 1048576 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::gb"
+module = "Proofs"
+theorem = "ByteSizeProofs.gb_spec"
+precondition = "count * 1000000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::gib"
+module = "Proofs"
+theorem = "ByteSizeProofs.gib_spec"
+precondition = "count * 1073741824 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::tb"
+module = "Proofs"
+theorem = "ByteSizeProofs.tb_spec"
+precondition = "count * 1000000000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::tib"
+module = "Proofs"
+theorem = "ByteSizeProofs.tib_spec"
+precondition = "count * 1099511627776 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::pb"
+module = "Proofs"
+theorem = "ByteSizeProofs.pb_spec"
+precondition = "count * 1000000000000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::pib"
+module = "Proofs"
+theorem = "ByteSizeProofs.pib_spec"
+precondition = "count * 1125899906842624 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::eb"
+module = "Proofs"
+theorem = "ByteSizeProofs.eb_spec"
+precondition = "count * 1000000000000000000 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::eib"
+module = "Proofs"
+theorem = "ByteSizeProofs.eib_spec"
+precondition = "count * 1152921504606846976 <= u64::MAX (as mathematical integers)"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::from_unit_checked"
+module = "Proofs"
+theorem = "ByteSizeProofs.from_unit_checked_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::checked_add"
+module = "Proofs"
+theorem = "ByteSizeProofs.checked_add_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::checked_sub"
+module = "Proofs"
+theorem = "ByteSizeProofs.checked_sub_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::checked_mul"
+module = "Proofs"
+theorem = "ByteSizeProofs.checked_mul_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::checked_div"
+module = "Proofs"
+theorem = "ByteSizeProofs.checked_div_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::saturating_add"
+module = "Proofs"
+theorem = "ByteSizeProofs.saturating_add_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::ByteSize::saturating_sub"
+module = "Proofs"
+theorem = "ByteSizeProofs.saturating_sub_spec"
+precondition = "true"
+
+[[tool.proofs]]
+api = "bytesize::Unit::bytes"
+module = "Proofs"
+theorem = "ByteSizeProofs.unit_bytes_spec"
+precondition = "true"

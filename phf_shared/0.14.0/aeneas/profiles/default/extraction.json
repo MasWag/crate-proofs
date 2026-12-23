@@ -1,0 +1,47 @@
+{
+  "entries": [
+    "crate::displace",
+    "crate::get_index",
+    "crate::ptrhash::fast_reduct32",
+    "crate::ptrhash::hash_pilot",
+    "crate::ptrhash::get_index"
+  ],
+  "local_scope": {
+    "opaque_crate": true,
+    "include": [
+      "crate::displace",
+      "crate::get_index",
+      "crate::ptrhash::fast_reduct32",
+      "crate::ptrhash::hash_pilot",
+      "crate::ptrhash::get_index",
+      "crate::ptrhash::low",
+      "crate::ptrhash::high",
+      "crate::Hashes"
+    ]
+  },
+  "llbc": "PhfShared.llbc",
+  "models": {
+    "PhfShared.lean": [
+      "core.num.wrapping.Wrapping",
+      "core.num.wrapping.WrappingU32.Insts.CoreOpsArithMulWrappingU32WrappingU32.mul",
+      "core.num.wrapping.WrappingU32.Insts.CoreOpsArithAddWrappingU32WrappingU32.add",
+      "displace",
+      "get_index",
+      "ptrhash.hash_pilot.C",
+      "ptrhash.hash_pilot",
+      "ptrhash.high",
+      "ptrhash.low",
+      "ptrhash.fast_reduct32",
+      "ptrhash.get_index"
+    ]
+  },
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--features",
+    "ptrhash"
+  ],
+  "charon_include": [
+    "core::num::wrapping"
+  ]
+}

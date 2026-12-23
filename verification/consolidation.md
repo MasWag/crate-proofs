@@ -2,7 +2,7 @@
 
 ## Published work
 
-The [inventory](publications.json) covers 59 public MasWag reports on 42 versions.
+The [inventory](publications.json) covers 60 public MasWag reports on 43 versions.
 The [README](../README.md#public-reports) links each report. All public records
 showed completed runs with zero failed checks. Their source commits are
 ancestors of main. These are author-recorded runs. This review
@@ -11,9 +11,49 @@ ambiguities and defects. Overlapping profiles count separately.
 
 | Tool | Reports | Claims | Findings |
 |---|---:|---:|---:|
-| Aeneas | 33 | 410 | 40 |
+| Aeneas | 34 | 415 | 40 |
 | Creusot | 25 | 335 | 13 |
 | Kani | 1 | 1 | 0 |
+
+### Replay of unpublished work
+
+[Report 85](https://proofs.rs/report/85) records the five Adler-32
+contracts at `e73dd078`. The separate replay `check-Ds0CSVjE` regenerated
+the same Lean model from the pinned submodule and audited 46 theorem roots.
+Native tests passed separately with and without default features.
+
+The following eight default profiles passed native checks, fresh extraction,
+model comparison, theorem and axiom audits and before/after input checks.
+Run IDs identify local evidence under each version's `.work/runs`.
+Mappings count local theorem associations. Use the inventory above for
+published coverage.
+
+| Version | Run | Theorem roots | Mappings |
+|---|---|---:|---:|
+| base64ct/1.8.3 | default-pr_kdq0j | 4 | 2 |
+| bytesize/2.9.0 | default-ri9ox_il | 23 | 23 |
+| ipnetwork/0.21.1 | default-06nik65h | 16 | 16 |
+| lru-slab/0.1.3 | default-mu8q__7p | 7 | 5 |
+| phf_shared/0.14.0 | default-yw17xudk | 5 | 5 |
+| siphasher/1.0.5 | default-6geqif3e | 23 | 23 |
+| ucd-trie/0.1.8 | default-m5bq2t2n | 4 | 3 |
+| utf16_iter/1.1.0 | default-plokcap_ | 3 | 3 |
+
+For ucd-trie, the two new theorems show that borrowing preserves all six
+table sequences and that owned lookup implements the same membership
+test under the table validity conditions. The builder and character
+conversion remain outside scope. The base64ct profile covers line endings
+and length helpers. The LRU and UTF-16 profiles cover observations.
+The siphasher mappings do not establish the streaming algorithm.
+
+The Creusot release selections also passed locally. See the current
+[mime](../mime/0.3.18/creusot/results.md),
+[humantime](../humantime/2.4.0/creusot/results.md),
+[unicode-properties](../unicode-properties/0.1.5/creusot/README.md)
+and [ident_case](../ident_case/1.0.1/creusot/results.md) profiles.
+The last independently checks a default constructor already covered by
+report 82. The humantime replay supersedes the historical drift notes below.
+Its selected release and adapted goals have separate results.
 
 ### Reports 74–84
 
@@ -238,7 +278,7 @@ The table compares existing path entries with SHA-256 values in the cited defaul
 
 The reviewer also inspected the historical Creusot result records. The anstyle-parse, bit-set, bit-vec, data-encoding, humantime and mime runs report success within their selected scopes. The ident_case manifest records success with only the default constructor claimed. No successful Creusot result file was present for sha1_smol or unicode-xid in the original run directories. Glob had only feasibility probes. These checks concern recorded scope and consistency only.
 
-## Remaining 14 targets
+## Historical backlog of 14 targets
 
 This backlog describes the original local workspace. A mapping count is a draft inventory, not proof acceptance.
 

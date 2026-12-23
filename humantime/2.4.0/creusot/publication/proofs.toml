@@ -1,0 +1,55 @@
+# DRAFT proofs.rs report for the humantime 2.4.0 Creusot profile. Not published.
+# NOT PUBLISHABLE AS PACKAGED: there is no selected Cargo package here; `target = "annotated"`
+# would discover annotated functions of a package, and the adapted-derive claims exist only in
+# a generated tree. Packaging (e.g. per the clap_lex 1.1.2 publication/creusot precedent) is open.
+# Claims are listed in claims.json and checked against ../targets.json and
+# ../evidence/summary.json by check.py. Report prose needs the primary's review.
+
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Wrapper, constructor and arithmetic-helper contracts for humantime 2.4.0 (Creusot)"
+explanation = '''
+This report covers the humantime 2.4.0 methods that wrap or copy `std::time::Duration` and `SystemTime`, which the Aeneas toolchain cannot translate.
+
+# Release bodies
+
+These release bodies are straight-line code (no loops or recursion) and are proved, with no panic, for every input:
+
+- `humantime::Duration::new`, `AsRef::as_ref`, `Deref::deref` and both `From` conversions return or store the wrapped `std::time::Duration` unchanged.
+- `Timestamp`'s `AsRef::as_ref`, `Deref::deref` and both `From` conversions return or store the wrapped `SystemTime` unchanged, verified against a Creusot-only declaration of `Timestamp` with the same single field (the release derives cannot be compiled by Creusot).
+- `format_rfc3339`, `format_rfc3339_seconds`, `_millis`, `_micros` and `_nanos` store the given `SystemTime` with the precision named by the function, for every `SystemTime`, including times before 1970. `Rfc3339Timestamp::get_ref` returns it.
+- `format_duration` stores the given duration, and `FormattedDuration::get_ref` returns it.
+
+Some private helpers of the parsers are also proved. Two-digit decoding returns `10·d1 + d2` exactly when both bytes are ASCII digits, and the checked `u64` multiply and add return the exact value or `NumberOverflow`. The duration accumulator `add_current` adds exactly `sec·10^9 + nsec` nanoseconds, or returns `NumberOverflow` and leaves the accumulator unchanged. That holds under an added precondition that `Duration::new` would not panic; this precondition is a declared deviation from the specification, which treats the panic as a refutation. Its one panic case is a carry of exactly one second onto `u64::MAX` seconds, and it is reachable from `parse_duration` (finding HUMANTIME-001 in the Aeneas report).
+
+# Derived traits (adapted)
+
+The pinned Creusot cannot attach contracts to `#[derive]` output. A separate variant therefore replaces these derives with hand-written impls that follow the derive expansion, and proves them:
+
+- `DurationError`'s `PartialEq::eq` returns `true` exactly when both values are the same variant with equal fields. Its `Clone::clone` returns the same variant and fields, including the `unit` string.
+- `humantime::Duration`'s `Clone`, `PartialEq`, `PartialOrd`, `Ord` and `Default` copy, compare by total nanoseconds, and return zero.
+- `FormattedDuration`, `Rfc3339Timestamp` and `Timestamp` `Clone` return field-wise copies.
+
+These are statements about the hand-written impls, not about the release derives.
+'''
+trusted_assumptions = '''
+The `DurationError::eq` comparison of the `unit` field uses creusot-std's `String` deep model, which creusot-std defines as the string's character view but does not export as open; that equality is trusted.
+
+The results rely on Creusot 0.14.0's translation and its creusot-std 0.14.0 models of `std::time::Duration`, integer checked arithmetic, `Option` and comparison traits, on Why3 and the Z3 and Alt-Ergo solvers. One added standard-library contract applies to the release bodies: `char::to_digit` with radix 10 maps `'0'..='9'` to 0–9 and everything else to `None`.
+
+The adapted derived-trait results add four contracts. `String::clone` preserves the characters, `std::time::Duration` and `SystemTime` `clone` return the same value, and `Duration::default()` is zero. Each matches the pinned standard-library source cited in the profile's assumptions ledger. The adapted impls correspond to the release derives by review and by a native differential test in debug and optimized builds on finite samples, not by proof. The standard library itself is not verified.
+'''
+limitations = '''
+The pinned Creusot cannot translate the unchanged parsers. `parse_duration` iterates `Chars`, which has no iterator model in creusot-std and cannot be given one outside it. Its unit table matches string literals, which Creusot rejects. `parse_rfc3339_weak` compares a byte-string literal, and that crashes the translator. So `parse_duration`, `parse_rfc3339`, `parse_rfc3339_weak` and both `FromStr` impls are not covered here. They are covered only by the Aeneas report's adapted rewrites. All `Display` and `Debug` text, `std::error::Error`, `Hash`, and `Timestamp`'s comparison traits are excluded. `SystemTime` has no comparison model in creusot-std, and the orphan rule prevents adding one.
+
+The `add_current` result is conditional on the absence of the `Duration::new` panic. The `Timestamp` method proofs use a Creusot-only declaration of `Timestamp` with the same single field but without the release derives, which cannot be compiled by Creusot. The contracts state partial correctness and absence of panics; termination is not separately checked. The result is for `aarch64-apple-darwin` with default features.
+'''
+environment = '''
+The subject is the crates.io humantime 2.4.0 archive (SHA-256 `15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15`) with default features, verified for `aarch64-apple-darwin`. Release-body claims use an annotation-only copy: removing the added contract and model lines gives the release files byte for byte, and the runner checks this before and after proving. Adapted claims use a generated variant that differs only in the listed derived-trait impls.
+
+The tools were unmodified Creusot 0.14.0 with creusot-std 0.14.0, Rust `nightly-2026-08-03`, Why3 1.8.2 with Why3find, Z3 and Alt-Ergo 2.6.4. Native comparisons used Rust 1.94.1. Local run `run-yryz9lpj` (2026-12-15) proved every expected root with the proof cache disabled, in fresh workspaces outside the repository's Cargo configuration, and found identical input and tool fingerprints before and after the run.
+'''

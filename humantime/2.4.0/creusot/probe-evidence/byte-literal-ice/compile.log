@@ -1,0 +1,24 @@
+
+thread 'rustc' (50220342) panicked at creusot/src/backend/term.rs:567:43:
+not yet implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+error: the compiler unexpectedly panicked. This is a bug
+
+note: using internal features is not supported and expected to cause internal compiler errors when used incorrectly
+
+note: please attach the file at `ht-probe2/rustc-ice-2026-12-15T02_08_04-99613.txt` to your bug report
+
+note: rustc 1.99.0-nightly (11177f223 2026-08-02) running on aarch64-apple-darwin
+
+note: compiler flags: --crate-type lib -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked
+
+note: some of the compiler flags provided by cargo are hidden
+
+query stack during panic:
+end of query stack
+error: could not compile `humantime-probe` (lib)
+
+Caused by:
+  process didn't exit successfully: `/Users/mwaga/.local/share/creusot-v0.14.0/data/toolchains/nightly-2026-08-03/bin/creusot-rustc --crate-name humantime_probe --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --warn=unexpected_cfgs --check-cfg 'cfg(creusot)' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=00b0bb10a4bb03cf -C extra-filename=-813ac962a901df63 --out-dir ht-probe2/target/creusot/debug/build/humantime-probe/813ac962a901df63/out -L dependency=ht-probe2/target/creusot/debug/build/creusot-std/17b3ab93bd18a1b3/out -L dependency=ht-probe2/target/creusot/debug/build/creusot-std-proc/7045e5d7eef87afd/out --extern creusot_std=ht-probe2/target/creusot/debug/build/creusot-std/17b3ab93bd18a1b3/out/libcreusot_std-17b3ab93bd18a1b3.rmeta` (exit status: 101)
+Error: Compilation failed

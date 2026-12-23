@@ -1,0 +1,23 @@
+{
+  "entries": [
+    "crate::encoding::decoded_len",
+    "crate::encoding::encoded_len_inner",
+    "crate::line_ending::LineEnding::as_bytes",
+    "crate::line_ending::LineEnding::len"
+  ],
+  "llbc": "Core.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked"
+  ],
+  "models": {
+    "Core.lean": [
+      "encoding.decoded_len",
+      "encoding.encoded_len_inner",
+      "line_ending.CHAR_CR",
+      "line_ending.CHAR_LF",
+      "line_ending.LineEnding.as_bytes",
+      "line_ending.LineEnding.len"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+
+[[tool.proofs]]
+api = "base64ct::LineEnding::as_bytes"
+theorem = "Base64Proofs.line_bytes_spec"
+module = "Proofs"
+precondition = "true"
+
+[[tool.proofs]]
+api = "base64ct::LineEnding::len"
+theorem = "Base64Proofs.line_len_spec"
+module = "Proofs"
+precondition = "true"

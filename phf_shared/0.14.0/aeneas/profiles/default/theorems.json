@@ -1,0 +1,56 @@
+{
+  "checked": [
+    {
+      "name": "PhfProofs.displace_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "PhfProofs.get_index_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "0 < disps.len() <= u32::MAX and 0 < len <= u32::MAX"
+    },
+    {
+      "name": "PhfProofs.hash_pilot_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "PhfProofs.fast_reduct32_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "true"
+    },
+    {
+      "name": "PhfProofs.ptr_get_index_spec",
+      "module": "Proofs",
+      "scope": "public-api",
+      "precondition": "0 < pilots.len() <= u32::MAX, 0 < len + remap.len() <= u32::MAX, and every remap entry is less than len"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "phf_shared::displace",
+      "theorem": "PhfProofs.displace_spec"
+    },
+    {
+      "api": "phf_shared::get_index",
+      "theorem": "PhfProofs.get_index_spec"
+    },
+    {
+      "api": "phf_shared::ptrhash::hash_pilot",
+      "theorem": "PhfProofs.hash_pilot_spec"
+    },
+    {
+      "api": "phf_shared::ptrhash::fast_reduct32",
+      "theorem": "PhfProofs.fast_reduct32_spec"
+    },
+    {
+      "api": "phf_shared::ptrhash::get_index",
+      "theorem": "PhfProofs.ptr_get_index_spec"
+    }
+  ]
+}

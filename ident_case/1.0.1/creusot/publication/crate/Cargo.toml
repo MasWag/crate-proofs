@@ -1,0 +1,16 @@
+# Creusot proof workspace for ident_case 1.0.1. The runner stages the checksum-pinned
+# release tree with source.patch (annotation-only) in a neutral directory; this
+# manifest replaces the release manifest there. The release declares no dependencies;
+# creusot-std is the proof-only model crate. Edition: release default (2015).
+[workspace]
+
+[package]
+name = "ident_case"
+version = "1.0.1"
+publish = false
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

@@ -1,0 +1,41 @@
+{
+  "checked": [
+    {
+      "name": "TrieProofs.contains_u32_spec",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "The first table contains at least 32 words. Present middle root entries name existing words. Present upper root entries name complete 64-entry pages whose entries name existing words."
+    },
+    {
+      "name": "TrieProofs.contains_out_of_range",
+      "module": "Proofs",
+      "scope": "supporting"
+    },
+    {
+      "name": "TrieProofs.owned_as_slice",
+      "module": "Proofs",
+      "scope": "public-model"
+    },
+    {
+      "name": "TrieProofs.owned_contains_u32",
+      "module": "Proofs",
+      "scope": "public-model",
+      "precondition": "The first table contains at least 32 words. Present middle root entries name existing words. Present upper root entries name complete 64-entry pages whose entries name existing words."
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "ucd_trie::TrieSetSlice::contains_u32",
+      "theorem": "TrieProofs.contains_u32_spec"
+    },
+    {
+      "api": "ucd_trie::TrieSetOwned::as_slice",
+      "theorem": "TrieProofs.owned_as_slice"
+    },
+    {
+      "api": "ucd_trie::TrieSetOwned::contains_u32",
+      "theorem": "TrieProofs.owned_contains_u32"
+    }
+  ],
+  "extracted_but_unproved": []
+}

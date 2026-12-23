@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "unicode-properties"
+version = "0.1.5"
+edition = "2021"
+publish = false
+
+[features]
+default = ["general-category", "emoji"]
+general-category = []
+emoji = []
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }

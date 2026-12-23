@@ -1,0 +1,75 @@
+{
+  "entries": [
+    "crate::ipv4::Ipv4Network::new",
+    "crate::ipv4::Ipv4Network::new_checked",
+    "crate::ipv4::Ipv4Network::prefix",
+    "crate::ipv4::Ipv4Network::ip",
+    "crate::ipv4::Ipv4Network::size",
+    "crate::ipv6::Ipv6Network::new",
+    "crate::ipv6::Ipv6Network::new_checked",
+    "crate::ipv6::Ipv6Network::prefix",
+    "crate::ipv6::Ipv6Network::ip",
+    "crate::ipv6::Ipv6Network::size",
+    "crate::IpNetwork::new",
+    "crate::IpNetwork::size",
+    "crate::IpNetwork::prefix",
+    "crate::IpNetwork::ip",
+    "crate::IpNetwork::is_ipv4",
+    "crate::IpNetwork::is_ipv6"
+  ],
+  "local_scope": {
+    "opaque_crate": true,
+    "include": [
+      "crate::ipv4::_::new",
+      "crate::ipv4::_::new_checked",
+      "crate::ipv4::_::prefix",
+      "crate::ipv4::_::ip",
+      "crate::ipv4::_::size",
+      "crate::ipv6::_::new",
+      "crate::ipv6::_::new_checked",
+      "crate::ipv6::_::prefix",
+      "crate::ipv6::_::ip",
+      "crate::ipv6::_::size",
+      "crate::_::new",
+      "crate::_::size",
+      "crate::_::prefix",
+      "crate::_::ip",
+      "crate::_::is_ipv4",
+      "crate::_::is_ipv6",
+      "crate::ipv4::Ipv4Network",
+      "crate::ipv6::Ipv6Network",
+      "crate::IpNetwork",
+      "crate::size::NetworkSize",
+      "crate::error::IpNetworkError",
+      "crate::ipv4::IPV4_BITS",
+      "crate::ipv6::IPV6_BITS",
+      "crate::error::NetworkSizeError"
+    ]
+  },
+  "llbc": "Ipnetwork.llbc",
+  "models": {
+    "Ipnetwork.lean": [
+      "ipv4.Ipv4Network.new_checked",
+      "ipv4.Ipv4Network.new",
+      "ipv4.Ipv4Network.ip",
+      "ipv4.Ipv4Network.impl.prefix",
+      "ipv4.Ipv4Network.size",
+      "ipv6.Ipv6Network.new_checked",
+      "ipv6.Ipv6Network.new",
+      "ipv6.Ipv6Network.ip",
+      "ipv6.Ipv6Network.impl.prefix",
+      "ipv6.Ipv6Network.size",
+      "IpNetwork.new",
+      "IpNetwork.ip",
+      "IpNetwork.prefix",
+      "IpNetwork.is_ipv4",
+      "IpNetwork.is_ipv6",
+      "IpNetwork.size"
+    ]
+  },
+  "charon_include": [
+    "core::net::ip_addr::Ipv4Addr",
+    "core::net::ip_addr::Ipv6Addr",
+    "core::net::ip_addr::IpAddr"
+  ]
+}
