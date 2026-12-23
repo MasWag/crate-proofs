@@ -1,0 +1,55 @@
+{
+  "checked": [
+    {
+      "name": "HeckSpec.nextBoundary_spec",
+      "module": "Specs",
+      "scope": "mathematical first positional cut and forward progress"
+    },
+    {
+      "name": "HeckSpec.SpanChain.unique",
+      "module": "Specs",
+      "scope": "mathematical uniqueness of the complete partition"
+    },
+    {
+      "name": "HeckVerification.next_boundary_spec",
+      "module": "NextBoundaryProof",
+      "scope": "private adapted first-boundary implementation",
+      "precondition": "start is at or before the end of the classification slice"
+    },
+    {
+      "name": "HeckVerification.scan_boundaries_spec",
+      "module": "ScannerProof",
+      "scope": "private adapted complete partition implementation"
+    },
+    {
+      "name": "HeckVerification.to_snek_case_delegates",
+      "module": "AliasProofs",
+      "scope": "unchanged release blanket implementation delegation"
+    },
+    {
+      "name": "HeckVerification.to_shouty_snek_case_delegates",
+      "module": "AliasProofs",
+      "scope": "unchanged release blanket implementation delegation"
+    },
+    {
+      "name": "HeckVerification.to_pascal_case_delegates",
+      "module": "AliasProofs",
+      "scope": "unchanged release blanket implementation delegation"
+    }
+  ],
+  "recorder_mappings": [
+    {
+      "api": "<T as heck::ToSnekCase>::to_snek_case",
+      "theorem": "HeckVerification.to_snek_case_delegates"
+    },
+    {
+      "api": "<T as heck::ToShoutySnekCase>::TO_SHOUTY_SNEK_CASE",
+      "theorem": "HeckVerification.to_shouty_snek_case_delegates"
+    },
+    {
+      "api": "<T as heck::ToPascalCase>::to_pascal_case",
+      "theorem": "HeckVerification.to_pascal_case_delegates"
+    }
+  ],
+  "extracted_but_unproved": []
+}

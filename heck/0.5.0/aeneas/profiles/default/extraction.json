@@ -1,0 +1,7 @@
+{
+  "entries": ["crate::scan_boundaries"],
+  "llbc": "HeckScanner.llbc",
+  "models": {
+    "HeckScanner.lean": ["next_boundary_loop.body", "next_boundary", "scan_boundaries_loop.body", "scan_boundaries"]
+  }
+}

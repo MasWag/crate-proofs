@@ -1,0 +1,139 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -76,88 +76,61 @@
+     F: FnMut(&str, &mut fmt::Formatter) -> fmt::Result,
+     G: FnMut(&mut fmt::Formatter) -> fmt::Result,
+ {
+-    /// Tracks the current 'mode' of the transformation algorithm as it scans
+-    /// the input string.
+-    ///
+-    /// The mode is a tri-state which tracks the case of the last cased
+-    /// character of the current word. If there is no cased character
+-    /// (either lowercase or uppercase) since the previous word boundary,
+-    /// than the mode is `Boundary`. If the last cased character is lowercase,
+-    /// then the mode is `Lowercase`. Othertherwise, the mode is
+-    /// `Uppercase`.
+-    #[derive(Clone, Copy, PartialEq)]
+-    enum WordMode {
+-        /// There have been no lowercase or uppercase characters in the current
+-        /// word.
+-        Boundary,
+-        /// The previous cased character in the current word is lowercase.
+-        Lowercase,
+-        /// The previous cased character in the current word is uppercase.
+-        Uppercase,
+-    }
+-
+     let mut first_word = true;
+-
+-    for word in s.split(|c: char| !c.is_alphanumeric()) {
+-        let mut char_indices = word.char_indices().peekable();
+-        let mut init = 0;
+-        let mut mode = WordMode::Boundary;
+-
+-        while let Some((i, c)) = char_indices.next() {
+-            if let Some(&(next_i, next)) = char_indices.peek() {
+-                // The mode including the current character, assuming the
+-                // current character does not result in a word boundary.
+-                let next_mode = if c.is_lowercase() {
+-                    WordMode::Lowercase
+-                } else if c.is_uppercase() {
+-                    WordMode::Uppercase
+-                } else {
+-                    mode
+-                };
+-
+-                // Word boundary after if current is not uppercase and next
+-                // is uppercase
+-                if next_mode == WordMode::Lowercase && next.is_uppercase() {
+-                    if !first_word {
+-                        boundary(f)?;
+-                    }
+-                    with_word(&word[init..next_i], f)?;
+-                    first_word = false;
+-                    init = next_i;
+-                    mode = WordMode::Boundary;
+-
+-                // Otherwise if current and previous are uppercase and next
+-                // is lowercase, word boundary before
+-                } else if mode == WordMode::Uppercase && c.is_uppercase() && next.is_lowercase() {
+-                    if !first_word {
+-                        boundary(f)?;
+-                    } else {
+-                        first_word = false;
+-                    }
+-                    with_word(&word[init..i], f)?;
+-                    init = i;
+-                    mode = WordMode::Boundary;
+-
+-                // Otherwise no word boundary, just update the mode
+-                } else {
+-                    mode = next_mode;
+-                }
+-            } else {
+-                // Collect trailing characters as a word
+-                if !first_word {
+-                    boundary(f)?;
+-                } else {
+-                    first_word = false;
+-                }
+-                with_word(&word[init..], f)?;
+-                break;
++    for run in s.split(|c: char| !c.is_alphanumeric()) {
++        let mut offsets = alloc::vec::Vec::new();
++        let mut classes = alloc::vec::Vec::new();
++        for (offset, c) in run.char_indices() {
++            offsets.push(offset);
++            classes.push(if c.is_lowercase() { 1 } else if c.is_uppercase() { 2 } else { 0 });
++        }
++        offsets.push(run.len());
++        for (start, end) in scan_boundaries(&classes) {
++            if !first_word {
++                boundary(f)?;
+             }
++            with_word(&run[offsets[start]..offsets[end]], f)?;
++            first_word = false;
+         }
+     }
+-
+     Ok(())
+ }
+ 
++fn scan_boundaries(classes: &[u8]) -> alloc::vec::Vec<(usize, usize)> {
++    let mut spans = alloc::vec::Vec::new();
++    let mut start = 0;
++    while start < classes.len() {
++        let end = next_boundary(classes, start);
++        spans.push((start, end));
++        start = end;
++    }
++    spans
++}
++
++// Class 0 denotes an uncased scalar, 1 denotes lowercase, 2 denotes uppercase.
++fn next_boundary(classes: &[u8], start: usize) -> usize {
++    let mut i = start;
++    let mut mode = 0;
++    while i < classes.len() {
++        let next_i = i + 1;
++        if next_i == classes.len() {
++            return next_i;
++        }
++        let current = classes[i];
++        let next = classes[next_i];
++        let next_mode = if current == 1 || current == 2 { current } else { mode };
++        if next_mode == 1 && next == 2 {
++            return next_i;
++        }
++        if mode == 2 && current == 2 && next == 1 {
++            return i;
++        }
++        mode = next_mode;
++        i = next_i;
++    }
++    classes.len()
++}
++
+ fn lowercase(s: &str, f: &mut fmt::Formatter) -> fmt::Result {
+     let mut chars = s.chars().peekable();
+     while let Some(c) = chars.next() {

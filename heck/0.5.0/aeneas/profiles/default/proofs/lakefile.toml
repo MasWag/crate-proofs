@@ -1,0 +1,26 @@
+name = "heck-proofs"
+defaultTargets = ["ScannerProof", "AliasProofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "HeckScanner"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Specs"
+
+[[lean_lib]]
+name = "NextBoundaryProof"
+
+[[lean_lib]]
+name = "ScannerProof"
+
+[[lean_lib]]
+name = "HeckAliases"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "AliasProofs"

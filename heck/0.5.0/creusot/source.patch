@@ -1,0 +1,356 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -64,8 +64,15 @@
+     AsUpperCamelCase, AsUpperCamelCase as AsPascalCase, ToPascalCase, ToUpperCamelCase,
+ };
+ 
++#[cfg(creusot)]
++mod case_spec;
++mod scalar_pipeline;
++mod std_model;
++
++#[cfg(not(creusot))]
+ use core::fmt;
+ 
++#[cfg(not(creusot))]
+ fn transform<F, G>(
+     s: &str,
+     mut with_word: F,
+@@ -158,6 +165,7 @@
+     Ok(())
+ }
+ 
++#[cfg(not(creusot))]
+ fn lowercase(s: &str, f: &mut fmt::Formatter) -> fmt::Result {
+     let mut chars = s.chars().peekable();
+     while let Some(c) = chars.next() {
+@@ -171,6 +179,7 @@
+     Ok(())
+ }
+ 
++#[cfg(not(creusot))]
+ fn uppercase(s: &str, f: &mut fmt::Formatter) -> fmt::Result {
+     for c in s.chars() {
+         write!(f, "{}", c.to_uppercase())?;
+@@ -179,6 +188,7 @@
+     Ok(())
+ }
+ 
++#[cfg(not(creusot))]
+ fn capitalize(s: &str, f: &mut fmt::Formatter) -> fmt::Result {
+     let mut char_indices = s.char_indices();
+     if let Some((_, c)) = char_indices.next() {
+--- a/src/snake.rs
++++ b/src/snake.rs
+@@ -1,9 +1,13 @@
++#[cfg(creusot)]
++use creusot_std::prelude::*;
++
+ use alloc::{
+     borrow::ToOwned,
+     fmt,
+-    string::{String, ToString},
++    string::String,
+ };
+ 
++#[cfg(not(creusot))]
+ use crate::{lowercase, transform};
+ 
+ /// This trait defines a snake case conversion.
+@@ -37,8 +41,12 @@
+ }
+ 
+ impl ToSnakeCase for str {
++    #[cfg_attr(creusot, creusot_std::prelude::check(terminates))]
++    #[cfg_attr(creusot, creusot_std::prelude::ensures(
++        crate::case_spec::converted(self@, 0u8, result@)
++    ))]
+     fn to_snake_case(&self) -> String {
+-        AsSnakeCase(self).to_string()
++        crate::scalar_pipeline::convert(self, 0)
+     }
+ }
+ 
+@@ -54,6 +61,7 @@
+ /// ```
+ pub struct AsSnakeCase<T: AsRef<str>>(pub T);
+ 
++#[cfg(not(creusot))]
+ impl<T: AsRef<str>> fmt::Display for AsSnakeCase<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         transform(self.0.as_ref(), lowercase, |f| write!(f, "_"), f)
+--- a/src/kebab.rs
++++ b/src/kebab.rs
+@@ -1,7 +1,12 @@
++#[cfg(creusot)]
++use creusot_std::prelude::*;
++
++#[cfg(not(creusot))]
+ use core::fmt;
+ 
+-use alloc::{borrow::ToOwned, string::ToString};
++use alloc::borrow::ToOwned;
+ 
++#[cfg(not(creusot))]
+ use crate::{lowercase, transform};
+ 
+ /// This trait defines a kebab case conversion.
+@@ -22,8 +27,12 @@
+ }
+ 
+ impl ToKebabCase for str {
++    #[cfg_attr(creusot, creusot_std::prelude::check(terminates))]
++    #[cfg_attr(creusot, creusot_std::prelude::ensures(
++        crate::case_spec::converted(self@, 1u8, result@)
++    ))]
+     fn to_kebab_case(&self) -> Self::Owned {
+-        AsKebabCase(self).to_string()
++        crate::scalar_pipeline::convert(self, 1)
+     }
+ }
+ 
+@@ -39,6 +47,7 @@
+ /// ```
+ pub struct AsKebabCase<T: AsRef<str>>(pub T);
+ 
++#[cfg(not(creusot))]
+ impl<T: AsRef<str>> fmt::Display for AsKebabCase<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         transform(self.0.as_ref(), lowercase, |f| write!(f, "-"), f)
+--- a/src/shouty_snake.rs
++++ b/src/shouty_snake.rs
+@@ -1,7 +1,12 @@
++#[cfg(creusot)]
++use creusot_std::prelude::*;
++
++#[cfg(not(creusot))]
+ use core::fmt;
+ 
+-use alloc::{borrow::ToOwned, string::ToString};
++use alloc::borrow::ToOwned;
+ 
++#[cfg(not(creusot))]
+ use crate::{transform, uppercase};
+ 
+ /// This trait defines a shouty snake case conversion.
+@@ -37,8 +42,12 @@
+ }
+ 
+ impl ToShoutySnakeCase for str {
++    #[cfg_attr(creusot, creusot_std::prelude::check(terminates))]
++    #[cfg_attr(creusot, creusot_std::prelude::ensures(
++        crate::case_spec::converted(self@, 2u8, result@)
++    ))]
+     fn to_shouty_snake_case(&self) -> Self::Owned {
+-        AsShoutySnakeCase(self).to_string()
++        crate::scalar_pipeline::convert(self, 2)
+     }
+ }
+ 
+@@ -54,6 +62,7 @@
+ /// ```
+ pub struct AsShoutySnakeCase<T: AsRef<str>>(pub T);
+ 
++#[cfg(not(creusot))]
+ impl<T: AsRef<str>> fmt::Display for AsShoutySnakeCase<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         transform(self.0.as_ref(), uppercase, |f| write!(f, "_"), f)
+--- a/src/shouty_kebab.rs
++++ b/src/shouty_kebab.rs
+@@ -1,7 +1,12 @@
++#[cfg(creusot)]
++use creusot_std::prelude::*;
++
++#[cfg(not(creusot))]
+ use core::fmt;
+ 
+-use alloc::{borrow::ToOwned, string::ToString};
++use alloc::borrow::ToOwned;
+ 
++#[cfg(not(creusot))]
+ use crate::{transform, uppercase};
+ 
+ /// This trait defines a shouty kebab case conversion.
+@@ -23,8 +28,12 @@
+ }
+ 
+ impl ToShoutyKebabCase for str {
++    #[cfg_attr(creusot, creusot_std::prelude::check(terminates))]
++    #[cfg_attr(creusot, creusot_std::prelude::ensures(
++        crate::case_spec::converted(self@, 3u8, result@)
++    ))]
+     fn to_shouty_kebab_case(&self) -> Self::Owned {
+-        AsShoutyKebabCase(self).to_string()
++        crate::scalar_pipeline::convert(self, 3)
+     }
+ }
+ 
+@@ -40,6 +48,7 @@
+ /// ```
+ pub struct AsShoutyKebabCase<T: AsRef<str>>(pub T);
+ 
++#[cfg(not(creusot))]
+ impl<T: AsRef<str>> fmt::Display for AsShoutyKebabCase<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         transform(self.0.as_ref(), uppercase, |f| write!(f, "-"), f)
+--- a/src/title.rs
++++ b/src/title.rs
+@@ -1,10 +1,15 @@
++#[cfg(creusot)]
++use creusot_std::prelude::*;
++
++#[cfg(not(creusot))]
+ use core::fmt;
+ 
+ use alloc::{
+     borrow::ToOwned,
+-    string::{String, ToString},
++    string::String,
+ };
+ 
++#[cfg(not(creusot))]
+ use crate::{capitalize, transform};
+ 
+ /// This trait defines a title case conversion.
+@@ -26,8 +31,12 @@
+ }
+ 
+ impl ToTitleCase for str {
++    #[cfg_attr(creusot, creusot_std::prelude::check(terminates))]
++    #[cfg_attr(creusot, creusot_std::prelude::ensures(
++        crate::case_spec::converted(self@, 4u8, result@)
++    ))]
+     fn to_title_case(&self) -> String {
+-        AsTitleCase(self).to_string()
++        crate::scalar_pipeline::convert(self, 4)
+     }
+ }
+ 
+@@ -43,6 +51,7 @@
+ /// ```
+ pub struct AsTitleCase<T: AsRef<str>>(pub T);
+ 
++#[cfg(not(creusot))]
+ impl<T: AsRef<str>> fmt::Display for AsTitleCase<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         transform(self.0.as_ref(), capitalize, |f| write!(f, " "), f)
+--- a/src/train.rs
++++ b/src/train.rs
+@@ -1,7 +1,12 @@
++#[cfg(creusot)]
++use creusot_std::prelude::*;
++
++#[cfg(not(creusot))]
+ use core::fmt;
+ 
+-use alloc::{borrow::ToOwned, string::ToString};
++use alloc::borrow::ToOwned;
+ 
++#[cfg(not(creusot))]
+ use crate::{capitalize, transform};
+ 
+ /// This trait defines a train case conversion.
+@@ -23,8 +28,12 @@
+ }
+ 
+ impl ToTrainCase for str {
++    #[cfg_attr(creusot, creusot_std::prelude::check(terminates))]
++    #[cfg_attr(creusot, creusot_std::prelude::ensures(
++        crate::case_spec::converted(self@, 5u8, result@)
++    ))]
+     fn to_train_case(&self) -> Self::Owned {
+-        AsTrainCase(self).to_string()
++        crate::scalar_pipeline::convert(self, 5)
+     }
+ }
+ 
+@@ -40,6 +48,7 @@
+ /// ```
+ pub struct AsTrainCase<T: AsRef<str>>(pub T);
+ 
++#[cfg(not(creusot))]
+ impl<T: AsRef<str>> fmt::Display for AsTrainCase<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         transform(self.0.as_ref(), capitalize, |f| write!(f, "-"), f)
+--- a/src/upper_camel.rs
++++ b/src/upper_camel.rs
+@@ -1,10 +1,15 @@
++#[cfg(creusot)]
++use creusot_std::prelude::*;
++
++#[cfg(not(creusot))]
+ use core::fmt;
+ 
+ use alloc::{
+     borrow::ToOwned,
+-    string::{String, ToString},
++    string::String,
+ };
+ 
++#[cfg(not(creusot))]
+ use crate::{capitalize, transform};
+ 
+ /// This trait defines an upper camel case conversion.
+@@ -26,8 +31,12 @@
+ }
+ 
+ impl ToUpperCamelCase for str {
++    #[cfg_attr(creusot, creusot_std::prelude::check(terminates))]
++    #[cfg_attr(creusot, creusot_std::prelude::ensures(
++        crate::case_spec::converted(self@, 6u8, result@)
++    ))]
+     fn to_upper_camel_case(&self) -> String {
+-        AsUpperCamelCase(self).to_string()
++        crate::scalar_pipeline::convert(self, 6)
+     }
+ }
+ 
+@@ -56,6 +64,7 @@
+ /// ```
+ pub struct AsUpperCamelCase<T: AsRef<str>>(pub T);
+ 
++#[cfg(not(creusot))]
+ impl<T: AsRef<str>> fmt::Display for AsUpperCamelCase<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         transform(self.0.as_ref(), capitalize, |_| Ok(()), f)
+--- a/src/lower_camel.rs
++++ b/src/lower_camel.rs
+@@ -1,10 +1,15 @@
++#[cfg(creusot)]
++use creusot_std::prelude::*;
++
++#[cfg(not(creusot))]
+ use core::fmt;
+ 
+ use alloc::{
+     borrow::ToOwned,
+-    string::{String, ToString},
++    string::String,
+ };
+ 
++#[cfg(not(creusot))]
+ use crate::{capitalize, lowercase, transform};
+ 
+ /// This trait defines a lower camel case conversion.
+@@ -26,8 +31,12 @@
+ }
+ 
+ impl ToLowerCamelCase for str {
++    #[cfg_attr(creusot, creusot_std::prelude::check(terminates))]
++    #[cfg_attr(creusot, creusot_std::prelude::ensures(
++        crate::case_spec::converted(self@, 7u8, result@)
++    ))]
+     fn to_lower_camel_case(&self) -> String {
+-        AsLowerCamelCase(self).to_string()
++        crate::scalar_pipeline::convert(self, 7)
+     }
+ }
+ 
+@@ -43,6 +51,7 @@
+ /// ```
+ pub struct AsLowerCamelCase<T: AsRef<str>>(pub T);
+ 
++#[cfg(not(creusot))]
+ impl<T: AsRef<str>> fmt::Display for AsLowerCamelCase<T> {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         let mut first = true;

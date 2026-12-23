@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "heck"
+version = "0.5.0"
+edition = "2021"
+rust-version = "1.56"
+publish = false
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)'] }
+
+[[test]]
+name = "native_behavior"
+path = "tests/native_behavior.rs"

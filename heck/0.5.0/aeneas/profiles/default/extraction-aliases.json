@@ -1,0 +1,16 @@
+{
+  "entries": [],
+  "impl_entries": [
+    "{impl crate::snake::ToSnekCase for _}::to_snek_case",
+    "{impl crate::shouty_snake::ToShoutySnekCase for _}::TO_SHOUTY_SNEK_CASE",
+    "{impl crate::upper_camel::ToPascalCase for _}::to_pascal_case"
+  ],
+  "llbc": "HeckAliases.llbc",
+  "models": {
+    "HeckAliases.lean": [
+      "snake.ToSnekCase.Blanket.to_snek_case",
+      "shouty_snake.ToShoutySnekCase.Blanket.TO_SHOUTY_SNEK_CASE",
+      "upper_camel.ToPascalCase.Blanket.to_pascal_case"
+    ]
+  }
+}

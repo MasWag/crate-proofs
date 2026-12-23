@@ -1,0 +1,5 @@
+{
+  "packages": ["creusot"],
+  "provers": ["z3", "alt-ergo"],
+  "time": 5
+}
