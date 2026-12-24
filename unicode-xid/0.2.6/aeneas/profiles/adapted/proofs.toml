@@ -1,0 +1,7 @@
+# The adapted-model theorems are not recorder mappings for the release APIs
+# (see theorems.json publication_candidate_mappings and publication/README.md).
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+proofs = []

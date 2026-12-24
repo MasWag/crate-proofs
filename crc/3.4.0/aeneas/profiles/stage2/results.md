@@ -1,4 +1,58 @@
-# Accepted managed macOS run
+# CRC stage2 verification
+
+## Sixteen-lane checksum and update (2026-12-24)
+
+The offline managed run `stage2-1evx4h0v` passed on `aarch64-apple-darwin`.
+The [inventory](theorems.json) now covers **807 named Lean theorems**
+and **85 stage2 public contracts**. Together with 21 default contracts,
+the [coverage ledger](config/coverage.json) counts **106 of 171** built-in
+callable instances. The ten new `Table<16>` contracts bring canonical
+`checksum` and `Digest::update` coverage to 15 of 15 instances each.
+The 65 remaining instances are five `Table<16>` constructors and 60
+`Crc` or `Digest` clone and clone_from methods.
+
+The new proofs check the generated 16-byte loop and remainder loop on the
+unchanged release. They establish success and agreement with the reference
+CRC model for both reflection settings and every CRC width `w` from one
+through the storage width. The current polynomial must fit in `w` bits.
+Checksum also requires bounded `init` and `xorout`. Update starts with any
+correctly encoded register and preserves the digest's CRC object.
+
+- The cache must describe the current algorithm. Row zero encodes the
+  one-byte transition from zero. Row `k` gives the result after another
+  `k` zero bytes. For `u8`, this is expressed as `k + 1` applications of
+  row zero. For wider words, [SliceWide](proofs/Stage2Proofs/SliceWide.lean)
+  relates polynomial iteration on the aligned input byte to the reference
+  transition. The cache condition is a premise. Replacing the public
+  algorithm field can invalidate it.
+- The generated loop evaluates `i + 16` even at the last guard.
+  Each public statement explicitly requires `bytes.len() + 16 <= usize::MAX`
+  in mathematical integers. This guarantees representability of the
+  lookahead at every position, including on an empty remainder.
+
+Fresh extraction, comparison against the maintained models, normalization
+checks, clean Lean build, transitive axiom audit and local mapping checks
+passed. The audit permits only `propext`, `Classical.choice` and `Quot.sound`.
+Separately, native debug (7), release (7), upstream (6 and 5) and doc (2)
+tests passed. Before and after input fingerprints match. Local artifacts
+are under `.work/runs/stage2-1evx4h0v` with the following SHA-256 digests.
+
+- `result.json` — `05e80b15aa6584a83b832cc084b13255af0ba2ae198f782708b4917862b8ff44`
+- `inputs-before.json` and `inputs-after.json` — `8bde29c73d3b6ac5a06c422c8cecd367f2b589fa484a6849ae7730230bbceb2c`
+
+An intermediate local run `stage2-03z4jdrp` passed for the `u8` extension
+alone with 718 roots and 77 stage2 contracts. Neither local run recorded
+or published a replacement for the earlier official report.
+
+## Historical evidence
+
+The 700 roots and 75 mappings described in the original recorder adapter
+discussion in [specification.md](specification.md) refer to the earlier
+word protocol specialization. The [trust boundary](trust-boundary.md)
+continues to apply to the unchanged translation. The records below retain
+their original scope.
+
+### Accepted managed macOS run
 
 > Evidence storage: the [committed summary](evidence/summary.json) describes the original accepted inputs. Full logs and repeated snapshots are in the [local archive](evidence/archive.json), not distributed in Git. Packaging has not rerun the full proof pipeline; current verification does not consume historical fixtures.
 
@@ -52,7 +106,7 @@ are not distributed by a fresh clone; current archive descriptors describe only
 their own inventoried payloads. The current configuration additionally fixes the nested preparation schema and
 uses distinct lane-specialized declarations for recorder API mappings.
 
-## Current-input verification (2026-10-23)
+### Verification (2026-10-23)
 
 Fresh macOS arm64 verification passed using the current source, configuration,
 proof packages and regression inputs, without historical evidence inputs. This
@@ -63,7 +117,7 @@ before/after fingerprints. It establishes only this profile's stated contracts.
 Local-only result (relative to the historical version checkout; not distributed): `.work/runs/stage2-ruo3_ag1/result.json`, SHA-256 `bd12c3e111a62cc06959bdafa37d5ffb6cea05c05bf03189f9b0a877006c9c25`.
 Input fingerprint: SHA-256 `164e5d2fdac8178f5d8a0d75c9c044d9f65eb7032762b1219219a92df9f69b31`. Linux was not run for this result.
 
-## Current-input verification (2026-10-29)
+### Verification (2026-10-29)
 
 On `aarch64-apple-darwin` (macOS arm64), verification passed with the tracked, unchanged release source under `upstream/` and `cargo-proofs` 0.4.1 based on `344b4797d677636f57ba826dfc6afd22f4c90534` with the concrete API compatibility patch. Native debug, release, upstream and documentation tests passed separately from the formal checks. Fresh extraction and model equality, the Lean build, theorem and axiom audit (700 roots), and unchanged before/after input fingerprints passed. This source, layout and tool migration does not change the contracts or API scope.
 
@@ -71,6 +125,6 @@ The local-only run directory is `.work/runs/stage2-xw_uqhin`. Result SHA-256: `e
 
 In that 2026-10-29 verification, the CLI prerequisite API checks resolved all 75 mappings, but the source gate stopped the CLI before recording. CLI recording and publication were not performed in that verification.
 
-## Official CLI recording
+### Official CLI recording
 
 The official unpatched `cargo-proofs` CLI at `224bc1094792267e72dca5742bbcb714ec755ee6` (including merged PR #93) recorded 75 contracts from source revision `d0358890f8bdc8e72a376d225667ac162f89e3b8` as run `2981087e-e14c-442f-b9a6-b9b0139e90ae`. The standard Lean build, formal extraction and axiom audits passed. Rust-to-Lean translation was not rerun as part of this recording.

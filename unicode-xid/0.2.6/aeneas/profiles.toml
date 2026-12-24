@@ -1,0 +1,13 @@
+default = "default"
+
+[profiles.default]
+path = "aeneas/profiles/default"
+dependencies = []
+
+[profiles.adapted]
+path = "aeneas/profiles/adapted"
+dependencies = []
+
+[profiles.scalar]
+path = "aeneas/profiles/scalar"
+dependencies = ["adapted"]

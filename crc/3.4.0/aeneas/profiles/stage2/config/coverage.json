@@ -1,17 +1,17 @@
 {
   "denominator": "171 supported built-in callable instances for five widths and lanes0/1/16, including explicitly counted Clone::clone_from; excludes reexports, blanket methods and custom generic implementations",
   "supported_callable_instances": 171,
-  "formal_public_instances": 96,
-  "formal_public_percent": 56.14035087719298,
+  "formal_public_instances": 106,
+  "formal_public_percent": 61.98830409356725,
   "baseline_contract_instances": 21,
-  "stage2_contract_instances": 75,
-  "canonical_checksum_instances": 10,
+  "stage2_contract_instances": 85,
+  "canonical_checksum_instances": 15,
   "checksum_instances": 15,
-  "canonical_digest_update_instances": 10,
+  "canonical_digest_update_instances": 15,
   "digest_update_instances": 15,
-  "canonical_message_domain": "all valid CRC widths 1..storage width, both flags, bounded current polynomial, canonical encoded incoming state; checksum additionally bounded xorout (Table1 u8/u16 roots also require bounded init); Table1 current table coherence required; arbitrary representable slices including empty",
+  "canonical_message_domain": "all valid CRC widths 1..storage width, both flags, bounded current polynomial, canonical encoded incoming state; checksum additionally bounded xorout (Table1 u8/u16 and Table16 also require bounded init); Table1 and Table16 require current cache coherence, including the lane recurrence for Table16; arbitrary representable slices including empty, with len + 16 <= usize::MAX for Table16",
   "word_endpoint_instances": 45,
-  "word_endpoint_warning": "word-level init/finalize contracts cover lanes16 but do not prove its message computation",
+  "word_endpoint_warning": "word-level init/finalize contracts alone never establish message processing; Table16 has separate conditional message proofs",
   "constructor_warning": "each constructor mapping has its own explicit domain; current table coherence must still hold after any algorithm-field replacement",
   "catalog_parameter_domains": {
     "eligible": 113,
@@ -260,8 +260,12 @@
       "storage_width": 8,
       "lanes": 16,
       "method": "checksum",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "theorem": "CrcSlice8.checksum_table16",
+      "precondition": "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. Both init and xorout fit in w bits.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Crc<u8, Table<16>>::digest",
@@ -318,8 +322,12 @@
       "storage_width": 8,
       "lanes": 16,
       "method": "update",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "theorem": "CrcSlice8.digest_update_table16",
+      "precondition": "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. The digest stores an encoded width-w register for the current algorithm.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Digest<u8, Table<16>>::finalize",
@@ -590,8 +598,12 @@
       "storage_width": 16,
       "lanes": 16,
       "method": "checksum",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "theorem": "CrcSlice16.checksum_table16",
+      "precondition": "1 <= current width w <= 16, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Crc<u16, Table<16>>::digest",
@@ -648,8 +660,12 @@
       "storage_width": 16,
       "lanes": 16,
       "method": "update",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "theorem": "CrcSlice16.digest_update_table16",
+      "precondition": "1 <= current width w <= 16, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Digest<u16, Table<16>>::finalize",
@@ -920,8 +936,12 @@
       "storage_width": 32,
       "lanes": 16,
       "method": "checksum",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "theorem": "CrcSlice32.checksum_table16",
+      "precondition": "1 <= current width w <= 32, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Crc<u32, Table<16>>::digest",
@@ -978,8 +998,12 @@
       "storage_width": 32,
       "lanes": 16,
       "method": "update",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "theorem": "CrcSlice32.digest_update_table16",
+      "precondition": "1 <= current width w <= 32, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Digest<u32, Table<16>>::finalize",
@@ -1250,8 +1274,12 @@
       "storage_width": 64,
       "lanes": 16,
       "method": "checksum",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "theorem": "CrcSlice64.checksum_table16",
+      "precondition": "1 <= current width w <= 64, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Crc<u64, Table<16>>::digest",
@@ -1308,8 +1336,12 @@
       "storage_width": 64,
       "lanes": 16,
       "method": "update",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "theorem": "CrcSlice64.digest_update_table16",
+      "precondition": "1 <= current width w <= 64, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Digest<u64, Table<16>>::finalize",
@@ -1580,8 +1612,12 @@
       "storage_width": 128,
       "lanes": 16,
       "method": "checksum",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "theorem": "CrcSlice128.checksum_table16",
+      "precondition": "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Crc<u128, Table<16>>::digest",
@@ -1638,8 +1674,12 @@
       "storage_width": 128,
       "lanes": 16,
       "method": "update",
-      "formal": false,
-      "limitation": "optimized sixteen-lane canonical message proof absent"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "theorem": "CrcSlice128.digest_update_table16",
+      "precondition": "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm.",
+      "contract_kind": "canonical-message"
     },
     {
       "api": "Digest<u128, Table<16>>::finalize",

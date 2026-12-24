@@ -2,7 +2,28 @@
 
 Post-run status page (not fingerprinted by `scripts/verify.py`).
 
-## Latest run
+## Release profile with debug assertions disabled
+
+Run `python3.11 scripts/verify.py --release` in the pinned environment.
+The [release replay](evidence/release-summary.json) `run-9hdowe5j` passed
+290 of 290 roots in all 120 selected modules. Why3find ran without a cache.
+Both proof JSON and Why3 session XML matched the inventory. Vendored
+correspondence and before/after fingerprints passed. Native differential
+tests separately passed three of three in each mode.
+
+The staged release copy replaces exactly the two `clone_from` validity
+preconditions with `ensures(resolve(*self))`. The existing postconditions
+still require the source length and storage to be copied exactly.
+The new postcondition proves that the previous destination value is resolved,
+which the standard `Clone` contract requires. Exporting this fact from
+`BitVec` lets `BitSet` prove it without exposing private storage. The
+release build leaves the source padding assertion inactive, so the proofs
+cover arbitrary sources. Copying an invalid representation does not repair it.
+Neither executable Rust nor the trusted models changed. This result covers
+the selected u32 profile with the existing adaptations. It does not expand
+report 81 or discharge the debug-mode obligations below.
+
+## Debug profile
 
 | Field | Value |
 | --- | --- |
@@ -62,7 +83,7 @@ an adaptation from `correspondence.md`.
 | `remove` (C24) | **proved (release body, annotated copy)**, including bit-vec `set` with its formatted `assert!` (the Aeneas Formatter blocker does not arise) |
 | `truncate` (C25) | proved (release body); `Vec::truncate` is std model S4 |
 | `Clone::clone` (C31) | proved (release body); trait refinement closed |
-| `Clone::clone_from` (C32) | **body proved** under `requires other.valid()` (T1), including the last-block check. Trait refinement open (T1 precondition vs. precondition-free trait contract) |
+| `Clone::clone_from` (C32) | **body proved** under `requires other.valid()` (T1), including the last-block check. Trait refinement proved in release mode, open in debug mode (T1 precondition vs. precondition-free trait contract) |
 | `BitBlock for u32` (T5): `bits`, `bytes`, `from_byte`, `count_ones`, `count_zeros`, `zero`, `one`, law `bits_l` | proved, refinements closed; `count_ones`/`count_zeros` values rest on S1/S2 |
 | `shrink_to_fit` (C10) | blocked (K6) — not compiled under Creusot |
 | `union_with`, `intersect_with`, `difference_with`, `symmetric_difference_with`, `other_op` (C11–C14) | blocked / not attempted (K3) |
@@ -86,7 +107,7 @@ elements for `value == false`), `len`, `set_len`, `fill`, `shrink_to_fit`,
 `size_hint`, `Clone`, refinements), `util::reverse_bits` (adapted A5),
 `pop_prefix`, `const_bits_lemma`.
 
-## Recorded open modules (2 modules)
+## Debug profile open modules (2 modules)
 
 | Module | Reason | Dependents |
 | --- | --- | --- |

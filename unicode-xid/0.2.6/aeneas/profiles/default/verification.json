@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "supported_targets": [
+    "aarch64-apple-darwin"
+  ],
+  "native": [
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline"
+    ],
+    [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--release",
+      "--test",
+      "exhaustive_tests"
+    ],
+    [
+      "bash",
+      "verification/native/no-std-feature.sh"
+    ]
+  ],
+  "extractions": [
+    {
+      "config": "extraction.json",
+      "models": {
+        "UnicodeXid.lean": "proofs/Generated/@TARGET@/UnicodeXid.lean"
+      }
+    }
+  ],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs"
+}

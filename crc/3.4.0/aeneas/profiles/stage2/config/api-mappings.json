@@ -448,5 +448,65 @@
     "module": "Stage2Proofs.PartialNoTableConstructors",
     "theorem": "CrcPartialNoTableConstructors.new_total128",
     "precondition": "1 <= algorithm.width <= 128; arbitrary polynomial/init/xorout and both flags; resulting algorithm equals input"
+  },
+  {
+    "api": "Crc<u8, Table<16>>::checksum",
+    "module": "Stage2Proofs.SliceBy16U8",
+    "theorem": "CrcSlice8.checksum_table16",
+    "precondition": "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. Both init and xorout fit in w bits."
+  },
+  {
+    "api": "Digest<u8, Table<16>>::update",
+    "module": "Stage2Proofs.SliceBy16U8",
+    "theorem": "CrcSlice8.digest_update_table16",
+    "precondition": "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. The digest stores an encoded width-w register for the current algorithm."
+  },
+  {
+    "api": "Crc<u16, Table<16>>::checksum",
+    "module": "Stage2Proofs.SliceBy16U16",
+    "theorem": "CrcSlice16.checksum_table16",
+    "precondition": "1 <= current width w <= 16, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+  },
+  {
+    "api": "Digest<u16, Table<16>>::update",
+    "module": "Stage2Proofs.SliceBy16U16",
+    "theorem": "CrcSlice16.digest_update_table16",
+    "precondition": "1 <= current width w <= 16, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+  },
+  {
+    "api": "Crc<u32, Table<16>>::checksum",
+    "module": "Stage2Proofs.SliceBy16U32",
+    "theorem": "CrcSlice32.checksum_table16",
+    "precondition": "1 <= current width w <= 32, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+  },
+  {
+    "api": "Digest<u32, Table<16>>::update",
+    "module": "Stage2Proofs.SliceBy16U32",
+    "theorem": "CrcSlice32.digest_update_table16",
+    "precondition": "1 <= current width w <= 32, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+  },
+  {
+    "api": "Crc<u64, Table<16>>::checksum",
+    "module": "Stage2Proofs.SliceBy16U64",
+    "theorem": "CrcSlice64.checksum_table16",
+    "precondition": "1 <= current width w <= 64, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+  },
+  {
+    "api": "Digest<u64, Table<16>>::update",
+    "module": "Stage2Proofs.SliceBy16U64",
+    "theorem": "CrcSlice64.digest_update_table16",
+    "precondition": "1 <= current width w <= 64, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+  },
+  {
+    "api": "Crc<u128, Table<16>>::checksum",
+    "module": "Stage2Proofs.SliceBy16U128",
+    "theorem": "CrcSlice128.checksum_table16",
+    "precondition": "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+  },
+  {
+    "api": "Digest<u128, Table<16>>::update",
+    "module": "Stage2Proofs.SliceBy16U128",
+    "theorem": "CrcSlice128.digest_update_table16",
+    "precondition": "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
   }
 ]

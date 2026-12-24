@@ -1,0 +1,124 @@
+// Verification-only numeric transcription of unicode-xid 0.2.6 lookup code.
+//
+// This module is NOT part of the release. scripts/derive-adapted.py appends
+// `#[doc(hidden)] pub mod adapted;` to a copy of the release src/lib.rs and
+// writes this file as src/adapted.rs, replacing each table placeholder with
+// the release table from src/tables.rs where every `'\u{X}'` char literal is
+// rewritten to the u32 literal `0xX` (its Unicode scalar value). All other
+// release files are unchanged. Every `char` is represented by its scalar
+// value `c as u32`; Rust orders `char` by scalar value, so each comparison
+// below is the release comparison on the same values.
+//
+// Differences from the release, all disclosed in the adapted specification:
+// * `char` is replaced by its scalar value (`u32`) in signatures, tables
+//   and literals (Aeneas cannot translate char ordering or non-ASCII char
+//   literals).
+// * The closure passed to `binary_search_by` is the named function
+//   `range_cmp`, and `core::slice::binary_search_by` is transcribed from
+//   library/core/src/slice/mod.rs, specialised to that comparator, with
+//   checked indexing in place of `get_unchecked`/`assert_unchecked` and a
+//   `match` in place of `hint::select_unpredictable`.
+// * Each release table is stored row-major as an array of `CHUNK`-entry
+//   arrays together with its entry count `len`: entries `0..len` of the
+//   concatenated chunks are the release table in order, and the final chunk
+//   is padded with `(0, 0)` entries at indices `>= len`, which the search
+//   never reads. The search reads entry `i` as `r[i / CHUNK][i % CHUNK]`.
+//   The unmodified Lean backend cannot elaborate a single 684- or
+//   800-element array literal (recursion limit).
+
+#![allow(non_upper_case_globals, non_snake_case)]
+
+use core::cmp::Ordering;
+use core::cmp::Ordering::{Equal, Greater, Less};
+
+/// Transcription of the comparator closure in `tables::bsearch_range_table`.
+pub fn range_cmp(c: u32, lo: u32, hi: u32) -> Ordering {
+    if lo > c {
+        Greater
+    } else if hi < c {
+        Less
+    } else {
+        Equal
+    }
+}
+
+/// Number of entries per table chunk.
+pub const CHUNK: usize = 64;
+
+/// Entry `i` of a chunked table: element `i` of the concatenated chunks.
+pub fn entry(r: &[[(u32, u32); CHUNK]], i: usize) -> (u32, u32) {
+    r[i / CHUNK][i % CHUNK]
+}
+
+/// Transcription of `<[T]>::binary_search_by(range_cmp(c, ..))` on the
+/// table with `len` entries stored in `r`.
+pub fn binary_search_range(c: u32, r: &[[(u32, u32); CHUNK]], len: usize) -> Result<usize, usize> {
+    let mut size = len;
+    if size == 0 {
+        return Err(0);
+    }
+    let mut base = 0usize;
+
+    while size > 1 {
+        let half = size / 2;
+        let mid = base + half;
+
+        let (lo, hi) = entry(r, mid);
+        let cmp = range_cmp(c, lo, hi);
+
+        base = match cmp {
+            Greater => base,
+            _ => mid,
+        };
+
+        size -= half;
+    }
+
+    let (lo, hi) = entry(r, base);
+    let cmp = range_cmp(c, lo, hi);
+    match cmp {
+        Equal => Ok(base),
+        Less => Err(base + 1),
+        Greater => Err(base),
+    }
+}
+
+/// Transcription of `tables::bsearch_range_table` (`.is_ok()`).
+pub fn bsearch_range_table(c: u32, r: &[[(u32, u32); CHUNK]], len: usize) -> bool {
+    match binary_search_range(c, r, len) {
+        Ok(_) => true,
+        Err(_) => false,
+    }
+}
+
+@XID_Continue_table@
+
+/// Transcription of `tables::derived_property::XID_Continue`.
+pub fn XID_Continue(c: u32) -> bool {
+    bsearch_range_table(c, &XID_Continue_table, XID_Continue_len)
+}
+
+@XID_Start_table@
+
+/// Transcription of `tables::derived_property::XID_Start`.
+pub fn XID_Start(c: u32) -> bool {
+    bsearch_range_table(c, &XID_Start_table, XID_Start_len)
+}
+
+/// Transcription of `<char as UnicodeXID>::is_xid_start` on `c as u32`.
+pub fn is_xid_start_u32(c: u32) -> bool {
+    // Fast-path for ascii idents
+    (0x61 <= c && c <= 0x7a)
+        || (0x41 <= c && c <= 0x5a)
+        || (c > 0x7f && XID_Start(c))
+}
+
+/// Transcription of `<char as UnicodeXID>::is_xid_continue` on `c as u32`.
+pub fn is_xid_continue_u32(c: u32) -> bool {
+    // Fast-path for ascii idents
+    (0x61 <= c && c <= 0x7a)
+        || (0x41 <= c && c <= 0x5a)
+        || (0x30 <= c && c <= 0x39)
+        || c == 0x5f
+        || (c > 0x7f && XID_Continue(c))
+}

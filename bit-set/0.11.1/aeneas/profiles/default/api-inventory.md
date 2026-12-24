@@ -40,7 +40,7 @@ are partial correctness (no termination obligation; relevant to the loops reache
 | `Iterator::next`/`size_hint`/`count` and `Clone` of the five iterator types | proved (adapted rewrite) (`size_hint` under P-SIZE) | blocked (K1/K2) | proved (adapted rewrite), Aeneas |
 | other provided `Iterator` methods | excluded: std code, follows from `next` | excluded | excluded |
 | `Clone::clone` | proved (release body) | proved (annotated release copy) | proved (release body) |
-| `Clone::clone_from` | proved (adapted rewrite) | body proved for a valid source, trait refinement open (T1 precondition) | proved (adapted rewrite), Aeneas |
+| `Clone::clone_from` | proved (adapted rewrite) | body and trait refinement proved with debug assertions disabled. Debug body proved for valid sources, debug refinement open (T1) | proved (adapted rewrite), Aeneas |
 | `FromIterator<usize>`, `Extend<usize>` | proved (adapted rewrite) (slice form) | not attempted | proved (adapted rewrite), Aeneas |
 | `PartialEq::eq`, `Ord::cmp`, `PartialOrd::partial_cmp` | proved (adapted rewrite) (+ order laws) | blocked: `Iterator::eq`/`cmp` contracts, DeepModel | proved (adapted rewrite), Aeneas |
 | `BitBlock for u32` (trust premise T5) | assumed (`LawfulU32`; satisfiability proved) | impl proved; `count_ones`/`count_zeros` values rest on std models S1/S2 | Creusot: discharged except std `count_ones` model |

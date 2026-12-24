@@ -1,0 +1,122 @@
+{
+  "cargo_profile": "release",
+  "clone_from": {
+    "bit_vec/impl_Clone_for_BitVec_u32/clone_from": {
+      "closed": true,
+      "expected_roots": [
+        "vc_clone_Vec_u32_Global",
+        "vc_clone_from_BitVec_u32",
+        "vc_clone_from_Vec_u32_Global",
+        "vc_clone_u32",
+        "vc_is_last_block_fixed"
+      ],
+      "roots": [
+        "vc_clone_Vec_u32_Global",
+        "vc_clone_from_BitVec_u32",
+        "vc_clone_from_Vec_u32_Global",
+        "vc_clone_u32",
+        "vc_is_last_block_fixed"
+      ],
+      "valid_roots": [
+        "vc_clone_Vec_u32_Global",
+        "vc_clone_from_BitVec_u32",
+        "vc_clone_from_Vec_u32_Global",
+        "vc_clone_u32",
+        "vc_is_last_block_fixed"
+      ]
+    },
+    "bit_vec/impl_Clone_for_BitVec_u32/clone_from__refines": {
+      "closed": true,
+      "expected_roots": [
+        "refines",
+        "vc_clone_BitVec_u32"
+      ],
+      "roots": [
+        "refines",
+        "vc_clone_BitVec_u32"
+      ],
+      "valid_roots": [
+        "refines",
+        "vc_clone_BitVec_u32"
+      ]
+    },
+    "set/impl_Clone_for_BitSet_u32/clone_from": {
+      "closed": true,
+      "expected_roots": [
+        "vc_clone_from_BitSet_u32",
+        "vc_clone_from_BitVec_u32"
+      ],
+      "roots": [
+        "vc_clone_from_BitSet_u32",
+        "vc_clone_from_BitVec_u32"
+      ],
+      "valid_roots": [
+        "vc_clone_from_BitSet_u32",
+        "vc_clone_from_BitVec_u32"
+      ]
+    },
+    "set/impl_Clone_for_BitSet_u32/clone_from__refines": {
+      "closed": true,
+      "expected_roots": [
+        "refines",
+        "vc_clone_BitSet_u32"
+      ],
+      "roots": [
+        "refines",
+        "vc_clone_BitSet_u32"
+      ],
+      "valid_roots": [
+        "refines",
+        "vc_clone_BitSet_u32"
+      ]
+    }
+  },
+  "closed_modules_referencing_open": {},
+  "closed_root_count": 290,
+  "compile_exit": 0,
+  "expected_closed_modules": 120,
+  "expected_open_modules": 0,
+  "inputs_unchanged": true,
+  "native_logs_sha256": {
+    "native-debug.log": "87c0c893fe320f04e1d95d549f3b38e2fcb876c0368982963e9ca6bb04ff8c16",
+    "native-release.log": "976dcdea346202aded7fb3e9b8c2707d9d3708968f954ee3a9742561ae2752f3"
+  },
+  "native_status": "passed",
+  "prove_exit": 0,
+  "prover_cache": false,
+  "root_count": 290,
+  "run": "run-9hdowe5j",
+  "scope": "u32, release profile with debug assertions disabled. Both clone_from implementations prove resolution and exact copying without requiring a valid source.",
+  "sha256": {
+    "compile.log": "86046ec692c9377fa37c7fbc548356fad75d71b5acd5f5698656cf7c88b29a8f",
+    "inputs-after.json": "56a679561258555b815cefff892ea439c5bb2b8b28301f17f6600d624236205c",
+    "inputs-before.json": "56a679561258555b815cefff892ea439c5bb2b8b28301f17f6600d624236205c",
+    "metadata.json": "29ab89fb5b761f2c3abcc3a5220f592dd62e845d65888691a18963cc83d3eb3c",
+    "native-debug.log": "87c0c893fe320f04e1d95d549f3b38e2fcb876c0368982963e9ca6bb04ff8c16",
+    "native-release.log": "976dcdea346202aded7fb3e9b8c2707d9d3708968f954ee3a9742561ae2752f3",
+    "proof.log": "11f8c6f03809a7fb8623278c3c16c0183da04870aa2b0677d4a180b6c01aa94a",
+    "result.json": "468a3efe1865c7e3eacc53b9034656720d7d392eb552094986f82fb1027de068",
+    "workspace-path.txt": "bf88c53235e3febbe3bae86aa401910cf04a70068caa4afddff33fc664e11341"
+  },
+  "staged_sources": {
+    "src/bit_vec/mod.rs": "4d93a848c33c478df1ecb26b8ccad15401ff01f01e88c74c04c52caca88f731d",
+    "src/bit_vec/std_models.rs": "925e5964ac3697b294b79e8026faf5c6f601cc6d2a0aacf844f10aa4e4b059fc",
+    "src/bit_vec/util.rs": "1f241d3df63b53cab53913ba2ab7caf6e1d0cedb7939cc7561fb8aefab98ce8c",
+    "src/iter.rs": "9b3836a0fc91c03a551e83da42fd2d6ef46af9a8d230aa23b5ef5768c5e8d1c7",
+    "src/lib.rs": "011c4f60ad3ecd93562f5663ff231474256816770c8f25f4cb2734b17f17cc9d",
+    "src/set.rs": "b409a9e59664174b8fad5be56a9cd4acc47f686629a5ef47174287510e0f3049",
+    "src/util.rs": "d9c885a62afa60ef8534a230ee935f0a1600fe9e00d6d00f7ae691bba13900c0"
+  },
+  "status": "proved",
+  "target": "aarch64-apple-darwin",
+  "unexpectedly_closed_open_modules": [],
+  "versions": {
+    "alt-ergo": "v2.6.4",
+    "cargo-creusot": "cargo-creusot 0.14.0",
+    "rustc": "rustc 1.99.0-nightly (11177f223 2026-08-02)\nbinary: rustc\ncommit-hash: 11177f2235f0c842b00f82c558ad9480c0c3a895\ncommit-date: 2026-08-02\nhost: aarch64-apple-darwin\nrelease: 1.99.0-nightly\nLLVM version: 22.1.8",
+    "rustc-native": "rustc 1.94.1 (e408947bf 2026-03-25)\nbinary: rustc\ncommit-hash: e408947bfd200af42db322daf0fadfe7e26d3bd1\ncommit-date: 2026-03-25\nhost: aarch64-apple-darwin\nrelease: 1.94.1\nLLVM version: 21.1.8",
+    "why3": "Why3 platform, version 1.8.2+git",
+    "why3find": "why3find v1.3.0+dev",
+    "z3": "Z3 version 5.1.0 - 64 bit"
+  }
+}

@@ -1,4 +1,28 @@
-# Verification and publication review, 2026-12-23
+# Verification and publication review
+
+## Local proof work, 2026-12-24
+
+These results extend the December 23 snapshot below. The public report
+inventory is unchanged. Root counts include supporting proofs. Native tests
+and source comparisons are separate checks.
+
+| Package | Locally checked scope | Limits |
+|---|---|---|
+| [crc](../crc/3.4.0/aeneas/profiles/stage2/results.md) | Ten new Aeneas and Lean proofs cover `Table<16>` checksum and digest update for all five storage types. Across all three table configurations this gives 15 of 15 specializations of each method and 106 of 171 callable instances overall. | The sixteen-row proofs require a coherent cache, `len + 16 <= usize::MAX` and the stated parameter and state bounds. Five constructors and 60 cloning instances remain outside coverage. |
+| [integer-encoding](../integer-encoding/4.1.0/creusot/results.md) | Creusot checked 107 roots for the ten remaining scalar decoders. Together with Aeneas this covers 90 of 90 scalar method instances on the reviewed 64-bit target. | The two 64-bit decoders have termination proofs. The eight wrappers have partial correctness proofs. Generic and async I/O are outside scope. |
+| [bit-set](../bit-set/0.11.1/creusot/results.md) | Creusot checked 290 of 290 release roots, including both `clone_from` trait refinements. | This uses the existing adapted u32 profile. The debug assertions require a valid source, leaving the two unrestricted debug refinements open. |
+| [unicode-xid](../unicode-xid/0.2.6/aeneas/profiles/scalar/results.md) | Aeneas and Lean checked 16 roots for both classifiers against Unicode 16.0.0. The Rust statics are unchanged. | A separate scalar profile normalizes characters in the intermediate representation and models the success condition of standard binary search. |
+| [sha1_smol](../sha1_smol/1.0.1/creusot/results.md) | Creusot checked all 121 selected roots for helpers, compression against a transcription, buffering, construction, reset, finalization and byte output. | The verification copy uses the documented adaptations. The streaming closure, `update` and `from` remain outside these proofs. |
+
+For [ipnet](../ipnet/2.12.2/README.md), the retained audit of 625 roots for
+160 mappings passed receipt and input checks. There was no new full replay.
+Aggregation still needs models for iterator adapters, sorting, mutable slice
+writeback and vector extension.
+
+## Review snapshot, 2026-12-23
+
+The remaining sections describe the earlier review and its historical runs.
+The local results above supersede the corresponding open items.
 
 ## Published work
 

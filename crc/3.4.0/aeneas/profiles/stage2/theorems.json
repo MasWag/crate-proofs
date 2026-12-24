@@ -2786,6 +2786,551 @@
       "kind": "support"
     },
     {
+      "name": "CrcSlice128.stateByte_bv",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.block_eq",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.index_ok",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.state_shift",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.body_spec",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.table_run_nonref",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.table_run_reflected",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.base_row",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.tail_body0",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.tail0",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.tail_body1",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.tail1",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.drop_group",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.run_append",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.chunks",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.update_table16_encoded",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice128.checksum_table16",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+    },
+    {
+      "name": "CrcSlice128.digest_update_table16",
+      "module": "Stage2Proofs.SliceBy16U128",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+    },
+    {
+      "name": "CrcSlice16.firstByte_bv",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.second_bv",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.twice",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.block_eq",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.index_ok",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.state_shift",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.body_spec",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.base_row",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.tail_body0",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.tail0",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.tail_body1",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.tail1",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.drop_group",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.run_append",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.chunks",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.update_table16_encoded",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice16.checksum_table16",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 16, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+    },
+    {
+      "name": "CrcSlice16.digest_update_table16",
+      "module": "Stage2Proofs.SliceBy16U16",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 16, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+    },
+    {
+      "name": "CrcSlice32.byteAt_bv",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.four",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.block_eq",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.index_ok",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.state_shift",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.body_spec",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.table_run_nonref",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.table_run_reflected",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.base_row",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.tail_body0",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.tail0",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.tail_body1",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.tail1",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.drop_group",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.run_append",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.chunks",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.update_table16_encoded",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice32.checksum_table16",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 32, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+    },
+    {
+      "name": "CrcSlice32.digest_update_table16",
+      "module": "Stage2Proofs.SliceBy16U32",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 32, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+    },
+    {
+      "name": "CrcSlice64.regByte_bv",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.eight",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.block_eq",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.index_ok",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.state_shift",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.body_spec",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.table_run_nonref",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.table_run_reflected",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.base_row",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.tail_body0",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.tail0",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.tail_body1",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.tail1",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.drop_group",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.run_append",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.chunks",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.update_table16_encoded",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice64.checksum_table16",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 64, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+    },
+    {
+      "name": "CrcSlice64.digest_update_table16",
+      "module": "Stage2Proofs.SliceBy16U64",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 64, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+    },
+    {
+      "name": "CrcSlice8.lane_zero",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.read_xor",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.zero_bytes",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.lane_canonical",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.ux_comm",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.ux_assoc",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.iter_xor",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.iter_cons",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.linear_block",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.block_run",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.offset",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.body_spec",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.chunks",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.tail_body",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.tail",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.update_table16_encoded",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSlice8.checksum_table16",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. Both init and xorout fit in w bits."
+    },
+    {
+      "name": "CrcSlice8.digest_update_table16",
+      "module": "Stage2Proofs.SliceBy16U8",
+      "kind": "public-contract",
+      "precondition": "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. The digest stores an encoded width-w register for the current algorithm."
+    },
+    {
+      "name": "CrcSliceWide.advance_xor",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.highByte",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.advance_split",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.inject_xor",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.advance_inject",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.run_xor",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.run_lanes",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.shift_iterate",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.sixteen",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.encoded_run",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.lanes_canonical",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.head_shift",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.physical_zero",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.run_zeros",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceWide.lane_canonical",
+      "module": "Stage2Proofs.SliceWide",
+      "kind": "support"
+    },
+    {
       "name": "CrcUpdate128.indexWord_bound",
       "module": "Stage2Proofs.Update128",
       "kind": "support"
@@ -3876,7 +4421,47 @@
     {
       "api": "Crc<u128, Table<0>>::new",
       "theorem": "CrcPartialNoTableConstructors.new_total128"
+    },
+    {
+      "api": "Crc<u8, Table<16>>::checksum",
+      "theorem": "CrcSlice8.checksum_table16"
+    },
+    {
+      "api": "Digest<u8, Table<16>>::update",
+      "theorem": "CrcSlice8.digest_update_table16"
+    },
+    {
+      "api": "Crc<u16, Table<16>>::checksum",
+      "theorem": "CrcSlice16.checksum_table16"
+    },
+    {
+      "api": "Digest<u16, Table<16>>::update",
+      "theorem": "CrcSlice16.digest_update_table16"
+    },
+    {
+      "api": "Crc<u32, Table<16>>::checksum",
+      "theorem": "CrcSlice32.checksum_table16"
+    },
+    {
+      "api": "Digest<u32, Table<16>>::update",
+      "theorem": "CrcSlice32.digest_update_table16"
+    },
+    {
+      "api": "Crc<u64, Table<16>>::checksum",
+      "theorem": "CrcSlice64.checksum_table16"
+    },
+    {
+      "api": "Digest<u64, Table<16>>::update",
+      "theorem": "CrcSlice64.digest_update_table16"
+    },
+    {
+      "api": "Crc<u128, Table<16>>::checksum",
+      "theorem": "CrcSlice128.checksum_table16"
+    },
+    {
+      "api": "Digest<u128, Table<16>>::update",
+      "theorem": "CrcSlice128.digest_update_table16"
     }
   ],
-  "scope": "actual canonical checksum/update under explicit valid-domain/state invariants; separate public word-level endpoints, full-width constructors and supporting lemmas; optimized 16-lane message computation excluded"
+  "scope": "actual canonical checksum/update under explicit valid-domain/state invariants; separate public word-level endpoints, full-width constructors and supporting lemmas; optimized 16-lane message computation included for all five storage widths"
 }

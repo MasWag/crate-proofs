@@ -26,7 +26,7 @@ for m in mappings:
  assert 'precondition' not in x or x['precondition']==m['precondition'],m
  x.update(kind='public-contract',precondition=m['precondition'])
 obj={'checked':checked,'recorder_mappings':[{'api':x['api'],'theorem':x['theorem']} for x in mappings],
- 'scope':'actual canonical checksum/update under explicit valid-domain/state invariants; separate public word-level endpoints, full-width constructors and supporting lemmas; optimized 16-lane message computation excluded'}
+ 'scope':'actual canonical checksum/update under explicit valid-domain/state invariants; separate public word-level endpoints, full-width constructors and supporting lemmas; optimized 16-lane message computation included for all five storage widths'}
 report_path=R/'proofs.toml'
 report_text=report_path.read_text()
 report={'report':tomllib.loads(report_text)['report'],

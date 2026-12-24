@@ -1,0 +1,25 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Byte order and copying in bit-set 0.11.1 with u32 blocks and debug assertions disabled"
+explanation = '''
+The checked verification copy uses the default `u32` blocks. For an input of `n` bytes with `8 * n <= usize::MAX` in mathematical integers, `BitSet::from_bytes` and `from_bytes_general` produce a set with bit length `8 * n`. Each byte contributes eight positions, most significant bit first. For example, `[0x81, 0x80]` represents exactly the elements 0, 7 and 8. The result has exactly enough blocks, and any unused bits in the last block are zero.
+
+With debug assertions disabled, `Clone::clone_from` copies the source bit length and every stored block into the destination. The source need not have valid padding. Copying an invalid representation preserves its contents without repairing it.
+
+These are partial correctness results. The stated postconditions hold on return under the specified models. The recorded API list identifies the methods the recorder could associate with public items. The local proof also checked both `BitSet` and `BitVec` implementations against the `Clone` trait requirements.
+'''
+trusted_assumptions = '''
+The proofs rely on Creusot's translation, Why3 and its solvers, and the standard-library models for vectors, slices, copying, iteration and integer operations. The verification copy adds contracts for population counts, vector truncation and byte reversal. In particular, reversing a byte maps bit `j` to bit `7 - j`. No application method is trusted.
+'''
+limitations = '''
+The verification crate specializes the generic code to `u32` and includes selected code from bit-vec 0.10.1. Creusot could not handle the static byte-reversal lookup, so this copy uses `u8::reverse_bits` directly. The release uses that operation to construct each table entry. Source checks and separate native comparisons, including all 256 single-byte inputs, support correspondence. No formal equivalence proof covers these adaptations.
+
+The unrestricted copy guarantee excludes builds with debug assertions enabled, where the source padding assertion can run. The proofs do not establish termination, allocation success, storage reuse, physical capacity, other block types or optional serialization features.
+'''
+environment = '''
+Creusot 0.14.0 used Rust nightly 2026-08-03 on `aarch64-apple-darwin` with 64-bit `usize`. The standalone recording uses the development profile with debug assertions and overflow checks disabled to match those two release settings. The recorder cannot forward a nested Cargo `--release` argument. The separate local release run `run-9hdowe5j` checked both trait refinements alongside the implementation proofs. Native tests ran separately in debug and release modes.
+'''

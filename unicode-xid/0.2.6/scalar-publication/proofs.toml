@@ -1,0 +1,39 @@
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "proofs"
+
+[[tool.proofs]]
+api = "<char as unicode_xid::UnicodeXID>::is_xid_start"
+module = "ReleaseProof"
+theorem = "UnicodeRelease.startChar"
+precondition = "Any Rust char. The model uses its Unicode scalar value and assumes the success contract of binary_search_by."
+
+[[tool.proofs]]
+api = "<char as unicode_xid::UnicodeXID>::is_xid_continue"
+module = "ReleaseProof"
+theorem = "UnicodeRelease.continueChar"
+precondition = "Any Rust char. The model uses its Unicode scalar value and assumes the success contract of binary_search_by."
+
+[report]
+title = "Unicode 16.0 character classification in unicode-xid 0.2.6 under scalar normalization"
+explanation = '''
+For every Rust `char`, the translated methods succeed and return exactly the Unicode 16.0.0 property for that character. `is_xid_start` checks `XID_Start`, and `is_xid_continue` checks `XID_Continue`. For example, an ASCII letter passes both tests. An underscore or decimal ASCII digit passes only the second.
+
+The proofs cover the ASCII fast paths and both static range tables. Lean checked all 684 start ranges and 800 continuation ranges against lists generated independently from the Unicode data. The result relies on representing characters by their scalar values during translation and on the standard library's binary search contract.
+'''
+trusted_assumptions = '''
+**Character representation.** Charon extracted the unchanged Rust methods and immutable statics. The pinned Aeneas version cannot translate the original character comparisons and literals directly. A preprocessing step on a separate copy of Charon's intermediate representation replaces character types and literals with unsigned 32-bit scalar values. A structural check rejects any other changes. Lean proves that the encoding preserves character equality and order. Applying the result to Rust relies on that interpretation of Rust characters, the structural checker, Charon, Aeneas and its primitive models, and the Lean kernel.
+
+**Binary search.** The release code observes only whether `binary_search_by` returns `Ok`. The model assumes the search completes normally and reports a hit exactly when an element compares equal, given a total, state-preserving comparator whose results occur in nondecreasing order. Lean proves these premises for the actual comparator and ordered, disjoint ranges. The model substitutes zero for either returned index, which these methods never inspect.
+
+**Unicode data.** The reference is the Unicode 16.0.0 file `DerivedCoreProperties.txt`. The script that turns it into Lean ranges is trusted. It checks the pinned file digest and reads the properties independently of the crate.
+'''
+limitations = '''
+The theorems apply to the scalar-normalized translation. The structural and order checks do not establish a general semantics-preservation theorem for the translation. This work does not verify the implementation of the standard-library search, insertion positions, or which matching index it returns. It covers the two character properties for this Unicode version only. It does not check complete identifiers against a language's syntax.
+'''
+environment = '''
+The managed run `scalar-fbfc0zn1` extracted the crates.io release on `aarch64-apple-darwin` with default features, Rust nightly 2026-09-17, Charon `08d7c9d5` and Aeneas `be86ab0f`. It regenerated the models and audited the proofs with Lean 4.35.0. Separately, native checks on Rust 1.94.1 compared both methods with the Unicode data for all 1,112,064 Rust characters in debug and optimized builds.
+
+The standalone recording rebuilds and audits the saved Lean sources. The repository's recorder patch adjusts Cargo package and feature selection, API discovery and dependency caching. It leaves the classifier proofs and translation tools unchanged.
+'''

@@ -1,0 +1,13 @@
+{
+  "checked": [
+    {
+      "name": "unicode_xid.proofs.unicode_version_spec",
+      "module": "Proofs.Version",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "Contract D1: the generated release constant tables::UNICODE_VERSION, read as naturals, is (16, 0, 0). Not recordable: proofs.rs discovers callables only."
+    }
+  ],
+  "recorder_mappings": [],
+  "extracted_but_unproved": []
+}

@@ -1,0 +1,14 @@
+name = "unicode_xid_proofs"
+defaultTargets = ["UnicodeXid", "Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "UnicodeXid"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]

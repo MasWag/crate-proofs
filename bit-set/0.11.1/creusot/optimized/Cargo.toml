@@ -1,0 +1,23 @@
+[workspace]
+
+[package]
+name = "bit-set"
+version = "0.11.1"
+edition = "2021"
+publish = false
+
+[lib]
+name = "bit_set"
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)', 'cfg(feature, values("std", "serde", "borsh", "miniserde"))'] }
+
+# The recorder does not accept nested Cargo arguments. Match the assertion
+# and overflow flags of the audited release profile.
+[profile.dev]
+debug-assertions = false
+overflow-checks = false

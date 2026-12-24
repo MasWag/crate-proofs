@@ -1,0 +1,122 @@
+{
+  "checked": [
+    {
+      "name": "unicode_xid.proofs.is_xid_start_u32_spec",
+      "module": "Proofs.Classify",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "Contract A1: UnicodeXidContracts.IsXidStartContract adapted.is_xid_start_u32 (for every u32 c, returns .ok (UnicodeXidSpec.xidStart c.val)). Generated model of the add-only numeric transcription of <char as UnicodeXID>::is_xid_start; char boundary trusted."
+    },
+    {
+      "name": "unicode_xid.proofs.is_xid_continue_u32_spec",
+      "module": "Proofs.Classify",
+      "scope": "public-model",
+      "precondition": "true",
+      "statement": "Contract A2: UnicodeXidContracts.IsXidContinueContract adapted.is_xid_continue_u32 (for every u32 c, returns .ok (UnicodeXidSpec.xidContinue c.val)). Generated model of the add-only numeric transcription of <char as UnicodeXID>::is_xid_continue; char boundary trusted."
+    },
+    {
+      "name": "unicode_xid.proofs.XID_Start_spec",
+      "module": "Proofs.Tables",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "Transcribed derived_property::XID_Start returns .ok (xidStart c.val) for every u32."
+    },
+    {
+      "name": "unicode_xid.proofs.XID_Continue_spec",
+      "module": "Proofs.Tables",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "Transcribed derived_property::XID_Continue returns .ok (xidContinue c.val) for every u32."
+    },
+    {
+      "name": "unicode_xid.proofs.xid_start_table_eq",
+      "module": "Proofs.Tables",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "The first 684 entries of the generated chunked XID_Start table equal UnicodeXidSpec.xidStartRanges."
+    },
+    {
+      "name": "unicode_xid.proofs.xid_continue_table_eq",
+      "module": "Proofs.Tables",
+      "scope": "private-model",
+      "precondition": "true",
+      "statement": "The first 800 entries of the generated chunked XID_Continue table equal UnicodeXidSpec.xidContinueRanges."
+    },
+    {
+      "name": "unicode_xid.proofs.entry_spec",
+      "module": "Proofs.Tables",
+      "scope": "private-model",
+      "precondition": "i < 64 * rows",
+      "statement": "adapted.entry reads row-major entry i of a 64-entry-row table without failure."
+    },
+    {
+      "name": "unicode_xid.proofs.bsearch_range_table_spec",
+      "module": "Proofs.BinarySearch",
+      "scope": "private-model",
+      "precondition": "len = table length, sorted disjoint nonempty intervals",
+      "statement": "Transcribed binary_search_by(..).is_ok() succeeds and returns true iff some interval contains c."
+    },
+    {
+      "name": "unicode_xid.proofs.binary_search_range_loop_spec",
+      "module": "Proofs.BinarySearch",
+      "scope": "private-model",
+      "precondition": "loop invariant",
+      "statement": "Transcribed binary_search_by loop terminates in bounds at the only possible hit."
+    },
+    {
+      "name": "unicode_xid.proofs.ascii_xidStart",
+      "module": "Proofs.Classify",
+      "scope": "private-model",
+      "precondition": "n < 128",
+      "statement": "Below 0x80, Unicode 16.0.0 XID_Start is exactly the ASCII letters (justifies the fast path)."
+    },
+    {
+      "name": "unicode_xid.proofs.ascii_xidContinue",
+      "module": "Proofs.Classify",
+      "scope": "private-model",
+      "precondition": "n < 128",
+      "statement": "Below 0x80, Unicode 16.0.0 XID_Continue is exactly ASCII letters, digits and '_'."
+    },
+    {
+      "name": "UnicodeXidSpec.xidStartRanges_sorted",
+      "module": "Spec.UnicodeXidSpec",
+      "scope": "specification",
+      "precondition": "true",
+      "statement": "Reference XID_Start ranges are sorted, disjoint, non-adjacent and below 0x110000."
+    },
+    {
+      "name": "UnicodeXidSpec.xidContinueRanges_sorted",
+      "module": "Spec.UnicodeXidSpec",
+      "scope": "specification",
+      "precondition": "true",
+      "statement": "Reference XID_Continue ranges are sorted, disjoint, non-adjacent and below 0x110000."
+    },
+    {
+      "name": "UnicodeXidSpec.xidStart_false_of_not_scalar",
+      "module": "Spec.UnicodeXidSpec",
+      "scope": "specification",
+      "precondition": "not IsScalar n",
+      "statement": "Surrogates and values above 0x10FFFF are not XID_Start."
+    },
+    {
+      "name": "UnicodeXidSpec.xidContinue_false_of_not_scalar",
+      "module": "Spec.UnicodeXidSpec",
+      "scope": "specification",
+      "precondition": "not IsScalar n",
+      "statement": "Surrogates and values above 0x10FFFF are not XID_Continue."
+    }
+  ],
+  "recorder_mappings": [],
+  "extracted_but_unproved": [],
+  "publication_candidate_mappings": [
+    {
+      "api": "<char as unicode_xid::UnicodeXID>::is_xid_start",
+      "theorem": "unicode_xid.proofs.is_xid_start_u32_spec"
+    },
+    {
+      "api": "<char as unicode_xid::UnicodeXID>::is_xid_continue",
+      "theorem": "unicode_xid.proofs.is_xid_continue_u32_spec"
+    }
+  ],
+  "publication_candidate_note": "Not recorder mappings: the release <char as UnicodeXID> bodies are not extracted. The publication package maps these release methods to the adapted-model theorems only if the user approves that deviation from repository precedent (unicode-ident 1.0.27, jsonptr 0.8.2); cargo-proofs requires at least one mapping."
+}

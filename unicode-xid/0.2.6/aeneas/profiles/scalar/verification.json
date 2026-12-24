@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "supported_targets": ["aarch64-apple-darwin"],
+  "cargo_root": ".",
+  "native": [
+    ["cargo", "test", "--locked", "--offline", "--lib"],
+    ["python3", "aeneas/profiles/scalar/census.py"]
+  ],
+  "additional_checks": [
+    ["python3", "scripts/generate-unicode-spec.py", ".work/unicode-reference/DerivedCoreProperties.txt", "--check"],
+    ["python3", "aeneas/profiles/scalar/extract.py"]
+  ],
+  "extractions": [],
+  "inventory": "theorems.json",
+  "report": "proofs.toml",
+  "lean_dir": "proofs"
+}

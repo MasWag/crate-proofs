@@ -1,0 +1,62 @@
+# Independent verification workspace for unicode-xid 0.2.6.
+#
+# This manifest mirrors the normalized release manifest in
+# .work/source/Cargo.toml (checked by source.lock.json); only the target paths
+# point into the restored, unchanged release tree.
+
+[package]
+rust-version = "1.17"
+name = "unicode-xid"
+version = "0.2.6"
+authors = [
+    "erick.tryzelaar <erick.tryzelaar@gmail.com>",
+    "kwantam <kwantam@gmail.com>",
+    "Manish Goregaokar <manishsmail@gmail.com>",
+]
+build = false
+exclude = [
+    "/.github/**",
+    "/scripts/*",
+]
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+description = """
+Determine whether characters have the XID_Start
+or XID_Continue properties according to
+Unicode Standard Annex #31.
+"""
+homepage = "https://github.com/unicode-rs/unicode-xid"
+documentation = "https://unicode-rs.github.io/unicode-xid"
+readme = ".work/source/README.md"
+keywords = [
+    "text",
+    "unicode",
+    "xid",
+]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/unicode-rs/unicode-xid"
+
+[lib]
+name = "unicode_xid"
+path = ".work/source/src/lib.rs"
+
+[[test]]
+name = "exhaustive_tests"
+path = ".work/source/tests/exhaustive_tests.rs"
+
+[[bench]]
+name = "xid"
+path = ".work/source/benches/xid.rs"
+harness = false
+
+[dev-dependencies.criterion]
+version = "0.3"
+
+[features]
+bench = []
+default = []
+no_std = []
+
+[workspace]

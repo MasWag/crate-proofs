@@ -1,0 +1,7 @@
+# Normalization and a standard-library observation model are disclosed in specification.md.
+# This profile has no mappings for an unnormalized extraction.
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = ".work/selected-proofs"
+proofs = []

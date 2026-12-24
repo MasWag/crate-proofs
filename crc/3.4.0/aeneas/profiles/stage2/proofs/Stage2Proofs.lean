@@ -66,6 +66,12 @@ import Stage2Proofs.ReflectedConstructor64
 import Stage2Proofs.ReflectedConstructor8
 import Stage2Proofs.ReflectedNoTable8
 import Stage2Proofs.Refout8
+import Stage2Proofs.SliceBy16U128
+import Stage2Proofs.SliceBy16U16
+import Stage2Proofs.SliceBy16U32
+import Stage2Proofs.SliceBy16U64
+import Stage2Proofs.SliceBy16U8
+import Stage2Proofs.SliceWide
 import Stage2Proofs.Update128
 import Stage2Proofs.Update128Reflected
 import Stage2Proofs.Update16

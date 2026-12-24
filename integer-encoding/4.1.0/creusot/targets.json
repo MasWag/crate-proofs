@@ -1,0 +1,147 @@
+{
+  "spec/advance": [
+    "vc_advance"
+  ],
+  "spec/empty": [
+    "vc_empty"
+  ],
+  "spec/mask": [
+    "vc_mask"
+  ],
+  "spec/payload": [
+    "vc_payload"
+  ],
+  "spec/place": [
+    "vc_place"
+  ],
+  "spec/shift_or": [
+    "vc_shift_or"
+  ],
+  "spec/step": [
+    "vc_step"
+  ],
+  "spec/zero": [
+    "vc_zero"
+  ],
+  "varint/impl_VarInt_for_i16/decode_var": [
+    "vc_branch_Option_i16",
+    "vc_branch_Option_tup2_i64_usize",
+    "vc_decode_var_i16",
+    "vc_decode_var_i64",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_residual_Option_tup2_i16_usize",
+    "vc_ok_i16",
+    "vc_try_from_i16"
+  ],
+  "varint/impl_VarInt_for_i32/decode_var": [
+    "vc_branch_Option_i32",
+    "vc_branch_Option_tup2_i64_usize",
+    "vc_decode_var_i32",
+    "vc_decode_var_i64",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_residual_Option_tup2_i32_usize",
+    "vc_ok_i32",
+    "vc_try_from_i32"
+  ],
+  "varint/impl_VarInt_for_i64/decode_var": [
+    "vc_decode_var_i64",
+    "vc_decode_var_u64",
+    "vc_elim_Some",
+    "vc_zigzag_decode"
+  ],
+  "varint/impl_VarInt_for_i8/decode_var": [
+    "vc_branch_Option_i8",
+    "vc_branch_Option_tup2_i64_usize",
+    "vc_decode_var_i64",
+    "vc_decode_var_i8",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_residual_Option_tup2_i8_usize",
+    "vc_ok_i8",
+    "vc_try_from_i8"
+  ],
+  "varint/impl_VarInt_for_isize/decode_var": [
+    "vc_branch_Option_isize",
+    "vc_branch_Option_tup2_i64_usize",
+    "vc_decode_var_i64",
+    "vc_decode_var_isize",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_residual_Option_tup2_isize_usize",
+    "vc_ok_isize",
+    "vc_try_from_isize"
+  ],
+  "varint/impl_VarInt_for_u16/decode_var": [
+    "vc_branch_Option_tup2_u64_usize",
+    "vc_branch_Option_u16",
+    "vc_decode_var_u16",
+    "vc_decode_var_u64",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_residual_Option_tup2_u16_usize",
+    "vc_ok_u16",
+    "vc_try_from_u16"
+  ],
+  "varint/impl_VarInt_for_u32/decode_var": [
+    "vc_branch_Option_tup2_u64_usize",
+    "vc_branch_Option_u32",
+    "vc_decode_var_u32",
+    "vc_decode_var_u64",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_residual_Option_tup2_u32_usize",
+    "vc_ok_u32",
+    "vc_try_from_u32"
+  ],
+  "varint/impl_VarInt_for_u64/decode_var": [
+    "vc_bitand_ref_u8",
+    "vc_decode_var_u64",
+    "vc_elim_Some",
+    "vc_from_u64",
+    "vc_into_iter_ref_slice_u8",
+    "vc_next_Iter_u8"
+  ],
+  "varint/impl_VarInt_for_u8/decode_var": [
+    "vc_branch_Option_tup2_u64_usize",
+    "vc_branch_Option_u8",
+    "vc_decode_var_u64",
+    "vc_decode_var_u8",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_residual_Option_tup2_u8_usize",
+    "vc_ok_u8",
+    "vc_try_from_u8"
+  ],
+  "varint/impl_VarInt_for_usize/decode_var": [
+    "vc_branch_Option_tup2_u64_usize",
+    "vc_branch_Option_usize",
+    "vc_decode_var_u64",
+    "vc_decode_var_usize",
+    "vc_elim_Break",
+    "vc_elim_Break'0",
+    "vc_elim_Continue",
+    "vc_elim_Continue'0",
+    "vc_from_residual_Option_tup2_usize_usize",
+    "vc_ok_usize",
+    "vc_try_from_usize"
+  ],
+  "varint/zigzag_decode": [
+    "vc_zigzag_decode"
+  ]
+}

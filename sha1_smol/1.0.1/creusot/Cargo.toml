@@ -1,0 +1,16 @@
+[workspace]
+
+[package]
+name = "sha1-smol-creusot"
+version = "1.0.1"
+edition = "2018"
+publish = false
+
+[lib]
+name = "sha1_smol"
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)', 'cfg(feature, values("alloc", "std", "serde"))'] }

@@ -1,11 +1,7 @@
 [report]
 title = "crc 3.4.0: selected checksum and digest contracts"
 explanation = '''
-This profile proves conditional contracts for the built-in table implementations, or lanes: `Table<0>`, `Table<1>` and `Table<16>`.
-
-**Proved:** Under the conditions below, selected `checksum` and `update` methods for `Table<0>` and `Table<1>` agree with a reference CRC register model. For all three lanes, selected digest initialization and finalization methods satisfy the contracts described below. The reference model is described in Trusted assumptions.
-
-**Not proved:** The `Table<16>` checksum and update results for a message. Its initialization and finalization contracts cover the start and end of a digest, not the bytes processed between them.
+The selected `checksum` and `update` methods agree with a reference CRC register model under the conditions below. This covers all 15 built-in specializations of each method across five storage types and three table configurations. The `Table<16>` proofs check the optimized loop in groups of 16 bytes and the remaining bytes, including inputs shorter than one group. Selected digest initialization and finalization contracts cover all three table configurations.
 
 **Terms.** Storage width is the bit size of the integer type (`u8`, `u16`, `u32`, `u64` or `u128`). Below, `width` means `Algorithm::width`, the CRC width, which may be smaller. A canonical digest state encodes a register value that fits within `width` bits; the encoding depends on `width` and input reflection (`refin`).
 
@@ -14,6 +10,7 @@ This profile proves conditional contracts for the built-in table implementations
 - **Parameters, both methods:** `1 <= width <=` storage width, and polynomial `poly` fits within `width` bits.
 - **Final XOR, checksum:** `xorout` fits within `width` bits.
 - **Cache, `Table<1>`:** the current cached table must match the current `width`, `poly` and `refin`. Reassigning the public `Crc::algorithm` field in safe Rust can break this coherence. `Table<0>` has no cached-table coherence requirement.
+- For `Table<16>`, the first lookup table must implement the current algorithm’s byte transition from zero. For each index `k` from 0 to 15, table `k` must advance a byte by `k + 1` groups of eight polynomial steps. The byte starts in the low eight bits for reflected input and the high eight bits otherwise, with all other bits zero. For u8 storage the equivalent condition uses repeated lookups in table zero. The loop checks its next group using addition, so the proof requires `bytes.len() + 16 <= usize::MAX` in mathematical integers.
 - **Incoming state, update:** the digest state must encode a register value that fits within `width` bits.
 
 The checksum `init` contract also depends on lane and storage type; the other applicable conditions above still apply:
@@ -23,6 +20,7 @@ The checksum `init` contract also depends on lane and storage type; the other ap
 | `Table<0>` | All supported types | The contract uses the low `width` bits; `init` need not fit within `width` bits. |
 | `Table<1>` | u32, u64 or u128 | The contract uses the low `width` bits; `init` need not fit within `width` bits. |
 | `Table<1>` | u8 or u16 | `init` must fit within `width` bits. |
+| `Table<16>` | All supported types | `init` must fit within `width` bits. |
 
 Each claim's details contain its authoritative formal statement, preconditions and theorem reference.
 
@@ -36,10 +34,10 @@ Each claim's details contain its authoritative formal statement, preconditions a
 
 **Coverage count.** The coverage inventory lists 171 supported built-in callable instances:
 
-- Stage2 profile: 75 instances.
-- Default profile: 21 instances.
-- Together: 96 of the 171 instances.
-- Not formally covered by these profiles: the remaining 75 instances.
+- Stage 2 covers 85 instances.
+- The default profile covers 21 instances.
+- Together they cover 106 of the 171 instances.
+- The remaining 65 instances are outside these proofs.
 
 The inventory counts callable specializations across five storage widths and lanes 0, 1 and 16, including `Clone::clone_from`. It excludes re-exports, blanket methods and custom generic implementations. These are not distinct API names, and supporting lemmas are not additional API coverage. Native observations are separate from formal coverage. The accompanying finding records finite observations for `Table<1>` and `Table<16>`; those observations do not extend the proof coverage.
 '''
@@ -57,14 +55,14 @@ The proofs concern the translated program after three transformations used to no
 These checks are not semantic-preservation or compiler-correctness proofs. The transitive audit permits only `propext`, `Classical.choice`, and `Quot.sound`.
 '''
 limitations = '''
-**Conditions for users.** `Algorithm` fields are public, so Rust types do not rule out invalid widths or out-of-range parameters. The public `algorithm` field of `Crc` can be replaced after construction, potentially leaving a stale cache. In addition to the parameter conditions, `Table<1>` checksum and update require the current table to be coherent with the current algorithm; construction alone does not establish coherence after a change. `Table<0>` has no cached-table coherence requirement.
+**Conditions for users.** `Algorithm` fields are public, so Rust types do not rule out invalid widths or out-of-range parameters. The public `algorithm` field of `Crc` can be replaced after construction, potentially leaving a stale cache. In addition to the parameter conditions, the selected `Table<1>` and `Table<16>` checksum and update methods require the current table to be coherent with the current algorithm; construction alone does not establish coherence after a change. `Table<0>` has no cached-table coherence requirement.
 
-**Not covered.** `Table<16>` checksum and update over message bytes, custom implementations, other lanes and re-exported dependency APIs are outside this coverage. The proofs do not validate catalogue `check` or `residue` values.
+**Limits.** Custom implementations, other lanes and re-exported dependency APIs are outside this coverage. The proofs do not validate catalogue `check` or `residue` values.
 
 The selected executable crate bodies come from the locked crates.io 3.4.0 archive. The existing Rust-to-Lean translation (not rerun in this recording) uses the described transformations and locally authored bit-reversal models; their correspondence to release execution is supported by structural checks and native observations, not a formal equivalence theorem.
 '''
 environment = '''
-This recording rechecked existing Lean proofs; it did not regenerate Lean from Rust. The standard Lean build and axiom audits passed. Theorem and evidence metadata was collected from the existing Lean proofs. Native tests and independent oracle examples are finite observations, separate from the formal proofs.
+The historical recording rechecked existing Lean proofs without regenerating Lean from Rust. The standard Lean build and axiom audits passed. Theorem and evidence metadata was collected from the existing Lean proofs. Native tests and independent oracle examples are finite observations, separate from the formal proofs.
 
 # Reproduction details
 
@@ -73,7 +71,7 @@ The official CLI's opt-in `concrete_api` discovery checks that the configured ca
 - Declaration expansion selects the active configuration; `RUSTC_BOOTSTRAP` is scoped to that expansion.
 - Stable Rust function-item probes check the selected instances against the locked dependency graph and host configuration.
 
-The recording covers 75 contracts, one per configured callable instance. Its configuration and identifiers are:
+The following historical recording covers the earlier 75 contracts. The ten new `Table<16>` contracts are separate local proofs.
 
 - Target: macOS arm64 (`aarch64-apple-darwin`); Cargo default features, with no crate feature flags.
 - Source: locked release under `upstream/`, [revision d035889](https://github.com/keiichiw/crate-proofs/tree/d0358890f8bdc8e72a376d225667ac162f89e3b8).
@@ -597,3 +595,63 @@ api = "Crc<u128, Table<0>>::new"
 module = "Stage2Proofs.PartialNoTableConstructors"
 theorem = "CrcPartialNoTableConstructors.new_total128"
 precondition = "1 <= algorithm.width <= 128; arbitrary polynomial/init/xorout and both flags; resulting algorithm equals input"
+
+[[tool.proofs]]
+api = "Crc<u8, Table<16>>::checksum"
+module = "Stage2Proofs.SliceBy16U8"
+theorem = "CrcSlice8.checksum_table16"
+precondition = "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. Both init and xorout fit in w bits."
+
+[[tool.proofs]]
+api = "Digest<u8, Table<16>>::update"
+module = "Stage2Proofs.SliceBy16U8"
+theorem = "CrcSlice8.digest_update_table16"
+precondition = "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. The digest stores an encoded width-w register for the current algorithm."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<16>>::checksum"
+module = "Stage2Proofs.SliceBy16U16"
+theorem = "CrcSlice16.checksum_table16"
+precondition = "1 <= current width w <= 16, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+
+[[tool.proofs]]
+api = "Digest<u16, Table<16>>::update"
+module = "Stage2Proofs.SliceBy16U16"
+theorem = "CrcSlice16.digest_update_table16"
+precondition = "1 <= current width w <= 16, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<16>>::checksum"
+module = "Stage2Proofs.SliceBy16U32"
+theorem = "CrcSlice32.checksum_table16"
+precondition = "1 <= current width w <= 32, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+
+[[tool.proofs]]
+api = "Digest<u32, Table<16>>::update"
+module = "Stage2Proofs.SliceBy16U32"
+theorem = "CrcSlice32.digest_update_table16"
+precondition = "1 <= current width w <= 32, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<16>>::checksum"
+module = "Stage2Proofs.SliceBy16U64"
+theorem = "CrcSlice64.checksum_table16"
+precondition = "1 <= current width w <= 64, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+
+[[tool.proofs]]
+api = "Digest<u64, Table<16>>::update"
+module = "Stage2Proofs.SliceBy16U64"
+theorem = "CrcSlice64.digest_update_table16"
+precondition = "1 <= current width w <= 64, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<16>>::checksum"
+module = "Stage2Proofs.SliceBy16U128"
+theorem = "CrcSlice128.checksum_table16"
+precondition = "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. Both init and xorout fit in w bits."
+
+[[tool.proofs]]
+api = "Digest<u128, Table<16>>::update"
+module = "Stage2Proofs.SliceBy16U128"
+theorem = "CrcSlice128.digest_update_table16"
+precondition = "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."

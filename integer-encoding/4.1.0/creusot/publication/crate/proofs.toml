@@ -1,0 +1,29 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "VarInt decoding, byte counts and overflow rejection in integer-encoding 4.1.0"
+explanation = '''
+`VarInt::decode_var` reads one integer from the beginning of a byte slice. For any slice, the `u64` and `i64` implementations terminate and return either `Some((value, bytes_read))` or `None`. The proofs for `u8`, `u16`, `u32`, `usize`, `i8`, `i16`, `i32` and `isize` establish the same result rules on return, with a range check for the destination type.
+
+- The first byte with its high bit clear ends the prefix. The prefix must fit in ten bytes. A tenth byte must be 0 or 1. An empty slice, a missing terminator or an overflowing prefix gives `None`.
+- The low seven bits of each byte contribute successive groups of bits, least significant group first. Only bit 63 can come from the tenth byte. The count includes the terminator. Trailing bytes do not affect the result.
+- Signed decoders apply ZigZag decoding. Code `2k` represents `k` and code `2k + 1` represents `-k - 1`. A value outside the destination type's range gives `None`.
+
+The encoding need not be shortest. For example, `[0x81, 0x00, 0xff]` gives `Some((1, 2))` for `u64` and `Some((-1, 2))` for `i64`.
+'''
+trusted_assumptions = '''
+Creusot translates the annotated Rust and models machine arithmetic, bit operations, slice iteration, casts and `Option` and `Result` control flow. We rely on this translation, the standard-library models, Why3 and the SMT solvers.
+
+Eight additional contracts assume that the standard `TryFrom` conversions preserve exactly the values in range and reject values outside it. These contracts determine when the wrappers reject a decoded value. They follow the checked bounds in Rust's integer conversion source. On the reviewed 64-bit target, `usize` and `isize` can represent the full unsigned and signed 64-bit ranges respectively.
+'''
+limitations = '''
+The checks cover these ten concrete slice decoders. The eight wrappers use `?`, whose standard-library model lacks a termination contract. No termination claim is made for them. Encoding, I/O, other trait implementations and 32-bit targets are outside scope.
+
+The verification crate isolates the release's VarInt module and adds contracts and proof code. The recording copy expands the eight `impl_varint!` invocations so the recorder can identify each method. A source check compares the module with the locked release and checks the substitutions against the macro arms. This is a structural check of correspondence.
+'''
+environment = '''
+The target is macOS on Apple Silicon (`aarch64-apple-darwin`), with Rust nightly-2026-08-03, Creusot 0.14.0, Z3 and Alt-Ergo. The isolated crate uses no optional features. The proofs use the bit definitions of prefix validity, payload and signed decoding in `src/spec.rs`.
+'''

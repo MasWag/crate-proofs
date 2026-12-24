@@ -1,0 +1,85 @@
+{
+  "checked": [
+    {
+      "name": "UnicodeRelease.compare_eq",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.domain",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.match_iff",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.lookup",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.tableStart",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.derivedStart",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.classifyStart",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.agreeStart",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.tableContinue",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.derivedContinue",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.classifyContinue",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.agreeContinue",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.encode_val",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.preserve_comparisons",
+      "module": "ReleaseProof",
+      "scope": "supporting"
+    },
+    {
+      "name": "UnicodeRelease.startChar",
+      "module": "ReleaseProof",
+      "scope": "scalar-model"
+    },
+    {
+      "name": "UnicodeRelease.continueChar",
+      "module": "ReleaseProof",
+      "scope": "scalar-model"
+    }
+  ],
+  "recorder_mappings": []
+}

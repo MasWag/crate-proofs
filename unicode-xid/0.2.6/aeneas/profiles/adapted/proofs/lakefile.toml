@@ -1,0 +1,18 @@
+name = "unicode_xid_adapted_proofs"
+defaultTargets = ["UnicodeXidAdapted", "Spec", "Proofs"]
+
+[[require]]
+name = "aeneas"
+path = "@AENEAS_BACKEND@"
+
+[[lean_lib]]
+name = "UnicodeXidAdapted"
+srcDir = "Generated/@TARGET@"
+
+[[lean_lib]]
+name = "Spec"
+globs = ["Spec.+"]
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]

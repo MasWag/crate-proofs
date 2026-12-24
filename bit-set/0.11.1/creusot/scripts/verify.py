@@ -107,13 +107,23 @@ def main():
         re.fullmatch(r"CARGO_TARGET_.+_(RUSTFLAGS|LINKER|RUNNER)", name) or name.startswith("CARGO_PROFILE_")))
     if conflicting:
         raise ValueError(f"Remove compiler, target or output overrides: {conflicting}")
-    if sys.argv[1:] not in ([], ["--inventory"], ["--quick-open"]):
-        raise ValueError("Usage: verify.py [--inventory | --quick-open]")
+    if sys.argv[1:] not in ([], ["--inventory"], ["--quick-open"], ["--release"]):
+        raise ValueError("Usage: verify.py [--inventory | --quick-open | --release]")
+    optimized = sys.argv[1:] == ["--release"]
     inventory = sys.argv[1:] == ["--inventory"]
     lock = read_json(ROOT / "toolchain.lock.json")
     targets = {} if inventory else read_json(ROOT / "targets.json")
     expected = {} if inventory else targets["closed"]
     expected_open = {} if inventory else targets.get("open", {})
+    if optimized:
+        # The release configuration must discharge both trait refinements.
+        if set(expected_open) != {
+            "bit_vec/impl_Clone_for_BitVec_u32/clone_from__refines",
+            "set/impl_Clone_for_BitSet_u32/clone_from__refines",
+        }:
+            raise ValueError("Review the release refinement inventory")
+        expected.update({k: v["roots"] for k, v in expected_open.items()})
+        expected_open = {}
 
     release = ROOT.parent / ".work/source"
     release_lock_file = ROOT.parent / "source.lock.json"
@@ -172,6 +182,29 @@ def main():
         shutil.copytree(ROOT / name, workspace / name)
         staged.update(files(workspace / name))
 
+    # In release mode the debug assertion is inactive. Prove the stronger
+    # contract for arbitrary sources. Export Clone's old-value resolution
+    # guarantee from BitVec so BitSet can use it across the module boundary.
+    annotations = {
+        Path("src/bit_vec/mod.rs"): b"    #[requires(source.valid())] //@\n",
+        Path("src/set.rs"): b"    #[requires(other.valid())] //@\n",
+    } if optimized else {}
+
+    def staged_bytes(relative):
+        data = (ROOT / relative).read_bytes()
+        if relative in annotations:
+            line = annotations[relative]
+            if data.count(line) != 1 or not re.match(
+                rb"    #\[ensures\([^\n]+\)\] //@\n    fn clone_from\(",
+                data.partition(line)[2],
+            ):
+                raise ValueError(f"Unexpected clone_from annotation in {relative}")
+            data = data.replace(line, b"    #[ensures(resolve(*self))] //@\n")
+        return data
+
+    for relative in annotations:
+        (workspace / relative).write_bytes(staged_bytes(relative))
+
     def run_command(args, log=None, *, timeout=900):
         result = subprocess.run(args, cwd=workspace, env=env, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
@@ -183,6 +216,7 @@ def main():
 
     manifest = {
         "status": "incomplete",
+        "cargo_profile": "release" if optimized else "dev",
         "target": lock["target"],
         "prover_cache": False,
         "why3": {key: str(executables[key]) for key in ("why3", "why3-config")},
@@ -275,7 +309,7 @@ def main():
             configs = {directory / name for directory in config_paths for name in ("config", "config.toml")
                        if (directory / name).is_file()}
             for p in staged:
-                if digest(p) != digest(ROOT / p.relative_to(workspace)):
+                if p.read_bytes() != staged_bytes(p.relative_to(workspace)):
                     raise ValueError(f"Staged copy changed: {p}")
             return {"inputs": snapshot(input_files | maintained | configs),
                     "tools": snapshot(tool_files | dependencies)}
@@ -289,8 +323,9 @@ def main():
             shutil.copy2(p, copy)
             if digest(copy) != before["inputs"][str(p)]:
                 raise ValueError(f"Retained copy differs from staged input: {copy}")
+        cargo_flags = ["--release"] if optimized else []
         compile_result = run_command(
-            ["cargo", "creusot", "--only", "coma", "--", "--lib", "--locked", "--offline"], "compile.log")
+            ["cargo", "creusot", "--only", "coma", "--", "--lib", *cargo_flags, "--locked", "--offline"], "compile.log")
         manifest["compile_exit"] = compile_result.returncode
         if compile_result.returncode:
             raise ValueError("Creusot compilation failed")

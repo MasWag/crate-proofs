@@ -1,0 +1,25 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Adapted construction, reset and finalization contracts for sha1_smol 1.0.1"
+explanation = '''
+The annotated copy proves partial correctness for four selected public methods under the conditions below.
+
+`Sha1::new` returns a hasher representing the empty message. After `Sha1::reset`, the existing hasher also represents the empty message. For a hasher representing a message of n bytes with 8 × n less than 2^64, the Sha1::digest contract specifies the result of padding the message and processing its blocks according to the local compression model. A represented message must agree with the stored chaining state, count of complete blocks and buffered tail. Digest::bytes is specified to serialize the five words as 20 bytes, most significant byte first.
+
+The local verification closed 121 root goals across 55 modules, including supporting lemmas, internal methods and trait refinements.
+'''
+trusted_assumptions = '''
+The checks rely on Creusot's translation and standard-library contracts, Why3, Z3 and Alt-Ergo. The verification copy also assumes a contract for u32::rotate_left with shift counts strictly between zero and 32, and contracts relating immutable and mutable array range indexing to the corresponding slice operations. No application function is marked trusted.
+'''
+limitations = '''
+The verification copy replaces a raw-pointer cast with a checked array-reference conversion, expresses the chunk loop using slice splitting, and uses copy_from_slice in place of clone_from_slice for bytes. The native differential checks passed 64,819 cases in each of debug and release mode. Equivalence of these adaptations to the release has not been formally proved.
+
+The generic buffering contract has not been composed with the closure capturing the state and length in Sha1::update. The proof build excludes update, repeated-update reasoning, Sha1::from and digest parsing. The local compression model transcribes the implementation. Separate Lean results do not establish a checked bridge to that model. These proofs do not establish an end-to-end digest guarantee.
+'''
+environment = '''
+The local profile targets aarch64-apple-darwin without optional features, using Creusot 0.14.0 and Rust nightly-2026-08-03. Local run run-dn1mh47f checked proof trees and Why3 sessions against the expected inventory with prover caching disabled. The inputs were unchanged across verification.
+'''

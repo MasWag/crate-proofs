@@ -1,0 +1,16 @@
+name = "unicode_xid_scalar_proofs"
+defaultTargets = ["ReleaseProof"]
+
+[[require]]
+name = "unicode_xid_adapted_proofs"
+path = "../../adapted/proofs"
+
+[[lean_lib]]
+name = "Scalar"
+srcDir = "Generated/@TARGET@"
+globs = ["Scalar.+"]
+moreLeanArgs = ["-s262144"]
+
+[[lean_lib]]
+name = "ReleaseProof"
+moreLeanArgs = ["-s262144"]

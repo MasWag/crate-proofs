@@ -1,0 +1,28 @@
+{
+  "entries": [
+    "crate::adapted::is_xid_start_u32",
+    "crate::adapted::is_xid_continue_u32"
+  ],
+  "llbc": "UnicodeXidAdapted.llbc",
+  "cargo_args": [
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "models": {
+    "UnicodeXidAdapted.lean": [
+      "adapted.range_cmp",
+      "adapted.entry",
+      "adapted.binary_search_range_loop.body",
+      "adapted.binary_search_range_loop",
+      "adapted.binary_search_range",
+      "adapted.bsearch_range_table",
+      "adapted.XID_Continue_table",
+      "adapted.XID_Continue",
+      "adapted.XID_Start_table",
+      "adapted.XID_Start",
+      "adapted.is_xid_start_u32",
+      "adapted.is_xid_continue_u32"
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "DEFAULT_STATE": [
+    "vc_const_DEFAULT_STATE_def"
+  ],
+  "as_block": [
+    "vc_as_block",
+    "vc_len_u8",
+    "vc_try_from_ref_array_u8_64",
+    "vc_unwrap_ref_array_u8_64"
+  ],
+  "impl_Blocks/input": [
+    "vc_as_block",
+    "vc_call_mut_F",
+    "vc_copy_from_slice_u8",
+    "vc_index_mut_array_u8_64",
+    "vc_index_mut_array_u8_64'0",
+    "vc_index_slice_u8",
+    "vc_index_slice_u8'0",
+    "vc_input_F",
+    "vc_is_empty_u8",
+    "vc_len_u8",
+    "vc_min_usize",
+    "vc_split_at_u8"
+  ],
+  "impl_Clone_for_Blocks/clone": [
+    "vc_clone_Blocks"
+  ],
+  "impl_Clone_for_Blocks/clone__refines": [
+    "refines"
+  ],
+  "impl_Clone_for_Digest/clone": [
+    "vc_clone_Digest"
+  ],
+  "impl_Clone_for_Digest/clone__refines": [
+    "refines"
+  ],
+  "impl_Clone_for_DigestParseError/clone": [
+    "vc_clone_DigestParseError"
+  ],
+  "impl_Clone_for_Sha1/clone": [
+    "vc_clone_Blocks",
+    "vc_clone_Sha1",
+    "vc_clone_Sha1State",
+    "vc_clone_u64"
+  ],
+  "impl_Clone_for_Sha1/clone__refines": [
+    "refines"
+  ],
+  "impl_Clone_for_Sha1State/clone": [
+    "vc_clone_Sha1State"
+  ],
+  "impl_Clone_for_Sha1State/clone__refines": [
+    "refines"
+  ],
+  "impl_Default_for_Digest/default": [
+    "vc_default_Digest",
+    "vc_default_Sha1State"
+  ],
+  "impl_Default_for_Digest/default__refines": [
+    "refines"
+  ],
+  "impl_Default_for_Sha1/default": [
+    "vc_default_Sha1",
+    "vc_new"
+  ],
+  "impl_Default_for_Sha1/default__refines": [
+    "refines"
+  ],
+  "impl_Default_for_Sha1State/default": [
+    "vc_default_Sha1State",
+    "vc_default_array_u32_n"
+  ],
+  "impl_Default_for_Sha1State/default__refines": [
+    "refines"
+  ],
+  "impl_Digest/bytes": [
+    "vc_bytes"
+  ],
+  "impl_Sha1/digest": [
+    "vc_as_block",
+    "vc_copy_from_slice_u8",
+    "vc_digest",
+    "vc_index_array_u8_128",
+    "vc_index_array_u8_64",
+    "vc_index_mut_array_u8_128",
+    "vc_index_mut_array_u8_128'0",
+    "vc_process"
+  ],
+  "impl_Sha1/new": [
+    "vc_new",
+    "vc_set_DEFAULT_STATE"
+  ],
+  "impl_Sha1/reset": [
+    "vc_reset",
+    "vc_set_DEFAULT_STATE"
+  ],
+  "impl_Sha1State/process": [
+    "vc_bitxor_u32x4",
+    "vc_elim_Some",
+    "vc_enumerate_IterMut_u32",
+    "vc_into_iter_Enumerate_IterMut_u32",
+    "vc_iter_mut_u32",
+    "vc_next_Enumerate_IterMut_u32",
+    "vc_process",
+    "vc_rotate_left",
+    "vc_sha1_digest_round_x4",
+    "vc_sha1_first",
+    "vc_sha1_first_add",
+    "vc_sha1_first_half",
+    "vc_sha1msg1",
+    "vc_sha1msg2",
+    "vc_wrapping_add"
+  ],
+  "sha1_digest_round_x4": [
+    "vc_add_u32x4",
+    "vc_set_K0V",
+    "vc_set_K1V",
+    "vc_set_K2V",
+    "vc_set_K3V",
+    "vc_sha1_digest_round_x4",
+    "vc_sha1rnds4c",
+    "vc_sha1rnds4m",
+    "vc_sha1rnds4p"
+  ],
+  "sha1_first": [
+    "vc_sha1_first"
+  ],
+  "sha1_first_add": [
+    "vc_sha1_first_add",
+    "vc_wrapping_add"
+  ],
+  "sha1_first_half": [
+    "vc_rotate_left",
+    "vc_sha1_first",
+    "vc_sha1_first_add",
+    "vc_sha1_first_half"
+  ],
+  "sha1msg1": [
+    "vc_bitxor_u32x4",
+    "vc_sha1msg1"
+  ],
+  "sha1msg2": [
+    "vc_rotate_left",
+    "vc_sha1msg2"
+  ],
+  "sha1rnds4c": [
+    "vc_rotate_left",
+    "vc_sha1rnds4c",
+    "vc_wrapping_add"
+  ],
+  "sha1rnds4m": [
+    "vc_rotate_left",
+    "vc_sha1rnds4m",
+    "vc_wrapping_add"
+  ],
+  "sha1rnds4p": [
+    "vc_rotate_left",
+    "vc_sha1rnds4p",
+    "vc_wrapping_add"
+  ],
+  "simd/impl_Add_for_u32x4/add": [
+    "vc_add_u32x4",
+    "vc_wrapping_add"
+  ],
+  "simd/impl_Add_for_u64x2/add": [
+    "vc_add_u64x2",
+    "vc_wrapping_add"
+  ],
+  "simd/impl_BitAnd_for_u32x4/bitand": [
+    "vc_bitand_u32x4"
+  ],
+  "simd/impl_BitOr_for_u32x4/bitor": [
+    "vc_bitor_u32x4"
+  ],
+  "simd/impl_BitXor_for_u32x4/bitxor": [
+    "vc_bitxor_u32x4"
+  ],
+  "simd/impl_Clone_for_u32x4/clone": [
+    "vc_clone_u32x4"
+  ],
+  "simd/impl_Clone_for_u64x2/clone": [
+    "vc_clone_u64x2"
+  ],
+  "simd/impl_Shl_for_u32x4/shl": [
+    "vc_shl_u32x4"
+  ],
+  "simd/impl_Shl_for_u32x4_0/shl": [
+    "vc_shl_u32x4"
+  ],
+  "simd/impl_Shr_for_u32x4/shr": [
+    "vc_shr_u32x4"
+  ],
+  "simd/impl_Shr_for_u32x4_0/shr": [
+    "vc_shr_u32x4"
+  ],
+  "simd/impl_Sub_for_u32x4/sub": [
+    "vc_sub_u32x4",
+    "vc_wrapping_sub"
+  ],
+  "spec/chain": [
+    "vc_chain_F"
+  ],
+  "spec/hash_blocks": [
+    "vc_hash_blocks"
+  ],
+  "spec/lemma_blocks_snoc": [
+    "vc_lemma_blocks_snoc"
+  ],
+  "spec/lemma_blocks_snoc_elems": [
+    "vc_lemma_blocks_snoc_elems"
+  ],
+  "spec/lemma_final_one": [
+    "vc_lemma_final_one"
+  ],
+  "spec/lemma_final_two": [
+    "vc_lemma_final_two"
+  ],
+  "spec/lemma_hash_blocks_snoc": [
+    "vc_lemma_hash_blocks_snoc"
+  ],
+  "spec/lemma_pad_split": [
+    "vc_lemma_pad_split"
+  ],
+  "spec/lemma_pad_zeros": [
+    "vc_lemma_pad_zeros"
+  ],
+  "spec/lemma_push_back_prefix": [
+    "vc_lemma_push_back_prefix_T"
+  ],
+  "spec/lemma_split_at": [
+    "vc_lemma_split_at"
+  ]
+}
