@@ -1,0 +1,64 @@
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -53,6 +53,39 @@
+     ensure!(
+         tool.is_aeneas() && !tool.has_patches() && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a",
+         "The optional package cache is only for the pinned unmodified Aeneas revision"
++    );
++    let dir = directory(project, tool)?;
++    let manifest: Value = serde_json::from_slice(&fs::read(dir.join("lake-manifest.json"))?)?;
++    let packages = manifest["packages"].as_array().context("Missing Lake packages")?;
++    let destination = dir.join(".lake/packages");
++    fs::create_dir_all(&destination)?;
++    for package in packages {
++        let name = package["name"].as_str().filter(|s| lean_name(s)).context("Invalid package name")?;
++        let rev = package["rev"].as_str().context("Missing package revision")?;
++        let url = package["url"].as_str().context("Missing package Git URL")?;
++        let source = PathBuf::from(&cache).join(name).canonicalize()?;
++        ensure!(
++            package["type"] == "git"
++                && crate::git::run(&source, &["rev-parse", "HEAD"])? == rev
++                && crate::git::run(&source, &["remote", "get-url", "origin"])?.eq_ignore_ascii_case(url)
++                && crate::git::run(&source, &["status", "--porcelain", "--untracked-files=no"])?.is_empty(),
++            "Cached Lake dependency {name} differs from its pinned source"
++        );
++        #[cfg(unix)]
++        std::os::unix::fs::symlink(&source, destination.join(name))?;
++        #[cfg(not(unix))]
++        anyhow::bail!("The optional publication package cache needs symlink support");
++    }
++    Ok(())
++}
++
++pub fn ipnet_dependency_cache(project: &Project, tool: &Tool) -> Result<()> {
++    let Some(cache) = std::env::var_os("IPNET_LAKE_DEPENDENCY_CACHE") else {
++        return Ok(());
++    };
++    ensure!(
++        tool.is_aeneas() && tool.has_patches() && project.name == "ipnet" && project.version == "2.12.2" && tool.version == "be86ab0f1989d04944292b345b24c435be3ad10a",
++        "The optional package cache is only for ipnet and its pinned Aeneas base"
+     );
+     let dir = directory(project, tool)?;
+     let manifest: Value = serde_json::from_slice(&fs::read(dir.join("lake-manifest.json"))?)?;
+@@ -60,6 +93,11 @@
+     let destination = dir.join(".lake/packages");
+     fs::create_dir_all(&destination)?;
+     for package in packages {
++        // Let the normal prepared, fingerprinted toolchain build Aeneas in this snapshot.
++        if package["name"] == "aeneas" {
++            ensure!(package["type"] == "path" && package["dir"] == ".proofs-toolchain/aeneas/backends/lean", "Unexpected Aeneas dependency");
++            continue;
++        }
+         let name = package["name"].as_str().filter(|s| lean_name(s)).context("Invalid package name")?;
+         let rev = package["rev"].as_str().context("Missing package revision")?;
+         let url = package["url"].as_str().context("Missing package Git URL")?;
+--- a/cli/src/record.rs
++++ b/cli/src/record.rs
+@@ -374,6 +374,7 @@
+     if config.tool.is_aeneas() {
+         crate::aeneas::require_clean_build(&source.join(relative_cwd))?;
+         crate::aeneas::publication_dependency_cache(&captured, &captured_config.tool)?;
++        crate::aeneas::ipnet_dependency_cache(&captured, &captured_config.tool)?;
+     }
+     ensure!(
+         config.tool.is_aeneas() || !discovered.is_empty(),

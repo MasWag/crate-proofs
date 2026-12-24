@@ -1,0 +1,39 @@
+--- a/ipnet/2.12.2/aeneas/profiles/default/proofs.toml
++++ b/ipnet/2.12.2/aeneas/profiles/default/proofs.toml
+@@ -1,13 +1,13 @@
+ [report]
+ title = "Selected network and iterator behavior in ipnet 2.12.2"
+ explanation = '''
+-The selected IPv4, IPv6 and `IpNet` operations preserve the address supplied to a valid constructor, including host bits. `new` rejects prefixes longer than the address width; `new_assert` succeeds for valid prefixes. Network and broadcast return the lower and upper endpoints of the represented address set, while `trunc` replaces the stored address with its lower endpoint. These guarantees include `/0` and full-width prefixes.
++The selected IPv4, IPv6 and `IpNet` operations preserve the address supplied to a valid constructor, including host bits. `new` rejects prefixes longer than the address width. For valid prefixes, `new_assert` succeeds. For longer prefixes, the model reports an assertion failure. Network and broadcast return the lower and upper endpoints of the represented address set, while `trunc` replaces the stored address with its lower endpoint. These guarantees include `/0` and full-width prefixes.
+
+ The selected contracts also describe masks, containment, supernets, sibling checks, address arithmetic, value comparisons and range and subnet iterator operations. Containment across address families is false. Sibling checks include a network compared with itself when its prefix is positive and the parent matches. The mapped iterator contracts specify their results and state transitions, including exhaustion and specified errors or modeled panic paths. The mapping lists the particular methods and their preconditions.
+
+-For both address families, actual-call subnet traces establish ordered, disjoint partitions and minimum block counts among finite canonical exact covers whose block prefixes are at least the requested prefix, for arbitrary raw endpoints and valid requested prefixes `q ≤ 32` for IPv4 or `q ≤ 128` for IPv6. Some range count and size contracts require a 64-bit platform; counts exceeding `usize::MAX` retain checked overflow behavior.
++For both address families, actual-call subnet traces establish ordered, disjoint partitions and minimum block counts among finite canonical exact covers whose block prefixes are at least the requested prefix, for arbitrary raw endpoints and valid requested prefixes `q ≤ 32` for IPv4 or `q ≤ 128` for IPv6. Some range count and size contracts require a 64-bit platform. Counts exceeding `usize::MAX` retain checked overflow behavior.
+
+-These claims concern the selected release bodies and contracts, not every API. Native tests and the optional-integration findings below are separate observations.
++The report maps 160 theorems to 151 distinct API labels. Some methods have separate contracts for different input types or address families. For example, `contains` has distinct results for testing an address and testing a network.
+ '''
+ trusted_assumptions = '''
+ The selected crate bodies are extracted from the unchanged ipnet 2.12.2 release source. The source inventory and before-and-after checks establish the identity of those inputs; they do not independently prove that translation preserves every Rust behavior. The results depend on Rust-to-LLBC-to-Lean translation and selected standard-library models.
+@@ -17,12 +17,16 @@
+ The independently pinned Aeneas patch supplies those narrow models and checked shift wrappers; the Charon patch lowers recorded true MIR undefined-behavior checks and represents divergent panic paths using the existing panic model, and selects the IPv6 constructor. This does not establish general abort or unwind equivalence. Checked shift-overflow examples, pinned standard-library source hashes, fresh extraction and the full theorem audit support this configuration but do not prove all Rust/model correspondence. Arithmetic lemmas about unchanged scalar models are kernel proofs about those models, not proofs of the Rust intrinsics. Runtime overflow and undefined-behavior checks were enabled and contract checks disabled. Lean's foundational `propext`, `Classical.choice` and `Quot.sound` are allowed by the transitive axiom audit.
+ '''
+ limitations = '''
+-Parsing, formatting, aggregation, hashing, optional serde and schemars integrations, and unselected inherited defaults are outside the mapped claims. A nonempty raw subnet iterator with a requested prefix above the address-family width follows a modeled panic path. `new_assert` likewise does not have a total-success claim for invalid prefixes.
++The formal claims exclude parsing, formatting, network aggregation, hashing, optional Serde and Schemars integrations, and unselected inherited defaults. The schema and allocation findings below are historical native observations from October 27, 2026. They concern optional integrations outside the formal configuration.
++
++The iterator results depend on each method's stated input and state conditions. For example, a nonempty raw subnet iterator with a requested prefix above the address width follows a modeled panic path. A modeled failure does not specify panic formatting or whether execution unwinds or aborts.
+
+-The model does not establish physical runtime behavior, general const evaluation, panic formatting, or abort/unwind equivalence. The accepted target is macOS arm64; retained Linux models are not an accepted run of this configuration. Full original logs are in a local evidence archive, and the committed summary is not a cargo-proofs SARIF recording.
++The proofs cover the selected runtime translation on macOS arm64. They do not establish general constant-evaluation behavior, physical runtime properties or behavior on Linux.
+ '''
+ environment = '''
+-The 2026-10-27 macOS arm64 run used the default formal features, Lean 4.35.0, Rust 1.91.1 for native tests and nightly-2026-09-17 for extraction. Fresh extraction matched the maintained model, and the Lean build, transitive axiom audit, mapping and runtime/shift checks passed. Default, no-default and all-features native tests passed separately. The local results and evidence summary record the configuration and evidence boundaries.
++The December 23, 2026 managed run `default-_94on_18` used the unchanged release with default features on `aarch64-apple-darwin`. Extraction used Rust nightly 2026-09-17 and the independently patched Charon and Aeneas versions pinned in the default profile. The regenerated Lean file matched the maintained macOS model byte for byte. The run checked the standard-library source hashes, runtime-check configuration and shift-overflow examples, built the Lean 4.35.0 proofs and audited 625 theorem roots, including supporting lemmas. Separate native tests with Rust 1.91.1 passed under default features, without default features and with all features.
++
++The December 24, 2026 recording performs a fresh Lake build and transitive axiom checks of the mapped theorems using the maintained Lean sources. It uses compiler expansion for API discovery. A recorder patch permits reusing pinned Lake dependencies while still building the patched Aeneas backend from source. The recording does not rerun Rust extraction, the native test suites or the October finding reproductions.
+ '''
+
+ [[report.findings]]

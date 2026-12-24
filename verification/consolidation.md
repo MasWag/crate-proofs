@@ -1,9 +1,27 @@
 # Verification and publication review
 
+## Reports 97–102, 2026-12-24
+
+Six reports from [source commit 8031b880](https://github.com/MasWag/crate-proofs/tree/8031b88071c5acdff2bf19bd58501012030a6292)
+added 262 claims and three findings. The public API identifiers, preconditions, evidence links,
+run IDs and report prose matched the reviewed submissions.
+
+| Report | Claims | Recording scope |
+|---|---:|---|
+| [97](https://proofs.rs/report/97) | 1 | Adapted u32 `BitSet::clone_from` with debug assertions disabled. Both byte constructors passed as supporting proofs. |
+| [98](https://proofs.rs/report/98) | 2 | Both Unicode XID predicates under scalar normalization and a binary search success model. |
+| [99](https://proofs.rs/report/99) | 10 | All ten scalar `decode_var` implementations. The recording copy expands the eight macro invocations for declaration discovery. |
+| [100](https://proofs.rs/report/100) | 4 | Adapted SHA-1 initialization, reset, conditional digest and byte output. The recording used a ten-second solver setting for the four bodies. |
+| [101](https://proofs.rs/report/101) | 85 | CRC stage 2, including ten new message contracts for `Table<16>`. The [recorder instructions](../crc/3.4.0/publication/README.md) explain how the local Lake dependency is built. |
+| [102](https://proofs.rs/report/102) | 160 | Network arithmetic, containment, ranges and subnet iteration. The [recorder instructions](../ipnet/2.12.2/publication/README.md) describe the patched toolchain and editorial update. |
+
+The 160 ipnet contracts refer to 151 distinct API labels. We checked the
+three published findings against the historical schema and allocation
+observations. Those optional integrations are outside the formal claims.
+
 ## Local proof work, 2026-12-24
 
-These results extend the December 23 snapshot below. The public report
-inventory is unchanged. Root counts include supporting proofs. Native tests
+These results extend the December 23 snapshot below. Root counts include supporting proofs. Native tests
 and source comparisons are separate checks.
 
 | Package | Locally checked scope | Limits |
@@ -15,7 +33,8 @@ and source comparisons are separate checks.
 | [sha1_smol](../sha1_smol/1.0.1/creusot/results.md) | Creusot checked all 121 selected roots for helpers, compression against a transcription, buffering, construction, reset, finalization and byte output. | The verification copy uses the documented adaptations. The streaming closure, `update` and `from` remain outside these proofs. |
 
 For [ipnet](../ipnet/2.12.2/README.md), the retained audit of 625 roots for
-160 mappings passed receipt and input checks. There was no new full replay.
+160 mappings passed receipt and input checks. Recording rebuilt the Lean
+models and checked all 160 mapped theorems without repeating extraction.
 Aggregation still needs models for iterator adapters, sorting, mutable slice
 writeback and vector extension.
 

@@ -1,5 +1,26 @@
 # Managed verification — ipnet/2.12.2
 
+## Aggregation investigation, 2026-12-24
+
+The retained `default-_94on_18` receipt passed a file-hash and input
+comparison for the existing 625 roots and 160 API mappings. This check
+used the previous run. It adds no aggregate contract.
+
+Separate extraction probes in `.work/aggregate-probe.W9KmTdak` selected
+`Ipv4Net::aggregate`, `Ipv6Net::aggregate` and `IpNet::aggregate` individually
+from the unchanged release. The managed extractor rejected each generated
+model. The IPv4 and IPv6 models each contained nine external axioms. The
+mixed version had a tenth for iterating over a borrowed vector.
+
+Including `alloc::vec::_::is_empty` in the IPv4 probe removed one axiom.
+The remaining eight cover `Iterator::map`, `Map::next`, `last_mut`,
+`sort_unstable`, three tuple comparison methods and `Vec::extend`.
+The [aggregation requirements](ipv4-aggregate-boundaries.md) describe the
+ordering and mutable writeback properties needed for a checked model.
+No probe output entered the verified profile.
+
+## Earlier verification
+
 The current `cp` acceptance is recorded in [the cp acceptance section](#cp-acceptance--2026-10-27-macos-arm64). Earlier sections and `evidence/summary.json` retain their original input scope.
 
 > Evidence storage: the [committed summary](evidence/summary.json) describes the original accepted inputs. Full logs and repeated snapshots are in the [local archive](evidence/archive.json), not distributed in Git. Packaging has not rerun the full proof pipeline; the checksummed compatibility fixtures remain available for fresh verification.

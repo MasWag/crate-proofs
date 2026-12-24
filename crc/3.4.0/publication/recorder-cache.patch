@@ -1,0 +1,14 @@
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -60,6 +60,11 @@
+     let destination = dir.join(".lake/packages");
+     fs::create_dir_all(&destination)?;
+     for package in packages {
++        // Local dependency is rebuilt from this same immutable checkout, never linked from cache.
++        if package["type"] == "path" && package["name"] == "«crc-proofs»" && package["dir"] == "../../default/proofs" {
++            ensure!(dir.join("../../default/proofs").canonicalize()?.starts_with(project.manifest.parent().unwrap().canonicalize()?), "CRC dependency outside package");
++            continue;
++        }
+         let name = package["name"].as_str().filter(|s| lean_name(s)).context("Invalid package name")?;
+         let rev = package["rev"].as_str().context("Missing package revision")?;
+         let url = package["url"].as_str().context("Missing package Git URL")?;
