@@ -2,20 +2,38 @@
 
 ## Published work
 
-The [inventory](publications.json) covers 60 public MasWag reports on 43 versions.
+The [inventory](publications.json) covers 71 public MasWag reports on 50 versions.
 The [README](../README.md#public-reports) links each report. All public records
 showed completed runs with zero failed checks. Their source commits are
 ancestors of main. These are author-recorded runs. This review
-did not replay the 43 historical recordings. Findings include conditions,
+did not replay every historical recording. Findings include conditions,
 ambiguities and defects. Overlapping profiles count separately.
 
 | Tool | Reports | Claims | Findings |
 |---|---:|---:|---:|
-| Aeneas | 34 | 415 | 40 |
-| Creusot | 25 | 335 | 13 |
+| Aeneas | 42 | 495 | 40 |
+| Creusot | 28 | 357 | 13 |
 | Kani | 1 | 1 | 0 |
 
-### Replay of unpublished work
+### Reports 86–96
+
+All eleven reports use `132da558`. Their package files match the pushed
+tip `ad5b67af`. The published API identifiers, paths, preconditions,
+evidence lines, run IDs and report text matched the reviewed recordings.
+The reports add 102 claims across seven new and four existing crate versions.
+No new findings were submitted.
+
+Eight Aeneas reports account for the 80 mappings below. The three Creusot
+reports cover four [mime accessors](https://proofs.rs/report/86),
+thirteen [humantime wrapper operations](https://proofs.rs/report/88)
+and five [emoji predicates](https://proofs.rs/report/93). The proof of
+`Mime::type_` remains supporting evidence outside the four mapped methods.
+The humantime recording excludes adapted derives, parsing and formatting.
+[Report 96](https://proofs.rs/report/96) records the phf_shared features
+`default`, `ptrhash` and `std`. Its recording used the standalone package
+feature fix described in the [recorder instructions](aeneas-recorder.md).
+
+### Replay evidence for reports 85–96
 
 [Report 85](https://proofs.rs/report/85) records the five Adler-32
 contracts at `e73dd078`. The separate replay `check-Ds0CSVjE` regenerated

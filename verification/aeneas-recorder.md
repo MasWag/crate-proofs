@@ -12,7 +12,13 @@ export PATH="$PWD/cli/target/debug:$PATH"
 
 The patch selects the exact package version for Cargo dependency trees.
 It lets the recorder discover generic methods in expanded Rust
-and pass the requested Cargo feature selection to expansion. On Unix,
+and pass the requested Cargo feature selection to expansion. For a
+single-member Aeneas workspace it passes local feature names directly to
+`cargo metadata`. For example, `phf_shared` uses `--features ptrhash`.
+Confirm that the recorded features include `default`, `std` and `ptrhash`.
+Cargo treats `phf_shared/ptrhash` as a dependency feature in that workspace.
+
+On Unix,
 AENEAS_PUBLICATION_PACKAGE_CACHE can point to a trusted Lake packages
 directory containing the locked dependencies, including their build products.
 The recorder checks the Git URLs, revisions and tracked files before linking

@@ -75,7 +75,20 @@
      if config.tool.is_aeneas() {
          crate::aeneas::validate_command(&command)?;
          ensure!(
-@@ -316,7 +315,7 @@
+@@ -253,7 +252,11 @@
+                 .features
+                 .iter()
+                 .map(|f| {
+-                    if f.contains('/') {
++                    // A standalone root has no self-dependency for pkg/feature.
++                    if f.contains('/')
++                        || (config.tool.is_aeneas()
++                            && m["workspace_members"].as_array().is_some_and(|v| v.len() == 1))
++                    {
+                         f.clone()
+                     } else {
+                         format!(
+@@ -316,7 +319,7 @@
              "--manifest-path",
          ])
          .arg(source.join(&relative_manifest))
@@ -84,7 +97,7 @@
          .current_dir(&source)
          .env("CARGO_TERM_COLOR", "never");
      if !selected.features.is_empty() {
-@@ -370,6 +369,7 @@
+@@ -370,6 +373,7 @@
      };
      if config.tool.is_aeneas() {
          crate::aeneas::require_clean_build(&source.join(relative_cwd))?;
