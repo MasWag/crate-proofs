@@ -1,21 +1,22 @@
 # Supplemental Aeneas recording packages
 
-## Local status on 2026-12-25
+## Published on 2026-12-25
 
-Eight standalone packages contain 25 proposed API mappings. They use proof
-inputs from commit `db553870`. The public report index still describes the
-previous publications. No report IDs or uploaded runs are assigned here.
+Eight standalone packages added 25 public claims. Commit `db553870` contains
+the local proof work. The [recorded source](https://github.com/MasWag/crate-proofs/tree/8a1b94782cf4f0fd3a2439cc8ec072f4ad8817e3)
+contains the publication packages. The [inventory](publications.json) lists
+each report's run ID and revision.
 
-| Version | Profile and configuration | Mapped behavior | Mappings |
-|---|---|---|---:|
-| bit-vec 0.10.2 | [counts](../bit-vec/0.10.2/publication/recordings/counts/proofs.toml) | Logical one and zero counts, checked overflow, block traversal and size hints | 4 |
-| bit-vec 0.10.2 | [predicates](../bit-vec/0.10.2/publication/recordings/predicates/proofs.toml) | Any, none and all, including the empty vector | 3 |
-| bit-vec 0.10.2 | [access](../bit-vec/0.10.2/publication/recordings/access/proofs.toml) | Set, push, callback construction and an unchecked read under an explicit slice law | 4 |
-| bit-vec 0.10.2 | [range](../bit-vec/0.10.2/publication/recordings/range/proofs.toml) | Borrowed iterator cloning, skipping and exact length hints | 3 |
-| bit-set 0.11.1 | [counts](../bit-set/0.11.1/publication/recordings/counts/proofs.toml) | Count, deprecated length and emptiness for u32 blocks | 3 |
-| bit-set 0.11.1 | [subset](../bit-set/0.11.1/publication/recordings/subset/proofs.toml) | Inclusion in both directions for u32 blocks | 2 |
-| anstyle-parse 1.0.1 | [release](../anstyle-parse/1.0.1/publication/recordings/release/proofs.toml) | State changes, both enum conversions and parameter iterator initialization | 4 |
-| toml_writer 1.2.0+spec-1.1.0 | [stream](../toml_writer/1.2.0+spec-1.1.0/publication/aeneas/crate/recordings/stream/proofs.toml) | Key and string builder metrics with adapted callees | 2 |
+| Report | Version | Profile and configuration | Mapped behavior | Claims |
+|---|---|---|---|---:|
+| [#108](https://proofs.rs/report/108) | bit-vec 0.10.2 | [counts](../bit-vec/0.10.2/publication/recordings/counts/proofs.toml) | Logical one and zero counts, checked overflow, block traversal and size hints | 4 |
+| [#113](https://proofs.rs/report/113) | bit-vec 0.10.2 | [predicates](../bit-vec/0.10.2/publication/recordings/predicates/proofs.toml) | Any, none and all, including the empty vector | 3 |
+| [#110](https://proofs.rs/report/110) | bit-vec 0.10.2 | [access](../bit-vec/0.10.2/publication/recordings/access/proofs.toml) | Set, push, callback construction and an unchecked read under an explicit slice law | 4 |
+| [#111](https://proofs.rs/report/111) | bit-vec 0.10.2 | [range](../bit-vec/0.10.2/publication/recordings/range/proofs.toml) | Borrowed iterator cloning, skipping and exact length hints | 3 |
+| [#112](https://proofs.rs/report/112) | bit-set 0.11.1 | [counts](../bit-set/0.11.1/publication/recordings/counts/proofs.toml) | Count, deprecated length and emptiness for u32 blocks | 3 |
+| [#114](https://proofs.rs/report/114) | bit-set 0.11.1 | [subset](../bit-set/0.11.1/publication/recordings/subset/proofs.toml) | Inclusion in both directions for u32 blocks | 2 |
+| [#109](https://proofs.rs/report/109) | anstyle-parse 1.0.1 | [release](../anstyle-parse/1.0.1/publication/recordings/release/proofs.toml) | State changes, both enum conversions and parameter iterator initialization | 4 |
+| [#115](https://proofs.rs/report/115) | toml_writer 1.2.0+spec-1.1.0 | [stream](../toml_writer/1.2.0+spec-1.1.0/publication/aeneas/crate/recordings/stream/proofs.toml) | Key and string builder metrics with adapted callees | 2 |
 
 The two borrowed `IntoIterator` implementations are supporting results.
 The recorder does not discover those references as separate public APIs.
@@ -44,11 +45,10 @@ only the allowed transitive axioms `propext`, `Classical.choice` and
 `Quot.sound`. This audit does not validate the Rust translation or
 discharge the library assumptions listed in each report.
 
-The patched 0.5.0 CLI accepted the configuration, Lake dependency and
-expanded Rust API mappings in isolated copies with no Git repository.
-Each invocation then stopped at the Git remote check. A complete recorder
-run requires a clean checkout of a pushed commit. No SARIF, recorded run
-or server-side validation is claimed. Native checks are documented in
+The patched 0.5.0 recorder rebuilt each selection from the pushed source.
+All eight runs passed. The server validated every API binding in dry runs
+before publication. The published reports matched the submitted API identifiers, theorem references, preconditions, source links and report
+fields after trimming final newlines. Native checks are documented in
 the corresponding version's `aeneas/PROFILE/README.md`.
 
 ## Local verification

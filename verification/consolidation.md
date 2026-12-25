@@ -1,10 +1,12 @@
 # Verification and publication review
 
-## Local supplemental packages, 2026-12-25
+## Reports 108–115, 2026-12-25
 
-[Eight Aeneas packages](supplemental-recordings.md) prepare 25 mappings for
-bit-vec, bit-set, anstyle-parse and toml_writer. All standalone builds and
-mapped theorem audits passed. Recording and publication remain pending.
+[Eight Aeneas packages](supplemental-recordings.md) added 25 claims from
+[source commit 8a1b9478](https://github.com/MasWag/crate-proofs/tree/8a1b94782cf4f0fd3a2439cc8ec072f4ad8817e3).
+The public reports matched the submitted run IDs, APIs, preconditions and
+evidence links. The service trimmed final newlines in the report text.
+All earlier reports and findings retain their own scope.
 
 ## Reports 104–107, 2026-12-25
 
