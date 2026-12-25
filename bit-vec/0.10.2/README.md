@@ -26,6 +26,15 @@ Profiles ([`aeneas/profiles.toml`](aeneas/profiles.toml)):
   ([`tests/differential.rs`](aeneas/profiles/adapted/patches/adapted-bodies.patch)),
   not on a formal equivalence proof.
 
+The local [counting supplement](aeneas/counts/README.md) checks the unchanged
+`count_ones` and `count_zeros` iterator pipelines, including the exact checked
+overflow condition for summing padded zeros.
+
+Additional Aeneas checks cover [block predicates](aeneas/predicates/README.md),
+[borrowed iteration](aeneas/range/README.md) and [access and mutation](aeneas/access/README.md).
+The latter proves the index bounds for `get_unchecked` and states the
+library read premise needed for its value result.
+
 A separate [Creusot workspace](creusot/README.md) (Creusot 0.14.0, own toolchain and
 runner) checks the primitive `BitBlock` `bits`/`one`/`zero` impls and the empty
 constructors, including `BitVec::<u32>::new`/`with_capacity`, on an annotation-only copy of
@@ -69,7 +78,7 @@ this checkout's ancestor `.cargo/config.toml`; that entry is not part of the
 resolved dependency graph.
 
 The proofs.rs report package (default profile) is in [`publication/`](publication);
-check it with `python3 publication/check.py`. It has not been recorded or published.
+check it with `python3 publication/check.py`.
 
 ## Owning iterator length
 

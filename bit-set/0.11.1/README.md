@@ -8,6 +8,10 @@ archive identifies commit `cd5b4392be151fb507f3bdbf71ce1e73885dbc28` of
 contain-rs/bit-vec (workspace member `set`). The source lock inventories every
 archive file; the restored tree stays under `.work/source`.
 
+Local Aeneas supplements check the release [count and emptiness methods](aeneas/counts/README.md)
+and [subset and superset checks](aeneas/subset/README.md) over five unsigned
+word types under explicit primitive and iterator assumptions.
+
 The dependency bit-vec is used at 0.10.1, the version in the release
 `Cargo.lock`. bit-vec 0.10.2 (2026-11-10) changes only `process`/`nand`/`nor`/
 `xnor` and `split_off`, none of which bit-set calls. bit-vec bodies are

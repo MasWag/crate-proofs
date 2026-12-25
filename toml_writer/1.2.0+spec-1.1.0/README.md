@@ -19,6 +19,11 @@ The [derivation](scripts/derive.py) uses a separate manifest without dev
 dependencies and the [reviewed patch](verification/adaptation/extraction.patch).
 The outer workspace retains the release manifest surface and its lockfile.
 
+The [string writer supplement](aeneas/stream/README.md) checks both builder
+constructors with adapted metric scans, UTF-8 slice boundaries and a model
+of callback requests through the first writer error. After the managed run,
+use `bash aeneas/stream/verify.sh` to replay it.
+
 ## Findings
 
 - [TW-001](verification/findings/TW-001.md) documents invalid output from two spellings of the same key in an inline table.

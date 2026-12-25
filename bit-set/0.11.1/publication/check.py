@@ -10,7 +10,7 @@ The publication package in this directory is what cargo-proofs records:
   equals ``../Cargo.lock`` byte for byte.
 * ``proofs/`` is a standalone Lake package. ``BitSet.lean`` (the generated model
   ``Generated/aarch64-apple-darwin/BitSet.lean``), ``Model.lean``, ``Specs.lean``,
-  ``Proofs.lean``, ``Proofs/Release.lean``, ``StatementCheck.lean``, ``Satisfiable.lean`` and ``lean-toolchain`` are
+  ``Proofs.lean``, ``Proofs/Release.lean``, ``Proofs/Words.lean``, ``StatementCheck.lean``, ``Satisfiable.lean`` and ``lean-toolchain`` are
   byte-identical to the managed default profile. ``lake-manifest.json`` differs
   only in the package name. ``lakefile.toml`` requires the official Aeneas Git
   revision instead of the managed local path and uses root module paths.
@@ -37,6 +37,7 @@ COPIED = {
     'Specs.lean': 'proofs/Specs.lean',
     'Proofs.lean': 'proofs/Proofs.lean',
     'Proofs/Release.lean': 'proofs/Proofs/Release.lean',
+    'Proofs/Words.lean': 'proofs/Proofs/Words.lean',
     'StatementCheck.lean': 'proofs/StatementCheck.lean',
     'Satisfiable.lean': 'proofs/Satisfiable.lean',
     'lean-toolchain': 'proofs/lean-toolchain',

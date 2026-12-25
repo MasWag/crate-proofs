@@ -1,0 +1,83 @@
+{
+  "inputs": {
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/stream/Stream.lean": "8c57bb8bfc34017adace573e99bc2caafd05b27a4f8347f59b2885febceb8352",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/stream/FunsExternal.lean": "ef32ce67eedcd076c25492f4920e6b8ea60d14306a23afc2ced6e6f6be96348c",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/stream/verify.py": "5bb445b1aaae5f9d255d7e454b4d0e68f9b9277c05c1240b7dbec2a5cb7bb7fd",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/stream/verify.sh": "31a09393b16760cdb66d1ead41aa0c4c9309aab3d7beff04928062b10dc67cb5",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/profiles/default/proofs/Proofs/String.lean": "e733f266db1b1f3f9ce31d7311df67baf7a6e68376f2ff30881250b91be237dc",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/profiles/default/proofs/Proofs/ShortEscape.lean": "a98d1662ae58acd18d3274b8388185b59fd04375ebe83c0d6418d24da6dbf4f7",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/profiles/default/proofs/Specs/Writer.lean": "638c708f2a1af316fa74a677145037f696b3ccd34c49b6a68c86977ca1461bd1",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/profiles/default/proofs/Generated/aarch64-apple-darwin/WriterCore.lean": "de991e2a29ecfd382b33eaf5a7c4ea4731668b595b0d941c0ce945909215e83e",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/profiles/default/toolchain.lock.json": "0a82c692b4f20e3bf46660ea8344167f4ce604239db4cbd0b42d2766247e1038",
+    "toml_writer/1.2.0+spec-1.1.0/aeneas/profiles/default/extraction.json": "4d479ef613b78803f5ac162b56b9088d7fc77fc43a5c38efb993a95dcf9bcce8",
+    "scripts/aeneas-extract.py": "2eef8fcc3f5c59173015eb8e1ed68db5c5294efb2d0bde0a4228a1af10d231ad",
+    "toml_writer/1.2.0+spec-1.1.0/verification/adaptation/extraction.patch": "ba5bf3b4a7623cf7d3779c63b559b6921158af75fa3e42bd2df7121613ed4c86",
+    "toml_writer/1.2.0+spec-1.1.0/source.lock.json": "66cbd120b53e9b4a186118f0646e8a6243c63a215939398c5ce8e279925493be",
+    "toml_writer/1.2.0+spec-1.1.0/scripts/derive.py": "eeb3ab200137f1d2f72b1abfa468fa5825015e8484242cfc836faa056301b1e4",
+    "toml_writer/1.2.0+spec-1.1.0/scripts/environment.sh": "7402c4a149e0b3a88d25592712848418985f6b2eccf89da535c174c798320a39",
+    "toml_writer/1.2.0+spec-1.1.0/.work/selected-tools/receipt.json": "9570c3ff4123ea7bcee4fc1b93895e40c76b212429d17831ffcf2fb853418fdd"
+  },
+  "models": {
+    "WriterCore/Types": "7605e6d4be0c006f8e83a61dfbd2c65f9d24d322c7e0df3874954903080397c0",
+    "WriterCore/FunsExternal": "ef32ce67eedcd076c25492f4920e6b8ea60d14306a23afc2ced6e6f6be96348c",
+    "WriterCore/Funs": "8642b6aae72de73d2414e98e9d62580e5c3a10896af06511bf95408c3a88ff84",
+    "WriterCore": "c36c17deb91d432dc04e526e6e9be153bb9885e428adfedb7bc33075eef2ff31",
+    "Specs/Writer": "638c708f2a1af316fa74a677145037f696b3ccd34c49b6a68c86977ca1461bd1",
+    "Proofs/String": "e733f266db1b1f3f9ce31d7311df67baf7a6e68376f2ff30881250b91be237dc",
+    "Proofs/ShortEscape": "a98d1662ae58acd18d3274b8388185b59fd04375ebe83c0d6418d24da6dbf4f7",
+    "Stream": "8c57bb8bfc34017adace573e99bc2caafd05b27a4f8347f59b2885febceb8352"
+  },
+  "audit": {
+    "WriterStream.length_bytes": [
+      "propext"
+    ],
+    "WriterStream.source_bytes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WriterStream.new_key": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WriterStream.new_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WriterStream.suffix_bytes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WriterStream.scan_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WriterStream.body_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WriterStream.full_body": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WriterStream.first_error": [
+      "Quot.sound"
+    ],
+    "WriterStream.unicode_source": [
+      "propext"
+    ],
+    "WriterStream.writer_contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "llbc": "7e54e75edbbf163e7d06ec895c71673a140a83fe411897d017330443d53cc32a",
+  "run": "stream-lvv5to9a"
+}

@@ -1,6 +1,6 @@
 # bit-set 0.11.1 public API inventory and coverage ledger
 
-Every theorem is for `B = u32`. Where the body needs them, theorems assume a `LawfulU32` instance (T5) and `Valid` inputs (T1); each theorem's premises are in `theorems.json`. Theorem names are in `theorems.json` of the owning profile.
+The original recorder mappings are for `B = u32`. Where the body needs them, theorems assume a `LawfulU32` instance (T5) and `Valid` inputs (T1); each theorem's premises are in `theorems.json`. Theorem names are in `theorems.json` of the owning profile.
 
 Status values: **proved (release body)** = Aeneas theorem on the unchanged
 release bodies; **proved (annotated release copy)** = Creusot proof of the release
@@ -11,7 +11,7 @@ differential test; **open/blocked/not attempted** = no claim. Creusot results
 are partial correctness (no termination obligation; relevant to the loops reached by
 `make_empty`/`clear` and `insert`) and are listed with their run in
 `creusot/results.md`; Aeneas results (total success) are in the two profiles'
-`results.md`. All results are for `B = u32`. Refuted: none.
+`results.md`. The table includes local release supplements where linked. Refuted: none.
 
 | Public item | Aeneas | Creusot | Strongest result (tool) |
 | --- | --- | --- | --- |
@@ -26,13 +26,13 @@ are partial correctness (no termination obligation; relevant to the loops reache
 | `BitSet::into_bit_vec`, `get_ref`, `get_mut` | proved (release body) | proved (annotated release copy) | proved (release body) |
 | `BitSet::shrink_to_fit()` | proved (adapted rewrite) | blocked: `take_while`/`count` have no creusot-std contract | proved (adapted rewrite), Aeneas |
 | `BitSet::union_with`, `intersect_with`, `difference_with`, `symmetric_difference_with` | proved (adapted rewrite) (core `other_op`) | not attempted (`match_words` contract) | proved (adapted rewrite), Aeneas |
-| `BitSet::count()`, `len()` (deprecated) | proved (adapted rewrite) | blocked: `Iterator::fold` has no contract | proved (adapted rewrite), Aeneas |
-| `BitSet::is_empty()` | proved (adapted rewrite) | blocked: `Iterator::all` has no contract | proved (adapted rewrite), Aeneas |
+| `BitSet::count()`, `len()` (deprecated) | [proved on release, five word types](../../counts/README.md) | blocked: `Iterator::fold` has no contract | proved (release body), Aeneas |
+| `BitSet::is_empty()` | [proved on release, five word types](../../counts/README.md) | blocked: `Iterator::all` has no contract | proved (release body), Aeneas |
 | `BitSet::make_empty()`, `clear()` (deprecated) | proved (adapted rewrite) | proved (annotated release copy) | proved (annotated release copy), Creusot |
 | `BitSet::reset()` | proved (adapted rewrite) | proved (annotated release copy) | proved (annotated release copy), Creusot |
 | `BitSet::contains(v)` | proved (release body) | proved (annotated release copy) | proved (release body) |
 | `BitSet::is_disjoint` | proved (adapted rewrite) | blocked: Creusot 0.14 ICE on `TwoBitPositions` fn-pointer field | proved (adapted rewrite), Aeneas |
-| `BitSet::is_subset`, `is_superset` | proved (adapted rewrite) | blocked: `Iterator::all` | proved (adapted rewrite), Aeneas |
+| `BitSet::is_subset`, `is_superset` | [proved on release, five word types](../../subset/README.md) | blocked: `Iterator::all` | proved (release body), Aeneas |
 | `BitSet::insert(v)` | proved (adapted rewrite) (incl. panic at `usize::MAX`) | proved (annotated copy; adapted A2 in `grow`) for `v < usize::MAX` | proved for v < usize::MAX (Creusot, annotated copy) + panic case (Aeneas, adapted) |
 | `BitSet::remove(v)` | release body blocked (library `Formatter` axiom via `BitVec::set`); proved (adapted rewrite) | proved (annotated release copy) | proved (annotated release copy), Creusot |
 | `BitSet::truncate(e)` | proved (adapted rewrite) | proved (annotated release copy) (`Vec::truncate` std model S4) | proved (annotated release copy), Creusot |
@@ -55,14 +55,40 @@ Core algorithms named in specification.md §4 and their status:
 | --- | --- |
 | `other_op` + `match_words` block loop (C11–C14) | proved (adapted), including the `debug_assert!` |
 | `BlockIter::next` / `count` / `size_hint`, `TwoBitPositions` (C27–C29) | proved (adapted) |
-| `is_subset` (C21) | proved (adapted) |
-| `count` (C15) | proved (adapted) |
+| `is_subset` (C21) | [proved on release](../../subset/README.md) and adapted |
+| `count` (C15) | [proved on release](../../counts/README.md) and adapted |
 | `shrink_to_fit` (C10) | proved (adapted) |
 | `insert` via `BitVec::grow`/`set` (C23) | proved (adapted, with adapted `grow` and `set`) |
 | `contains` via `BitVec::get`/`Index` (C19) | proved (release) |
 
-Aeneas counts: 11 release-body API theorems, mapped in `proofs.toml`; 49 adapted
-theorems, not mapped; 0 refutations. The release-body `remove` theorem has a library
+The managed selection maps 11 release-body API theorems in `proofs.toml`.
+The 49 adapted theorems and five further release methods in the counts
+and subset supplements are outside that mapping. There are no refutations. The release-body `remove` theorem has a library
 `Formatter` axiom among its transitive axioms and is not counted. The 4 findings are native observations; see
 `verification/findings/`.
 
+
+## Generic block supplement
+
+The default profile also checks [Proofs/Words.lean](proofs/Proofs/Words.lean)
+against the original polymorphic translations. These are additional local
+results for nine methods already mapped at `u32`. The published selection
+and the frozen contracts are unchanged.
+
+| Contract | Extra release-body scope |
+| --- | --- |
+| C1 `new_general`, `Default::default` | Any block type, exact empty representation. Validity and empty membership hold for unsigned word blocks. |
+| C3 `from_bit_vec_general`, C5 `into_bit_vec`, C6 `get_ref`, C7 `get_mut` | Any block type, exact representation including the mutable return's writeback. |
+| C31 `Clone::clone` | Any block type whose element clone succeeds and preserves its value. |
+| C2 `with_capacity_general`, C19 `contains` | Per-type results for `u8`, `u16`, `u32`, `u64` and `usize` under the operator laws below. Membership requires a valid input. |
+
+The membership model reads the low-order bit at position `i % w` in
+block `i / w`, restricted to indices below the bit length. Validity
+requires exactly the rounded-up block count and zero spare bits.
+`BitSetWords.Laws` requires the correct word width, zero and one, identity
+cloning, and the standard unsigned semantics of subtraction, left shift,
+bitwise AND and inequality. The concrete model witnesses prove that the
+laws are jointly satisfiable. As with T5, correspondence of the operator
+dictionary to the Rust implementation remains a premise. The witnesses do
+not verify the dependency's trait implementations or any unused operation.
+The supplement makes no claim for the iterator bodies or the adapted code.

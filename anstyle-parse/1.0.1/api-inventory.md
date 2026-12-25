@@ -12,13 +12,17 @@ differential tests; `refuted` is a checked `¬ contract` theorem; `unproved` and
 `excluded` give the reason. Suspected violations V1–V8 are described in the
 specifications; findings are in `verification/findings/`.
 
+The [release supplement](aeneas/release/README.md) uses the adapted profile's
+frozen contracts with release entry points. Its theorem names have the prefix
+`ReleaseProofs.`. These local checks are separate from the managed reports.
+
 ## Crate root
 
 | Item | Rust signature | Contract | Profile | Tool | Status |
 |---|---|---|---|---|---|
 | `Parser` (struct) | `pub struct Parser<C = DefaultCharAccumulator>` | adapted §Abstract parser state (`Model`, `Abs`) | adapted | — | type; see the rows below |
 | `Parser::new` | `impl<C: CharAccumulator> Parser<C> { pub fn new() -> Parser }` | adapted §Exclusions; intended: `Parser_default_spec` with `C = Utf8Parser`; V8; Creusot `NEW` | creusot | Creusot | proved (Creusot, annotated release body, partial correctness): `NEW` (`is_initial(result)`); API observation ANSTYLE-PARSE-006 (native) |
-| `Parser::advance` | `pub fn advance<P: Perform>(&mut self, performer: &mut P, byte: u8)` | `Parser_advance_spec` (V6); `Parser_advance_spec_no_lead_completion` (variant); `Csi_sequence_spec`; `Osc_sequence_spec`; `Parser_ascii_advance_total` (V5) | adapted | Aeneas | proved (Aeneas adapted copy): one step under the no-lead-completion premise (`parser_advance_spec_no_lead_completion`), CSI and OSC sequences (`csi_sequence_spec`, `osc_sequence_spec`); refuted: `Parser_advance_spec` (005), `Parser_ascii_advance_total` (003); release body blocked in Aeneas (transmute, MaybeUninit, raw pointer) and Creusot (raw-pointer dereference in `osc_dispatch`, transmute without contract; `creusot/probes/`) |
+| `Parser::advance` | `pub fn advance<P: Perform>(&mut self, performer: &mut P, byte: u8)` | `Parser_advance_spec` (V6); `Parser_advance_spec_no_lead_completion` (variant); `Csi_sequence_spec`; `Osc_sequence_spec`; `Parser_ascii_advance_total` (V5) | adapted | Aeneas | proved (Aeneas adapted copy): one step under the no-lead-completion premise (`parser_advance_spec_no_lead_completion`), CSI and OSC sequences (`csi_sequence_spec`, `osc_sequence_spec`); refuted: `Parser_advance_spec` (005), `Parser_ascii_advance_total` (003); release UTF-8 helper proved (`utf8_step`), full release body blocked in Aeneas (`u8 as char`, MaybeUninit, raw pointer) and Creusot (raw-pointer dereference in `osc_dispatch`, transmute without contract; `creusot/probes/`) |
 | `Default for Parser<C>` | `#[derive(Default)]`, `C: Default` | `Parser_default_spec`; Creusot `DEFAULT-GEN` | adapted, creusot | Aeneas + Creusot | proved: Aeneas adapted `parserDefault`; Creusot (annotated copy; derived impl verified as the `creusot-std` derive expansion, partial correctness) `DEFAULT-GEN`, `DEFAULT-U8` |
 | `Clone for Parser<C>` | `#[derive(Clone)]`, `C: Clone` | `Parser_clone_spec` | default | Aeneas | proved (release): `parserClone` (premise: `C::clone` is the identity) |
 | `PartialEq for Parser<C>` | `#[derive(PartialEq)]`, `C: PartialEq` | `Parser_eq_spec` (V4); `Parser_eq_sound` | adapted | Aeneas | refuted (adapted): `parserEq_refuted` (ANSTYLE-PARSE-002); soundness proved (adapted): `parserEqSound` |
@@ -57,8 +61,8 @@ specifications; findings are in `verification/findings/`.
 | `Params` (struct) | `pub struct Params` (private fields) | default §Parameter groups (`ParamsRepr`, `ParamsOpen`) | default, adapted | — | type; see the rows below |
 | `Params::len` | `pub fn len(&self) -> usize` | `Params_len_counts_parameters` (V1); alternative reading `Params_len_counts_values` | default | Aeneas | refuted (release): `paramsLen_refuted` (ANSTYLE-PARSE-001); actual behaviour `paramsLenCountsValues` (counts values) |
 | `Params::is_empty` | `pub fn is_empty(&self) -> bool` | `Params_is_empty_spec` | default | Aeneas | proved (release): `paramsIsEmpty` |
-| `Params::iter` | `pub fn iter(&self) -> ParamsIter<'_>` | `Params_iter_spec` | adapted | Aeneas | proved (adapted): `paramsIter` |
-| `IntoIterator for &Params` | `fn into_iter(self) -> ParamsIter<'a>` (`Item = &'a [u16]`) | `Params_into_iter_spec` | adapted | Aeneas | proved (adapted): `paramsIntoIter` |
+| `Params::iter` | `pub fn iter(&self) -> ParamsIter<'_>` | `Params_iter_spec` | adapted, release supplement | Aeneas | proved (release and adapted): `paramsIter` |
+| `IntoIterator for &Params` | `fn into_iter(self) -> ParamsIter<'a>` (`Item = &'a [u16]`) | `Params_into_iter_spec` | adapted, release supplement | Aeneas | proved (release and adapted): `paramsIntoIter` |
 | `Default for Params` | `#[derive(Default)]` | `Params_default_spec` | default | Aeneas | proved (release): `paramsDefault` |
 | `Clone for Params` | `#[derive(Clone)]` | `Params_clone_spec` | default | Aeneas | proved (release): `paramsClone` |
 | `PartialEq for Params` | `#[derive(PartialEq)]` | `Params_eq_spec` (V3); `Params_eq_sound` | default | Aeneas | refuted (release): `paramsEq_refuted` (ANSTYLE-PARSE-002); proved (release): soundness `paramsEqSound` |
@@ -73,9 +77,9 @@ specifications; findings are in `verification/findings/`.
 
 | Item | Rust signature | Contract | Profile | Tool | Status |
 |---|---|---|---|---|---|
-| `state::state_change` | `pub const fn state_change(state: State, byte: u8) -> (State, Action)` | `StateChange_spec` (model `specTransition`) | adapted | Aeneas | proved (Aeneas adapted copy): `stateChange` (all 16 × 256 inputs); release body blocked in Aeneas and Creusot (`mem::transmute` has no model) |
+| `state::state_change` | `pub const fn state_change(state: State, byte: u8) -> (State, Action)` | `StateChange_spec` (model `specTransition`) | adapted, release supplement | Aeneas | proved (release and adapted): `stateChange` (all 16 × 256 inputs), release `unpack_eq` and `nibble_tags` under a byte-to-enum model. Creusot lacks the transmute contract |
 | `State` (enum) | `#[repr(u8)] pub enum State { Anywhere = 0, …, Utf8 = 15 }` | adapted §Discriminants (`stateOfNat`) | adapted | Aeneas | — |
-| `TryFrom<u8> for State` | `fn try_from(raw: u8) -> Result<State, u8>` | `State_try_from_spec` | adapted | Aeneas | proved (adapted): `stateTryFrom` |
+| `TryFrom<u8> for State` | `fn try_from(raw: u8) -> Result<State, u8>` | `State_try_from_spec` | adapted, release supplement | Aeneas | proved (release and adapted): `stateTryFrom` |
 | `Default for State` | `#[derive(Default)]` (`#[default] Ground`) | `State_default_spec` | default | Aeneas | proved (release): `stateDefault` |
 | `Clone for State` | `#[derive(Clone)]` | `State_clone_spec` | default | Aeneas | proved (release): `stateClone` |
 | `Copy for State` | `#[derive(Copy)]` | marker | none | — | excluded: marker trait, no body |
@@ -83,7 +87,7 @@ specifications; findings are in `verification/findings/`.
 | `Eq for State` | `#[derive(Eq)]` | marker | none | — | excluded: marker trait, no body |
 | `Debug for State` | `#[derive(Debug)]` | — | none | — | excluded: formatter output not modelled |
 | `Action` (enum) | `#[repr(u8)] pub enum Action { Nop = 0, …, BeginUtf8 = 15 }` | adapted §Discriminants (`actionOfNat`) | adapted | Aeneas | — |
-| `TryFrom<u8> for Action` | `fn try_from(raw: u8) -> Result<Action, u8>` | `Action_try_from_spec` | adapted | Aeneas | proved (adapted): `actionTryFrom` |
+| `TryFrom<u8> for Action` | `fn try_from(raw: u8) -> Result<Action, u8>` | `Action_try_from_spec` | adapted, release supplement | Aeneas | proved (release and adapted): `actionTryFrom` |
 | `Default for Action` | `#[derive(Default)]` (`#[default] Nop`) | `Action_default_spec` | default | Aeneas | proved (release): `actionDefault` |
 | `Clone for Action` | `#[derive(Clone)]` | `Action_clone_spec` | default | Aeneas | proved (release): `actionClone` |
 | `Copy for Action` | `#[derive(Copy)]` | marker | none | — | excluded: marker trait, no body |
@@ -96,5 +100,6 @@ specifications; findings are in `verification/findings/`.
 `ReadmeDoctests` exists only under `cfg(doctest)`. `Parser::{params, intermediates,
 process_utf8, perform_state_change, osc_dispatch, perform_action}`,
 `Params::{is_full, clear, push, extend}`, `ParamsIter::new`, `state::{unpack, pack,
-table::STATE_CHANGES}`, `MAX_*` constants and `VtUtf8Receiver` are private. They are
-covered only through the public contracts above.
+table::STATE_CHANGES}`, `MAX_*` constants and `VtUtf8Receiver` are private. The release supplement
+checks `process_utf8`, `state_change_` and `unpack` directly. Other helpers enter
+the proofs through the public contracts above.

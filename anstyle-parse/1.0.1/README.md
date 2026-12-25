@@ -12,6 +12,7 @@ into ignored `.work/source`. Extraction uses default features (`utf8`) on
 | Path | Content |
 | --- | --- |
 | `Cargo.toml`, `Cargo.lock` | Independent workspace compiling `.work/source` (lockfile = release lockfile plus the repository's `[[patch.unused]]` entry) |
+| [`aeneas/release/`](aeneas/release/README.md) | Supplemental unchanged-body proofs for the transition table, unpacking, UTF-8 step helper, conversions and iterator construction |
 | `aeneas/profiles/default/` | Unchanged release bodies: `Params`/`ParamsIter` accessors and iterator, derived traits, `Parser::clone` |
 | `aeneas/profiles/adapted/` | Add-only verification copies (`patches/`, `adapted-source.json`, `scripts/prepare-source.py`): `state_change`, `Parser::advance`, `TryFrom`, `Default`/`PartialEq` for `Parser`, `Params::iter` |
 | `*/specification.md`, `*/proofs/Specs.lean` | Contracts written by a separate specification role before the proofs |
@@ -30,6 +31,7 @@ export PATH=/opt/homebrew/opt/rustup/bin:$PATH RUSTUP_AUTO_INSTALL=0
 bash scripts/setup.sh                       # once, online
 bash scripts/verify.sh --offline            # default profile
 bash scripts/verify.sh --profile adapted --offline
+bash aeneas/release/verify.sh              # supplemental release-body proofs
 python3 publication/check.py
 python3.11 creusot/scripts/verify.py      # Creusot profile (separate toolchain, see creusot/README.md)
 ```
@@ -43,7 +45,9 @@ fingerprints before and after. See each profile's `results.md`.
 
 * The state table (`state_change`) is proved equal, for all 16 × 256 inputs, to a
   transition function written independently from the crate's `generate_state_changes!`
-  input (adapted copy; the release `unpack` uses `transmute`).
+  input. The [supplement](aeneas/release/README.md) checks the release body with a
+  model of the two byte-to-enum casts, including a proof that each tag is valid.
+  It also checks both `TryFrom<u8>` conversions and both `Params` iterator constructors.
 * One `Parser::advance` step is proved for every accumulator `C` and performer `P` to make
   exactly the specified performer calls and reach the specified abstract state (adapted
   copy), under four premises: the `u8 as char` boundary (`ByteCharIsCast`), the parser
@@ -59,8 +63,9 @@ fingerprints before and after. See each profile's `results.md`.
   proved for the adapted copies. `Utf8Parser::add` (against Unicode Table 3-7, describing
   the byte loss of 004), its derives, `Parser::new` and `Default for Parser` are proved
   with Creusot on the annotated copy (partial correctness; termination checked only for
-  utf8parse's `State::advance`); the Creusot run is reported in `creusot/results.md`. The release `state_change` and
-  `Parser::advance` remain blocked in both tools (`mem::transmute`, raw-pointer
-  dereference in `osc_dispatch`).
+  utf8parse's `State::advance`); the Creusot run is reported in `creusot/results.md`. The supplement
+  checks the release `process_utf8` helper against the UTF-8 branch of the step
+  contract. The complete release `Parser::advance` remains blocked in both tools,
+  including the raw-pointer dereference in `osc_dispatch`.
 * Native tests are reported separately from formal proof. Adapted copies are tied to the
   release only by native differential tests.

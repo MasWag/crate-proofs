@@ -3,6 +3,7 @@
 Status keys:
 
 - **D**: proved with Aeneas on the unchanged release body (`default` profile).
+- **S**: proved on unchanged release bodies in local supplements using the linked standard-library models and premises.
 - **I**: proved with Aeneas on the unchanged release body (`iter` profile).
 - **A**: proved with Aeneas on a disclosed add-only rewrite (`adapted` profile). This is
   not a proof of the release body. Correspondence rests on review and native
@@ -41,23 +42,24 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 | `with_capacity_general` | **D** `api_with_capacity_general` (contents only); **C** (empty result; no panic provided `B::bits()` meets the trait contract `>= 8`, multiple of 8, which is checked only for the five primitive impls) |
 | `from_elem_general` | **D** `api_from_elem_general` |
 | `from_bytes_general` | **A** `api_from_bytes_general_adapted` (failure when `8 * bytes.len()` overflows; the adapted body uses a loop for `util::reverse_bits`, proved separately as `api_reverse_bits_adapted`). Creusot: blocked, because reading the `REVERSE_TABLE` static causes an internal compiler error (ICE). |
-| `from_fn_general` | **A** `api_from_fn_general_adapted`. The release body is blocked: the Aeneas proof reaches the backend axiom `core.fmt.Formatter` through `set`'s formatted panic message, and Creusot has no generic operator semantics. |
+| `from_fn_general` | **S** [sequential callback results, failures and divergence](../../access/README.md). **A** `api_from_fn_general_adapted`. |
 | `blocks`, `storage` | **D** `api_blocks`, `api_storage`; **C** (storage view / iterator over exactly the storage) |
 | `storage_mut`, `set_len` (unsafe) | excluded: unsafe raw-state mutators |
 | `get` | **D** `api_get` |
-| `get_unchecked` (unsafe) | unproved. Aeneas: the library models `slice::get_unchecked` only by an axiom. Creusot: blocked (generic `==` on `B`, no operator semantics). |
+| `get_unchecked` (unsafe) | **S** [index bounds and conditional read](../../access/README.md). The bit value requires `InBoundsRead` for the opaque slice operation. |
 | `get_mut`, `get_unchecked_mut`, `iter_mut` | excluded: `Rc<RefCell<&mut BitVec>>`; neither tool has a `RefCell` model |
-| `set` | **A** `api_set_adapted` (success and out-of-range panic). Release body blocked: Formatter axiom (Aeneas), generic operators (Creusot). |
+| `set` | **S** [replacement and out-of-range panic](../../access/README.md). **A** `api_set_adapted`. |
 | `set_all`, `negate`, `fill`, `clear`, `truncate`, `pop` | **A** `api_*_adapted` |
 | `remove_all` | **A** `api_remove_all_adapted`; **C** on the release body (`nbits == 0`, empty storage) |
 | `union`, `intersect`, `or`, `and`, `difference`, `xor`, `nand`, `nor`, `xnor` | **A** `api_*_adapted` (result bits, "changed" flag, length-mismatch failure) |
-| `none`, `any`, `eq_vec` | **A** `api_none_adapted`, `api_any_adapted`, `api_eq_vec_adapted` |
-| `count_ones` | **A** `api_count_ones_adapted` |
-| `count_zeros` | **A** `api_count_zeros_adapted`, with the contract weakened by a size premise `len + w ≤ 2^64` (spec change, adapted Addendum 3). Violating it needs about 2 EiB of storage. |
-| `all`, `grow`, `insert`, `remove`, `append`, `split_off` | **A** `api_all_adapted`, `api_grow_adapted`, `api_insert_adapted`, `api_remove_adapted`, `api_append_adapted`, `api_split_off_adapted`. Each failure case is proved as a failure, not as a specific panic message: `grow` and `append` on length overflow, `insert`/`split_off` when `at > len`, `remove` when `at >= len`. `insert` also fails when `at ≤ len = usize::MAX` (`insert_overflow_adapted_contract`, Addendum 4). |
+| `none`, `any`, `all` | **S** [none_release, any_release, all_release](../../predicates/README.md). **A** `api_none_adapted`, `api_any_adapted`, `api_all_adapted`. |
+| `eq_vec` | **A** `api_eq_vec_adapted`. [Release extraction blocker](../../range/README.md#remaining-comparison-gap). |
+| `count_ones` | **S** `ones`. **A** `api_count_ones_adapted` |
+| `count_zeros` | **S** `zeros` proves the exact result or checked overflow according to whether the false count plus padding fits. **A** `api_count_zeros_adapted`, with the contract weakened by a size premise `len + w ≤ 2^64` (spec change, adapted Addendum 3). Violating it needs about 2 EiB of storage. |
+| `grow`, `insert`, `remove`, `append`, `split_off` | **A** `api_grow_adapted`, `api_insert_adapted`, `api_remove_adapted`, `api_append_adapted`, `api_split_off_adapted`. Each failure case is proved as a failure, not as a specific panic message: `grow` and `append` on length overflow, `insert`/`split_off` when `at > len`, `remove` when `at >= len`. `insert` also fails when `at ≤ len = usize::MAX` (`insert_overflow_adapted_contract`, Addendum 4). |
 | `to_bytes` | **A** `api_to_bytes_adapted`, with the contract weakened by a size premise `len + 7 ≤ usize::MAX` (spec change, adapted Addendum 3; about 2 EiB to violate) |
 | `iter` | **I** `api_iter` (including the full drain) |
-| `push` | **A** `api_push_adapted` (including the overflow panic). Release body blocked as for `set`. |
+| `push` | **S** [append and overflow panic](../../access/README.md). **A** `api_push_adapted`. |
 | `len`, `is_empty` | **D** `api_len`, `api_is_empty`; **C** |
 | `capacity` | **C** lower bound of eight times the stored block count, capped at `usize::MAX` |
 | `shrink_to_fit` | **C** preserves bit length and stored blocks |
@@ -74,7 +76,7 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 | `PartialEq::eq`, `Ord::cmp`, `PartialOrd::partial_cmp` | **A** `api_eq_adapted`, `api_cmp_adapted`, `api_partial_cmp_adapted` |
 | `Index<usize>::index` | **D** `api_index` (including the panic) |
 | `IntoIterator for BitVec<B>` | **D** `api_into_iter` (including the full drain) |
-| `IntoIterator for &BitVec<B>` | unproved. Aeneas: no Charon selector matched. Creusot: needs `IteratorSpec` for `Iter`, whose `next` refinement needs the hidden generic `get`. It delegates to `iter` (**I**). |
+| `IntoIterator for &BitVec<B>` | **S** [shared_iter](../../range/README.md) preserves the vector and returns its full bit sequence. |
 | `FromIterator<bool>`, `Extend<bool>` | unproved/blocked. Aeneas: fails on the generic `IntoIterator` item. Creusot: the release signature lacks the `IteratorSpec` bound. |
 | `Display`, `Debug`, `Hash` | excluded: formatter output and hashing are not modelled |
 | serde / borsh / miniserde | excluded: serialization frameworks, features off during extraction |
@@ -84,13 +86,13 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 | API | Tool → status |
 | --- | --- |
 | `Iter: next`, `next_back` | **I** `api_iter_next`, `api_iter_next_back` |
-| `Iter: nth`, `size_hint`, derived `Clone` | **A** `api_iter_nth_adapted`, `api_iter_size_hint_adapted`, `api_iter_clone_adapted` (the clone returns an identical iterator; nothing more) |
+| `Iter: nth`, `size_hint`, derived `Clone` | **S** [nth_iter, hint_iter, clone_iter](../../range/README.md). **A** `api_iter_nth_adapted`, `api_iter_size_hint_adapted`, `api_iter_clone_adapted`. |
 | `Iter: ExactSizeIterator::len` (provided) | unproved: `core`'s provided default method, not crate code; not extracted |
 | `IntoIter: next`, `next_back` | **D** `api_into_iter_next`, `api_into_iter_next_back` |
 | `IntoIter: size_hint` / `ExactSizeIterator::len` | **finding** [BITVEC-001](../../../verification/findings/BITVEC-001.md) |
-| `Blocks: next` | **A** `api_blocks_next_adapted`. **C** on the release body with the front consumption contract below. |
+| `Blocks: next` | **S** `blocks_next_eq` returns the head and leaves the tail. **A** `api_blocks_next_adapted`. **C** on the release body with the front consumption contract below. |
 | `Blocks: next_back` | **C**. For both directions, `None` implies the input is empty. A successful call consumes one reference from the specified end. The return value satisfies the generic clone postcondition for that element, which does not establish value equality. |
-| `Blocks: size_hint` | **C** exact remaining length in both bounds. The checked iterator laws track counts. |
+| `Blocks: size_hint` | **S** `hint` using the slice size hint model. **C** exact remaining length in both bounds. The checked iterator laws track counts. |
 | `Blocks: derived Clone` | unproved. The Aeneas library lacks a slice iterator clone model and Creusot has no semantic contract on the derived clone. |
 | `IterMut`, `MutBorrowedBit` | excluded: `Rc<RefCell<&mut _>>` |
 
@@ -99,7 +101,7 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 | API | Tool → status |
 | --- | --- |
 | `BitBlock` for `u8`, `u16`, `u32`, `u64`, `usize`: `bits`, `one`, `zero` | **C**: exact values. The trait-level `bits() >= 8`, multiple of 8, is checked as a refinement. |
-| `BitBlock` primitive `count_ones`, `count_zeros` | unproved: creusot-std 0.14 has no `count_ones`/`count_zeros` specification; open goals are recorded, not claimed |
+| `BitBlock` primitive `count_ones`, `count_zeros` | **C** [population supplement](../../../creusot/population/publication/README.md) checks the ten wrappers against trusted integer count contracts. |
 | `BitBlock::bytes` default | **C** one eighth of an allowed width, positive |
 | `BitBlock` primitive `from_byte` | **C** numeric identity for all five implementations including widening to `u16`, `u32`, `u64` and `usize`. |
 | primitive operator semantics (`!`, `&`, `\|`, `^`, `<<`, `>>`, `-`) used by `LawfulBlock` | trusted as the `LawfulBlock` premise; not modelled for the primitive impls by either tool here |
@@ -107,6 +109,8 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 
 ## Counts
 
-- Aeneas audited theorems: 61. Default 15 (14 API + the satisfiability witness); iter 5 (3 API + 2 helpers); adapted 41 (40 API + the `reverse_bits` helper).
-- Creusot: 62 claimed modules (38 public method bodies, 15 trait refinements, six laws and three helpers), all closed. The previous 32-module inventory predates the local expansion. Run totals (roots, closed roots, open unclaimed modules) are in [`../../../creusot/results.md`](../../../creusot/results.md).
+- Local supplements audit theorem roots separately, including helpers. [Counts](../../counts/Audit.lean) checks four, [predicates](../../predicates/Audit.lean) seven, [access](../../access/Audit.lean) seven and [borrowed iteration](../../range/Audit.lean) four.
+- Managed Aeneas audited theorems: 61. Default 15 (14 API + the satisfiability witness); iter 5 (3 API + 2 helpers); adapted 41 (40 API + the `reverse_bits` helper).
+- Creusot population supplement adds 22 modules with 59 roots.
+- Original Creusot profile: 62 claimed modules (38 public method bodies, 15 trait refinements, six laws and three helpers), all closed. The previous 32-module inventory predates the local expansion. Run totals (roots, closed roots, open unclaimed modules) are in [`../../../creusot/results.md`](../../../creusot/results.md).
 - Refutations of stated contracts: none. One native finding.

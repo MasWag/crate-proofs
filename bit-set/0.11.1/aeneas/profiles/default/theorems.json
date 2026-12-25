@@ -90,6 +90,156 @@
    "scope": "sanity",
    "precondition": "true",
    "statement": "\u2203 I : bit_vec.BitBlock U32, LawfulU32 I (the T5 premise is not vacuous)"
+  },
+  {
+   "name": "BitSetWords.zero_val",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.one_val",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.flag",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.pos",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.get",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.contains",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "BitSetWords.Laws I w and BitSetWords.Valid s",
+   "statement": "C19: membership for every usize"
+  },
+  {
+   "name": "BitSetWords.clone",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "cloning an individual block succeeds with the same value",
+   "statement": "C31: exact representation"
+  },
+  {
+   "name": "BitSetWords.default",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "true",
+   "statement": "C1: exact empty representation for every block type"
+  },
+  {
+   "name": "BitSetWords.new_general",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "true",
+   "statement": "C1: exact empty representation for every block type"
+  },
+  {
+   "name": "BitSetWords.empty_valid",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "true",
+   "statement": "C1: the empty unsigned-word representation is valid and has no members"
+  },
+  {
+   "name": "BitSetWords.from_bit_vec_general",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "true",
+   "statement": "C3: representation is transferred unchanged"
+  },
+  {
+   "name": "BitSetWords.into_bit_vec",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "true",
+   "statement": "C5: exact owned vector projection"
+  },
+  {
+   "name": "BitSetWords.get_ref",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "true",
+   "statement": "C6: exact shared vector projection"
+  },
+  {
+   "name": "BitSetWords.get_mut",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "true",
+   "statement": "C7: exact vector projection and replacement on writeback"
+  },
+  {
+   "name": "BitSetWords.number_blocks",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.and_zero",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.fix_zero",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.with_capacity_general",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "precondition": "BitSetWords.Laws I w",
+   "statement": "C2: empty valid set with requested bit length and exact rounded-up block count"
+  },
+  {
+   "name": "BitSetWords.laws",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.contracts",
+   "module": "Proofs.Words",
+   "scope": "support"
+  },
+  {
+   "name": "BitSetWords.u8_contracts",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "statement": "Satisfiable operator laws and conditional C2 and C19 for u8"
+  },
+  {
+   "name": "BitSetWords.u16_contracts",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "statement": "Satisfiable operator laws and conditional C2 and C19 for u16"
+  },
+  {
+   "name": "BitSetWords.u32_contracts",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "statement": "Satisfiable operator laws and conditional C2 and C19 for u32"
+  },
+  {
+   "name": "BitSetWords.u64_contracts",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "statement": "Satisfiable operator laws and conditional C2 and C19 for u64"
+  },
+  {
+   "name": "BitSetWords.usize_contracts",
+   "module": "Proofs.Words",
+   "scope": "support",
+   "statement": "Satisfiable operator laws and conditional C2 and C19 for usize"
   }
  ],
  "recorder_mappings": [

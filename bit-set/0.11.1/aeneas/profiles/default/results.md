@@ -1,5 +1,38 @@
 # bit-set 0.11.1 verification results — profile `default`
 
+## Generic block proofs on 2026-12-25
+
+The offline run `default-mgooex7m` passed on `aarch64-apple-darwin`.
+Release extraction with `--no-default-features` matched the maintained model.
+The clean Lean build and audit covered **38 roots**, including all 25 new
+declarations in [Proofs.Words](proofs/Proofs/Words.lean). The audit permits
+only `propext`, `Classical.choice` and `Quot.sound`. The 11 recorder mappings
+remain unchanged. The new results broaden the block types for nine of
+those APIs. They do not establish new iterator results.
+
+| Methods | Additional result |
+| --- | --- |
+| `new_general`, `Default::default` | Exact empty representation for any block type, with validity and empty membership for unsigned words. |
+| `from_bit_vec_general`, `into_bit_vec`, `get_ref`, `get_mut` | Exact representation, including mutable writeback, independently of block type. T1 applies to caller-supplied values for set semantics. |
+| `Clone::clone` | Exact copy whenever element cloning succeeds and preserves the block value. |
+| `with_capacity_general` | For any requested bit length, the result is valid and empty with that length and exactly the rounded-up number of blocks. |
+| `contains` | For any valid input and any `usize` index, the result equals membership in the finite set. |
+
+For the last two rows there are per-type results for `u8`, `u16`, `u32`,
+`u64` and `usize`. They require the [word operator laws](api-inventory.md#generic-block-supplement).
+Lean checks a witness satisfying those laws for each type. As with T5,
+the actual Rust operator dictionaries remain a trust boundary. T2 and T3
+on capacity and allocation still apply.
+
+The default-feature and all-feature native suites passed, as did the
+separate observation harness in debug and release builds. These finite
+checks are independent of the quantified statements. The command was
+`bash scripts/verify.sh --offline` from the version root with the prepared
+toolchain. Inputs were unchanged before and after the run.
+
+- `.work/runs/default-mgooex7m/result.json` SHA-256 `99409f2dae23a9baf7bc3a62574dc82234cfe45a9dbdd6d2ee5b2f54bcc60302`
+- Input fingerprint SHA-256 `85db2826d778f18bd0b23b935cd6939923c9aa852ecbc19f9112ae95c5e5eef2`
+
 ## Local replay on 2026-12-23
 
 The isolated offline run `default-u3a3xrm4` passed on `aarch64-apple-darwin`.
