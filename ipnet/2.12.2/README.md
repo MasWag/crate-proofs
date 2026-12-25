@@ -72,5 +72,6 @@ After preparing and verifying the default profile, run
 `bash aeneas/aggregate/verify.sh` for the separate [aggregation checks](aeneas/aggregate/README.md).
 For valid IPv4, IPv6 and mixed inputs, the proofs establish normal return,
 exact address-set preservation, canonical ordered disjoint output and minimum
-CIDR count. The output length never exceeds the input length. The published
-API count is unchanged.
+CIDR count. The output length never exceeds the input length. [Report 107](https://proofs.rs/report/107)
+records the three aggregation methods separately from the default profile.
+See the [recording instructions](publication/aggregate/README.md).

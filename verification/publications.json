@@ -1077,6 +1077,62 @@
       "run": "1d6bf1a6-f1ae-4c63-98d0-0fbd32b49656",
       "profile": "default",
       "scope": "Network arithmetic, containment, range and subnet iteration under pinned runtime models"
+    },
+    {
+      "id": 104,
+      "revision": 1,
+      "date": "2026-12-25",
+      "target": "bit-vec/0.10.2",
+      "tool": "creusot",
+      "tool_version": "0.14.0",
+      "claims": 10,
+      "findings": 0,
+      "source": "b4e77d84c096e3ce6be44935506046e68876fa17",
+      "run": "3455c0ec-0591-4e13-a4cd-bc88f2e7943c",
+      "profile": "population",
+      "scope": "Set and clear bit counts for five primitive block types under intrinsic contracts"
+    },
+    {
+      "id": 105,
+      "revision": 1,
+      "date": "2026-12-25",
+      "target": "crc/3.4.0",
+      "tool": "aeneas",
+      "tool_version": "be86ab0f1989d04944292b345b24c435be3ad10a",
+      "claims": 60,
+      "findings": 0,
+      "source": "b4e77d84c096e3ce6be44935506046e68876fa17",
+      "run": "46a9b24b-bd39-4bc9-b7f4-7f0daf8886d6",
+      "profile": "cloning",
+      "scope": "Value preservation for Crc and static Digest cloning under a Copy-array model"
+    },
+    {
+      "id": 106,
+      "revision": 1,
+      "date": "2026-12-25",
+      "target": "crc/3.4.0",
+      "tool": "aeneas",
+      "tool_version": "be86ab0f1989d04944292b345b24c435be3ad10a",
+      "claims": 5,
+      "findings": 0,
+      "source": "b4e77d84c096e3ce6be44935506046e68876fa17",
+      "run": "550f9f81-559c-477b-a120-f8cfe0203ba9",
+      "profile": "constructors",
+      "scope": "All five sixteen-lane constructors establish lookup table coherence under width and polynomial bounds"
+    },
+    {
+      "id": 107,
+      "revision": 1,
+      "date": "2026-12-25",
+      "target": "ipnet/2.12.2",
+      "tool": "aeneas",
+      "tool_version": "be86ab0f1989d04944292b345b24c435be3ad10a",
+      "claims": 3,
+      "findings": 0,
+      "source": "b4e77d84c096e3ce6be44935506046e68876fa17",
+      "run": "33435f1a-d055-404e-9084-0cdc7354cb38",
+      "profile": "aggregate",
+      "scope": "Minimum exact IPv4, IPv6 and mixed CIDR covers for valid prefixes"
     }
   ]
 }

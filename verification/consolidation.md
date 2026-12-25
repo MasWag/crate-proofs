@@ -1,9 +1,22 @@
 # Verification and publication review
 
-## Local proof work, 2026-12-25
+## Reports 104–107, 2026-12-25
 
-The following results extend the December 24 work. They leave the
-[public report inventory](publications.json) unchanged. All three packages
+Four reports from [source commit b4e77d84](https://github.com/MasWag/crate-proofs/tree/b4e77d84c096e3ce6be44935506046e68876fa17)
+added 78 claims. All public claims, preconditions, source links, run identifiers
+and report text matched the validated submissions. These reports retain
+the earlier claims and findings in their original reports.
+
+| Report | Claims | Recording scope |
+|---|---:|---|
+| [104](https://proofs.rs/report/104) | 10 | Set and clear bit counts on five primitive types. The [recording copy](../bit-vec/0.10.2/creusot/population/publication/README.md) expands a macro to give each method its own source location. |
+| [105](https://proofs.rs/report/105) | 60 | CRC clone and clone_from under the [static-reference and array-copy assumptions](../crc/3.4.0/publication/constructors-and-cloning.md). |
+| [106](https://proofs.rs/report/106) | 5 | Construction of coherent sixteen-lane CRC tables for all five word types, subject to the width and polynomial bounds. |
+| [107](https://proofs.rs/report/107) | 3 | Minimum exact CIDR covers for IPv4, IPv6 and mixed networks with valid prefixes. The [recording package](../ipnet/2.12.2/publication/aggregate/README.md) uses the reviewed runtime and library models. |
+
+### Local proof work supporting these reports
+
+The following results extend the December 24 work. All three packages
 use their original release operations. Each linked verification procedure
 describes its own translation and library assumptions.
 

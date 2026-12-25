@@ -12,7 +12,7 @@ in the [consolidation review](verification/consolidation.md).
 
 <!-- publications:start -->
 
-**77 reports across 54 crate versions** with 1115 recorded claims and 57 findings.
+**81 reports across 54 crate versions** with 1193 recorded claims and 57 findings.
 
 | Crate version | Reports by tool and revision | Claims | Findings |
 |---|---|---:|---:|
@@ -22,7 +22,7 @@ in the [consolidation review](verification/consolidation.md).
 | [anstyle-parse 1.0.1](anstyle-parse/1.0.1/) | [creusot #73 v1](https://proofs.rs/report/73), [aeneas #78 v1](https://proofs.rs/report/78) | 21 | 0 |
 | [base64ct 1.8.3](base64ct/1.8.3/) | [aeneas #89 v1](https://proofs.rs/report/89) | 2 | 0 |
 | [bit-set 0.11.1](bit-set/0.11.1/) | [aeneas #79 v1](https://proofs.rs/report/79), [creusot #81 v1](https://proofs.rs/report/81), [creusot #97 v1](https://proofs.rs/report/97) | 14 | 0 |
-| [bit-vec 0.10.2](bit-vec/0.10.2/) | [creusot #71 v1](https://proofs.rs/report/71), [aeneas #83 v1](https://proofs.rs/report/83) | 18 | 1 |
+| [bit-vec 0.10.2](bit-vec/0.10.2/) | [creusot #71 v1](https://proofs.rs/report/71), [aeneas #83 v1](https://proofs.rs/report/83), [creusot #104 v1](https://proofs.rs/report/104) | 28 | 1 |
 | [bitflags 2.13.2](bitflags/2.13.2/) | [creusot #46 v1](https://proofs.rs/report/46), [aeneas #47 v1](https://proofs.rs/report/47) | 93 | 3 |
 | [block-padding 0.4.2](block-padding/0.4.2/) | [aeneas #15 v1](https://proofs.rs/report/15), [kani #17 v1](https://proofs.rs/report/17) | 13 | 1 |
 | [bs58 0.5.1](bs58/0.5.1/) | [aeneas #13 v1](https://proofs.rs/report/13), [creusot #19 v2](https://proofs.rs/report/19) | 25 | 6 |
@@ -31,7 +31,7 @@ in the [consolidation review](verification/consolidation.md).
 | [clap_lex 1.1.2](clap_lex/1.1.2/) | [creusot #67 v1](https://proofs.rs/report/67), [aeneas #68 v1](https://proofs.rs/report/68) | 38 | 2 |
 | [clock-dbm 0.1.0](clock-dbm/0.1.0/) | [creusot #38 v1](https://proofs.rs/report/38) | 70 | 0 |
 | [const-oid 0.10.3](const-oid/0.10.3/) | [aeneas #60 v1](https://proofs.rs/report/60), [creusot #61 v1](https://proofs.rs/report/61) | 24 | 5 |
-| [crc 3.4.0](crc/3.4.0/) | [aeneas #101 v1](https://proofs.rs/report/101) | 85 | 0 |
+| [crc 3.4.0](crc/3.4.0/) | [aeneas #101 v1](https://proofs.rs/report/101), [aeneas #105 v1](https://proofs.rs/report/105), [aeneas #106 v1](https://proofs.rs/report/106) | 150 | 0 |
 | [data-encoding 2.11.1](data-encoding/2.11.1/) | [creusot #74 v1](https://proofs.rs/report/74), [aeneas #77 v1](https://proofs.rs/report/77) | 18 | 0 |
 | [diff 0.1.13](diff/0.1.13/) | [creusot #65 v1](https://proofs.rs/report/65) | 3 | 1 |
 | [fastrand 2.5.0](fastrand/2.5.0/) | [aeneas #66 v1](https://proofs.rs/report/66) | 5 | 2 |
@@ -43,7 +43,7 @@ in the [consolidation review](verification/consolidation.md).
 | [humantime 2.4.0](humantime/2.4.0/) | [aeneas #76 v1](https://proofs.rs/report/76), [creusot #88 v1](https://proofs.rs/report/88) | 15 | 0 |
 | [ident_case 1.0.1](ident_case/1.0.1/) | [aeneas #82 v1](https://proofs.rs/report/82) | 3 | 0 |
 | [integer-encoding 4.1.0](integer-encoding/4.1.0/) | [creusot #99 v1](https://proofs.rs/report/99) | 10 | 0 |
-| [ipnet 2.12.2](ipnet/2.12.2/) | [aeneas #102 v1](https://proofs.rs/report/102) | 160 | 3 |
+| [ipnet 2.12.2](ipnet/2.12.2/) | [aeneas #102 v1](https://proofs.rs/report/102), [aeneas #107 v1](https://proofs.rs/report/107) | 163 | 3 |
 | [ipnetwork 0.21.1](ipnetwork/0.21.1/) | [aeneas #87 v1](https://proofs.rs/report/87) | 16 | 0 |
 | [jsonptr 0.8.2](jsonptr/0.8.2/) | [aeneas #41 v2](https://proofs.rs/report/41) | 29 | 8 |
 | [leb128fmt 0.1.0](leb128fmt/0.1.0/) | [aeneas #42 v1](https://proofs.rs/report/42) | 53 | 4 |

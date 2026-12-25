@@ -72,6 +72,11 @@ using the same CLI selected by setup. Run setup first and commit/push all inputs
 before recording. Recording checks maintained Lean proofs; it does not rerun
 Rust-to-Lean extraction. The local verifier above performs that comparison.
 
-The stage2 report includes a finding about reassigning `Crc.algorithm` without
-rebuilding its lookup table. Its native reproduction is distinct from the
-conditional formal contracts. No finding has been submitted upstream or published.
+[Report 106](https://proofs.rs/report/106) covers the five sixteen-lane
+constructors. [Report 105](https://proofs.rs/report/105) covers the 60 clone
+specializations with the additional assumptions above. See the
+[recording instructions](publication/constructors-and-cloning.md).
+
+The [existing finding on report 12](https://proofs.rs/finding/cae1e843-8a05-42e8-ade8-b65767fbcaa6)
+documents how reassigning `Crc.algorithm` can invalidate its lookup table.
+The constructor proofs establish coherence at construction time.

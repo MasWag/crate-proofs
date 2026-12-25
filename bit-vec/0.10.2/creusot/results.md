@@ -2,7 +2,9 @@
 
 The [local population-count follow-up](population/README.md) closed all 11
 previously open bodies using explicit standard-library contracts. It has a
-separate inventory and does not change the published selection.
+separate inventory. [Report 104](https://proofs.rs/report/104) records ten
+primitive counting methods. The generic default and refinements remain
+supporting proofs. See the [recording instructions](population/publication/README.md).
 
 ## Original profile
 
