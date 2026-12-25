@@ -1,0 +1,38 @@
+{
+  "additional": {
+    "lake-manifest.json": "1d53a50989ef9786ca81440801b0e68b43ffa6377ef3d7edad49a35b08db3e29",
+    "lakefile.toml": "21553fdea0baffac11ff581524f028c0876ef6a18ad71b13aa205e6c1a47f692",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "default",
+  "files": {
+    "BitVecIter.lean": "d27a874abf02a1b3146021faa3bd86f4981abae5b222fa2ea0b6433366bf1353",
+    "IterProofs.lean": "aef23edb1f56f308478b5b6b38a04d81bdeba4d50c7c398b1c15870ed7446e91",
+    "IterProofs/Basic.lean": "c09c496d52e960bc4a6073212a7e57340be6832b3a2e4e69efe3f908f858fe58",
+    "IterProofs/Get.lean": "8c193d3bafc141c13e1c059003d848da30d89592eb98aa3c2ccf468573e9cffd",
+    "IterProofs/Iter.lean": "02bed66c4296ad3672d8d4196cdef2864e6c62a390c8560f1f16a15c75982dd0",
+    "IterProofs/Model.lean": "d88008a5ecada629fedd4395501da9f1152d39640689fc2599ff7c6c31e8f9f1",
+    "IterSpecs.lean": "3f7047c1ad165642f8b890380ac42a0685348b1fead9bb80f0ed9852050af382"
+  },
+  "mappings": [
+    {
+      "api": "BitVec::iter",
+      "module": "IterProofs.Iter",
+      "precondition": "The block operations satisfy LawfulBlock and the vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.api_iter"
+    },
+    {
+      "api": "<bit_vec::Iter as Iterator>::next",
+      "module": "IterProofs.Iter",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid and the iterator range ends at or before its bit length.",
+      "theorem": "bit_vec.Proofs.api_iter_next"
+    },
+    {
+      "api": "<bit_vec::Iter as DoubleEndedIterator>::next_back",
+      "module": "IterProofs.Iter",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid and the iterator range ends at or before its bit length.",
+      "theorem": "bit_vec.Proofs.api_iter_next_back"
+    }
+  ],
+  "run": "iter-bzyqdykj"
+}

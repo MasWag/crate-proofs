@@ -1,0 +1,44 @@
+[report]
+title = "Traversing a borrowed bit vector from either end in bit-vec 0.10.2"
+explanation = '''
+For a valid vector, `BitVec::iter()` creates a borrowed iterator over exactly the logical bits. Calling `next()` repeatedly returns each bit in increasing index order, then `None`. An empty vector gives `None` on the first call. Unused bits in the last storage block never appear.
+
+For any such iterator whose range ends within the vector, `next()` returns and consumes the first remaining bit and `next_back()` does the same at the other end. Both preserve the borrowed vector and the iterator invariant, so callers can alternate directions. When no bits remain, either call returns `None` and leaves the iterator exhausted.
+
+Both methods call `get(i).unwrap()` when the range yields an index. The proof shows that every such index is in bounds and that `get` returns the corresponding bit, so these calls do not panic under the stated conditions.
+'''
+trusted_assumptions = '''
+A valid vector has exactly enough storage blocks for its logical length and zero padding. The generic `LawfulBlock` premise requires the block operations to behave like unsigned arithmetic at a width of 8, 16, 32 or 64 bits. This lets the proof relate a shift and mask within a block to the bit at a logical index.
+
+The result relies on Charon and Aeneas translation, Lean’s kernel and the library models for vector storage, slicing, integer ranges and `Option`. In particular, the modeled range advances one end on each successful step and yields no index once the ends meet or cross.
+'''
+limitations = '''
+The proof assumes the block laws for concrete Rust implementations. It covers the shared iterator `Iter`. The mutable and owning iterators have separate implementations, and these claims do not cover their behavior or the accuracy of size hints.
+'''
+environment = '''
+The managed `iter` profile checks the unchanged bit-vec 0.10.2 release with the default `std` feature on `aarch64-apple-darwin`. It uses Charon `08d7c9d5`, Aeneas `be86ab0f` and Lean 4.35.0. The contracts and replay evidence are in `aeneas/profiles/iter/proofs/IterSpecs.lean` and `aeneas/profiles/iter/results.md`.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/iter/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitVec::iter"
+module = "IterProofs.Iter"
+theorem = "bit_vec.Proofs.api_iter"
+precondition = "The block operations satisfy LawfulBlock and the vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "<bit_vec::Iter as Iterator>::next"
+module = "IterProofs.Iter"
+theorem = "bit_vec.Proofs.api_iter_next"
+precondition = "The block operations satisfy LawfulBlock. The vector is valid and the iterator range ends at or before its bit length."
+
+[[tool.proofs]]
+api = "<bit_vec::Iter as DoubleEndedIterator>::next_back"
+module = "IterProofs.Iter"
+theorem = "bit_vec.Proofs.api_iter_next_back"
+precondition = "The block operations satisfy LawfulBlock. The vector is valid and the iterator range ends at or before its bit length."
