@@ -1,0 +1,5 @@
+6a6468cade532beaba7c8b3f0db2b3fa768a069c56b636c68fbf1b27bc7d81a0  core/src/iter/traits/iterator.rs
+2c733c153c7ca12c09f3d7639709ab005843e25fb80fd348480db349b80004ff  core/src/iter/adapters/rev.rs
+fd13b56bf4bba5bf07c9e5ddf10f776c7ca359d449e4cadc37d47b067f682e28  core/src/iter/adapters/take_while.rs
+8db181ab6087b436dcc4c350efc7283ecc4912e34ca20d8bf7460fca5084c26c  core/src/slice/iter/macros.rs
+d5e1d700f953dfa118a2686b90271013151e2f8c718f1e07c41cfda33d6b336e  alloc/src/vec/mod.rs

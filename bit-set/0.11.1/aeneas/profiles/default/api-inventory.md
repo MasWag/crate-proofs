@@ -24,7 +24,7 @@ are partial correctness (no termination obligation; relevant to the loops reache
 | `BitSet::capacity()` | excluded: no `Vec` capacity in the Aeneas model | proved (annotated release copy) (`capacity ≥ nbits`) | proved (annotated release copy), Creusot |
 | `BitSet::reserve_len`, `reserve_len_exact` | excluded (capacity) | proved (annotated release copy) (contents unchanged) | proved (annotated release copy), Creusot |
 | `BitSet::into_bit_vec`, `get_ref`, `get_mut` | proved (release body) | proved (annotated release copy) | proved (release body) |
-| `BitSet::shrink_to_fit()` | proved (adapted rewrite) | blocked: `take_while`/`count` have no creusot-std contract | proved (adapted rewrite), Aeneas |
+| `BitSet::shrink_to_fit()` | [proved on release for u32 under C10](../../shrink/README.md) | blocked: `take_while`/`count` have no creusot-std contract | proved (release body), Aeneas |
 | `BitSet::union_with`, `intersect_with`, `difference_with`, `symmetric_difference_with` | proved (adapted rewrite) (core `other_op`) | not attempted (`match_words` contract) | proved (adapted rewrite), Aeneas |
 | `BitSet::count()`, `len()` (deprecated) | [proved on release, five word types](../../counts/README.md) | blocked: `Iterator::fold` has no contract | proved (release body), Aeneas |
 | `BitSet::is_empty()` | [proved on release, five word types](../../counts/README.md) | blocked: `Iterator::all` has no contract | proved (release body), Aeneas |

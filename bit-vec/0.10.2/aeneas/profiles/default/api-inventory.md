@@ -49,7 +49,8 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 | `get_unchecked` (unsafe) | **S** [index bounds and conditional read](../../access/README.md). The bit value requires `InBoundsRead` for the opaque slice operation. |
 | `get_mut`, `get_unchecked_mut`, `iter_mut` | excluded: `Rc<RefCell<&mut BitVec>>`; neither tool has a `RefCell` model |
 | `set` | **S** [replacement and out-of-range panic](../../access/README.md). **A** `api_set_adapted`. |
-| `set_all`, `negate`, `fill`, `clear`, `truncate`, `pop` | **A** `api_*_adapted` |
+| `set_all`, `negate`, `fill`, `clear` | **A** `api_*_adapted` |
+| `truncate`, `pop` | **S** [prefix, last bit and validity](../../shorten/README.md) with explicit vector models. Also **A**. |
 | `remove_all` | **A** `api_remove_all_adapted`; **C** on the release body (`nbits == 0`, empty storage) |
 | `union`, `intersect`, `or`, `and`, `difference`, `xor`, `nand`, `nor`, `xnor` | **A** `api_*_adapted` (result bits, "changed" flag, length-mismatch failure) |
 | `none`, `any`, `all` | **S** [none_release, any_release, all_release](../../predicates/README.md). **A** `api_none_adapted`, `api_any_adapted`, `api_all_adapted`. |
@@ -109,7 +110,7 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 
 ## Counts
 
-- Local supplements audit theorem roots separately, including helpers. [Counts](../../counts/Audit.lean) checks four, [predicates](../../predicates/Audit.lean) seven, [access](../../access/Audit.lean) seven and [borrowed iteration](../../range/Audit.lean) four.
+- Local supplements audit theorem roots separately, including helpers. [Counts](../../counts/Audit.lean) checks four, [predicates](../../predicates/Audit.lean) seven, [access](../../access/Audit.lean) seven, [borrowed iteration](../../range/Audit.lean) four and [shortening](../../shorten/Audit.lean) two.
 - Managed Aeneas audited theorems: 61. Default 15 (14 API + the satisfiability witness); iter 5 (3 API + 2 helpers); adapted 41 (40 API + the `reverse_bits` helper).
 - Creusot population supplement adds 22 modules with 59 roots.
 - Original Creusot profile: 62 claimed modules (38 public method bodies, 15 trait refinements, six laws and three helpers), all closed. The previous 32-module inventory predates the local expansion. Run totals (roots, closed roots, open unclaimed modules) are in [`../../../creusot/results.md`](../../../creusot/results.md).

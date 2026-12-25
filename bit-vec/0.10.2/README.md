@@ -29,6 +29,8 @@ Profiles ([`aeneas/profiles.toml`](aeneas/profiles.toml)):
 The local [counting supplement](aeneas/counts/README.md) checks the unchanged
 `count_ones` and `count_zeros` iterator pipelines, including the exact checked
 overflow condition for summing padded zeros.
+The [shortening supplement](aeneas/shorten/README.md) checks the release
+`truncate` and `pop` bodies with explicit models for the underlying vector operations.
 
 Additional Aeneas checks cover [block predicates](aeneas/predicates/README.md),
 [borrowed iteration](aeneas/range/README.md) and [access and mutation](aeneas/access/README.md).
