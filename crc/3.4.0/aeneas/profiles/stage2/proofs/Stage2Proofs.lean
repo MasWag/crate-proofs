@@ -71,6 +71,11 @@ import Stage2Proofs.SliceBy16U16
 import Stage2Proofs.SliceBy16U32
 import Stage2Proofs.SliceBy16U64
 import Stage2Proofs.SliceBy16U8
+import Stage2Proofs.SliceConstructor128
+import Stage2Proofs.SliceConstructor16
+import Stage2Proofs.SliceConstructor32
+import Stage2Proofs.SliceConstructor64
+import Stage2Proofs.SliceConstructor8
 import Stage2Proofs.SliceWide
 import Stage2Proofs.Update128
 import Stage2Proofs.Update128Reflected

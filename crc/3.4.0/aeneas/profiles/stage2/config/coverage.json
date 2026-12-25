@@ -1,10 +1,10 @@
 {
   "denominator": "171 supported built-in callable instances for five widths and lanes0/1/16, including explicitly counted Clone::clone_from; excludes reexports, blanket methods and custom generic implementations",
   "supported_callable_instances": 171,
-  "formal_public_instances": 106,
-  "formal_public_percent": 61.98830409356725,
+  "formal_public_instances": 111,
+  "formal_public_percent": 64.91228070175438,
   "baseline_contract_instances": 21,
-  "stage2_contract_instances": 85,
+  "stage2_contract_instances": 90,
   "canonical_checksum_instances": 15,
   "checksum_instances": 15,
   "canonical_digest_update_instances": 15,
@@ -12,6 +12,7 @@
   "canonical_message_domain": "all valid CRC widths 1..storage width, both flags, bounded current polynomial, canonical encoded incoming state; checksum additionally bounded xorout (Table1 u8/u16 and Table16 also require bounded init); Table1 and Table16 require current cache coherence, including the lane recurrence for Table16; arbitrary representable slices including empty, with len + 16 <= usize::MAX for Table16",
   "word_endpoint_instances": 45,
   "word_endpoint_warning": "word-level init/finalize contracts alone never establish message processing; Table16 has separate conditional message proofs",
+  "constructor_instances": 15,
   "constructor_warning": "each constructor mapping has its own explicit domain; current table coherence must still hold after any algorithm-field replacement",
   "catalog_parameter_domains": {
     "eligible": 113,
@@ -252,8 +253,12 @@
       "storage_width": 8,
       "lanes": 16,
       "method": "new",
-      "formal": false,
-      "limitation": "no accepted public contract"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceConstructor8",
+      "theorem": "CrcSliceConstructor8.new_table16",
+      "precondition": "1 <= algorithm.width = w <= 8, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows.",
+      "contract_kind": "constructor"
     },
     {
       "api": "Crc<u8, Table<16>>::checksum",
@@ -590,8 +595,12 @@
       "storage_width": 16,
       "lanes": 16,
       "method": "new",
-      "formal": false,
-      "limitation": "no accepted public contract"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "theorem": "CrcSliceConstructor16.new_table16",
+      "precondition": "1 <= algorithm.width = w <= 16, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows.",
+      "contract_kind": "constructor"
     },
     {
       "api": "Crc<u16, Table<16>>::checksum",
@@ -928,8 +937,12 @@
       "storage_width": 32,
       "lanes": 16,
       "method": "new",
-      "formal": false,
-      "limitation": "no accepted public contract"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "theorem": "CrcSliceConstructor32.new_table16",
+      "precondition": "1 <= algorithm.width = w <= 32, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows.",
+      "contract_kind": "constructor"
     },
     {
       "api": "Crc<u32, Table<16>>::checksum",
@@ -1266,8 +1279,12 @@
       "storage_width": 64,
       "lanes": 16,
       "method": "new",
-      "formal": false,
-      "limitation": "no accepted public contract"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "theorem": "CrcSliceConstructor64.new_table16",
+      "precondition": "1 <= algorithm.width = w <= 64, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows.",
+      "contract_kind": "constructor"
     },
     {
       "api": "Crc<u64, Table<16>>::checksum",
@@ -1604,8 +1621,12 @@
       "storage_width": 128,
       "lanes": 16,
       "method": "new",
-      "formal": false,
-      "limitation": "no accepted public contract"
+      "formal": true,
+      "stage": "stage2",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "theorem": "CrcSliceConstructor128.new_table16",
+      "precondition": "1 <= algorithm.width = w <= 128, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows.",
+      "contract_kind": "constructor"
     },
     {
       "api": "Crc<u128, Table<16>>::checksum",

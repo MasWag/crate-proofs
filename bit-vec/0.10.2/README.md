@@ -70,3 +70,10 @@ resolved dependency graph.
 
 The proofs.rs report package (default profile) is in [`publication/`](publication);
 check it with `python3 publication/check.py`. It has not been recorded or published.
+
+## Owning iterator length
+
+[BITVEC-001 on proofs.rs](https://proofs.rs/finding/51f82fca-1ee9-4144-989e-2e1b0eae44eb)
+is attached to [report 83](https://proofs.rs/report/83), revision 1.
+The finding documents a native reproduction of the length panic.
+The report's iterator contracts cover traversal and individual steps.

@@ -1,5 +1,10 @@
 # Recording the 85 stage 2 contracts
 
+This is the selection used for [report 101](https://proofs.rs/report/101).
+The December 25 managed profile has 90 mappings, including five additional
+sixteen-lane constructors. The recording selection below retains the earlier
+85 and excludes the separate cloning experiment.
+
 The [publication configuration](stage2.toml) uses the audited profile's
 85 mappings. The [managed verification results](../aeneas/profiles/stage2/results.md)
 also cover extraction, the larger theorem inventory and native checks.

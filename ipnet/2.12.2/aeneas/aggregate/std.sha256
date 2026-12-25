@@ -1,0 +1,5 @@
+f1e47647ac44777030c282423e3aefb810629dfedca161cef56cff8ef74a03ad  core/src/iter/adapters/map.rs
+6a6468cade532beaba7c8b3f0db2b3fa768a069c56b636c68fbf1b27bc7d81a0  core/src/iter/traits/iterator.rs
+fb6428078cdef84917282841caac6286d091e481994159723d75937ec99a0162  core/src/tuple.rs
+d97f830fde0310298bcfc8f93d6e82bdb6e59b7ff48323152015b48091d86083  core/src/slice/mod.rs
+d5e1d700f953dfa118a2686b90271013151e2f8c718f1e07c41cfda33d6b336e  alloc/src/vec/mod.rs

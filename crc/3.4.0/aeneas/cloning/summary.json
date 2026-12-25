@@ -1,0 +1,30 @@
+{
+  "audit": "743e11d7850583eb91aaa60b87b3dd68af88bc71f6f3c913d0b150ba1bd8bee0",
+  "generated": "9b45e338fd385b7c6cce6237aeb3dd12314df115862f7a632e9fbe03befc908c",
+  "inputs": {
+    "Cargo.lock": "062b67dffe05dc83d746cb0cf49943ba997c98010b1d78af1eada903d19fd499",
+    "Cargo.toml": "d2468ffd3d712e19b631fba3f146ca782193f6a4b3f6bb7996c957d0b1144d8d",
+    "aeneas/cloning/extract.py": "30ca18d20f57024c88e04c57aaa5ef99c33415d35cbbd5bf6ff7970e5feb8c3c",
+    "aeneas/cloning/generate.py": "9a07919163727c9d27e9266ee084e6a206027e55a49cfcbf0a4f388dc13c3684",
+    "aeneas/cloning/replay.py": "aee8ceffca093a5d259cc697962b4a9e1be9ab07df9a9f791915aa04ee8c69af",
+    "aeneas/cloning/specification.md": "5c21a706ebb05729061562471e27aa75c83f5279dec8e2c23250efafd5b91439",
+    "aeneas/cloning/verify.sh": "63a055f44c143206727df47f22a96cea9749d03709b745576c03286990301121",
+    "aeneas/profiles/default/adapter/source_coordinates.py": "f9ba7de18d627583ca47ef6da91e006d22ea1f9a97da8bd95caa634950d86bb5",
+    "aeneas/profiles/default/capture/mono-harness/Cargo.lock": "9655d26c4703a39c4e35019003bfdc392b7b68e0d486b15188dd6d53be9f9c02",
+    "aeneas/profiles/stage2/toolchain.lock.json": "cbae1ebdbb04c427524a6cccfe2d35315f621ac8612706f7579932607b0424c5",
+    "scripts/env.sh": "7ea643614f55a690a322f61c8447c1aa485c0367cff731136da87414b0c41ccb",
+    "source.lock.json": "44e4c35f7ce01de2d4f9b825a939fb01bc9b926cd63903f1c40d0e60ba9295dc",
+    "tests/crc.rs": "00d8ebb73fb96736641a4d9b0932ed3e3beb4506974ddeeab5ad7a91306dc32b"
+  },
+  "mappings": "d0133f9f64c4ee3bfbd53434f6903c7c40f52ebaff1e26e9ab178d1a7f8cbc71",
+  "native": "passed",
+  "run": "cloning-_jmz6eot",
+  "theorem_count": 60,
+  "tool_cache": "6329b1b44d7e315e6e3010a132cb936b36641d320475182ce0ea0a6876588f4e",
+  "tools": {
+    "aeneas": "d69fd4bce19d90fa3693459318ba921f36b5c4b7375f51d72e65e41f2e97106a",
+    "cargo-proofs": "ee6abd634bc4cbf55ef2a5222979d75cb00c568894d1c9459d408312db3e08cc",
+    "charon": "db7e1b41510f980a1ab059e838dc5053ce121b7a6ff912369de4ba4dfcdf1329",
+    "charon-driver": "d2224f03326715af7bf89fc996ed6398c7722e332b685cfb24f00d25a4a0497c"
+  }
+}

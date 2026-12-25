@@ -14,13 +14,17 @@ bash crc/3.4.0/scripts/verify.sh --profile stage2 --offline
 ```
 
 `default` proves 21 supported table projection/clone callable instances and five
-private polynomial kernels. `stage2` adds 85 public contracts, including canonical
-checksum and incremental update for Table<0>, Table<1> and Table<16> at all five
-storage widths, for a combined 106 of the
-171 supported built-in callable instances. Preconditions on parameters, coherent
-cached tables and incoming encoded state remain explicit. The sixteen-lane proofs require
+private polynomial kernels. `stage2` adds 90 public contracts, including constructors,
+canonical checksum and incremental update for Table<0>, Table<1> and Table<16> at all five
+storage widths, for a combined 111 of the 171 supported built-in callable instances. Preconditions on parameters, coherent
+cached tables and incoming encoded state remain explicit. The sixteen-lane message proofs require
 `len + 16 <= usize::MAX` and a coherent cache including all 16 rows. Native tests are
 finite independent-oracle observations, separate from quantified Lean proofs.
+
+A [separate clone check](aeneas/cloning/README.md) covers the remaining
+60 method and type combinations under additional assumptions. It restricts
+Digest to static CRC references and models cloning nested Copy arrays.
+The managed count above excludes this supplement.
 
 Stage2 checks each lane-specialized word protocol wrapper against its current
 generic theorem, including binders, width bounds, result and lane application.

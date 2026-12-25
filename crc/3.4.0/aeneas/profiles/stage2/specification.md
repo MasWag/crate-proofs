@@ -198,10 +198,27 @@ Only the established standard axioms are permitted. A user-authorized tool fix
 may enable extraction; its existence does not establish the CRC math bridge.
 
 
+## Historical recorder specialization
+
 The managed recorder adapter preserves all 655 original roots and adds 45 exact
 word protocol specializations at fixed lanes 0, 1 and 16. Each new declaration
 uses the original generic proof directly; its width premise and result equations
 are unchanged. The trivial SupportedL premise is discharged by the chosen literal.
 The audit therefore covers 700 roots while the 75 public mappings and combined
 96/171 callable coverage remain unchanged. These wrappers add no mathematical
-contract and do not establish the excluded sixteen-lane message computation.
+contract. The sixteen-lane message computation was outside that earlier scope.
+
+## Sixteen-lane constructors and messages
+
+For each built-in storage width N and 1 ≤ w ≤ N, assume the polynomial fits
+in w bits. Construction must preserve the supplied algorithm and establish
+the same coherence predicate required by the message proofs. Row zero encodes
+the current one-byte transition from zero. Row k for 0 ≤ k < 16 encodes
+that transition followed by k zero bytes. The nested loops must preserve
+completed columns and row zero as they fill successive entries.
+
+The separate message proofs cover full groups and the remaining bytes.
+Their guard requires len + 16 ≤ usize::MAX in mathematical integers because
+the lookahead addition precedes the loop test. They retain the recorded
+parameter and incoming-state conditions. Constructing a coherent cache
+does not guarantee coherence after replacing the public algorithm field.

@@ -34,6 +34,8 @@ for l in (0,1,16):
 assert len(rows)==171 and len({x['api'] for x in rows})==171
 assert set(bindings)<=set(x['api'] for x in rows)
 msg=[x for x in rows if x.get('contract_kind')=='canonical-message']
+assert {(x['storage_width'],x['lanes']) for x in rows if x.get('contract_kind')=='constructor'}=={
+ (n,l) for n in (8,16,32,64,128) for l in (0,1,16)}
 assert len(msg)==30
 assert {(x['storage_width'],x['lanes'],x['method']) for x in msg}=={
  (n,l,m) for n in (8,16,32,64,128) for l in (0,1,16)
@@ -45,10 +47,11 @@ out={'denominator':'171 supported built-in callable instances for five widths an
  'canonical_digest_update_instances':sum(x['method']=='update' for x in msg),'digest_update_instances':15,
  'canonical_message_domain':'all valid CRC widths 1..storage width, both flags, bounded current polynomial, canonical encoded incoming state; checksum additionally bounded xorout (Table1 u8/u16 and Table16 also require bounded init); Table1 and Table16 require current cache coherence, including the lane recurrence for Table16; arbitrary representable slices including empty, with len + 16 <= usize::MAX for Table16',
  'word_endpoint_instances':45,'word_endpoint_warning':'word-level init/finalize contracts alone never establish message processing; Table16 has separate conditional message proofs',
+ 'constructor_instances':15,
  'constructor_warning':'each constructor mapping has its own explicit domain; current table coherence must still hold after any algorithm-field replacement',
  'catalog_parameter_domains':{'eligible':113,'meaning':'source constants satisfy the bounded parameter domain; inventory is not 113 independent formal check-value proofs or partial-width constructor proofs'},
  'native_callable_instances':171,'rows':rows}
 path=R/'config/coverage.json';s=json.dumps(out,indent=2)+'\n'
 if a.check:assert path.read_text()==s
 else:path.write_text(s)
-print(f'PASS {len(bindings)}/171 distinct supported public contracts; canonical checksum15/15 and update15/15, parameter/state preconditions explicit')
+print(f'PASS {len(bindings)}/171 distinct supported public contracts; constructors 15/15, canonical checksum 15/15 and update 15/15, parameter/state preconditions explicit')

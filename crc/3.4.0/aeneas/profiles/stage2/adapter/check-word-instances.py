@@ -30,6 +30,6 @@ wrapper_names=set(re.findall(r'theorem ([A-Za-z0-9_]+)',actual))
 checked_names={item['name'] for item in new['checked']}
 assert all('CrcPublicWordInstances.'+name in checked_names for name in wrapper_names)
 assert len(wrapper_names)==len(expected[:-1])-1
-assert len(new['recorder_mappings'])==85
-assert len({x['theorem'] for x in new['recorder_mappings']})==85
+assert len(new['recorder_mappings'])==90
+assert len({x['theorem'] for x in new['recorder_mappings']})==90
 print('PASS current generic theorem specialization, wrapper binders/results/proof bodies and API mappings')

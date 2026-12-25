@@ -65,3 +65,12 @@ The publication configuration uses registered Aeneas base
 `be86ab0f1989d04944292b345b24c435be3ad10a` plus a cumulative patch reconstructing
 the unchanged effective source tree. See the migration validation for this identity
 change; the Aeneas translator is not executed by recording.
+
+### Supplemental aggregation proofs
+
+After preparing and verifying the default profile, run
+`bash aeneas/aggregate/verify.sh` for the separate [aggregation checks](aeneas/aggregate/README.md).
+For valid IPv4, IPv6 and mixed inputs, the proofs establish normal return,
+exact address-set preservation, canonical ordered disjoint output and minimum
+CIDR count. The output length never exceeds the input length. The published
+API count is unchanged.

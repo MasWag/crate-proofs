@@ -1,0 +1,482 @@
+[
+  {
+    "theorem": "CloneProofs.c8l0_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 8,
+    "lanes": 0,
+    "function": "C8L0.crc.CrcU8Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c8l0_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 8,
+    "lanes": 0,
+    "function": "C8L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d8l0_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 8,
+    "lanes": 0,
+    "function": "D8L0.crc.DigestU8Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d8l0_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 8,
+    "lanes": 0,
+    "function": "D8L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c8l1_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 8,
+    "lanes": 1,
+    "function": "C8L1.crc.CrcU8Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c8l1_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 8,
+    "lanes": 1,
+    "function": "C8L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d8l1_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 8,
+    "lanes": 1,
+    "function": "D8L1.crc.DigestU8Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d8l1_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 8,
+    "lanes": 1,
+    "function": "D8L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c8l16_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 8,
+    "lanes": 16,
+    "function": "C8L16.crc.CrcU8Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c8l16_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 8,
+    "lanes": 16,
+    "function": "C8L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d8l16_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 8,
+    "lanes": 16,
+    "function": "D8L16.crc.DigestU8Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d8l16_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 8,
+    "lanes": 16,
+    "function": "D8L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c16l0_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 16,
+    "lanes": 0,
+    "function": "C16L0.crc.CrcU16Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c16l0_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 16,
+    "lanes": 0,
+    "function": "C16L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d16l0_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 16,
+    "lanes": 0,
+    "function": "D16L0.crc.DigestU16Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d16l0_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 16,
+    "lanes": 0,
+    "function": "D16L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c16l1_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 16,
+    "lanes": 1,
+    "function": "C16L1.crc.CrcU16Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c16l1_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 16,
+    "lanes": 1,
+    "function": "C16L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d16l1_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 16,
+    "lanes": 1,
+    "function": "D16L1.crc.DigestU16Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d16l1_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 16,
+    "lanes": 1,
+    "function": "D16L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c16l16_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 16,
+    "lanes": 16,
+    "function": "C16L16.crc.CrcU16Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c16l16_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 16,
+    "lanes": 16,
+    "function": "C16L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d16l16_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 16,
+    "lanes": 16,
+    "function": "D16L16.crc.DigestU16Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d16l16_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 16,
+    "lanes": 16,
+    "function": "D16L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c32l0_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 32,
+    "lanes": 0,
+    "function": "C32L0.crc.CrcU32Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c32l0_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 32,
+    "lanes": 0,
+    "function": "C32L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d32l0_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 32,
+    "lanes": 0,
+    "function": "D32L0.crc.DigestU32Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d32l0_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 32,
+    "lanes": 0,
+    "function": "D32L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c32l1_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 32,
+    "lanes": 1,
+    "function": "C32L1.crc.CrcU32Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c32l1_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 32,
+    "lanes": 1,
+    "function": "C32L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d32l1_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 32,
+    "lanes": 1,
+    "function": "D32L1.crc.DigestU32Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d32l1_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 32,
+    "lanes": 1,
+    "function": "D32L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c32l16_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 32,
+    "lanes": 16,
+    "function": "C32L16.crc.CrcU32Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c32l16_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 32,
+    "lanes": 16,
+    "function": "C32L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d32l16_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 32,
+    "lanes": 16,
+    "function": "D32L16.crc.DigestU32Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d32l16_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 32,
+    "lanes": 16,
+    "function": "D32L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c64l0_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 64,
+    "lanes": 0,
+    "function": "C64L0.crc.CrcU64Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c64l0_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 64,
+    "lanes": 0,
+    "function": "C64L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d64l0_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 64,
+    "lanes": 0,
+    "function": "D64L0.crc.DigestU64Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d64l0_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 64,
+    "lanes": 0,
+    "function": "D64L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c64l1_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 64,
+    "lanes": 1,
+    "function": "C64L1.crc.CrcU64Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c64l1_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 64,
+    "lanes": 1,
+    "function": "C64L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d64l1_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 64,
+    "lanes": 1,
+    "function": "D64L1.crc.DigestU64Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d64l1_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 64,
+    "lanes": 1,
+    "function": "D64L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c64l16_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 64,
+    "lanes": 16,
+    "function": "C64L16.crc.CrcU64Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c64l16_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 64,
+    "lanes": 16,
+    "function": "C64L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d64l16_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 64,
+    "lanes": 16,
+    "function": "D64L16.crc.DigestU64Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d64l16_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 64,
+    "lanes": 16,
+    "function": "D64L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c128l0_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 128,
+    "lanes": 0,
+    "function": "C128L0.crc.CrcU128Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c128l0_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 128,
+    "lanes": 0,
+    "function": "C128L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d128l0_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 128,
+    "lanes": 0,
+    "function": "D128L0.crc.DigestU128Table0.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d128l0_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 128,
+    "lanes": 0,
+    "function": "D128L0.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c128l1_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 128,
+    "lanes": 1,
+    "function": "C128L1.crc.CrcU128Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c128l1_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 128,
+    "lanes": 1,
+    "function": "C128L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d128l1_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 128,
+    "lanes": 1,
+    "function": "D128L1.crc.DigestU128Table1.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d128l1_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 128,
+    "lanes": 1,
+    "function": "D128L1.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.c128l16_clone",
+    "method": "clone",
+    "type": "Crc",
+    "width": 128,
+    "lanes": 16,
+    "function": "C128L16.crc.CrcU128Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.c128l16_clone_from",
+    "method": "clone_from",
+    "type": "Crc",
+    "width": 128,
+    "lanes": 16,
+    "function": "C128L16.core.clone.Clone.clone_from.default"
+  },
+  {
+    "theorem": "CloneProofs.d128l16_clone",
+    "method": "clone",
+    "type": "Digest",
+    "width": 128,
+    "lanes": 16,
+    "function": "D128L16.crc.DigestU128Table16.Insts.CoreCloneClone.clone"
+  },
+  {
+    "theorem": "CloneProofs.d128l16_clone_from",
+    "method": "clone_from",
+    "type": "Digest",
+    "width": 128,
+    "lanes": 16,
+    "function": "D128L16.core.clone.Clone.clone_from.default"
+  }
+]

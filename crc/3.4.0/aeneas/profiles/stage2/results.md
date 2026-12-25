@@ -1,14 +1,48 @@
 # CRC stage2 verification
 
+## Sixteen-lane constructors (2026-12-25)
+
+Offline run `stage2-_6uy9noi` passed on `aarch64-apple-darwin`. Stage2 now
+has **846 named Lean theorems** and **90 public mappings**. Combining
+stage2 with the 21 default mappings covers **111 of 171** built-in callable
+instances, including all 15 specializations each of `new`, `checksum` and
+`Digest::update`. The 60 instances of `clone` and `clone_from` for `Crc`
+and `Digest` are outside these two profiles.
+
+The five new `CrcSliceConstructorN.new_table16` proofs establish that the
+generated `Crc::new` succeeds, preserves the algorithm and constructs a cache
+satisfying the exact coherence predicate required by the message proofs.
+They assume a width from 1 to the storage width and a polynomial fitting in
+that width. They allow both reflection flags and arbitrary `init` and
+`xorout`. The message methods retain their own preconditions.
+
+The first loop fills row zero using the release polynomial kernel. The
+nested loops then preserve row zero, every completed column and all
+completed entries in the current column. The resulting row at index `k`
+encodes the one-byte transition from zero followed by `k` zero bytes.
+The proof concerns the cache at construction. Replacing the public
+algorithm field can still invalidate it.
+
+Fresh release extraction and model comparison, normalization checks, the
+clean Lean build, the transitive axiom audit and the mapping checks passed.
+All 39 new theorem roots passed under the same three permitted axioms.
+Native debug, release, upstream and documentation tests passed separately.
+The local run directory is `.work/runs/stage2-_6uy9noi`. The before and after
+input fingerprints matched. The following SHA-256 digests identify the
+local evidence. No new recording or publication was performed.
+
+- `result.json` — `a3e66de759b0e0ad64ad58a9aba7522a45b923478d98f2f213ed310b18326daf`
+- `inputs-before.json` and `inputs-after.json` — `3cbb24a7d2ddb95fe8b59ce6b97409825c4542e1349abff5ace36451c13c5db0`
+
 ## Sixteen-lane checksum and update (2026-12-24)
 
 The offline managed run `stage2-1evx4h0v` passed on `aarch64-apple-darwin`.
-The [inventory](theorems.json) now covers **807 named Lean theorems**
+At that point the [inventory](theorems.json) covered **807 named Lean theorems**
 and **85 stage2 public contracts**. Together with 21 default contracts,
-the [coverage ledger](config/coverage.json) counts **106 of 171** built-in
+the [coverage ledger](config/coverage.json) counted **106 of 171** built-in
 callable instances. The ten new `Table<16>` contracts bring canonical
 `checksum` and `Digest::update` coverage to 15 of 15 instances each.
-The 65 remaining instances are five `Table<16>` constructors and 60
+The 65 remaining instances at that time were five `Table<16>` constructors and 60
 `Crc` or `Digest` clone and clone_from methods.
 
 The new proofs check the generated 16-byte loop and remainder loop on the

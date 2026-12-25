@@ -3256,6 +3256,206 @@
       "precondition": "1 <= current width w <= 8, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k is k+1 applications of row zero. The digest stores an encoded width-w register for the current algorithm."
     },
     {
+      "name": "CrcSliceConstructor128.first_body",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor128.first_loop",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor128.write",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor128.read_base",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor128.inner_body",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor128.inner_loop",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor128.outer_loop",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor128.new_table16",
+      "module": "Stage2Proofs.SliceConstructor128",
+      "kind": "public-contract",
+      "precondition": "1 <= algorithm.width = w <= 128, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+    },
+    {
+      "name": "CrcSliceConstructor16.first_body",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor16.first_loop",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor16.write",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor16.read_base",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor16.inner_body",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor16.inner_loop",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor16.outer_loop",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor16.new_table16",
+      "module": "Stage2Proofs.SliceConstructor16",
+      "kind": "public-contract",
+      "precondition": "1 <= algorithm.width = w <= 16, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+    },
+    {
+      "name": "CrcSliceConstructor32.first_body",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor32.first_loop",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor32.write",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor32.read_base",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor32.inner_body",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor32.inner_loop",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor32.outer_loop",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor32.new_table16",
+      "module": "Stage2Proofs.SliceConstructor32",
+      "kind": "public-contract",
+      "precondition": "1 <= algorithm.width = w <= 32, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+    },
+    {
+      "name": "CrcSliceConstructor64.first_body",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor64.first_loop",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor64.write",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor64.read_base",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor64.inner_body",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor64.inner_loop",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor64.outer_loop",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor64.new_table16",
+      "module": "Stage2Proofs.SliceConstructor64",
+      "kind": "public-contract",
+      "precondition": "1 <= algorithm.width = w <= 64, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+    },
+    {
+      "name": "CrcSliceConstructor8.first_body",
+      "module": "Stage2Proofs.SliceConstructor8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor8.first_loop",
+      "module": "Stage2Proofs.SliceConstructor8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor8.write",
+      "module": "Stage2Proofs.SliceConstructor8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor8.inner_body",
+      "module": "Stage2Proofs.SliceConstructor8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor8.inner_loop",
+      "module": "Stage2Proofs.SliceConstructor8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor8.outer_loop",
+      "module": "Stage2Proofs.SliceConstructor8",
+      "kind": "support"
+    },
+    {
+      "name": "CrcSliceConstructor8.new_table16",
+      "module": "Stage2Proofs.SliceConstructor8",
+      "kind": "public-contract",
+      "precondition": "1 <= algorithm.width = w <= 8, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+    },
+    {
       "name": "CrcSliceWide.advance_xor",
       "module": "Stage2Proofs.SliceWide",
       "kind": "support"
@@ -4461,7 +4661,27 @@
     {
       "api": "Digest<u128, Table<16>>::update",
       "theorem": "CrcSlice128.digest_update_table16"
+    },
+    {
+      "api": "Crc<u8, Table<16>>::new",
+      "theorem": "CrcSliceConstructor8.new_table16"
+    },
+    {
+      "api": "Crc<u16, Table<16>>::new",
+      "theorem": "CrcSliceConstructor16.new_table16"
+    },
+    {
+      "api": "Crc<u32, Table<16>>::new",
+      "theorem": "CrcSliceConstructor32.new_table16"
+    },
+    {
+      "api": "Crc<u64, Table<16>>::new",
+      "theorem": "CrcSliceConstructor64.new_table16"
+    },
+    {
+      "api": "Crc<u128, Table<16>>::new",
+      "theorem": "CrcSliceConstructor128.new_table16"
     }
   ],
-  "scope": "actual canonical checksum/update under explicit valid-domain/state invariants; separate public word-level endpoints, full-width constructors and supporting lemmas; optimized 16-lane message computation included for all five storage widths"
+  "scope": "actual canonical checksum/update under explicit valid-domain/state invariants; separate public word-level endpoints, constructors at all valid widths and supporting lemmas; optimized 16-lane message computation included for all five storage widths"
 }

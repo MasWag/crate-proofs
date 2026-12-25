@@ -1,5 +1,22 @@
 # Verification and publication review
 
+## Local proof work, 2026-12-25
+
+The following results extend the December 24 work. They leave the
+[public report inventory](publications.json) unchanged. All three packages
+use their original release operations. Each linked verification procedure
+describes its own translation and library assumptions.
+
+| Package | New local result | Scope |
+|---|---|---|
+| [bit-vec 0.10.2](../bit-vec/0.10.2/creusot/population/README.md) | Creusot closed all 11 remaining block-counting bodies. The selection covers 184 of 197 closed roots. | Ten primitive counting contracts are trusted. The generic default requires a stronger count bound. Whole-vector counting is outside this run. |
+| [crc 3.4.0](../crc/3.4.0/aeneas/profiles/stage2/results.md) | All five sixteen-lane constructors establish cache coherence. The managed profiles cover 111 of 171 callable instances. | The [60 additional clone proofs](../crc/3.4.0/aeneas/cloning/README.md) rely on static reference recovery. Digest has a static lifetime restriction and Crc uses a Copy-array model. |
+| [ipnet 2.12.2](../ipnet/2.12.2/aeneas/aggregate/README.md) | Lean proved normal return, exact address union and minimum CIDR count for IPv4, IPv6 and mixed aggregation. | Requires valid prefixes and the reviewed standard-library models. Allocation failure is outside scope. |
+
+The [local evidence inventory](local-evidence.md) records the earlier
+untracked files separately from these new proof inputs. Its checksums
+identify local copies and do not replace the underlying evidence.
+
 ## Reports 97–102, 2026-12-24
 
 Six reports from [source commit 8031b880](https://github.com/MasWag/crate-proofs/tree/8031b88071c5acdff2bf19bd58501012030a6292)

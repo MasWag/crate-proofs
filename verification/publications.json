@@ -806,7 +806,7 @@
       "tool": "aeneas",
       "tool_version": "be86ab0f1989d04944292b345b24c435be3ad10a",
       "claims": 14,
-      "findings": 0,
+      "findings": 1,
       "source": "e73dd07841b0cd97207f61b2e4c4ddd62bad2af8",
       "run": "5f2fb03e-a97c-48c4-988e-985d2f392336",
       "profile": "default",

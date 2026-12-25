@@ -1,5 +1,11 @@
 # Creusot results for bit-vec 0.10.2
 
+The [local population-count follow-up](population/README.md) closed all 11
+previously open bodies using explicit standard-library contracts. It has a
+separate inventory and does not change the published selection.
+
+## Original profile
+
 Run `run-s8u1ybm0` closed **125 of 125 claimed roots** across **62 modules**
 on aarch64-apple-darwin. These comprise 38 public method bodies, 15 trait
 refinements, six iterator laws and three helpers. The runner checked each

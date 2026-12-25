@@ -28,15 +28,15 @@ Each claim's details contain its authoritative formal statement, preconditions a
 
 **Digest and finalize.** For all three lanes and valid widths (`1 <= width <=` storage width), `digest_with_initial` retains the `Crc` object in the Lean model and initializes from the low `width` bits of its argument; `digest` uses `init`. `finalize` succeeds for any raw digest word (the stored word before final processing), applying the specified word-level reflection, shift and XOR.
 
-**Constructors.** Selected `Table<0>` constructors succeed and retain the algorithm under their recorded width conditions; selected `Table<1>` constructors also establish cache coherence under their recorded polynomial bounds.
+**Constructors.** All 15 built-in constructor specializations succeed and preserve the algorithm when its width is valid and, for `Table<1>` and `Table<16>`, its polynomial fits in that width. The latter two constructors establish coherence of every cached row. Constructor proofs allow arbitrary `init` and `xorout` values.
 
 **Chunked updates.** For both `Table<0>` and `Table<1>`, restricted to u8 storage with `width = 8` and `refin = false`, additional proofs show that two successive selected updates equal an update of the concatenated input under the recorded premises. No all-width chunking theorem is claimed.
 
 **Coverage count.** The coverage inventory lists 171 supported built-in callable instances:
 
-- Stage 2 covers 85 instances.
+- Stage 2 covers 90 instances.
 - The default profile covers 21 instances.
-- Together they cover 106 of the 171 instances.
+- Together they cover 111 of the 171 instances.
 - The remaining 65 instances are outside these proofs.
 
 The inventory counts callable specializations across five storage widths and lanes 0, 1 and 16, including `Clone::clone_from`. It excludes re-exports, blanket methods and custom generic implementations. These are not distinct API names, and supporting lemmas are not additional API coverage. Native observations are separate from formal coverage. The accompanying finding records finite observations for `Table<1>` and `Table<16>`; those observations do not extend the proof coverage.
@@ -71,7 +71,7 @@ The official CLI's opt-in `concrete_api` discovery checks that the configured ca
 - Declaration expansion selects the active configuration; `RUSTC_BOOTSTRAP` is scoped to that expansion.
 - Stable Rust function-item probes check the selected instances against the locked dependency graph and host configuration.
 
-The following historical recording covers the earlier 75 contracts. The ten new `Table<16>` contracts are separate local proofs.
+The following historical recording covers the earlier 75 contracts. The fifteen new `Table<16>` contracts are separate local proofs.
 
 - Target: macOS arm64 (`aarch64-apple-darwin`); Cargo default features, with no crate feature flags.
 - Source: locked release under `upstream/`, [revision d035889](https://github.com/keiichiw/crate-proofs/tree/d0358890f8bdc8e72a376d225667ac162f89e3b8).
@@ -655,3 +655,33 @@ api = "Digest<u128, Table<16>>::update"
 module = "Stage2Proofs.SliceBy16U128"
 theorem = "CrcSlice128.digest_update_table16"
 precondition = "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+
+[[tool.proofs]]
+api = "Crc<u8, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor8"
+theorem = "CrcSliceConstructor8.new_table16"
+precondition = "1 <= algorithm.width = w <= 8, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor16"
+theorem = "CrcSliceConstructor16.new_table16"
+precondition = "1 <= algorithm.width = w <= 16, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor32"
+theorem = "CrcSliceConstructor32.new_table16"
+precondition = "1 <= algorithm.width = w <= 32, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor64"
+theorem = "CrcSliceConstructor64.new_table16"
+precondition = "1 <= algorithm.width = w <= 64, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor128"
+theorem = "CrcSliceConstructor128.new_table16"
+precondition = "1 <= algorithm.width = w <= 128, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."

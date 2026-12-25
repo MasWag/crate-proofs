@@ -1,5 +1,13 @@
 # Managed verification — ipnet/2.12.2
 
+## Supplemental aggregation proofs, 2026-12-25
+
+The [separate split-module verification](../../aggregate/README.md) resolves
+the earlier aggregation blockers under explicit library models. It proves
+all three release functions return ordered, canonical CIDR covers of minimum
+size with exactly the input address union for valid prefixes. The default
+profile and report 102 retain their earlier 160 mappings.
+
 ## Aggregation investigation, 2026-12-24
 
 The retained `default-_94on_18` receipt passed a file-hash and input

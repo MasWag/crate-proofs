@@ -1,0 +1,22 @@
+{
+  "all_modules": 91,
+  "claimed_modules": 84,
+  "claimed_roots": 184,
+  "closed_roots": 197,
+  "inputs": {
+    "population/annotate.py": "20f07336a3cd37e11c06aca09f2b4b908d5107749414f6b5a985c41c9ae84814",
+    "population/check_counts.rs": "b4c108fcfed72bc8fd617ee5d251fa0d9efeffc9532dad44eb44f2d6dca04fd8",
+    "population/model.rs": "012051005d4e661b8da95d9385839c9fe2ab89353a4e48eec918322242e91df6",
+    "population/specification.md": "f7a8a76385371ecd740a6fed1e063010bc13aff797c40095f40ac2f625687a46",
+    "population/targets.json": "ff3e99acc4efe8a30725facee3175c4b809d8dfd8e9a766c47a46917ab798811",
+    "population/verify.py": "71c3dd7ec4ab798dbf0990e998fb0cee5bdbf85af209f7bdc869aad49a8fab66",
+    "scripts/annotate.py": "1eb680ab0b4d29fc1c509c1a0f092239d8eae7dd710501f0a72d16ddd3916065",
+    "scripts/blocks.rs": "10a394eb1b099fce458d12f600427eccc8e4837b732725d6e8646da64dbc3ef2",
+    "scripts/verify.py": "e371a5f3e532af5906688386d1850db639797dab466cd064bb0983c16bf49ab6"
+  },
+  "native_oracle": "passed",
+  "result_sha256": "486fec31fef2404af11faf7a9c9bafd12d4b38efd2971d780bddda04732cdb91",
+  "run": "run-0y8ir20a",
+  "source_lock": "df1f10afc25fa0353eb6f62a0078c6b76f128975f333aad6c5687296e0f9f857",
+  "target": "aarch64-apple-darwin"
+}

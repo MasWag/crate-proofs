@@ -508,5 +508,35 @@
     "module": "Stage2Proofs.SliceBy16U128",
     "theorem": "CrcSlice128.digest_update_table16",
     "precondition": "1 <= current width w <= 128, poly < 2^w, len(bytes) + 16 <= usize::MAX. Row zero stores current encoded one-byte transitions from zero for (w, poly, refin). Row k gives that transition followed by k zero bytes. The digest stores an encoded width-w register for the current algorithm."
+  },
+  {
+    "api": "Crc<u8, Table<16>>::new",
+    "module": "Stage2Proofs.SliceConstructor8",
+    "theorem": "CrcSliceConstructor8.new_table16",
+    "precondition": "1 <= algorithm.width = w <= 8, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+  },
+  {
+    "api": "Crc<u16, Table<16>>::new",
+    "module": "Stage2Proofs.SliceConstructor16",
+    "theorem": "CrcSliceConstructor16.new_table16",
+    "precondition": "1 <= algorithm.width = w <= 16, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+  },
+  {
+    "api": "Crc<u32, Table<16>>::new",
+    "module": "Stage2Proofs.SliceConstructor32",
+    "theorem": "CrcSliceConstructor32.new_table16",
+    "precondition": "1 <= algorithm.width = w <= 32, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+  },
+  {
+    "api": "Crc<u64, Table<16>>::new",
+    "module": "Stage2Proofs.SliceConstructor64",
+    "theorem": "CrcSliceConstructor64.new_table16",
+    "precondition": "1 <= algorithm.width = w <= 64, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+  },
+  {
+    "api": "Crc<u128, Table<16>>::new",
+    "module": "Stage2Proofs.SliceConstructor128",
+    "theorem": "CrcSliceConstructor128.new_table16",
+    "precondition": "1 <= algorithm.width = w <= 128, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
   }
 ]
