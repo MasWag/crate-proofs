@@ -1,0 +1,11 @@
+name = "ipnet-aggregate"
+defaultTargets = ["Aggregation"]
+
+[[lean_lib]]
+name = "Aggregation"
+roots = ["Bounds", "Bounds6", "Combine", "Four", "Ipnet", "Merge", "Merge6", "Minimum", "Minimum6", "Optimal", "Optimal6", "Output", "Output6", "Proofs", "Split", "Split6", "Tagged", "Trace", "Trace6", "Union", "Union6"]
+globs = ["Bounds", "Bounds6", "Combine", "Four.+", "Ipnet", "Merge", "Merge6", "Minimum", "Minimum6", "Optimal", "Optimal6", "Output", "Output6", "Proofs.+", "Split", "Split6", "Tagged", "Trace", "Trace6", "Union", "Union6"]
+
+[[require]]
+name = "aeneas"
+path = ".proofs-toolchain/aeneas/backends/lean"

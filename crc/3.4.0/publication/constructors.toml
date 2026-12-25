@@ -1,0 +1,56 @@
+[report]
+title = "Building all sixteen CRC lookup rows in crc 3.4.0"
+explanation = '''
+`Crc::<W, Table<16>>::new` succeeds, retains the supplied algorithm and builds all 16 lookup rows for each built-in word type `W` (`u8`, `u16`, `u32`, `u64` and `u128`). The algorithm's CRC width must be at least one and at most the word size in bits. Its polynomial must fit in that CRC width. Construction allows both reflection flags to vary independently and accepts any initial value and final XOR.
+
+For each of the 256 input bytes, row zero stores the encoded CRC register after processing that byte from a zero register. Row `k` stores the result after another `k` zero bytes. The encoding depends on the CRC width and input reflection. The proofs check the first loop that fills row zero and the nested loops that extend each column through row 15.
+
+This establishes the cache condition used by the [sixteen-row checksum and digest proofs](https://proofs.rs/report/101) at construction time. Those methods have additional conditions on their inputs.
+'''
+trusted_assumptions = '''
+The results rely on Charon's translation of Rust, Aeneas and its primitive models, the Lean kernel and local models of Rust's bit-reversal operations. The translation replaces the built-in table associated type with its concrete array type. An independent checker compares function bodies and permits only the specified type-reference changes. A naming adjustment preserves indices and operations. File references are relocated for portability and checked by reversing the change. These checks support correspondence to the release but do not formally establish translation correctness.
+'''
+limitations = '''
+Replacing the public `algorithm` field after construction can invalidate the cache. These five proofs concern the original constructed value. They exclude custom implementations and do not validate catalogue check values or residues.
+'''
+environment = '''
+The managed run `stage2-_6uy9noi` used the unchanged crc 3.4.0 release with default features on `aarch64-apple-darwin`, Rust nightly 2026-09-17, Charon `08d7c9d5`, Aeneas `be86ab0f` and Lean 4.35.0. It regenerated the translation, checked it against the maintained models and audited 846 theorem roots, including these five. Native regression suites passed separately.
+
+Recording rebuilds the Lean package and checks these five mappings without translating the release again. The recorder patches adjust Cargo package and feature selection, API discovery and dependency caching.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "aeneas/profiles/stage2/proofs"
+concrete_api = true
+
+[[tool.proofs]]
+api = "Crc<u8, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor8"
+theorem = "CrcSliceConstructor8.new_table16"
+precondition = "1 <= algorithm.width = w <= 8, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor16"
+theorem = "CrcSliceConstructor16.new_table16"
+precondition = "1 <= algorithm.width = w <= 16, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor32"
+theorem = "CrcSliceConstructor32.new_table16"
+precondition = "1 <= algorithm.width = w <= 32, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor64"
+theorem = "CrcSliceConstructor64.new_table16"
+precondition = "1 <= algorithm.width = w <= 64, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<16>>::new"
+module = "Stage2Proofs.SliceConstructor128"
+theorem = "CrcSliceConstructor128.new_table16"
+precondition = "1 <= algorithm.width = w <= 128, poly < 2^w. Both flags and all init and xorout values are allowed. The constructor preserves the algorithm and establishes coherence of all 16 rows."

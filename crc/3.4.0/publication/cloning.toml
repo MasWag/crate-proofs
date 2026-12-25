@@ -1,0 +1,386 @@
+[report]
+title = "Copying CRC state and static-reference digests in crc 3.4.0"
+explanation = '''
+For `Crc` and `Digest<'static, …>`, `clone` succeeds and returns a value with every field equal to the source. The default `clone_from` succeeds and replaces the destination with a value equal to the source regardless of its previous contents. A digest retains its CRC configuration and current register. A CRC retains its algorithm and cached table data, including any inconsistency already present.
+
+These value guarantees cover the five built-in storage types (`u8`, `u16`, `u32`, `u64`, `u128`) with `Table<0>`, `Table<1>` and `Table<16>`. All digest claims require a static CRC reference, including in both arguments of `clone_from`. No width, polynomial or cache validity premise is required.
+'''
+trusted_assumptions = '''
+The proofs rely on Charon, Aeneas, primitive operation models and the Lean kernel. For `Crc`, cloning the nested array of Copy integers is modeled as a successful identity operation on values. The external signature is checked for each array type. This leaves the standard library's underlying memory operations outside the proof.
+
+Charon erases a shared-reference lifetime during specialization. Before Lean translation, the adapter restores a static lifetime using the declared static algorithm field for `Crc` and the explicitly static call site and matching field type for `Digest`. It also names anonymous temporaries. The adapter checks the relevant types but its preservation of Rust semantics is an assumption.
+'''
+limitations = '''
+These claims exclude digests borrowing a local CRC for a shorter lifetime. They concern value equality in the translation and do not establish pointer identity, destructor behavior or checksum correctness.
+'''
+environment = '''
+The separate clone replay `cloning-_jmz6eot` extracted the unchanged crc 3.4.0 release with default features on `aarch64-apple-darwin`. It checked 60 Lean declarations using Charon `08d7c9d5`, Aeneas `be86ab0f` and Lean 4.35.0. Native regression tests ran separately.
+
+Recording rebuilds the same Lean sources using pinned Git dependencies. The recorder patches handle Cargo selection, API discovery and dependency caching. For these methods the discovery patch matches nested type arguments and explicit static lifetimes before Rust checks the concrete function items. Recording does not repeat Rust translation.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "publication/cloning"
+concrete_api = true
+
+[[tool.proofs]]
+api = "Crc<u8, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c8l0_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u8, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c8l0_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u8, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d8l0_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u8, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d8l0_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u8, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c8l1_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u8, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c8l1_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u8, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d8l1_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u8, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d8l1_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u8, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c8l16_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u8, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c8l16_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u8, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d8l16_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u8, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d8l16_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c16l0_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c16l0_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u16, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d16l0_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u16, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d16l0_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c16l1_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c16l1_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u16, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d16l1_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u16, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d16l1_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c16l16_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u16, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c16l16_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u16, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d16l16_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u16, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d16l16_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c32l0_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c32l0_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u32, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d32l0_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u32, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d32l0_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c32l1_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c32l1_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u32, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d32l1_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u32, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d32l1_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c32l16_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u32, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c32l16_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u32, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d32l16_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u32, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d32l16_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c64l0_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c64l0_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u64, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d64l0_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u64, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d64l0_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c64l1_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c64l1_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u64, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d64l1_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u64, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d64l1_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c64l16_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u64, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c64l16_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u64, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d64l16_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u64, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d64l16_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c128l0_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c128l0_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u128, Table<0>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d128l0_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u128, Table<0>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d128l0_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c128l1_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c128l1_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u128, Table<1>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d128l1_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u128, Table<1>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d128l1_clone_from"
+precondition = "Both digests must have 'static CRC references."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.c128l16_clone"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Crc<u128, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.c128l16_clone_from"
+precondition = "Any algorithm and cache contents. Array cloning is modeled as copying the integer values."
+
+[[tool.proofs]]
+api = "Digest<'static, u128, Table<16>>::clone"
+module = "CloneProofs"
+theorem = "CloneProofs.d128l16_clone"
+precondition = "The digest's CRC reference must be 'static."
+
+[[tool.proofs]]
+api = "Digest<'static, u128, Table<16>>::clone_from"
+module = "CloneProofs"
+theorem = "CloneProofs.d128l16_clone_from"
+precondition = "Both digests must have 'static CRC references."

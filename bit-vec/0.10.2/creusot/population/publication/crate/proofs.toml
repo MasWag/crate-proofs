@@ -1,0 +1,25 @@
+[tool]
+name = "creusot"
+version = "0.14.0"
+target = "annotated"
+
+[report]
+title = "Counting set and clear bits in bit-vec 0.10.2 blocks"
+explanation = '''
+For every `u8`, `u16`, `u32`, `u64` and 64-bit `usize` block, `BitBlock::count_ones` returns the number of set bits and `BitBlock::count_zeros` returns the number of clear bits, including leading zeros. The two results add up to the block width. Both counts fit in `usize` without truncation.
+
+The specification counts set bits one position at a time and proves that the sum for any prefix lies between zero and its length. The proof checks the ten wrappers and their conformance to the trait contracts. It also checks the default `count_zeros` for implementations satisfying the contracts below. Subtraction cannot underflow, and the result is an allowed width minus an allowed count of set bits for the input.
+'''
+trusted_assumptions = '''
+The proof assumes the standard Rust integer methods `count_ones` and `count_zeros` return the mathematical set and clear bit counts as `u32`. Ten external contracts give these specifications, one for each method and type. The proof relies on Creusot's translation and integer models, Why3 and the solvers.
+
+For downstream implementations, the default method requires `bits()` to return a multiple of eight of at least eight. The added trait contract requires `count_ones()` to return at most every width allowed by that implementation's `bits()` contract.
+'''
+limitations = '''
+The generic contract alone cannot establish that a downstream implementation counts bits correctly or has a fixed width. The proof covers partial correctness and arithmetic safety, with no termination claim. It excludes the implementation of the integer intrinsics, whole-vector counts, padding and optional serialization features.
+
+The recording copy expands the release macro into five explicit implementations so each method has its own source location. It preserves the calls, casts and subtraction, adds proof annotations and excludes unrelated code during verification. A source comparison checks the expansion. Equivalence to the release has not been formally proved.
+'''
+environment = '''
+Creusot 0.14.0 with Rust nightly-2026-08-03, the default `std` feature and `aarch64-apple-darwin`. The selection in `bit-vec/0.10.2/creusot/population/publication` includes the ten concrete methods, their trait refinements, the default method and the prefix lemma. Supporting goals and the default body may have no separate API entry.
+'''

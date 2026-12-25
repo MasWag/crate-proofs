@@ -1,0 +1,112 @@
+--- a/cli/src/aeneas.rs
++++ b/cli/src/aeneas.rs
+@@ -320,12 +320,13 @@
+                 for arg in &args.args {
+                     match arg {
+                         syn::GenericArgument::Type(ty) => concrete_type(ty, roots, false)?,
++                        syn::GenericArgument::Lifetime(lt) if owner && lt.ident == "static" => (),
+                         syn::GenericArgument::Const(syn::Expr::Lit(syn::ExprLit {
+                             lit: syn::Lit::Int(_),
+                             ..
+                         })) => (),
+                         _ => anyhow::bail!(
+-                            "Concrete API arguments must be types or integer literals"
++                            "Expected a type, integer literal or explicit static owner lifetime"
+                         ),
+                     }
+                 }
+@@ -435,13 +436,54 @@
+             &mut Default::default(),
+         )
+     }
++    // A derived Clone impl can have a bare type parameter instantiated with
++    // an entire nested type. Bind whole arguments and require an exact match
++    // on the owner, argument count and every repeated substitution. Only
++    // ordinary type and lifetime parameters are supported by this extension.
++    fn clone_instance(i: &syn::ItemImpl, actual: &syn::Type, method: &syn::Ident) -> bool {
++        if method != "clone" && method != "clone_from" {
++            return false;
++        }
++        let Some((None, path, _)) = &i.trait_ else { return false };
++        let parts: Vec<_> = path.segments.iter().map(|s| s.ident.to_string()).collect();
++        if parts != ["core", "clone", "Clone"] && parts != ["std", "clone", "Clone"] {
++            return false;
++        }
++        let (syn::Type::Path(left), syn::Type::Path(right)) = (&*i.self_ty, actual)
++            else { return false };
++        if left.qself.is_some() || left.path.leading_colon.is_some()
++            || left.path.segments.len() != 1 || right.path.segments.len() != 1 {
++            return false;
++        }
++        let (p, a) = (&left.path.segments[0], &right.path.segments[0]);
++        if p.ident != a.ident {
++            return false;
++        }
++        let (syn::PathArguments::AngleBracketed(p), syn::PathArguments::AngleBracketed(a)) =
++            (&p.arguments, &a.arguments) else { return false };
++        let mut bindings = std::collections::BTreeMap::new();
++        use syn::GenericArgument::{Lifetime, Type};
++        p.args.len() == a.args.len() && p.args.iter().zip(&a.args).all(|(pat, arg)| {
++            match (pat, arg) {
++                (Lifetime(v), Lifetime(t)) => t.ident == "static"
++                    && i.generics.lifetimes().any(|d| d.lifetime == *v),
++                (Type(syn::Type::Path(v)), Type(t)) if v.qself.is_none() => {
++                    let Some(id) = v.path.get_ident() else { return false };
++                    i.generics.type_params().any(|d| d.ident == *id)
++                        && *bindings.entry(id.to_string()).or_insert(t) == t
++                }
++                _ => false,
++            }
++        })
++    }
+     fn method_arity(items: &[syn::Item], ty: &syn::Type, method: &syn::Ident) -> Option<usize> {
+         items.iter().find_map(|item| match item {
+             syn::Item::Mod(m) => m
+                 .content
+                 .as_ref()
+                 .and_then(|(_, items)| method_arity(items, ty, method)),
+-            syn::Item::Impl(i) if matches_instance(&i.self_ty, ty, &i.generics) => {
++            syn::Item::Impl(i) if matches_instance(&i.self_ty, ty, &i.generics)
++                || clone_instance(i, ty, method) => {
+                 // Std Clone's default clone_from is a real public callable, even
+                 // though derive emits only clone. Its bound is checked by rustc.
+                 let std_clone = i.trait_.as_ref().is_some_and(|(_, path, _)| {
+@@ -2258,8 +2300,9 @@
+             temp.path().join("src/lib.rs"),
+             r#"
+ #[derive(Clone)] pub struct Table<const L: usize>;
+-pub struct Crc<W,I>(W,I);
+-pub struct Digest<'a,W,I>(&'a Crc<W,I>);
++#[derive(Clone)] pub struct Crc<W,I>(W,I);
++#[derive(Clone)] pub struct Digest<'a,W,I>(&'a Crc<W,I>);
++pub struct NoClone;
+ pub struct Shadowed;
+ impl Shadowed { pub const member:fn()->u8=||1; pub const value:u8=1; }
+ mod private_shadow {
+@@ -2328,6 +2371,26 @@
+             configuration(&t).unwrap()["api_discovery"]["mode"],
+             "compiler_checked_concrete_instances"
+         );
++    }
++    #[test]
++    fn concrete_api_nested_clone_and_static_borrows() {
++        let (_temp, project) = fixture();
++        let ok = tool(&[
++            "Crc<u8, Table<16>>::clone",
++            "Crc<u128, Table<0>>::clone_from",
++            "Digest<'static, u64, Table<1>>::clone",
++            "Digest<'static, u8, Table<16>>::clone_from",
++        ]);
++        assert_eq!(concrete_public_apis(&project, &ok).unwrap().len(), 4);
++        for api in [
++            "Digest<'a, u8, Table<16>>::clone",
++            "Digest<'static, u8, NoClone>::clone_from",
++            "Crc<'static, u8, Table<16>>::clone",
++            "Crc<u8, NoClone>::clone",
++            "Crc<u8, Table<16>>::missing",
++        ] {
++            assert!(concrete_public_apis(&project, &tool(&[api])).is_err(), "accepted {api}");
++        }
+     }
+     #[test]
+     fn concrete_api_rejects_invalid_or_non_callable_instances() {

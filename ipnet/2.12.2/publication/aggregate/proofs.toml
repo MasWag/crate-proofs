@@ -1,0 +1,48 @@
+[report]
+title = "Minimum exact CIDR covers for IPv4, IPv6 and mixed networks in ipnet 2.12.2"
+explanation = '''
+For every input vector with valid prefix lengths, `Ipv4Net::aggregate`, `Ipv6Net::aggregate` and `IpNet::aggregate` return the fewest CIDR networks that cover exactly the input addresses. Every output network starts at its network address. The networks are disjoint and ordered by increasing address within each family. Mixed results put all IPv4 networks before all IPv6 networks.
+
+Inputs can be unsorted, repeated, overlapping or have host bits set. Prefixes from `/0` through `/32` for IPv4 and `/128` for IPv6 are included. Empty input gives empty output. The proof compares the result with every valid cover of the same address set, including covers with duplicates or host bits. Since the input itself is a cover, the result never needs more entries than the input.
+
+Lean checks the translated release code, including the merge and subnet loops. Any competing CIDR that crossed a gap between merged intervals would include a missing address. This lets the proof split competitors at every gap and add the minimum counts proved for the individual subnet iterators. The mixed proof preserves both families separately.
+
+The [pinned patches](https://github.com/MasWag/crate-proofs/tree/64d81056c2af8f1c072ff94e1a615fa1befac3a8/ipnet/2.12.2/aeneas/profiles/default/patches) let Charon handle runtime checks and select the IPv6 constructor. They also let Aeneas translate the required address operations and check shifts at their actual integer widths. The replay checks the runtime settings, standard-library source hashes and examples at and beyond the shift limits. The [model review](https://github.com/MasWag/crate-proofs/blob/64d81056c2af8f1c072ff94e1a615fa1befac3a8/ipnet/2.12.2/aeneas/aggregate/README.md) describes the remaining correspondence assumptions.
+'''
+trusted_assumptions = '''
+The result relies on the translation to Lean and on models of Rust standard-library operations. For network addresses, the model uses big-endian numeric values, matching lexicographic octet or segment order. The IPv6 constructor concatenates the big-endian segment bytes. Bit counting and checked shifts use fixed-width models. The translation and these source-based correspondences remain trusted.
+
+Sorting uses a Lean sort with the concrete numeric pair comparator. Lean proves lexicographic order and preservation of all pairs, including multiplicity. Equal keys are identical pairs, so their relative order cannot change the result. The mutable last-element model follows the slice pattern match. Lean checks that replacement preserves earlier entries and that the merge loop writes back the updated end. Iterator models invoke the supplied mapping closure and iterator steps. The proof follows each emitted subnet through collection and extension, including the final exhausted step. Rust's sorting implementation, borrowing machinery, allocation and specialized collection internals are outside the proof.
+'''
+limitations = '''
+Normal return is established in the model, where allocation succeeds within the modeled length bounds. This gives no resource or timing guarantee. It does not cover allocator exhaustion, general memory safety, abort or unwind behavior, or invalid raw prefixes. The three methods use unchanged release code. No other API is claimed here.
+'''
+environment = '''
+ipnet 2.12.2 with default features on macOS arm64. Extraction used Rust nightly-2026-09-17 with overflow and undefined-behavior checks enabled and contract checks disabled. Lean 4.35.0 checked the split Aeneas model. The [replay summary](https://github.com/MasWag/crate-proofs/blob/64d81056c2af8f1c072ff94e1a615fa1befac3a8/ipnet/2.12.2/aeneas/aggregate/summary.json) identifies the extracted files and the separate native tests.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+patch = "aeneas/profiles/default/patches/aeneas-runtime-ipv6-constructor.patch"
+charon_patch = "aeneas/profiles/default/patches/charon-runtime-ipv6-matcher.patch"
+expand_api = true
+lean_dir = "publication/aggregate/proofs"
+
+[[tool.proofs]]
+api = "Ipv4Net::aggregate"
+module = "Optimal"
+theorem = "Aggregate.aggregate_optimal"
+precondition = "Every input prefix length is at most 32."
+
+[[tool.proofs]]
+api = "Ipv6Net::aggregate"
+module = "Optimal6"
+theorem = "Aggregate6.aggregate_optimal"
+precondition = "Every input prefix length is at most 128."
+
+[[tool.proofs]]
+api = "IpNet::aggregate"
+module = "Combine"
+theorem = "Tagged.aggregate_optimal"
+precondition = "Every IPv4 input prefix length is at most 32 and every IPv6 input prefix length is at most 128."

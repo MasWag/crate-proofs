@@ -1,0 +1,20 @@
+[workspace]
+
+[package]
+name = "bit-vec"
+version = "0.10.2"
+edition = "2021"
+publish = false
+
+[lib]
+name = "bit_vec"
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]
+creusot-std = "=0.14.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }
