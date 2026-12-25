@@ -1,0 +1,42 @@
+{
+  "additional": {
+    "lake-manifest.json": "b938b768de047ab6839801048dad97d7c9b6db03319f854f76d86b00f5924dc8",
+    "lakefile.toml": "49240bd3901eadb49402cfc8bd4cf86bdffad172b3fe5d31a87fe03d3a993831",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "default",
+  "files": {
+    "Audit.lean": "62c9b85d88c6f0d76a081666125bcdc8e924314afba592b5ad65cd5b17de327c",
+    "BitVecIter.lean": "6b1599d0ebfb0e15dc5d1c28ffd47f7c0c3b7f7e8225f7cb3bfda708440e90e8",
+    "Fresh/Funs.lean": "5321ad9d58604ca8a0975de38754886e52493baf4f61aa6e1f27400dd4aae612",
+    "Fresh/FunsExternal.lean": "771f379c2c48b753795e3b35add4a1c929ad319f76f2e3c36ebe440c81d11f23",
+    "Fresh/Types.lean": "00bf24089c1be8db6b408f5d967e5eca226d547e3d25237b76afc84ab0b19288",
+    "Fresh/TypesExternal.lean": "e703c4dac6399b590732e0667111e88e7f8404f0ccf6ad74517616843e42661d",
+    "IterProofs/Basic.lean": "c09c496d52e960bc4a6073212a7e57340be6832b3a2e4e69efe3f908f858fe58",
+    "IterProofs/Get.lean": "8c193d3bafc141c13e1c059003d848da30d89592eb98aa3c2ccf468573e9cffd",
+    "IterProofs/Model.lean": "d88008a5ecada629fedd4395501da9f1152d39640689fc2599ff7c6c31e8f9f1",
+    "IterSpecs.lean": "3f7047c1ad165642f8b890380ac42a0685348b1fead9bb80f0ed9852050af382",
+    "RangeProofs.lean": "299609a777ba2f904e7e43e63685f387bc7f779fc0395c4512312980dbfeeb5d"
+  },
+  "mappings": [
+    {
+      "api": "<bit_vec::Iter as Iterator>::nth",
+      "module": "RangeProofs",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding. The iterator end is at most the vector length.",
+      "theorem": "bit_vec.Proofs.nth_iter"
+    },
+    {
+      "api": "<bit_vec::Iter as Iterator>::size_hint",
+      "module": "RangeProofs",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding. The iterator end is at most the vector length.",
+      "theorem": "bit_vec.Proofs.hint_iter"
+    },
+    {
+      "api": "<bit_vec::Iter as Clone>::clone",
+      "module": "RangeProofs",
+      "precondition": "true",
+      "theorem": "bit_vec.Proofs.clone_iter"
+    }
+  ],
+  "run": "range.COg8t5pW"
+}

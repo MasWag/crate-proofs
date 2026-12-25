@@ -1,0 +1,49 @@
+{
+  "additional": {
+    "lake-manifest.json": "e62a9e3a703e06c81c667fdfa7126108a2e7c766bc435a1188c5cb81de220688",
+    "lakefile.toml": "2f50f2b7d2fecf726f3b8b8b841251e535ba760a60806d4c087cdb7f806f87e8",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "default",
+  "files": {
+    "Audit.lean": "fe74bd07297e6d4d22498b630168a55ad19564c5b908e594602008c219d2d7cf",
+    "BitVecRs.lean": "6b1599d0ebfb0e15dc5d1c28ffd47f7c0c3b7f7e8225f7cb3bfda708440e90e8",
+    "Blocks.lean": "34f9d9c874e9760be93a9c49043d1964aee8f66b4ce1bb0b70836ebdce6a6ad6",
+    "Counts.lean": "d2599d727006393f96eb77cc0a0ec169ff7c2964ea5178466be372a6ad9ee3fa",
+    "Fold.lean": "a54ae6b190b8dc51674cbffce1a5dc0ef407df77f1acf36df07df6b0a7011e17",
+    "Fresh/Funs.lean": "4f8febc854cdcc655df6c9d2788e9ae38a770e39f0f3d7ca93f480f627a369c1",
+    "Fresh/FunsExternal.lean": "2c4429cd97c4fc3d9a4bea50d52deef8f133bfc455a4d34c6711258f7d23e5a9",
+    "Fresh/Types.lean": "9919103cfdc493a6502007dfd4f2e38615d661cc42e2febc7789f7d2d80cc653",
+    "Math.lean": "455b50385980270f7cfb1c6f4e5bf76515db1f5de5f28f1365ac9b06475582b1",
+    "Proofs/Basic.lean": "67803efe3ffb78407ec308c15f972e956e33f59249bbaf09d47b1d10c37cbc9c",
+    "Proofs/Model.lean": "9d69b9e3b8704e8d4febcaf643900af019dfbbbcc125507086c535965e812c3a",
+    "Specs.lean": "43512a609ec78c8a363f589ea3ee9d25284af4e1141c7d3885742d8b0811e0c8"
+  },
+  "mappings": [
+    {
+      "api": "BitVec::count_ones",
+      "module": "Counts",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.ones"
+    },
+    {
+      "api": "BitVec::count_zeros",
+      "module": "Counts",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.zeros"
+    },
+    {
+      "api": "<bit_vec::Blocks as Iterator>::next",
+      "module": "Blocks",
+      "precondition": "The block operations satisfy LawfulBlock.",
+      "theorem": "bit_vec.Proofs.blocks_next_eq"
+    },
+    {
+      "api": "<bit_vec::Blocks as Iterator>::size_hint",
+      "module": "Blocks",
+      "precondition": "true",
+      "theorem": "bit_vec.Proofs.hint"
+    }
+  ],
+  "run": "counts.pogue4w4"
+}

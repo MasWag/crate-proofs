@@ -1,0 +1,42 @@
+{
+  "additional": {
+    "lake-manifest.json": "781f05aeb7d88e061dc48d94d4949b945c8a969ebde443a887c5633b66cbde47",
+    "lakefile.toml": "30696ca21ccd96eadf77ea00e4a172729d060eccf59c33d428a05943cf9c711e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "--no-default-features",
+  "files": {
+    "Audit.lean": "21b95c8e1c8d83196b7dd1d6ab47973856465b25bc427c98f87e399b6c9cdd2d",
+    "BitSet.lean": "6b1599d0ebfb0e15dc5d1c28ffd47f7c0c3b7f7e8225f7cb3bfda708440e90e8",
+    "Cardinality.lean": "bf566bbf38731006f3b02fca21e4471accac9703ec25951a4ce58d2f11e25c90",
+    "Common.lean": "cc9c62c2b83ddbbefcdd0d47faa64d7936f4a1e589b603818745c26fd7375439",
+    "Counts.lean": "c3c83be8e1d232c2e822b0af07867dcdc8e60725ea8265648d1d21330d7cfe49",
+    "Execution.lean": "41a8476f4dbe3dacbf2d1a07a17202a4e9d098a5e92b7377811d14ba707e5c53",
+    "Fresh/Funs.lean": "d938160b619384dc73dd463133c25873cdcdd7fde36ea10b1207f28a5941c0c8",
+    "Fresh/FunsExternal.lean": "d11df877e194b8182f89f3583bf973115aedf47f0b2a71f0f8a44eb4c713c00a",
+    "Fresh/Types.lean": "8607e554783e3c854a5f94e9661ccf70178e9eaca634a8def6dd2d29d7c6c459",
+    "Model.lean": "4478490e11da2d4c3772f1e9f80d951ed5eca4acc7680046f4ab7a4310fa3ba3",
+    "Satisfiable.lean": "056f9bcb53cfaa0978ed20d2ceccecc1b4e487baf7e0cbb9f6160d1df9ab2ba6"
+  },
+  "mappings": [
+    {
+      "api": "BitSet::count",
+      "module": "Counts",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and the set representation is valid.",
+      "theorem": "CountProofs.count32"
+    },
+    {
+      "api": "BitSet::len",
+      "module": "Counts",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and the set representation is valid.",
+      "theorem": "CountProofs.len32"
+    },
+    {
+      "api": "BitSet::is_empty",
+      "module": "Counts",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and the set representation is valid.",
+      "theorem": "CountProofs.is_empty32"
+    }
+  ],
+  "run": "counts-YoPayEcf"
+}

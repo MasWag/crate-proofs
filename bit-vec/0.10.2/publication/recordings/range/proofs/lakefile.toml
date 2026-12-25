@@ -1,0 +1,12 @@
+name = "bit_vec_range"
+defaultTargets = ["Claims"]
+
+[[require]]
+name = "aeneas"
+git = { url = "https://github.com/AeneasVerif/aeneas", subDir = "backends/lean" }
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+
+[[lean_lib]]
+name = "Claims"
+roots = ["Audit", "BitVecIter", "Fresh.Funs", "Fresh.FunsExternal", "Fresh.Types", "Fresh.TypesExternal", "IterProofs.Basic", "IterProofs.Get", "IterProofs.Model", "IterSpecs", "RangeProofs"]
+globs = ["Audit", "BitVecIter", "Fresh.Funs", "Fresh.FunsExternal", "Fresh.Types", "Fresh.TypesExternal", "IterProofs.Basic", "IterProofs.Get", "IterProofs.Model", "IterSpecs", "RangeProofs"]

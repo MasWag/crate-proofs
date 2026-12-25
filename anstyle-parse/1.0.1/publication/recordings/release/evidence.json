@@ -1,0 +1,46 @@
+{
+  "additional": {
+    "lake-manifest.json": "7316ca8b4e2c2e8e579a377455d936f682ae5715a3c6d2dbd76583f47056c253",
+    "lakefile.toml": "969ecc08eb522c987310188f2428b2a4b11c51254523d650d848c86b2ad2d48b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "default",
+  "files": {
+    "Audit.lean": "67ca9f4f0db643b88183a7cb63a85f0e04f21a5f786620dde1eba40e2d86a651",
+    "Frozen.lean": "8b4cff3a1c9afd31848c24ff5bcd8b25c8373efb74821716d65eccfcf39db792",
+    "Release/Funs.lean": "a128947cb0c6d9d1a8727e7c64182661292dc6ed728d9df2f5dc602be885594b",
+    "Release/FunsExternal.lean": "1fa2dbc955c0fab18a2df88987c0e7540de65212876e4ba968d2474a5cc76179",
+    "Release/Types.lean": "477395d18e32338702e7ec4cb68464a0d0a50ce095db16b380ce444c8517a150",
+    "Release/TypesExternal.lean": "e703c4dac6399b590732e0667111e88e7f8404f0ccf6ad74517616843e42661d",
+    "ReleaseTable.lean": "4776bb092ce344c847491ae7236ba2db639338e936b4a3c32679420ad0d0a6a4",
+    "ReleaseUtf8.lean": "96a9d732f7cea750893ceba01b3dd5212254425ac6c7bfd5523ec4885a421fa2",
+    "Small.lean": "feee480745ab2b0c479bc2cf8878c1cbeb9dfa6b048649e4be28311404bde9ba"
+  },
+  "mappings": [
+    {
+      "api": "state::state_change",
+      "module": "ReleaseTable",
+      "precondition": "true",
+      "theorem": "ReleaseProofs.stateChange"
+    },
+    {
+      "api": "Params::iter",
+      "module": "Small",
+      "precondition": "ParamsRepr holds for the stored parameter groups.",
+      "theorem": "ReleaseProofs.paramsIter"
+    },
+    {
+      "api": "<anstyle_parse::state::State as TryFrom<u8>>::try_from",
+      "module": "Small",
+      "precondition": "true",
+      "theorem": "ReleaseProofs.stateTryFrom"
+    },
+    {
+      "api": "<anstyle_parse::state::Action as TryFrom<u8>>::try_from",
+      "module": "Small",
+      "precondition": "true",
+      "theorem": "ReleaseProofs.actionTryFrom"
+    }
+  ],
+  "run": "release-Xn0VoPE0"
+}

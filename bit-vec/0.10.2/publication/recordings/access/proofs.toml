@@ -1,0 +1,50 @@
+[report]
+title = "Bit updates, callback construction and conditional unchecked reads in bit-vec 0.10.2"
+explanation = '''
+Given a valid bit vector, `set(i, x)` replaces exactly the bit at an in-range index and preserves validity. `push(x)` appends the requested bit and preserves validity if the new length fits in `usize` and allocation succeeds. Separate proofs cover the panic when `set` receives an index at or above the length and the overflow panic when `push` starts at `usize::MAX` bits.
+
+`from_fn_general(len, f)` builds a valid vector from the results of calling `f` on indices `0..len` in order, carrying the callback state forward. If that sequence fails or diverges in the model, the constructor propagates the same failure or divergence.
+
+For `get_unchecked(i)`, validity and `i < len` imply that the storage index is in bounds and the shift is smaller than the block width. The method returns the requested bit provided that an in-bounds unchecked slice read returns the element at that index.
+'''
+trusted_assumptions = '''
+Validity requires the exact block count and clear padding. The proofs assume `LawfulBlock` unsigned operations, successful allocation and the Charon and Aeneas translation and library models. Lean’s kernel checks the resulting proofs. The `InBoundsRead` premise explicitly supplies the behavior of Aeneas’s opaque slice read. The bounds proof establishes that each read meets its premise.
+
+The Aeneas model for constructing a debug formatting argument ignores its dictionary and returns unit. The local model specializes that operation for the two `usize` arguments of the bounds panic. Lean checks by definitional equality that this produces the same modeled result for every `usize`.
+'''
+limitations = '''
+The in-bounds slice read law remains an assumption. These results give no guarantee for an out-of-range unchecked read or for the memory safety of the underlying library. They exclude panic text, allocation failure, capacity changes and independent correctness or termination of user callbacks.
+'''
+environment = '''
+The bit-vec 0.10.2 release was checked on `aarch64-apple-darwin` with the default std feature. Charon `08d7c9d5` and Aeneas `be86ab0f` translated Rust from `nightly-2026-09-17`. Lean 4.35.0 checked the proofs. The access replay `access.ZodXmIsw` is documented in `aeneas/access/README.md`.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/access/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitVec::get_unchecked"
+module = "Read"
+theorem = "bit_vec.Proofs.read_bit"
+precondition = "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding. The index is below the bit length and InBoundsRead holds for in-range slice reads."
+
+[[tool.proofs]]
+api = "BitVec::set"
+module = "Mutation"
+theorem = "bit_vec.Proofs.set_checked"
+precondition = "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "BitVec::push"
+module = "Mutation"
+theorem = "bit_vec.Proofs.push_checked"
+precondition = "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding. Allocation succeeds."
+
+[[tool.proofs]]
+api = "BitVec::from_fn_general"
+module = "Proofs.FromFn"
+theorem = "bit_vec.Proofs.from_fn_general_contract_holds"
+precondition = "The block operations satisfy LawfulBlock. Allocation succeeds. The modeled callback sequence covers indices 0 through len exclusive in order."

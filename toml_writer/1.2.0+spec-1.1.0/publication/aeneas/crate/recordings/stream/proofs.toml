@@ -1,0 +1,38 @@
+[report]
+title = "UTF-8 input and quoting metrics in the toml_writer 1.2.0+spec-1.1.0 builder verification copy"
+explanation = '''
+For every UTF-8 string whose byte length fits in `usize`, the checked `TomlKeyBuilder::new` and `TomlStringBuilder::new` preserve the input and compute the following metrics. Their constructor bodies match the release. The metric scans they call use adapted code.
+
+The key builder marks a key as eligible for bare spelling exactly when it is nonempty and contains only ASCII letters, digits, underscores or hyphens. It records the presence of single quotes, double quotes, backslashes and ASCII control bytes other than tab.
+
+The string builder records the longest runs of single and double quotes separately, each capped at 255, and flags backslashes and line feeds. Its control flag excludes both tab and line feed. Its subset flag is true exactly when every byte is a bare-key character, period, slash, space or colon. The empty string meets this subset test.
+'''
+trusted_assumptions = '''
+The proof relies on Charon and Aeneas translation, Lean’s kernel and the standard-library models of strings, slices and arithmetic. The `str::as_bytes` model returns the underlying byte slice unchanged, reflecting Rust’s UTF-8 representation. Lean connects this slice to the input string’s UTF-8 bytes and checks the two scans against list specifications.
+'''
+limitations = '''
+The verification copy uses indexed loops in place of byte iterators to permit extraction. Both scans visit the bytes in order and accumulate flags. The value scan tracks consecutive quote counts with saturation. This source correspondence and the checked metrics support the comparison, but formal equivalence to the release scans remains open.
+
+Separate proofs model UTF-8 slice boundaries and the order of writer requests. These constructor results establish neither the bytes emitted by a concrete sink nor validity of a complete TOML document.
+'''
+environment = '''
+The toml_writer 1.2.0+spec-1.1.0 verification copy was checked on `aarch64-apple-darwin` with the default std feature, which enables alloc. Charon `08d7c9d5` and Aeneas `be86ab0f` translated Rust from `nightly-2026-09-17`. Lean 4.35.0 checked the proofs. The stream replay `stream-lvv5to9a` is documented in `aeneas/stream/README.md`.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/stream/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "TomlKeyBuilder::new"
+module = "Stream"
+theorem = "WriterStream.new_key"
+precondition = "The input is valid UTF-8 with byte length representable as usize. The metric scan uses the documented verification adaptation."
+
+[[tool.proofs]]
+api = "TomlStringBuilder::new"
+module = "Stream"
+theorem = "WriterStream.new_value"
+precondition = "The input is valid UTF-8 with byte length representable as usize. The metric scan uses the documented verification adaptation."

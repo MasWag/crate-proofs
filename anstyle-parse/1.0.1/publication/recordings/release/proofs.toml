@@ -1,0 +1,50 @@
+[report]
+title = "State transitions, enum conversions and parameter iterator initialization in anstyle-parse 1.0.1"
+explanation = '''
+For every combination of the 16 states and 256 input bytes, `state_change` returns the state and action specified by the transition rules. An applicable `Anywhere` rule takes priority over the current state’s row. If neither row supplies a rule, the result is `(Anywhere, Nop)`.
+
+`State::try_from` and `Action::try_from` return the variant with the supplied discriminant for every byte from 0 through 15. For larger bytes they return `Err` with the original byte. For example, 12 identifies `Ground` as a state and `Print` as an action.
+
+For correctly represented parameter groups, `Params::iter()` returns an iterator over the same parameters positioned at the first group, including the empty case. The representation requires at most 32 stored values, nonempty groups, matching flattened values and the correct group length at each group start.
+'''
+trusted_assumptions = '''
+The table decoder uses two unsafe casts. Both destination enums are fieldless with `#[repr(u8)]`. The model interprets each byte as the variant whose discriminant matches it. Lean checks the table indices and shows that both nibbles always give valid discriminants. The interpretation of those casts under Rust’s layout rules remains trusted.
+
+The result relies on Charon and Aeneas translation and Lean’s kernel. Local Lean syntax rules qualify seven global names shadowed by arguments in the generated code. The checks use unchanged release bodies.
+'''
+limitations = '''
+The transition rules specify the state machine used for comparison. Agreement with them does not establish terminal protocol conformance. Iterator initialization leaves traversal outside these claims. Supporting results about borrowed iteration and the UTF-8 helper do not establish the full `Parser::advance` implementation, termination of external callbacks or general memory safety.
+'''
+environment = '''
+The anstyle-parse 1.0.1 release was checked on `aarch64-apple-darwin` with the default utf8 feature. Charon `08d7c9d5` and Aeneas `be86ab0f` translated Rust from `nightly-2026-09-17`. Lean 4.35.0 checked the proofs. The release replay `release-Xn0VoPE0` is documented in `aeneas/release/README.md`.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/release/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "state::state_change"
+module = "ReleaseTable"
+theorem = "ReleaseProofs.stateChange"
+precondition = "true"
+
+[[tool.proofs]]
+api = "Params::iter"
+module = "Small"
+theorem = "ReleaseProofs.paramsIter"
+precondition = "ParamsRepr holds for the stored parameter groups."
+
+[[tool.proofs]]
+api = "<anstyle_parse::state::State as TryFrom<u8>>::try_from"
+module = "Small"
+theorem = "ReleaseProofs.stateTryFrom"
+precondition = "true"
+
+[[tool.proofs]]
+api = "<anstyle_parse::state::Action as TryFrom<u8>>::try_from"
+module = "Small"
+theorem = "ReleaseProofs.actionTryFrom"
+precondition = "true"

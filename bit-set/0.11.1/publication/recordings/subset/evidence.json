@@ -1,0 +1,37 @@
+{
+  "additional": {
+    "lake-manifest.json": "5caf6e520f468aeeb649fd6109a38f36fa702f6ebddaf25282bae7d649d69587",
+    "lakefile.toml": "aeb86b9a1924487d7c7be9e93672e8fccf0b0d2e41194295cf685876e79f7a3e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "--no-default-features",
+  "files": {
+    "Arithmetic.lean": "767849198e566b8bcb6e7b27cbaf30f0cf678b2f48a27f2691f2f3d915722247",
+    "Audit.lean": "71bf42249daac352cb953eabf32a15e2a30a54ec0a4cbf3c43caf7f2c4380a53",
+    "BitSet.lean": "6b1599d0ebfb0e15dc5d1c28ffd47f7c0c3b7f7e8225f7cb3bfda708440e90e8",
+    "Contracts.lean": "23fff36b184051c3c440a38a93820c0c6c9b8bfe5270b59e48add3825f51e40f",
+    "Fresh/Base.lean": "d11df877e194b8182f89f3583bf973115aedf47f0b2a71f0f8a44eb4c713c00a",
+    "Fresh/Funs.lean": "81eeacc2f91abd7b1d5a116c168eff776b68296da63463e5d5e8c7a8ba8e7c5d",
+    "Fresh/FunsExternal.lean": "e5f25e930dfea25a8e19bd6279026f15ca048a4b321492b3af41cb277f4fc914",
+    "Fresh/Types.lean": "4857d8476f618f7665074cb12f2339a33aa9d03fbe5111c4cf4094eeef642547",
+    "Model.lean": "4478490e11da2d4c3772f1e9f80d951ed5eca4acc7680046f4ab7a4310fa3ba3",
+    "Satisfiable.lean": "056f9bcb53cfaa0978ed20d2ceccecc1b4e487baf7e0cbb9f6160d1df9ab2ba6",
+    "Subset.lean": "fd6fc666b934c42c1eedf992bc0908da071b3f22f0482bb34621f2636d0ce70d",
+    "Trace.lean": "7218199b4215e24c3a0f0fef35c6525afb704f1e18a8cb48e24cf4f69135de4d"
+  },
+  "mappings": [
+    {
+      "api": "BitSet::is_subset",
+      "module": "Subset",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and both set representations are valid.",
+      "theorem": "SubsetProofs.is_subset"
+    },
+    {
+      "api": "BitSet::is_superset",
+      "module": "Subset",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and both set representations are valid.",
+      "theorem": "SubsetProofs.is_superset"
+    }
+  ],
+  "run": "subset-0HuO2RIr"
+}

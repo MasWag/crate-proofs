@@ -1,0 +1,34 @@
+{
+  "additional": {
+    "lake-manifest.json": "3b92d3ee3218a4658e42418686ea17551f6289f22f78aced66718b5cbe3b0c29",
+    "lakefile.toml": "66e7a012d92121c280e994943a0840ee68aabd7311edd497f321cfbb771d7214",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "default",
+  "files": {
+    "Audit.lean": "c62cfbc9be9ae207ec37c7d9ef09a9e50a3d56aba68939338de7f4d1c926f3c2",
+    "Proofs/ShortEscape.lean": "a98d1662ae58acd18d3274b8388185b59fd04375ebe83c0d6418d24da6dbf4f7",
+    "Proofs/String.lean": "e733f266db1b1f3f9ce31d7311df67baf7a6e68376f2ff30881250b91be237dc",
+    "Specs/Writer.lean": "638c708f2a1af316fa74a677145037f696b3ccd34c49b6a68c86977ca1461bd1",
+    "Stream.lean": "8c57bb8bfc34017adace573e99bc2caafd05b27a4f8347f59b2885febceb8352",
+    "WriterCore.lean": "c36c17deb91d432dc04e526e6e9be153bb9885e428adfedb7bc33075eef2ff31",
+    "WriterCore/Funs.lean": "8642b6aae72de73d2414e98e9d62580e5c3a10896af06511bf95408c3a88ff84",
+    "WriterCore/FunsExternal.lean": "ef32ce67eedcd076c25492f4920e6b8ea60d14306a23afc2ced6e6f6be96348c",
+    "WriterCore/Types.lean": "7605e6d4be0c006f8e83a61dfbd2c65f9d24d322c7e0df3874954903080397c0"
+  },
+  "mappings": [
+    {
+      "api": "TomlKeyBuilder::new",
+      "module": "Stream",
+      "precondition": "The input is valid UTF-8 with byte length representable as usize. The metric scan uses the documented verification adaptation.",
+      "theorem": "WriterStream.new_key"
+    },
+    {
+      "api": "TomlStringBuilder::new",
+      "module": "Stream",
+      "precondition": "The input is valid UTF-8 with byte length representable as usize. The metric scan uses the documented verification adaptation.",
+      "theorem": "WriterStream.new_value"
+    }
+  ],
+  "run": "stream-lvv5to9a"
+}

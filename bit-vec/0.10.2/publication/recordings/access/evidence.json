@@ -1,0 +1,56 @@
+{
+  "additional": {
+    "Mutation.lean": "e5c4e07834138e490315e783df60dedc73557c14eb359f1595f7598cddaf144a",
+    "lake-manifest.json": "e821fb96fa32e37d07e14b14e060893bf12cafc7d34706907fbe66437fd82797",
+    "lakefile.toml": "ad3e4cb44e300add5f7b7837547a5e8016b0897119a9b2dd0747a49a0c5be113",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "default",
+  "files": {
+    "Audit.lean": "aa88fcb6ead85aa8ce8fa73afd00cfb74a327a5944351b4c79373a484a272766",
+    "BitVecRs.lean": "6b1599d0ebfb0e15dc5d1c28ffd47f7c0c3b7f7e8225f7cb3bfda708440e90e8",
+    "Check.lean": "9b5dca9a2f3c399d8d87dc9adbece4e73bc84a50000241f089a0b0d434316503",
+    "Fresh/Funs.lean": "4f8febc854cdcc655df6c9d2788e9ae38a770e39f0f3d7ca93f480f627a369c1",
+    "Fresh/FunsExternal.lean": "53c1defeb6dd8f98570115d5a3c413e2ff38a954d9ba3f80ebb55978785c8071",
+    "Fresh/Types.lean": "9919103cfdc493a6502007dfd4f2e38615d661cc42e2febc7789f7d2d80cc653",
+    "Proofs/Basic.lean": "6deaf273b32213dbd7d2bc8623baec6c44cb9359dcd7b356833ad394ec1d2bc2",
+    "Proofs/Contracts.lean": "54d80782b1c035041e52cf464ba48aee9810bc78ba62efc01a7ea41b849a6e49",
+    "Proofs/Fix.lean": "94eb75b338f1dc557559a42020621428f4f13cb92599c84c8af2e56ec5c50d54",
+    "Proofs/FromFn.lean": "94490b4b29d27e7cf1ff0e376995a93090d5d83fa798df14c1d4c88e4f5c7166",
+    "Proofs/Get.lean": "7cffb962cc994f3ecf807c4d7a47ecff36eb11943749cff53c70f3d9d5e635d2",
+    "Proofs/IntoIter.lean": "5d2b340f0c687c2369f1d978fa78c62b7e68b2c639ec2f3692434530df385b69",
+    "Proofs/Model.lean": "9d69b9e3b8704e8d4febcaf643900af019dfbbbcc125507086c535965e812c3a",
+    "Proofs/Push.lean": "5d81fa3401d23b849c8d4ccc5da5b846c0f9a8d30dfe031deb98842ec8533178",
+    "Proofs/Set.lean": "f756a7e7cd83a2acb33752a768f0122d48c01deb816cd2cf33e803ae1030a52f",
+    "Proofs/Simple.lean": "03d505d4cc632604f3e8cca1ade53c7f50d9d7fcb04e650dfea673f482b34b10",
+    "Read.lean": "cd85c5418d8fc4c2b481ae38bcd28a47688348004847d860b2cc8ecc91dde68f",
+    "Specs.lean": "43512a609ec78c8a363f589ea3ee9d25284af4e1141c7d3885742d8b0811e0c8"
+  },
+  "mappings": [
+    {
+      "api": "BitVec::get_unchecked",
+      "module": "Read",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding. The index is below the bit length and InBoundsRead holds for in-range slice reads.",
+      "theorem": "bit_vec.Proofs.read_bit"
+    },
+    {
+      "api": "BitVec::set",
+      "module": "Mutation",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.set_checked"
+    },
+    {
+      "api": "BitVec::push",
+      "module": "Mutation",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding. Allocation succeeds.",
+      "theorem": "bit_vec.Proofs.push_checked"
+    },
+    {
+      "api": "BitVec::from_fn_general",
+      "module": "Proofs.FromFn",
+      "precondition": "The block operations satisfy LawfulBlock. Allocation succeeds. The modeled callback sequence covers indices 0 through len exclusive in order.",
+      "theorem": "bit_vec.Proofs.from_fn_general_contract_holds"
+    }
+  ],
+  "run": "access.ZodXmIsw"
+}

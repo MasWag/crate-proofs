@@ -1,0 +1,44 @@
+{
+  "additional": {
+    "lake-manifest.json": "4a3299a8066c9f102fcdd9c6f1a0ed2f1d036f12e48401a913ade6b4b56698d2",
+    "lakefile.toml": "5dfb291babd34058048378411d3dd3687fc0d83f94d4ca163bffcdf3053f7ed7",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "default",
+  "files": {
+    "All.lean": "730cfda360aec0425f25846c2ac6a7de10604e55814b55dcb7a662a214ad1447",
+    "Audit.lean": "8f8ae887aa64aa26db870bda4bb687d5f9221fded2504990d0acd1707054ad80",
+    "BitVecRs.lean": "6b1599d0ebfb0e15dc5d1c28ffd47f7c0c3b7f7e8225f7cb3bfda708440e90e8",
+    "Blocks.lean": "34f9d9c874e9760be93a9c49043d1964aee8f66b4ce1bb0b70836ebdce6a6ad6",
+    "Fresh/Funs.lean": "5381b8ae2354e5fac4edada17978a0fefb19ef13d8c38be5365718377ef3a24b",
+    "Fresh/FunsExternal.lean": "06ae8360b86b7eb62516c0e0ef211ceeb99e097deaea69dd47d2e257d4a8a2f8",
+    "Fresh/Types.lean": "d2afd353d2e7200fcbdb4d0695b185be5659c911d374a7c50c209cfcebb1ef4d",
+    "Logic.lean": "7d01573f395af306ce351d60caa8210c00264d24321579e7098a5865e57d0c77",
+    "Math.lean": "455b50385980270f7cfb1c6f4e5bf76515db1f5de5f28f1365ac9b06475582b1",
+    "Pred.lean": "879a12a04553c9a3272a74fb6851db9afdc7198944956f389804b1890b5e2058",
+    "Proofs/Basic.lean": "67803efe3ffb78407ec308c15f972e956e33f59249bbaf09d47b1d10c37cbc9c",
+    "Proofs/Model.lean": "9d69b9e3b8704e8d4febcaf643900af019dfbbbcc125507086c535965e812c3a",
+    "Specs.lean": "43512a609ec78c8a363f589ea3ee9d25284af4e1141c7d3885742d8b0811e0c8"
+  },
+  "mappings": [
+    {
+      "api": "BitVec::none",
+      "module": "Pred",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.none_release"
+    },
+    {
+      "api": "BitVec::any",
+      "module": "Pred",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.any_release"
+    },
+    {
+      "api": "BitVec::all",
+      "module": "All",
+      "precondition": "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.all_release"
+    }
+  ],
+  "run": "predicates.oZjtFxgc"
+}

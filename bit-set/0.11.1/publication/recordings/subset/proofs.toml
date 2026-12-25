@@ -1,0 +1,36 @@
+[report]
+title = "Subset and superset tests across unequal bit lengths in bit-set 0.11.1"
+explanation = '''
+For any two valid `BitSet<u32>` values, `a.is_subset(&b)` returns true exactly when every member of `a` belongs to `b`. `a.is_superset(&b)` tests the reverse inclusion. Both calls return normally even if the backing bit lengths differ.
+
+The subset test first checks `left & right == left` for each overlapping pair of words. It then checks that any remaining words of the left operand are zero. This second check matters when a member lies beyond the other set’s storage. A longer vector containing only extra clear bits has no such member. The proof includes empty sets and partially used final words.
+'''
+trusted_assumptions = '''
+Each backing vector has exactly enough words for its logical length and clear padding. The `LawfulU32` premise supplies the block width, zero, value-preserving cloning, bitwise AND and equality. Lean checks the connection between the word tests and inclusion of the represented finite sets.
+
+The result relies on Charon and Aeneas translation, Lean’s kernel and the library models for slicing, optional cloning, `zip`, `skip` and `all`. These models pair words up to the shorter sequence, advance past the requested prefix or stop at exhaustion, and stop on the first failed test. Their correspondence to Rust’s specialized iteration is trusted.
+'''
+limitations = '''
+The recorded claims use `u32`. Supporting proofs cover `u8`, `u16`, `u64` and `usize` under explicit word laws. The proof assumes the concrete primitive operations and leaves `is_disjoint` and iterators that produce set intersections outside its scope.
+'''
+environment = '''
+The bit-set 0.11.1 release was checked on `aarch64-apple-darwin` with default features disabled and bit-vec 0.10.1 from the release lockfile. Charon `08d7c9d5` and Aeneas `be86ab0f` translated Rust from `nightly-2026-09-17`. Lean 4.35.0 checked the proofs. The subset replay `subset-0HuO2RIr` is documented in `aeneas/subset/README.md`.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/subset/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitSet::is_subset"
+module = "Subset"
+theorem = "SubsetProofs.is_subset"
+precondition = "The u32 operator instance satisfies LawfulU32 and both set representations are valid."
+
+[[tool.proofs]]
+api = "BitSet::is_superset"
+module = "Subset"
+theorem = "SubsetProofs.is_superset"
+precondition = "The u32 operator instance satisfies LawfulU32 and both set representations are valid."

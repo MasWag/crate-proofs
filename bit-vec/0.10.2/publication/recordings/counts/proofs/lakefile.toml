@@ -1,0 +1,12 @@
+name = "bit_vec_counts"
+defaultTargets = ["Claims"]
+
+[[require]]
+name = "aeneas"
+git = { url = "https://github.com/AeneasVerif/aeneas", subDir = "backends/lean" }
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+
+[[lean_lib]]
+name = "Claims"
+roots = ["Audit", "BitVecRs", "Blocks", "Counts", "Fold", "Fresh.Funs", "Fresh.FunsExternal", "Fresh.Types", "Math", "Proofs.Basic", "Proofs.Model", "Specs"]
+globs = ["Audit", "BitVecRs", "Blocks", "Counts", "Fold", "Fresh.Funs", "Fresh.FunsExternal", "Fresh.Types", "Math", "Proofs.Basic", "Proofs.Model", "Specs"]

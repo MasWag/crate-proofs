@@ -1,0 +1,48 @@
+[report]
+title = "Counting logical bits and iterating over storage blocks in bit-vec 0.10.2"
+explanation = '''
+For a valid vector, `count_ones()` returns the number of set bits as a `u64`. `count_zeros()` returns the number of clear bits if that count plus the final block’s padding fits in a `u64`. Otherwise the intermediate sum overflows under checked arithmetic. Both counts are zero for an empty vector.
+
+The distinction matters because `count_zeros()` first counts whole blocks and only then subtracts padding. For example, a ten-bit vector with three set bits stored in two eight-bit blocks has thirteen clear storage bits. Subtracting the six unused bits gives seven clear logical bits.
+
+`Blocks::next()` yields the first remaining block and leaves the rest, or returns `None` when exhausted. Both bounds of `Blocks::size_hint()` equal the number of remaining blocks.
+'''
+trusted_assumptions = '''
+A valid vector has exactly enough blocks for its logical length and clear padding bits. The generic `LawfulBlock` assumption supplies unsigned arithmetic, exact population counts and value-preserving cloning. The proof uses Charon and Aeneas translation, Lean’s kernel and models of slice iteration, optional cloning, mapping and checked summation. The slice iterator model gives both size bounds as the slice length minus the current position, floored at zero. The sum model adds each mapped value to a running total starting at zero. Its correspondence to Rust’s iterator specializations is trusted.
+'''
+limitations = '''
+The proof leaves the concrete Rust block implementations as assumptions. It does not establish whether an overflowing input can be allocated or predict what happens with wrapping arithmetic. The block iterator guarantees concern storage words, including any final padding.
+'''
+environment = '''
+The bit-vec 0.10.2 release was checked on `aarch64-apple-darwin` with the default std feature. Charon `08d7c9d5` and Aeneas `be86ab0f` translated Rust from `nightly-2026-09-17`. Lean 4.35.0 checked the proofs. The counts replay `counts.pogue4w4` is documented in `aeneas/counts/README.md`.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/counts/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitVec::count_ones"
+module = "Counts"
+theorem = "bit_vec.Proofs.ones"
+precondition = "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "BitVec::count_zeros"
+module = "Counts"
+theorem = "bit_vec.Proofs.zeros"
+precondition = "The block operations satisfy LawfulBlock. The vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "<bit_vec::Blocks as Iterator>::next"
+module = "Blocks"
+theorem = "bit_vec.Proofs.blocks_next_eq"
+precondition = "The block operations satisfy LawfulBlock."
+
+[[tool.proofs]]
+api = "<bit_vec::Blocks as Iterator>::size_hint"
+module = "Blocks"
+theorem = "bit_vec.Proofs.hint"
+precondition = "true"

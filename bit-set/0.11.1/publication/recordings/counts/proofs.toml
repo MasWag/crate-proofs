@@ -1,0 +1,42 @@
+[report]
+title = "Counting members and testing emptiness in bit-set 0.11.1"
+explanation = '''
+For every valid `BitSet<u32>`, `count()` and the deprecated `len()` both return the exact number of members. `is_empty()` returns true exactly when that number is zero. A set can have storage for many positions and still be empty if all its bits are clear.
+
+The release implementation sums the number of set bits in each word. The proof covers the actual Rust fold loop. Each partial sum is at most the logical bit length, so the additions fit in `usize` without an extra size restriction. The emptiness check stops at the first nonzero word or succeeds after checking every word.
+'''
+trusted_assumptions = '''
+The backing vector must have exactly enough words for its bit length, with zero padding. Under `LawfulU32`, cloning preserves a word, zero and equality have their usual meanings and `count_ones` returns the exact population count. Lean checks that these assumptions imply the laws used by the counting proof.
+
+The result relies on the Charon and Aeneas translation of bit-set and bit-vec, Lean’s kernel and library models for slice iteration, optional cloning and the short-circuit behavior of `Iterator::all`. The model calls the predicate for each available word until it fails. Its correspondence to Rust’s `try_fold` implementation is trusted.
+'''
+limitations = '''
+The recorded claims use the default `u32` block type. Supporting proofs also cover `u8`, `u16`, `u64` and `usize` under corresponding operator laws. The concrete Rust operator implementations are assumed. The proof leaves storage capacity and the work needed to construct the set outside its scope.
+'''
+environment = '''
+The bit-set 0.11.1 release was checked on `aarch64-apple-darwin` with default features disabled and bit-vec 0.10.1 from the release lockfile. Charon `08d7c9d5` and Aeneas `be86ab0f` translated Rust from `nightly-2026-09-17`. Lean 4.35.0 checked the proofs. The counts replay `counts-YoPayEcf` is documented in `aeneas/counts/README.md`.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/counts/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitSet::count"
+module = "Counts"
+theorem = "CountProofs.count32"
+precondition = "The u32 operator instance satisfies LawfulU32 and the set representation is valid."
+
+[[tool.proofs]]
+api = "BitSet::len"
+module = "Counts"
+theorem = "CountProofs.len32"
+precondition = "The u32 operator instance satisfies LawfulU32 and the set representation is valid."
+
+[[tool.proofs]]
+api = "BitSet::is_empty"
+module = "Counts"
+theorem = "CountProofs.is_empty32"
+precondition = "The u32 operator instance satisfies LawfulU32 and the set representation is valid."
