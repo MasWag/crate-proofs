@@ -1245,6 +1245,20 @@
       "run": "a677d37f-e786-4a7a-90d0-d1d2ac63d47d",
       "profile": "stream",
       "scope": "Key and string builder metrics with adapted scan callees"
+    },
+    {
+      "id": 116,
+      "revision": 1,
+      "date": "2026-12-26",
+      "target": "bit-vec/0.10.2",
+      "tool": "aeneas",
+      "tool_version": "be86ab0f1989d04944292b345b24c435be3ad10a",
+      "claims": 3,
+      "findings": 0,
+      "source": "85ab9b7f11177869e9771ce46ac94e638a2d82d6",
+      "run": "a278e540-0ce3-40fc-8998-d997fc50b7ff",
+      "profile": "iter",
+      "scope": "Borrowed bit-vector traversal from both ends and ordered forward iteration"
     }
   ]
 }

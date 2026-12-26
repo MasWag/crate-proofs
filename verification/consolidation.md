@@ -1,5 +1,15 @@
 # Verification and publication review
 
+## Report 116, 2026-12-26
+
+[Report 116](https://proofs.rs/report/116) adds three claims for
+[borrowed iteration](../bit-vec/0.10.2/publication/recordings/iter/README.md)
+in bit-vec 0.10.2. The public APIs, preconditions, run ID and evidence links
+matched the recording at [85ab9b7f](https://github.com/MasWag/crate-proofs/tree/85ab9b7f11177869e9771ce46ac94e638a2d82d6).
+These claims cover iterator creation, forward traversal and stepping from
+either end. [Report 111](https://proofs.rs/report/111) covers cloning,
+skipping and length hints separately.
+
 ## Reports 108–115, 2026-12-25
 
 [Eight Aeneas packages](supplemental-recordings.md) added 25 claims from
