@@ -1,0 +1,12 @@
+name = "bit_vec_mutation"
+defaultTargets = ["Claims"]
+
+[[require]]
+name = "aeneas"
+git = { url = "https://github.com/AeneasVerif/aeneas", subDir = "backends/lean" }
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+
+[[lean_lib]]
+name = "Claims"
+roots = ["Audit", "BitVecRs", "Bodies", "Bytes", "Check", "Fresh.Funs", "Fresh.FunsExternal", "Fresh.Types", "Fresh.TypesExternal", "Grow", "Insert", "Join", "Logic", "Loops", "Partition", "Proofs.Basic", "Proofs.Fix", "Proofs.Get", "Proofs.Model", "Proofs.Push", "Proofs.Set", "Proofs.Simple", "Shorten", "Specs", "Split", "Table", "Words"]
+globs = ["Audit", "BitVecRs", "Bodies", "Bytes", "Check", "Fresh.Funs", "Fresh.FunsExternal", "Fresh.Types", "Fresh.TypesExternal", "Grow", "Insert", "Join", "Logic", "Loops", "Partition", "Proofs.Basic", "Proofs.Fix", "Proofs.Get", "Proofs.Model", "Proofs.Push", "Proofs.Set", "Proofs.Simple", "Shorten", "Specs", "Split", "Table", "Words"]

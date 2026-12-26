@@ -25,13 +25,13 @@ are partial correctness (no termination obligation; relevant to the loops reache
 | `BitSet::reserve_len`, `reserve_len_exact` | excluded (capacity) | proved (annotated release copy) (contents unchanged) | proved (annotated release copy), Creusot |
 | `BitSet::into_bit_vec`, `get_ref`, `get_mut` | proved (release body) | proved (annotated release copy) | proved (release body) |
 | `BitSet::shrink_to_fit()` | [proved on release for u32 under C10](../../shrink/README.md) | blocked: `take_while`/`count` have no creusot-std contract | proved (release body), Aeneas |
-| `BitSet::union_with`, `intersect_with`, `difference_with`, `symmetric_difference_with` | proved (adapted rewrite) (core `other_op`) | not attempted (`match_words` contract) | proved (adapted rewrite), Aeneas |
+| `BitSet::union_with`, `intersect_with`, `difference_with`, `symmetric_difference_with` | [proved on release for u32](../../operations/README.md), including `other_op` | not attempted (`match_words` contract) | proved (release body), Aeneas |
 | `BitSet::count()`, `len()` (deprecated) | [proved on release, five word types](../../counts/README.md) | blocked: `Iterator::fold` has no contract | proved (release body), Aeneas |
 | `BitSet::is_empty()` | [proved on release, five word types](../../counts/README.md) | blocked: `Iterator::all` has no contract | proved (release body), Aeneas |
 | `BitSet::make_empty()`, `clear()` (deprecated) | proved (adapted rewrite) | proved (annotated release copy) | proved (annotated release copy), Creusot |
 | `BitSet::reset()` | proved (adapted rewrite) | proved (annotated release copy) | proved (annotated release copy), Creusot |
 | `BitSet::contains(v)` | proved (release body) | proved (annotated release copy) | proved (release body) |
-| `BitSet::is_disjoint` | proved (adapted rewrite) | blocked: Creusot 0.14 ICE on `TwoBitPositions` fn-pointer field | proved (adapted rewrite), Aeneas |
+| `BitSet::is_disjoint` | proved (adapted rewrite), [release translation blocked](../../operations/results.md) | blocked: Creusot 0.14 ICE on `TwoBitPositions` fn-pointer field | proved (adapted rewrite), Aeneas |
 | `BitSet::is_subset`, `is_superset` | [proved on release, five word types](../../subset/README.md) | blocked: `Iterator::all` | proved (release body), Aeneas |
 | `BitSet::insert(v)` | proved (adapted rewrite) (incl. panic at `usize::MAX`) | proved (annotated copy; adapted A2 in `grow`) for `v < usize::MAX` | proved for v < usize::MAX (Creusot, annotated copy) + panic case (Aeneas, adapted) |
 | `BitSet::remove(v)` | release body blocked (library `Formatter` axiom via `BitVec::set`); proved (adapted rewrite) | proved (annotated release copy) | proved (annotated release copy), Creusot |

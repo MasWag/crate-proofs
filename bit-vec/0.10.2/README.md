@@ -31,6 +31,7 @@ The local [counting supplement](aeneas/counts/README.md) checks the unchanged
 overflow condition for summing padded zeros.
 The [shortening supplement](aeneas/shorten/README.md) checks the release
 `truncate` and `pop` bodies with explicit models for the underlying vector operations.
+The [joint mutation replay](aeneas/mutation/README.md) checks eleven release methods, including growth, insertion, splitting, concatenation and byte export.
 
 Additional Aeneas checks cover [block predicates](aeneas/predicates/README.md),
 [borrowed iteration](aeneas/range/README.md) and [access and mutation](aeneas/access/README.md).

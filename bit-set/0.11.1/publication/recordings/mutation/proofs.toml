@@ -1,0 +1,61 @@
+[report]
+title = "In-place set operations and trailing zero removal in bit-set 0.11.1"
+explanation = '''
+For two valid `BitSet<u32>` values, all four in-place operations return normally and leave a valid receiver. The result contains exactly the members specified by the operation, even if the two backing bit vectors have different lengths.
+
+* `union_with` keeps members present in either input.
+* `intersect_with` keeps members present in both.
+* `difference_with` keeps members of the receiver absent from the other set.
+* `symmetric_difference_with` keeps members present in exactly one input.
+
+The result takes the larger input bit length and the larger input word count. Even an empty intersection can therefore retain a long backing vector.
+
+For a valid set where each member `m` satisfies the mathematical bound `m + 32 ≤ usize::MAX`, `shrink_to_fit()` returns normally, preserves all members and leaves a valid set. It removes exactly the trailing zero words and leaves the rest untouched. An empty set ends with zero logical bits. Otherwise the logical length reaches the end of the word containing the largest member. This can increase the bit length. An eight-bit vector containing only member zero ends with 32 logical bits.
+'''
+trusted_assumptions = '''
+A valid set has exactly enough storage words for its bit length and zero padding. The `LawfulU32` premise supplies the behavior of 32-bit unsigned words, including bitwise operations, equality and copying.
+
+The results rely on Charon and Aeneas translation, Lean’s kernel and the library models for vectors, borrowing and iteration. These assume successful allocation and model iterator skipping, chaining, repetition and reverse counting by their effects on values. Lean checks how the crate supplies zeros beyond the shorter input and updates each word. It also checks the backward scan that stops at the first nonzero word. Correspondence to Rust’s specialized iterator implementations remains trusted.
+'''
+limitations = '''
+These claims cover the `u32` block type. They do not establish how much memory the allocator releases, general memory safety of the unsafe calls, or the behavior of `shrink_to_fit` outside the member bound.
+'''
+environment = '''
+The unchanged bit-set 0.11.1 release was checked with default features disabled and bit-vec 0.10.1 from the release lockfile on `aarch64-apple-darwin`. The proofs use Charon `08d7c9d5`, Aeneas `be86ab0f` and Lean 4.35.0.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/mutation/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitSet::shrink_to_fit"
+module = "Trim"
+theorem = "Shrink.shrink_to_fit"
+precondition = "The u32 operator instance satisfies LawfulU32, the input representation is valid, and every member m satisfies m + 32 ≤ usize::MAX in mathematical arithmetic."
+
+[[tool.proofs]]
+api = "BitSet::union_with"
+module = "Operations"
+theorem = "BitSetProofs.union_with"
+precondition = "The u32 operator instance satisfies LawfulU32 and both set representations are valid."
+
+[[tool.proofs]]
+api = "BitSet::intersect_with"
+module = "Operations"
+theorem = "BitSetProofs.intersect_with"
+precondition = "The u32 operator instance satisfies LawfulU32 and both set representations are valid."
+
+[[tool.proofs]]
+api = "BitSet::difference_with"
+module = "Operations"
+theorem = "BitSetProofs.difference_with"
+precondition = "The u32 operator instance satisfies LawfulU32 and both set representations are valid."
+
+[[tool.proofs]]
+api = "BitSet::symmetric_difference_with"
+module = "Operations"
+theorem = "BitSetProofs.symmetric_difference_with"
+precondition = "The u32 operator instance satisfies LawfulU32 and both set representations are valid."

@@ -14,6 +14,7 @@ word types under explicit primitive and iterator assumptions.
 The [shrink proof](aeneas/shrink/README.md) covers the release
 `shrink_to_fit` for valid `u32` sets with every member at most
 `usize::MAX - 32`. It checks membership and block contents, excluding capacity.
+The [joint mutation replay](aeneas/mutation/README.md) also checks the four in-place set operations on valid `u32` sets, including sets with unequal backing lengths.
 
 The dependency bit-vec is used at 0.10.1, the version in the release
 `Cargo.lock`. bit-vec 0.10.2 (2026-11-10) changes only `process`/`nand`/`nor`/

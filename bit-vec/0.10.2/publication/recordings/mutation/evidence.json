@@ -1,0 +1,106 @@
+{
+  "additional": {
+    "lake-manifest.json": "f67690e051a331effcea58442e6fe0a17dbfaffae920237a5a9fbff2b914ba58",
+    "lakefile.toml": "33e702be8daa351479a9b538c651e296ff43bd5234702d0a1a61705ec57dd1c0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "default",
+  "files": {
+    "Audit.lean": "2d740bf19617c3c16e0ac8f0cda27be8fe12151a287a55aba4fcf88a9da3aadd",
+    "BitVecRs.lean": "6b1599d0ebfb0e15dc5d1c28ffd47f7c0c3b7f7e8225f7cb3bfda708440e90e8",
+    "Bodies.lean": "c857b6d757502f88f4af3cdf561b61a3642e79db537f5bb002bb4fb3661523aa",
+    "Bytes.lean": "46b1a56c4ab8ad694df6b8cdfcc9cdf1ba5315fb07b5ca2309cb2e9479186208",
+    "Check.lean": "ce76742ce969c11e01c076b1334508347e82b7ad237493ad9121c717214bdee6",
+    "Fresh/Funs.lean": "9bae8a027702d0f6abc8d8a4f6329b463f9d82f5da6d67fc3d8fe33a584eac51",
+    "Fresh/FunsExternal.lean": "d43f5a7fb427946ba9fd6e3ddde6c82eafae1ebce9a479f66344f98bd0a703cf",
+    "Fresh/Types.lean": "f787405453e3c20552c84f1b1ebc989bd166859d85d4620a0763a7499799122b",
+    "Fresh/TypesExternal.lean": "82af0236164d46f3f0e4671747d7dc3a351e3ce6d9a0f5435c33454cc9b76d1e",
+    "Grow.lean": "b400c1c3c664e340fdddcc0ae471b756be9cc0e83884713e0fc0acf981468e1b",
+    "Insert.lean": "8d47c813518b5e8b235cb7d8001eb36506505fb17dc7902a198cd774536676f3",
+    "Join.lean": "d5e6f5bdbab1fd325ab1e2bd541fd3ab258556ae25966dcb3d62a840b6a59b68",
+    "Logic.lean": "7b961da5038598298f052ddc087f147ca965c8de65556650c0ca52d75aa5902a",
+    "Loops.lean": "d8bf697ceb2c095d5c0dcc48c4b9291ea4af5f430b38c323e9ee4df2c65b4dfd",
+    "Partition.lean": "b05081d61ce7342a237a3dc5efd40921d5f0c3bd195069141ea51b7afbf6d2c7",
+    "Proofs/Basic.lean": "6deaf273b32213dbd7d2bc8623baec6c44cb9359dcd7b356833ad394ec1d2bc2",
+    "Proofs/Fix.lean": "94eb75b338f1dc557559a42020621428f4f13cb92599c84c8af2e56ec5c50d54",
+    "Proofs/Get.lean": "7cffb962cc994f3ecf807c4d7a47ecff36eb11943749cff53c70f3d9d5e635d2",
+    "Proofs/Model.lean": "9d69b9e3b8704e8d4febcaf643900af019dfbbbcc125507086c535965e812c3a",
+    "Proofs/Push.lean": "5d81fa3401d23b849c8d4ccc5da5b846c0f9a8d30dfe031deb98842ec8533178",
+    "Proofs/Set.lean": "f756a7e7cd83a2acb33752a768f0122d48c01deb816cd2cf33e803ae1030a52f",
+    "Proofs/Simple.lean": "03d505d4cc632604f3e8cca1ade53c7f50d9d7fcb04e650dfea673f482b34b10",
+    "Shorten.lean": "12ac54a8ba069ea71439fdf254a75d4f8b1be72814511228a054e9149f7502da",
+    "Specs.lean": "43512a609ec78c8a363f589ea3ee9d25284af4e1141c7d3885742d8b0811e0c8",
+    "Split.lean": "90d7327b0a6c3ed4d9c83ef786306613b5579d9aa64eac9d077e4f1e28f72aff",
+    "Table.lean": "8b0fe195898851c76e7eee148a829a0ee19221896b03ef974b786f4ddc660bbc",
+    "Words.lean": "ac10fd5206678cb73132e071a9c983b8d0291833a62c6179ed631dc512d8d991"
+  },
+  "mappings": [
+    {
+      "api": "BitVec::clear",
+      "module": "Words",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.clear_spec"
+    },
+    {
+      "api": "BitVec::set_all",
+      "module": "Words",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.set_all_spec"
+    },
+    {
+      "api": "BitVec::fill",
+      "module": "Words",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.fill_spec"
+    },
+    {
+      "api": "BitVec::negate",
+      "module": "Words",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.negate_spec"
+    },
+    {
+      "api": "BitVec::truncate",
+      "module": "Shorten",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.truncate_spec"
+    },
+    {
+      "api": "BitVec::pop",
+      "module": "Shorten",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding.",
+      "theorem": "bit_vec.Proofs.pop_spec"
+    },
+    {
+      "api": "BitVec::grow",
+      "module": "Grow",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding. Required allocations succeed.",
+      "theorem": "bit_vec.Proofs.api_grow_release"
+    },
+    {
+      "api": "BitVec::insert",
+      "module": "Insert",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding. Required allocations succeed.",
+      "theorem": "bit_vec.Proofs.insert_spec"
+    },
+    {
+      "api": "BitVec::split_off",
+      "module": "Partition",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding. Required allocations succeed.",
+      "theorem": "bit_vec.Proofs.Partition.api_split_off_release"
+    },
+    {
+      "api": "BitVec::append",
+      "module": "Join",
+      "precondition": "The block operations satisfy LawfulBlock. Both input vectors are valid, with exact storage length and zero padding. Required allocations succeed.",
+      "theorem": "bit_vec.Proofs.Join.api_append_release"
+    },
+    {
+      "api": "BitVec::to_bytes",
+      "module": "Bytes",
+      "precondition": "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding. Required allocations succeed.",
+      "theorem": "bit_vec.Proofs.to_bytes_eq"
+    }
+  ],
+  "run": "mutation.VvgG0Ext"
+}

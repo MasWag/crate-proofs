@@ -1,0 +1,12 @@
+name = "bit_set_mutation"
+defaultTargets = ["Claims"]
+
+[[require]]
+name = "aeneas"
+git = { url = "https://github.com/AeneasVerif/aeneas", subDir = "backends/lean" }
+rev = "be86ab0f1989d04944292b345b24c435be3ad10a"
+
+[[lean_lib]]
+name = "Claims"
+roots = ["Audit", "BitSet", "Fresh.Funs", "Fresh.FunsExternal", "Fresh.Types", "Fresh.TypesExternal", "Grow", "Loop", "Model", "Operations", "Pad", "Satisfiable", "Scan", "Trace", "Trim"]
+globs = ["Audit", "BitSet", "Fresh.Funs", "Fresh.FunsExternal", "Fresh.Types", "Fresh.TypesExternal", "Grow", "Loop", "Model", "Operations", "Pad", "Satisfiable", "Scan", "Trace", "Trim"]

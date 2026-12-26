@@ -1,0 +1,58 @@
+{
+  "additional": {
+    "lake-manifest.json": "739e1d3ad953806d5406a4c03a8559bb18a54a75b77cd310a42ca89dc1e5686a",
+    "lakefile.toml": "be2d556d8a955f8764d916e7d805baaafff7f001ea9fbd67579da268b7850fb8",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "features": "--no-default-features",
+  "files": {
+    "Audit.lean": "0edd68fcb89df86d4b2584c853249df1e84936b1a0a3f9aaa5b9824da8662735",
+    "BitSet.lean": "6b1599d0ebfb0e15dc5d1c28ffd47f7c0c3b7f7e8225f7cb3bfda708440e90e8",
+    "Fresh/Funs.lean": "5ddaedfd14e237e1f3eb3af5b47b5d6bd45d6018a8640c9b8d5a334208350fe7",
+    "Fresh/FunsExternal.lean": "df536a1033803d2d6ab6044afb98b0591adcf01997903fe6d74c99c121d4a88f",
+    "Fresh/Types.lean": "bfbcc062b394f28353d66b15e8e76dd0933c178bb4d35333d2330133cc60e9bd",
+    "Fresh/TypesExternal.lean": "1a08bac6ba8195e03e174b33d6d86447888ae6081ff6f35280b1f903f4b93f71",
+    "Grow.lean": "f2acd717c213adf62647445c18bd7bf194ac54007dc420571edc03e88a9d206d",
+    "Loop.lean": "b6176327cb902742fa799dd612a60dec1e7569d45ea916464b488bb9a632799a",
+    "Model.lean": "4478490e11da2d4c3772f1e9f80d951ed5eca4acc7680046f4ab7a4310fa3ba3",
+    "Operations.lean": "d03d15dd41083877d111b607e4cedd066f0e514022b88c8f455c357873486d8e",
+    "Pad.lean": "3f3c5d7e094c6e7eda077585581517d9bfb156dfc9c4eb037817519f9c02ef1f",
+    "Satisfiable.lean": "056f9bcb53cfaa0978ed20d2ceccecc1b4e487baf7e0cbb9f6160d1df9ab2ba6",
+    "Scan.lean": "3c0de91629f41894a937b378f1e5964e9488a8ca60db4937a3a95648db555dbd",
+    "Trace.lean": "a873df6781ed411be027f0310b4251f5eb954074d8565c64f49007f90a416305",
+    "Trim.lean": "f11dfb88bd915115f9f90f85ff234b8c52383d37f170a9747a3848fd3d42a6ac"
+  },
+  "mappings": [
+    {
+      "api": "BitSet::shrink_to_fit",
+      "module": "Trim",
+      "precondition": "The u32 operator instance satisfies LawfulU32, the input representation is valid, and every member m satisfies m + 32 ≤ usize::MAX in mathematical arithmetic.",
+      "theorem": "Shrink.shrink_to_fit"
+    },
+    {
+      "api": "BitSet::union_with",
+      "module": "Operations",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and both set representations are valid.",
+      "theorem": "BitSetProofs.union_with"
+    },
+    {
+      "api": "BitSet::intersect_with",
+      "module": "Operations",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and both set representations are valid.",
+      "theorem": "BitSetProofs.intersect_with"
+    },
+    {
+      "api": "BitSet::difference_with",
+      "module": "Operations",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and both set representations are valid.",
+      "theorem": "BitSetProofs.difference_with"
+    },
+    {
+      "api": "BitSet::symmetric_difference_with",
+      "module": "Operations",
+      "precondition": "The u32 operator instance satisfies LawfulU32 and both set representations are valid.",
+      "theorem": "BitSetProofs.symmetric_difference_with"
+    }
+  ],
+  "run": "mutation-1XaMUJsu"
+}

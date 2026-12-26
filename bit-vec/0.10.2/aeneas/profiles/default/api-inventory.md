@@ -49,7 +49,7 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 | `get_unchecked` (unsafe) | **S** [index bounds and conditional read](../../access/README.md). The bit value requires `InBoundsRead` for the opaque slice operation. |
 | `get_mut`, `get_unchecked_mut`, `iter_mut` | excluded: `Rc<RefCell<&mut BitVec>>`; neither tool has a `RefCell` model |
 | `set` | **S** [replacement and out-of-range panic](../../access/README.md). **A** `api_set_adapted`. |
-| `set_all`, `negate`, `fill`, `clear` | **A** `api_*_adapted` |
+| `set_all`, `negate`, `fill`, `clear` | **S** [release loops and writeback](../../wordops/README.md). Also **A**. |
 | `truncate`, `pop` | **S** [prefix, last bit and validity](../../shorten/README.md) with explicit vector models. Also **A**. |
 | `remove_all` | **A** `api_remove_all_adapted`; **C** on the release body (`nbits == 0`, empty storage) |
 | `union`, `intersect`, `or`, `and`, `difference`, `xor`, `nand`, `nor`, `xnor` | **A** `api_*_adapted` (result bits, "changed" flag, length-mismatch failure) |
@@ -57,8 +57,9 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 | `eq_vec` | **A** `api_eq_vec_adapted`. [Release extraction blocker](../../range/README.md#remaining-comparison-gap). |
 | `count_ones` | **S** `ones`. **A** `api_count_ones_adapted` |
 | `count_zeros` | **S** `zeros` proves the exact result or checked overflow according to whether the false count plus padding fits. **A** `api_count_zeros_adapted`, with the contract weakened by a size premise `len + w ≤ 2^64` (spec change, adapted Addendum 3). Violating it needs about 2 EiB of storage. |
-| `grow`, `insert`, `remove`, `append`, `split_off` | **A** `api_grow_adapted`, `api_insert_adapted`, `api_remove_adapted`, `api_append_adapted`, `api_split_off_adapted`. Each failure case is proved as a failure, not as a specific panic message: `grow` and `append` on length overflow, `insert`/`split_off` when `at > len`, `remove` when `at >= len`. `insert` also fails when `at ≤ len = usize::MAX` (`insert_overflow_adapted_contract`, Addendum 4). |
-| `to_bytes` | **A** `api_to_bytes_adapted`, with the contract weakened by a size premise `len + 7 ≤ usize::MAX` (spec change, adapted Addendum 3; about 2 EiB to violate) |
+| `grow`, `insert`, `append`, `split_off` | **S** [release edits](../../mutation/README.md), including out-of-range indices and checked length overflow where applicable. Also **A**. |
+| `remove` | **A** `api_remove_adapted`, including failure for an index at or past the end. [Release writeback blocker](../../edits/README.md). |
+| `to_bytes` | **S** [release byte order and padding](../../edits/README.md) for every valid length. **A** assumes `len + 7 ≤ usize::MAX`. |
 | `iter` | **I** `api_iter` (including the full drain) |
 | `push` | **S** [append and overflow panic](../../access/README.md). **A** `api_push_adapted`. |
 | `len`, `is_empty` | **D** `api_len`, `api_is_empty`; **C** |
@@ -109,6 +110,8 @@ this corroborates, but is not a checked link to, the Aeneas `LawfulBlock` premis
 | `DeserializeError` (`Display`, `Error`, `Debug`) | excluded: formatting / `dyn Error` |
 
 ## Counts
+
+- [Joint mutation replay](../../mutation/README.md) audits 11 public theorems including the two shortening results below. Overlapping runs are counted separately.
 
 - Local supplements audit theorem roots separately, including helpers. [Counts](../../counts/Audit.lean) checks four, [predicates](../../predicates/Audit.lean) seven, [access](../../access/Audit.lean) seven, [borrowed iteration](../../range/Audit.lean) four and [shortening](../../shorten/Audit.lean) two.
 - Managed Aeneas audited theorems: 61. Default 15 (14 API + the satisfiability witness); iter 5 (3 API + 2 helpers); adapted 41 (40 API + the `reverse_bits` helper).

@@ -1,0 +1,98 @@
+[report]
+title = "Editing, joining and packing bits in bit-vec 0.10.2"
+explanation = '''
+For valid bit vectors, the following edits return normally under the stated bounds. Every resulting vector has exactly enough storage blocks for its logical length, with all unused bits clear. This lets the next edit rely on the same invariant.
+
+* `pop()` removes and returns the last bit, or returns `None` on an empty vector. `truncate(n)` keeps the first `n` bits and leaves shorter vectors unchanged.
+* `grow(n, bit)` adds exactly `n` copies of `bit` at the end. `insert(i, bit)` puts `bit` at index `i` and shifts the old suffix one place to the right. Both require the new length to fit in `usize`.
+* `split_off(i)` leaves the first `i` bits in the receiver and returns the suffix starting at `i`. Both splitting and insertion accept every index from zero through the old length, including positions inside a storage block.
+* `a.append(&mut b)` leaves `a` with its original bits followed by all the bits of `b`, and leaves `b` empty, provided the combined length fits in `usize`. This holds even when the two sequences meet partway through a block.
+* `clear()` sets every bit to false and `set_all()` sets every bit to true. `fill(bit)` assigns the supplied value throughout and `negate()` flips each bit. All four preserve the length.
+
+The checked model also establishes failure for an index past the end in `split_off` or `insert`, and for length overflow in `grow`, `insert` or `append`.
+
+For any valid vector, `to_bytes()` returns one byte per eight bits, rounded up. Reading each byte from most to least significant bit recovers the original sequence followed by just enough zero bits to complete the last byte. For example, the three bits `true, false, true` give the single byte `0xA0`.
+'''
+trusted_assumptions = '''
+The proofs assume valid inputs and the `LawfulBlock` laws for unsigned blocks of 8, 16, 32 or 64 bits. They rely on Charon and Aeneas translation, Lean’s kernel and the correspondence of the library models to Rust.
+
+The models describe vectors by their contents, assume successful allocation and treat repeated words as identical copies. Splitting, appending and draining follow the order of the stored words. The mutable iterator and last-element models write updated words back into their original positions. In particular, unwrapping the result of `last_mut` carries a writeback function, while ordinary options use Aeneas’s `unwrap`. Byte reversal uses fixed-width bit reversal. Lean checks how the crate uses these operations to produce the logical bit sequences.
+'''
+limitations = '''
+The concrete block implementations and standard library internals remain assumptions. The claims exclude capacity, allocation failure, panic messages and the state after failure. The overflow results describe checked arithmetic and do not predict wrapping behavior with overflow checks disabled.
+'''
+environment = '''
+The unchanged bit-vec 0.10.2 release was translated with its default `std` feature on `aarch64-apple-darwin`. The proofs use Charon `08d7c9d5`, Aeneas `be86ab0f` and Lean 4.35.0.
+'''
+
+[tool]
+name = "aeneas"
+version = "be86ab0f1989d04944292b345b24c435be3ad10a"
+lean_dir = "recordings/mutation/proofs"
+expand_api = true
+
+[[tool.proofs]]
+api = "BitVec::clear"
+module = "Words"
+theorem = "bit_vec.Proofs.clear_spec"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "BitVec::set_all"
+module = "Words"
+theorem = "bit_vec.Proofs.set_all_spec"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "BitVec::fill"
+module = "Words"
+theorem = "bit_vec.Proofs.fill_spec"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "BitVec::negate"
+module = "Words"
+theorem = "bit_vec.Proofs.negate_spec"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "BitVec::truncate"
+module = "Shorten"
+theorem = "bit_vec.Proofs.truncate_spec"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "BitVec::pop"
+module = "Shorten"
+theorem = "bit_vec.Proofs.pop_spec"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding."
+
+[[tool.proofs]]
+api = "BitVec::grow"
+module = "Grow"
+theorem = "bit_vec.Proofs.api_grow_release"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding. Required allocations succeed."
+
+[[tool.proofs]]
+api = "BitVec::insert"
+module = "Insert"
+theorem = "bit_vec.Proofs.insert_spec"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding. Required allocations succeed."
+
+[[tool.proofs]]
+api = "BitVec::split_off"
+module = "Partition"
+theorem = "bit_vec.Proofs.Partition.api_split_off_release"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding. Required allocations succeed."
+
+[[tool.proofs]]
+api = "BitVec::append"
+module = "Join"
+theorem = "bit_vec.Proofs.Join.api_append_release"
+precondition = "The block operations satisfy LawfulBlock. Both input vectors are valid, with exact storage length and zero padding. Required allocations succeed."
+
+[[tool.proofs]]
+api = "BitVec::to_bytes"
+module = "Bytes"
+theorem = "bit_vec.Proofs.to_bytes_eq"
+precondition = "The block operations satisfy LawfulBlock. The input vector is valid, with exact storage length and zero padding. Required allocations succeed."
